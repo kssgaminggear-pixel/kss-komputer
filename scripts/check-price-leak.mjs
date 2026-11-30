@@ -5,7 +5,7 @@
  *  1. `.next/static`     : bundle client (tidak boleh ada nominal harga literal).
  *  2. `.next/server/app` : HTML dan payload RSC hasil prerender.
  *
- * `priceIdr` (harga produk eceran Toko) hanya boleh ada di /toko dan beranda.
+ * `priceIdr` (harga produk eceran Toko) hanya boleh ada di /toko (termasuk data /api/toko-index) dan beranda.
  *
  * Batasan: halaman yang dirender saat request (tanpa file prerender) tidak
  * terpindai di sini. Bentuk DTO-nya dijaga oleh unit test sanitizer.
@@ -40,7 +40,7 @@ const SERVER_FORBIDDEN = [
 ];
 
 const STORE_PRICE = { label: 'harga produk Toko di luar /toko dan beranda', pattern: /"priceIdr"\s*:/ };
-const STORE_PAGES = /^(index|toko)(\.|\/|$)/;
+const STORE_PAGES = /^(index|toko)(\.|\/|$)|^api\/toko-index\./;
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

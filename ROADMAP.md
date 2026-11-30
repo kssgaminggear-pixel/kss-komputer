@@ -204,7 +204,8 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] Klaim garansi toko, tukar baru, dan faktur pajak dihapus; hanya garansi distributor yang dikonfirmasi.
 - [x] Sinkron Toko mengikuti harga Tokopedia tanpa menunggu tinjauan lonjakan harga per produk.
 - [x] Pencarian (kode dan indeks produk) dimuat saat dibuka, tidak lagi tertanam di tiap halaman.
- - [ ] Ringankan skrip awal: widget CS dimuat saat dipakai.
+- [x] Halaman Toko: daftar lengkap produk diunduh saat dipakai.
+- [ ] Ringankan skrip awal: widget CS dimuat saat dipakai.
 - [ ] Ganti email contoh dengan email resmi yang aktif.
 - [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).
 - [ ] V3-7 Gambar ilustrasi V3 dari Google Flow.

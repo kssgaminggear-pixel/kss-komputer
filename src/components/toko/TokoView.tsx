@@ -10,6 +10,7 @@ import {
   getMarketplaceProducts,
 } from '@/lib/marketplace/server';
 import { getPaketItems } from '@/lib/catalog/server';
+import { CATALOG_PAGE_SIZE } from '@/lib/catalog/search';
 import { PromoBanner, type PromoBannerItem } from './PromoBanner';
 import { TokoCatalog, TokoCatalogFromUrl } from './TokoCatalog';
 import { formatRating } from './ProductCard';
@@ -35,7 +36,15 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
   const meta = getMarketplaceMeta();
   const { banners, stale } = await getTimeBound(meta.lastSuccessAt);
   const activeShelf = etalase.find((shelf) => shelf.slug === activeEtalaseSlug);
-  const catalog = { products, paket: activeEtalaseSlug ? [] : getPaketItems(), etalase, activeEtalaseSlug };
+  // Hanya halaman pertama yang ikut di HTML; daftar lengkap diunduh katalog saat dibutuhkan.
+  const scoped = activeShelf ? products.filter((product) => product.etalaseIds.includes(activeShelf.id)) : products;
+  const catalog = {
+    products: scoped.slice(0, CATALOG_PAGE_SIZE),
+    productCount: scoped.length,
+    paket: activeEtalaseSlug ? [] : getPaketItems(),
+    etalase,
+    activeEtalaseSlug,
+  };
 
   const stats = [
     { label: 'Produk tampil', value: String(products.length) },

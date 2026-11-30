@@ -1,25 +1,39 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ChevronDown, Search, X } from 'lucide-react';
 import { SORT_OPTIONS, isSortValue, type SortValue } from '@/lib/marketplace/search';
 import type { PublicEtalase, PublicMarketplaceProduct } from '@/lib/marketplace/types';
 import { toProdukItem } from '@/lib/catalog/produk';
-import { JENIS_OPTIONS, filterCatalog, isJenis, searchText, sortCatalog, type Jenis } from '@/lib/catalog/search';
+import {
+  CATALOG_PAGE_SIZE as PAGE_SIZE,
+  JENIS_OPTIONS,
+  filterCatalog,
+  isJenis,
+  searchText,
+  sortCatalog,
+  type Jenis,
+} from '@/lib/catalog/search';
+import { onceJson } from '@/lib/once-json';
 import type { CatalogItem, CatalogPaketItem } from '@/lib/catalog/types';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 
-const PAGE_SIZE = 24;
 const TOP_SHELVES = 8;
+const loadProducts = onceJson<PublicMarketplaceProduct[]>('/api/toko-index');
+/** Mulai mengunduh saat kotak cari atau urutan disentuh; kegagalan ditangani saat daftar dipakai. */
+const preloadProducts = () => void loadProducts().catch(() => {});
 const CHIP =
   'inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors';
 const chipTone = (active: boolean) =>
   active ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink';
 
 export interface TokoCatalogProps {
+  /** Halaman pertama saja (urutan terlaris). */
   products: PublicMarketplaceProduct[];
+  /** Jumlah semua produk di halaman ini, termasuk yang belum diunduh. */
+  productCount: number;
   /** Kosong di halaman etalase: etalase hanya berisi produk. */
   paket: CatalogPaketItem[];
   etalase: PublicEtalase[];
@@ -61,7 +75,8 @@ export function TokoCatalogFromUrl(props: TokoCatalogProps) {
 }
 
 export function TokoCatalog({
-  products,
+  products: firstPage,
+  productCount,
   paket,
   etalase,
   activeEtalaseSlug,
@@ -70,6 +85,25 @@ export function TokoCatalog({
   const [limit, setLimit] = useState(PAGE_SIZE);
   const activeShelf = etalase.find((shelf) => shelf.slug === activeEtalaseSlug);
 
+  const [allProducts, setAllProducts] = useState<PublicMarketplaceProduct[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const searching = Boolean(filters.q) || filters.sort !== 'terlaris';
+  const needsAll = filters.jenis !== 'paket' && (searching || limit > PAGE_SIZE);
+  const waiting = needsAll && !allProducts;
+
+  useEffect(() => {
+    if (!waiting || failed) return;
+    let active = true;
+    loadProducts().then(
+      (list) => active && setAllProducts(list),
+      () => active && setFailed(true)
+    );
+    return () => {
+      active = false;
+    };
+  }, [waiting, failed]);
+
+  const products = allProducts ?? firstPage;
   const items = useMemo<CatalogItem[]>(() => [...paket, ...products.map(toProdukItem)], [paket, products]);
   const index = useMemo(() => {
     const names = new Map(etalase.map((shelf) => [shelf.id, shelf.name]));
@@ -91,8 +125,15 @@ export function TokoCatalog({
   const flat = grouped ? results.filter((item) => item.kind === 'produk') : results;
   const highlightKey = grouped || filters.jenis === 'paket' ? paket.find((item) => item.featured)?.key : undefined;
 
+  // Sebelum daftar lengkap ada, jumlah diambil dari server; hasil cari atau urutan ditahan agar tidak keliru.
+  const partial = !allProducts && filters.jenis !== 'paket';
+  const holdResults = waiting && searching;
+  const productTotal = partial ? productCount : flat.length;
+  const resultTotal = partial ? productCount + (filters.jenis === 'semua' ? paket.length : 0) : results.length;
+
   const update = (patch: Partial<Filters>) => {
     setLimit(PAGE_SIZE);
+    setFailed(false);
     window.history.replaceState(null, '', `${window.location.pathname}${toQuery({ ...filters, ...patch })}`);
   };
 
@@ -110,6 +151,7 @@ export function TokoCatalog({
             type="search"
             value={filters.q}
             onChange={(event) => update({ q: event.target.value })}
+            onFocus={preloadProducts}
             onKeyDown={(event) => event.key === 'Escape' && update({ q: '' })}
             placeholder="Cari di Toko"
             aria-label="Cari di toko KSS Komputer"
@@ -119,6 +161,7 @@ export function TokoCatalog({
         <select
           value={filters.sort}
           onChange={(event) => update({ sort: event.target.value as SortValue })}
+          onFocus={preloadProducts}
           aria-label="Urutkan"
           className="h-12 w-32 shrink-0 rounded-full border border-line bg-white px-3 text-[13px] font-semibold text-ink sm:w-48 sm:px-4"
         >
@@ -201,11 +244,24 @@ export function TokoCatalog({
           <span />
         )}
         <p aria-live="polite" className="kss-num text-meta text-zinc-500">
-          {results.length} {filters.jenis === 'paket' ? 'paket' : activeShelf || filters.jenis === 'produk' ? 'produk' : 'barang'}
+          {holdResults
+            ? ''
+            : `${resultTotal} ${filters.jenis === 'paket' ? 'paket' : activeShelf || filters.jenis === 'produk' ? 'produk' : 'barang'}`}
         </p>
       </div>
 
-      {results.length === 0 ? (
+      {holdResults ? (
+        <div className="mt-4 rounded-lg border border-dashed border-line bg-white p-8 text-center">
+          <p role="status" className="text-sm text-ink-soft">
+            {failed ? 'Daftar produk gagal dimuat. Periksa koneksi lalu coba lagi.' : 'Memuat daftar produk…'}
+          </p>
+          {failed && (
+            <button type="button" onClick={() => setFailed(false)} className="kss-btn-outline mt-4">
+              Coba lagi
+            </button>
+          )}
+        </div>
+      ) : results.length === 0 ? (
         <div className="mt-4 rounded-lg border border-dashed border-line bg-white p-8 text-center">
           <p className="text-sm text-ink-soft">
             Tidak ada barang yang cocok{filters.q ? ` untuk "${filters.q}"` : ''}
@@ -241,12 +297,31 @@ export function TokoCatalog({
           )}
           {!grouped && <h2 className="sr-only">Hasil</h2>}
           <Grid items={flat.slice(0, limit)} highlightKey={highlightKey} />
-          {flat.length > limit && (
-            <div className="mt-6 flex justify-center">
-              <button type="button" onClick={() => setLimit((value) => value + PAGE_SIZE)} className="kss-btn-outline h-12 px-6">
-                Muat lebih banyak ({flat.length - limit} lagi)
+          {waiting && failed ? (
+            <div className="mt-6 flex flex-col items-center gap-3">
+              <p role="status" className="text-sm text-ink-soft">
+                Daftar produk gagal dimuat. Periksa koneksi lalu coba lagi.
+              </p>
+              <button type="button" onClick={() => setFailed(false)} className="kss-btn-outline h-12 px-6">
+                Coba lagi
               </button>
             </div>
+          ) : waiting ? (
+            <p role="status" className="mt-6 text-center text-sm text-ink-soft">
+              Memuat daftar produk…
+            </p>
+          ) : (
+            productTotal > limit && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setLimit((value) => value + PAGE_SIZE)}
+                  className="kss-btn-outline h-12 px-6"
+                >
+                  Muat lebih banyak ({productTotal - limit} lagi)
+                </button>
+              </div>
+            )
           )}
         </>
       )}

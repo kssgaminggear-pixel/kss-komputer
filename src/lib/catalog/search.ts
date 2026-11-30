@@ -1,6 +1,9 @@
 import { matchesTokens, normalizeSearch, searchTokens, type SortValue } from '@/lib/marketplace/search';
 import type { CatalogItem, CatalogProdukItem } from './types';
 
+/** Jumlah produk Toko di halaman awal dan per "Muat lebih banyak". */
+export const CATALOG_PAGE_SIZE = 24;
+
 export const JENIS_OPTIONS = [
   { value: 'semua', label: 'Semua' },
   { value: 'paket', label: 'Paket PC' },
