@@ -219,7 +219,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V4-PWA Bisa dipasang di HP dengan halaman offline (uji pasang di HP asli belum).
 - [x] V5-1 Transisi halaman berkedalaman (uji di HP asli belum).
 - [x] V5-2 Menu engsel 3D.
-- [ ] V5-3 Kartu berkedalaman saat digulir.
+- [x] V5-3 Kartu berkedalaman saat digulir (Safari, Firefox, dan HP asli belum diuji).
 - [ ] V5-4 Video ilustrasi di slide servis (menunggu klip yang lolos dan izin unduh).
 - [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).
 - [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).

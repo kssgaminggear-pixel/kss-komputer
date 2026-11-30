@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (kedalaman saat digulir)
+
+- Kartu layanan, paket, dan produk masuk dari sedikit miring saat digulir (CSS saja; guliran tetap asli dan tinggi halaman tidak berubah). Kartu terangkat saat diarahkan kursor. Perangkat lemah dan gerak dikurangi tetap diam.
+
 ### Added (menu 3D)
 
 - Menu "Lainnya", menu atas di HP, dan menu desktop membuka seperti engsel (CSS saja, paling lama 0,2 detik). Perangkat lemah hanya memudar; gerak dikurangi tanpa animasi. Menutup tetap instan.

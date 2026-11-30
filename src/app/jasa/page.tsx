@@ -91,7 +91,7 @@ export default function JasaLayananPage() {
               <li
                 key={service.slug}
                 data-service-card
-                className={`flex flex-col overflow-hidden rounded-md border border-line bg-white ${
+                className={`kss-depth-in kss-lift flex flex-col overflow-hidden rounded-md border border-line bg-white ${
                   service.badge === SELECTED_BADGE ? 'kss-ring-selected' : ''
                 }`}
               >
