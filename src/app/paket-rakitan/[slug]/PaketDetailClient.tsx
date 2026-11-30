@@ -10,6 +10,7 @@ import type { PublicPrebuiltDetailDTO } from '@/lib/sanitizer';
 import { getPackageImage } from '@/lib/package-images';
 import { PaymentInfo } from '@/components/payment/PaymentInfo';
 import { Price } from '@/components/ui/Price';
+import { Morph } from '@/components/ui/Morph';
 import { MobileActionBar } from '@/components/ui/MobileActionBar';
 import { PaketIsi3d } from '@/components/three/PaketIsi3d';
 
@@ -163,15 +164,17 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
           <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
             {/* Foto tidak diperbesar melebihi ukuran aslinya (240x300) agar tidak buram. */}
             <div data-paket-foto className="flex justify-center rounded-lg border border-ink/10 bg-white/40 py-5 lg:col-span-4 lg:py-8">
-              <div className="relative aspect-[4/5] w-[min(68%,240px)] overflow-hidden rounded-md">
-                <MediaImage
-                  src={getPackageImage(pkg.slug)}
-                  alt={`Foto unit ${pkg.name}`}
-                  lcp
-                  sizes="240px"
-                  className="object-cover"
-                />
-              </div>
+              <Morph name={`paket-${pkg.slug}`}>
+                <div className="relative aspect-[4/5] w-[min(68%,240px)] overflow-hidden rounded-md">
+                  <MediaImage
+                    src={getPackageImage(pkg.slug)}
+                    alt={`Foto unit ${pkg.name}`}
+                    lcp
+                    sizes="240px"
+                    className="object-cover"
+                  />
+                </div>
+              </Morph>
             </div>
             <div className="lg:col-span-8">
               <div className="flex flex-wrap gap-2">

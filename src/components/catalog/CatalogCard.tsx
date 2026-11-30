@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
+import { Morph } from '@/components/ui/Morph';
 import { AddToCartButton } from '@/components/toko/AddToCartButton';
 import { RatingLine } from '@/components/toko/ProductCard';
 import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
@@ -53,11 +54,14 @@ function PaketCard({
         <span
           className={`relative flex items-center justify-center bg-block-steel ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}
         >
-          <span
-            className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[88%] max-h-[250px]' : 'w-[min(66%,160px)]'}`}
-          >
-            <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" />
-          </span>
+          {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
+          <Morph name={`paket-${item.href.split('/').pop()}`}>
+            <span
+              className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[88%] max-h-[250px]' : 'w-[min(66%,160px)]'}`}
+            >
+              <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" />
+            </span>
+          </Morph>
           <span className="kss-tag kss-tag-ink absolute left-2 top-2">PC siap pakai</span>
         </span>
         <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'}`}>

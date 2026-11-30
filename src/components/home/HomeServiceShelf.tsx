@@ -73,7 +73,7 @@ export function HomeServiceShelf({ services }: { services: ShelfService[] }) {
               }`}
             >
               <Link href={`/jasa/${service.slug}`} className="flex h-full flex-col">
-                <ServiceMedia slug={service.slug} sizes="(min-width: 768px) 320px, 280px" />
+                <ServiceMedia slug={service.slug} sizes="(min-width: 768px) 320px, 280px" morph />
                 <span className="flex flex-1 flex-col p-4">
                   <span className="flex min-h-5 flex-wrap items-center gap-2">
                     {service.badge && (
