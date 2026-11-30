@@ -3,6 +3,8 @@
  * Setiap bagian berupa grup terpisah sehingga bisa diurai dan disorot per layanan.
  */
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export type PartName = 'case' | 'glass' | 'board' | 'cooler' | 'ram' | 'gpu' | 'ssd' | 'psu' | 'fans' | 'cables';
 
@@ -21,6 +23,38 @@ const DARK = '#262a30';
 const CREAM = '#e9e1d2';
 const PCB = '#33463f';
 const CABLE = '#17191d';
+
+/** Kotak di bawah ukuran ini dibiarkan bersudut tajam agar jumlah segitiga tetap kecil. */
+const ROUND_FROM = 0.2;
+const ROUND_RADIUS = 0.035;
+
+/** Menggabungkan mesh sematerial dalam satu induk agar jumlah draw call kecil. */
+function mergeByMaterial(parent: THREE.Object3D) {
+  for (const child of parent.children) mergeByMaterial(child);
+  const batches = new Map<THREE.Material, THREE.Mesh[]>();
+  for (const child of parent.children) {
+    if (!(child instanceof THREE.Mesh)) continue;
+    const material = child.material as THREE.Material;
+    batches.set(material, [...(batches.get(material) ?? []), child]);
+  }
+  for (const [material, meshes] of batches) {
+    if (meshes.length < 2) continue;
+    const pieces = meshes.map((mesh) => {
+      mesh.updateMatrix();
+      // RoundedBoxGeometry tidak berindeks; semua disamakan agar bisa digabung.
+      const piece = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+      return piece.applyMatrix4(mesh.matrix);
+    });
+    const merged = mergeGeometries(pieces);
+    for (const piece of pieces) piece.dispose();
+    if (!merged) continue;
+    for (const mesh of meshes) {
+      parent.remove(mesh);
+      mesh.geometry.dispose();
+    }
+    parent.add(new THREE.Mesh(merged, material));
+  }
+}
 
 export function buildPcModel() {
   const root = new THREE.Group();
@@ -53,18 +87,25 @@ export function buildPcModel() {
       return mesh;
     };
     const box = (size: [number, number, number], position: [number, number, number], mat: THREE.Material, parent?: THREE.Object3D) =>
-      add(new THREE.BoxGeometry(...size), mat, position, parent);
+      add(
+        Math.min(...size) >= ROUND_FROM ? new RoundedBoxGeometry(...size, 1, ROUND_RADIUS) : new THREE.BoxGeometry(...size),
+        mat,
+        position,
+        parent
+      );
     /** Kipas menghadap +z; baling-balingnya berputar. */
     const fan = (radius: number, position: [number, number, number], parent: THREE.Object3D = group) => {
       const holder = new THREE.Group();
       holder.position.set(...position);
-      add(new THREE.TorusGeometry(radius, radius * 0.09, 10, 40), material(INK), [0, 0, 0], holder);
+      add(new THREE.TorusGeometry(radius, radius * 0.09, 8, 32), material(INK), [0, 0, 0], holder);
       const rotor = new THREE.Group();
       for (let i = 0; i < 7; i += 1) {
-        const blade = new THREE.Group();
-        blade.rotation.z = (i / 7) * Math.PI * 2;
-        box([radius * 0.72, radius * 0.3, 0.03], [radius * 0.46, 0, 0], material(STEEL, 0.5, 0.45), blade).rotation.x = 0.5;
-        rotor.add(blade);
+        // Putaran dipanggang ke geometri agar semua baling-baling bisa digabung.
+        const blade = new THREE.BoxGeometry(radius * 0.72, radius * 0.3, 0.03)
+          .rotateX(0.5)
+          .translate(radius * 0.46, 0, 0)
+          .rotateZ((i / 7) * Math.PI * 2);
+        add(blade, material(STEEL, 0.5, 0.45), [0, 0, 0], rotor);
       }
       add(new THREE.CylinderGeometry(radius * 0.22, radius * 0.22, 0.1, 24), material(DARK), [0, 0, 0], rotor).rotation.x =
         Math.PI / 2;
@@ -90,6 +131,10 @@ export function buildPcModel() {
     p.box([0.1, 4.6, 0.12], [2.25, 0, -1], wall);
     for (const x of [-1.8, 1.8]) p.box([0.5, 0.16, 1.7], [x, -2.43, 0], p.material(DARK));
     for (const y of [-0.6, -0.2, 0.2, 0.6, 1, 1.4]) p.box([0.06, 0.12, 0.9], [-2.32, y, -0.2], p.material(DARK));
+    // Penutup ruang power supply; sisi depan hanya di separuh kanan agar power supply tetap terlihat.
+    const shroud = p.material('#30343b', 0.55, 0.48);
+    p.box([4.36, 0.06, 1.9], [0, -1.28, -0.06], shroud);
+    p.box([2.45, 0.94, 0.06], [0.94, -1.77, 0.86], shroud);
   }
 
   {
@@ -109,7 +154,7 @@ export function buildPcModel() {
   {
     const p = part('board', [0, 0, 0.25]);
     p.box([2.95, 3.25, 0.08], [-0.55, 0.4, -0.93], p.material(PCB, 0.2, 0.7));
-    const steel = p.material(STEEL, 0.65, 0.4);
+    const steel = p.material(STEEL, 0.75, 0.38);
     p.box([0.34, 1.3, 0.22], [-1.78, 1.15, -0.8], steel);
     p.box([1.1, 0.3, 0.2], [-0.8, 1.82, -0.8], steel);
     p.box([0.6, 0.55, 0.12], [-0.1, -0.85, -0.84], steel);
@@ -176,5 +221,6 @@ export function buildPcModel() {
     route([[-2, -1.4, -0.4], [-2.1, 0, -0.7], [-2.05, 1.5, -0.85], [-1.45, 1.95, -0.86]]);
   }
 
+  mergeByMaterial(root);
   return { root, parts, spinners };
 }

@@ -77,3 +77,28 @@ test('bedah PC: bolak-balik halaman tidak menumpuk kanvas', async ({ page }) => 
     await page.goBack({ waitUntil: 'networkidle' });
   }
 });
+
+test('bedah PC: model dalam anggaran performa', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await stage(page).scrollIntoViewIfNeeded();
+  await expect(stage(page)).toHaveAttribute('data-state', '3d', { timeout: 20_000 });
+  const canvas = section(page).locator('canvas');
+  const meshes = Number(await canvas.getAttribute('data-meshes'));
+  const triangles = Number(await canvas.getAttribute('data-triangles'));
+  console.log(`anggaran 3D: ${meshes} mesh, ${triangles} segitiga`);
+  expect(meshes).toBeGreaterThan(0);
+  expect(meshes).toBeLessThan(60);
+  expect(triangles).toBeGreaterThan(0);
+  expect(triangles).toBeLessThan(40_000);
+});
+
+test('bedah PC di HP: model berada di antara tab dan teks tab', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const tabs = await section(page).getByRole('tablist').boundingBox();
+  const model = await stage(page).boundingBox();
+  const panel = await section(page).getByRole('tabpanel').boundingBox();
+  expect(tabs!.y + tabs!.height).toBeLessThanOrEqual(model!.y);
+  expect(model!.y + model!.height).toBeLessThanOrEqual(panel!.y);
+});
