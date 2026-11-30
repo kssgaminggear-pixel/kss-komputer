@@ -233,8 +233,8 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="border-t border-line bg-paper lg:hidden">
-            <nav aria-label="Menu" className="kss-container divide-y divide-zinc-100">
+          <div className="kss-hinge-down border-t border-line bg-paper lg:hidden">
+            <nav aria-label="Menu" className="kss-container kss-hinge-items divide-y divide-zinc-100">
               {navLinks.map((item) => {
                 const Icon = item.icon;
                 const active = isActiveLink(item.href);

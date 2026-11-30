@@ -59,7 +59,7 @@ export function BottomNav() {
   ];
 
   const itemBase =
-    'relative flex flex-col items-center justify-center gap-1 text-[11px] transition-colors duration-150';
+    'kss-press relative flex flex-col items-center justify-center gap-1 text-[11px] transition-colors duration-150';
 
   return (
     <>
@@ -71,11 +71,11 @@ export function BottomNav() {
             onClick={() => setIsMoreOpen(false)}
             className="fixed inset-0 z-30 bg-zinc-950/40 md:hidden"
           />
-          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-zinc-200 bg-white motion-safe:animate-sheet-in md:hidden">
+          <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 border-t border-zinc-200 bg-white kss-hinge-up md:hidden">
             <div className="kss-container flex h-11 items-center justify-between border-b border-zinc-100">
               <span className="kss-label text-zinc-500">Menu lainnya</span>
             </div>
-            <nav aria-label="Menu lainnya" className="kss-container divide-y divide-zinc-100">
+            <nav aria-label="Menu lainnya" className="kss-container kss-hinge-items divide-y divide-zinc-100">
               {moreItems.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={href}
