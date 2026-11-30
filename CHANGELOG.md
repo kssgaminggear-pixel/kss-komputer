@@ -26,6 +26,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (detail paket)
+
+- Bagian "Isi paket" dengan model ilustrasi 3D: bagian yang dipilih disorot, juga saat baris "Ubah spesifikasi" dihover atau difokus. Tanpa harga per bagian.
+- Foto unit diberi bingkai lebih besar tanpa diperbesar melebihi ukuran aslinya.
+- Deskripsi dan sorotan enam paket dibuat faktual; klaim berlebihan dihapus. Komponen dan harga tidak berubah.
+- Nama distributor hanya tampil bila datanya ada (isian bawaan dihapus).
+
 ### Fixed (jawaban CS)
 
 - Instruksi CS tidak lagi memakai atau mengizinkan kata "resmi"/"official" untuk garansi, distributor, produk, dan toko.

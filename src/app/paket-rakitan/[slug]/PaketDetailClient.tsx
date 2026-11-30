@@ -11,6 +11,7 @@ import { getPackageImage } from '@/lib/package-images';
 import { PaymentInfo } from '@/components/payment/PaymentInfo';
 import { Price } from '@/components/ui/Price';
 import { MobileActionBar } from '@/components/ui/MobileActionBar';
+import { PaketIsi3d } from '@/components/three/PaketIsi3d';
 
 const UPGRADEABLE_CATEGORIES: ProductCategory[] = ['gpu', 'ram', 'ssd', 'cooler', 'case'];
 
@@ -72,6 +73,9 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
     if (!selectedParts.motherboard) sum += 30;
     return sum;
   }, [currentPartsList, selectedParts.motherboard]);
+
+  // Bagian yang sedang disorot pada model 3D.
+  const [focusCategory, setFocusCategory] = useState<ProductCategory | null>(null);
 
   // Handler memilih part upgrade
   const handleSelectUpgrade = (cat: ProductCategory, candidatePartId: string) => {
@@ -157,14 +161,15 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
           </nav>
 
           <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="flex justify-center rounded-lg bg-white p-4 lg:order-2 lg:col-span-4 lg:p-6">
-              <div className="relative aspect-[4/5] w-40">
+            {/* Foto tidak diperbesar melebihi ukuran aslinya (240x300) agar tidak buram. */}
+            <div data-paket-foto className="flex justify-center rounded-lg border border-ink/10 bg-white/40 py-5 lg:col-span-4 lg:py-8">
+              <div className="relative aspect-[4/5] w-[min(68%,240px)] overflow-hidden rounded-md">
                 <MediaImage
                   src={getPackageImage(pkg.slug)}
                   alt={`Foto unit ${pkg.name}`}
                   lcp
-                  sizes="160px"
-                  className="object-contain"
+                  sizes="240px"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -199,13 +204,31 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
 
       <div className="kss-container grid grid-cols-1 gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:py-12">
         <div className="space-y-8">
+          <PaketIsi3d
+            parts={currentPartsList.map((item) => ({
+              category: item.category,
+              label: categoryLabels[item.category] ?? item.category,
+              name: item.part.name,
+              quantity: item.quantity,
+            }))}
+            active={focusCategory}
+            onSelect={setFocusCategory}
+          />
+
           {upgradeable.length > 0 && (
             <section aria-labelledby="ubah-spesifikasi">
               <h2 id="ubah-spesifikasi" className="font-display text-2xl font-bold text-ink">Ubah spesifikasi</h2>
               <p className="mt-1 text-body-sm text-zinc-600">Pilih bagian, lalu total harga diperbarui otomatis.</p>
               <div className="mt-4 space-y-2">
                 {upgradeable.map(({ cat, options }) => (
-                  <details key={cat} data-upgrade-group className="group rounded-md border border-line bg-white">
+                  <details
+                    key={cat}
+                    data-upgrade-group
+                    onPointerEnter={(event) => event.pointerType === 'mouse' && setFocusCategory(cat)}
+                    onFocus={() => setFocusCategory(cat)}
+                    onClick={() => setFocusCategory(cat)}
+                    className="group rounded-md border border-line bg-white"
+                  >
                     <summary className={summaryClass}>
                       <span className="min-w-0 py-2">
                         <span className="block text-meta text-zinc-500">{categoryLabels[cat] ?? cat}</span>
@@ -246,7 +269,7 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
             </section>
           )}
 
-          <section aria-label="Isi paket">
+          <section aria-label="Rincian spesifikasi">
             <details data-spec-list className="group rounded-md border border-line bg-white">
               <summary className={summaryClass}>
                 <h2 className="font-display text-xl font-bold text-ink">Rincian spesifikasi terpasang</h2>
@@ -263,7 +286,8 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
                       {item.part.name} {item.quantity > 1 ? `(${item.quantity}x)` : ''}
                     </span>
                     <span className="block text-meta text-zinc-500">
-                      Distributor: {item.part.officialDistributor || 'Astrindo/EMD'} · {warrantyLabel(item.part.warrantyYears)}
+                      {item.part.officialDistributor ? `Distributor: ${item.part.officialDistributor} · ` : ''}
+                      {warrantyLabel(item.part.warrantyYears)}
                     </span>
                   </li>
                 ))}
