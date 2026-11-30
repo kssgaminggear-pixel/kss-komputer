@@ -94,8 +94,8 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-[40ch] text-body-sm text-zinc-400">
-            System integrator PC rakitan &amp; pusat jasa komputer. Paket siap pakai, upgrade
-            terukur, dan jasa servis.
+            Pusat rakit PC dan jasa komputer. Paket siap pakai, upgrade terukur, dan jasa
+            servis.
           </p>
           <dl className="mt-6 space-y-3 text-body-sm">
             {contact.map(([k, v]) => (

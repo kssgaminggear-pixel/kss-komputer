@@ -103,9 +103,15 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         if (Math.abs(distance) >= SWIPE_PX) choose(index + (distance < 0 ? 1 : -1));
       }}
     >
+      {/* Judul halaman tetap sama saat slide berganti. Ruang kanan disisakan untuk label "Ilustrasi". */}
+      <div className="kss-container pointer-events-none absolute inset-x-0 top-3 z-10 md:top-7">
+        <h1 className="inline-block max-w-[calc(100%-6rem)] rounded-md bg-ink/80 px-3 py-1.5 font-sans text-body-sm font-semibold text-white">
+          Servis, rakit &amp; upgrade PC di Mangga Dua
+        </h1>
+      </div>
+
       {slides.map((slide, i) => {
         const active = i === index;
-        const Title = i === 0 ? 'h1' : 'h2';
         return (
           <div
             key={slide.slug}
@@ -131,13 +137,12 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             />
             <div className="kss-container relative flex h-full flex-col justify-end pb-24 md:justify-center md:pb-20">
               <div className="max-w-[36rem]" {...hold}>
-                <p className="text-body-sm font-semibold text-zinc-200">Service &amp; Assembly Center</p>
-                <Title
+                <h2
                   data-hero-text
                   className="mt-3 max-w-[13ch] font-display text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-balance text-white"
                 >
                   {slide.title}
-                </Title>
+                </h2>
                 <p data-hero-text className="mt-4 hidden max-w-[48ch] text-body text-zinc-200 md:block">
                   {slide.summary}
                 </p>

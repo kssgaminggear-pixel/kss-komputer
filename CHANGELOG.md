@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (bahasa dan judul Beranda)
+
+- Beranda punya satu judul halaman yang tetap: "Servis, rakit & upgrade PC di Mangga Dua"; judul slide menjadi subjudul. Judul tab dan metadata berbagi tidak berubah.
+- Label berbahasa Inggris diganti: "PC Builder" menjadi "Bengkel PC", deskripsi footer tidak lagi memakai "System integrator", lencana "Best Value" menjadi "Hemat", dan "GRATIS" menjadi "Gratis". Nama layanan tetap.
 ### Changed (tampilan HP lebih ringkas)
 
 - Beranda di HP: tiga angka dalam satu baris, alur kerja menjadi rak geser, Toko menampilkan 2 paket dan 6 produk, serta jarak antar bagian dan bagian konsultasi diperkecil (tinggi sekitar 9.100 px menjadi di bawah 7.000 px pada lebar 390 px).
