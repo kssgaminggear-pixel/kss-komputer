@@ -93,11 +93,6 @@
 
   /* ---- Motion ---- */
   --ease-snap: cubic-bezier(0.2, 0, 0, 1);
-  --animate-sheet-in: sheet-in 180ms var(--ease-snap);
-  @keyframes sheet-in {
-    from { transform: translateY(8px); opacity: 0; }
-    to   { transform: translateY(0);   opacity: 1; }
-  }
 }
 
 /* Di luar @theme: dipakai lewat style inline, jadi Tailwind akan membuangnya bila di dalam. */
@@ -171,6 +166,24 @@ body {
 :root[data-motion="lite"]::view-transition-old(.pg-back):only-child { animation: 120ms ease-out both pg-fade-out; }
 :root[data-motion="lite"]::view-transition-new(.pg-fwd),
 :root[data-motion="lite"]::view-transition-new(.pg-back) { animation: 160ms ease-out both pg-fade-in; }
+
+/* Menu membuka seperti engsel. Total paling lama 200 ms; tanpa bayangan atau blur tambahan. */
+@media (prefers-reduced-motion: no-preference) {
+  .kss-hinge-up { transform-origin: 50% 100%; animation: hinge-up 200ms var(--ease-snap) backwards; }
+  .kss-hinge-down { transform-origin: 50% 0; animation: hinge-down 180ms var(--ease-snap) backwards; }
+  .kss-hinge-items > * { animation: hinge-item 120ms var(--ease-snap) backwards; }
+  .kss-hinge-items > :nth-child(2) { animation-delay: 25ms; }
+  .kss-hinge-items > :nth-child(3) { animation-delay: 50ms; }
+  .kss-hinge-items > :nth-child(n + 4) { animation-delay: 75ms; }
+  .kss-press svg { transition: transform 90ms ease-out; }
+  .kss-press:active svg { transform: scale(0.94); }
+  :root[data-motion="lite"] .kss-hinge-up,
+  :root[data-motion="lite"] .kss-hinge-down { animation: pg-fade-in 120ms ease-out backwards; }
+  :root[data-motion="lite"] .kss-hinge-items > * { animation: none; }
+}
+@keyframes hinge-up { from { opacity: 0; transform: perspective(900px) translateY(12px) rotateX(-14deg); } }
+@keyframes hinge-down { from { opacity: 0; transform: perspective(900px) rotateX(-12deg); } }
+@keyframes hinge-item { from { opacity: 0; transform: perspective(600px) translateZ(-30px); } }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

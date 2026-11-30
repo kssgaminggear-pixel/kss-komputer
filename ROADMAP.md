@@ -218,7 +218,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V4-11 Transisi halaman kartu ke detail.
 - [x] V4-PWA Bisa dipasang di HP dengan halaman offline (uji pasang di HP asli belum).
 - [x] V5-1 Transisi halaman berkedalaman (uji di HP asli belum).
-- [ ] V5-2 Menu engsel 3D.
+- [x] V5-2 Menu engsel 3D.
 - [ ] V5-3 Kartu berkedalaman saat digulir.
 - [ ] V5-4 Video ilustrasi di slide servis (menunggu klip yang lolos dan izin unduh).
 - [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).

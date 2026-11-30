@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (menu 3D)
+
+- Menu "Lainnya", menu atas di HP, dan menu desktop membuka seperti engsel (CSS saja, paling lama 0,2 detik). Perangkat lemah hanya memudar; gerak dikurangi tanpa animasi. Menutup tetap instan.
+
 ### Fixed (transisi 3D)
 
 - Halaman lama kembali mundur dan berputar saat berpindah; sebelumnya aturan pembersih bayangan kartu membuatnya hanya memudar.

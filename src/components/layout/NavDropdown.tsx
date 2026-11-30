@@ -67,7 +67,7 @@ export function NavDropdown({ label, links, active }: { label: string; links: Na
       <ul
         id={panelId}
         hidden={!open}
-        className="absolute left-0 top-full z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-lg border border-line bg-white p-2 shadow-float"
+        className="kss-hinge-down absolute left-0 top-full z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-lg border border-line bg-white p-2 shadow-float"
       >
         {links.map((link) => (
           <li key={link.href}>
