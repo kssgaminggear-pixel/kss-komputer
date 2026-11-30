@@ -210,7 +210,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V4-2 Rapikan nama produk, angka, dan progres konsultasi.
 - [x] V4-3 Gambar 6 jasa (ilustrasi Google Flow; render 3D tidak dipakai).
 - [x] V4-4 Halaman paket gaya V3.
-- [ ] V4-5 Halaman konsultasi bergambar.
+- [x] V4-5 Halaman konsultasi bergambar.
 - [ ] V4-6 Beranda dan Toko lebih pendek di HP.
 - [ ] V4-7 Bahasa Indonesia dan judul utama Beranda.
 - [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).

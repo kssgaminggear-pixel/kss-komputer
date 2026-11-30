@@ -1,21 +1,14 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronRight,
-  Cpu,
-  MessageCircle,
-  PhoneCall,
-  RotateCcw,
-  ShieldCheck,
-  Layers,
-  Wrench,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MessageCircle, RotateCcw } from 'lucide-react';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
+import type { CatalogPaketItem } from '@/lib/catalog/types';
+import { CatalogCard } from '@/components/catalog/CatalogCard';
+import { ServiceMedia } from '@/components/service/ServiceMedia';
+import { SlotImage } from '@/components/ui/SlotImage';
+import { Price } from '@/components/ui/Price';
 import type { ServicePackage } from '@/lib/types';
 import {
   formatIDR,
@@ -27,32 +20,37 @@ import { SERVICE_DEVICE_TYPES } from '@/lib/constants';
 
 type Goal = 'rakit' | 'upgrade' | 'servis';
 
+export interface KonsultasiPrebuilt {
+  card: Omit<CatalogPaketItem, 'priceIdr'>;
+  totalBundlePrice: number;
+  categoryTag: PublicPrebuiltPCDTO['categoryTag'];
+}
+
 interface KonsultasiClientProps {
-  prebuilts: PublicPrebuiltPCDTO[];
+  prebuilts: KonsultasiPrebuilt[];
   services: ServicePackage[];
 }
 
-const GOAL_OPTIONS: { id: Goal; label: string; description: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const GOAL_OPTIONS: { id: Goal; label: string; description: string; image: string }[] = [
   {
     id: 'rakit',
-    label: 'Rakit PC Baru',
+    label: 'Rakit PC baru',
     description: 'Mulai dari nol sesuai budget dan kebutuhan.',
-    icon: Cpu,
+    image: 'jasa.rakit-pc-custom',
   },
   {
     id: 'upgrade',
-    label: 'Upgrade PC Lama',
+    label: 'Upgrade PC lama',
     description: 'Tambah performa tanpa membeli unit baru.',
-    icon: Layers,
+    image: 'jasa.upgrade-tambah-ram',
   },
   {
     id: 'servis',
-    label: 'Konsultasi Servis',
-    description: 'PC/laptop bermasalah dan butuh diagnosis.',
-    icon: Wrench,
+    label: 'Konsultasi servis',
+    description: 'PC atau laptop bermasalah dan butuh diagnosis.',
+    image: 'jasa.service-troubleshoot-hardware',
   },
 ];
-
 const USAGE_OPTIONS = [
   { id: 'gaming-1080p', label: 'Gaming 1080p', tags: ['gaming-1080p'] },
   { id: 'gaming-1440p', label: 'Gaming 1440p', tags: ['gaming-1440p'] },
@@ -74,6 +72,10 @@ const SERVICE_NEEDS = [
 const BUDGET_MIN = 4_000_000;
 const BUDGET_MAX = 50_000_000;
 const BUDGET_STEP = 500_000;
+const BUDGET_PRESETS = [7, 10, 15, 20, 30, 50];
+
+const chip = (active: boolean) => `kss-chip h-11 px-4 ${active ? 'kss-chip-active' : ''}`;
+const FIELD_LABEL = 'kss-field-label';
 
 export default function KonsultasiClient({ prebuilts, services }: KonsultasiClientProps) {
   const [step, setStep] = useState(1);
@@ -87,6 +89,16 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
   const [deviceType, setDeviceType] = useState<string>(SERVICE_DEVICE_TYPES[0]);
   const [customerName, setCustomerName] = useState('');
   const [error, setError] = useState<string | null>(null);
+
+  // Di HP, pertanyaan baru harus terlihat setelah pindah langkah.
+  const progressRef = useRef<HTMLDivElement>(null);
+  const shownStep = useRef(1);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    const top = progressRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80) progressRef.current?.scrollIntoView({ block: 'start' });
+  }, [step]);
 
   const toggleNeed = (id: string) => {
     setNeeds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -172,77 +184,80 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
     setError(null);
   };
 
-  return (
-    <div className="kss-container max-w-4xl py-8">
-      <nav className="mb-4 flex items-center gap-1.5 text-xs text-zinc-500">
-        <Link href="/" className="hover:text-orange-700">Beranda</Link>
-        <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-        <span className="font-semibold text-zinc-900 dark:text-zinc-100">Konsultasi budget</span>
-      </nav>
+  const stepTitle = 'font-display text-xl font-bold text-ink sm:text-2xl';
+  const stepHint = 'mt-1 text-body-sm text-ink-soft';
 
-      <header className="mb-6">
-        <div className="mb-1 flex items-center gap-2 text-micro font-bold text-orange-700 dark:text-orange-400">
-          <MessageCircle className="h-3.5 w-3.5" />
-          <span>Wizard konsultasi</span>
+  return (
+    <div>
+      <header className="kss-block kss-block-clay">
+        <div className="kss-container max-w-4xl py-5 sm:py-8">
+          <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
+            <Link href="/" className="kss-link">
+              Beranda
+            </Link>
+            <span aria-hidden className="px-2">›</span>
+            <span aria-current="page">Konsultasi budget</span>
+          </nav>
+          <h1 className="mt-3 text-h1-page text-balance text-ink">Konsultasi rakit &amp; servis sesuai budget</h1>
+          <p className="mt-2 max-w-[56ch] text-body text-pretty text-ink-soft">
+            Jawab 4 pertanyaan singkat. Kami tampilkan rekomendasi terdekat dan siapkan pesan WhatsApp berisi
+            kebutuhan Anda.
+          </p>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
-          Konsultasi rakit &amp; servis sesuai budget
-        </h1>
-        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600 dark:text-zinc-500 sm:text-sm">
-          Jawab 4 pertanyaan singkat. Kami tampilkan rekomendasi terdekat dan siapkan
-          pesan WhatsApp berisi kebutuhan Anda.
-        </p>
       </header>
 
-      {/* Progress */}
-      <div className="mb-5">
-        <div className="mb-2 flex items-center justify-between text-micro font-bold text-zinc-500">
-          <span>{step < 5 ? `Pertanyaan ${step} dari 4` : 'Rekomendasi'}</span>
+      <div className="kss-container max-w-4xl py-5 sm:py-8">
+        {/* Progress */}
+        <div ref={progressRef} className="mb-4 scroll-mt-24">
+          <p className="mb-2 text-meta font-semibold text-ink-soft" aria-live="polite">
+            {step < 5 ? `Pertanyaan ${step} dari 4` : 'Rekomendasi'}
+          </p>
+          <div aria-hidden className="grid grid-cols-4 gap-1.5">
+            {[1, 2, 3, 4].map((index) => (
+              <div key={index} className={`h-1.5 rounded-full ${index <= step ? 'bg-ink' : 'bg-line'}`} />
+            ))}
+          </div>
         </div>
-        <div aria-hidden className="grid grid-cols-4 gap-1.5">
-          {[1, 2, 3, 4].map((index) => (
-            <div
-              key={index}
-              className={`h-1.5 rounded-md ${
-                index <= step ? 'bg-orange-700' : 'bg-zinc-200 dark:bg-zinc-800'
-              }`}
-            />
-          ))}
-        </div>
-      </div>
 
-      <div className="rounded-md border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-6">
         {step === 1 && (
           <section>
-            <h2 className="mb-4 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Apa yang ingin Anda lakukan?
-            </h2>
+            <h2 className={`mb-4 ${stepTitle}`}>Apa yang ingin Anda lakukan?</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {GOAL_OPTIONS.map((option) => {
-                const Icon = option.icon;
                 const isActive = goal === option.id;
                 return (
                   <button
                     key={option.id}
                     type="button"
+                    aria-pressed={isActive}
+                    aria-labelledby={`goal-${option.id}`}
+                    aria-describedby={`goal-${option.id}-desc`}
                     onClick={() => {
                       setGoal(option.id);
                       setNeeds([]);
                       setError(null);
                     }}
-                    className={`rounded-md border p-4 text-left transition-colors ${
-                      isActive
-                        ? 'border-orange-500/40 bg-orange-500/5'
-                        : 'border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700'
+                    className={`kss-focusable flex flex-col overflow-hidden rounded-md border bg-white text-left transition-shadow hover:shadow-float ${
+                      isActive ? 'border-ink ring-2 ring-ink' : 'border-line'
                     }`}
                   >
-                    <Icon className={`mb-2 h-5 w-5 ${isActive ? 'text-orange-700 dark:text-orange-400' : 'text-zinc-500'}`} />
-                    <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                      {option.label}
-                    </div>
-                    <p className="mt-1 text-meta leading-relaxed text-zinc-500 dark:text-zinc-500">
-                      {option.description}
-                    </p>
+                    <span className="relative block aspect-[2/1] w-full bg-block-ink sm:aspect-[4/3]">
+                      <SlotImage slot={option.image} sizes="(min-width: 640px) 290px, 100vw" />
+                      {isActive && (
+                        <span className="kss-tag absolute right-2 top-2 border-white bg-white text-ink">
+                          <Check aria-hidden className="h-3 w-3" />
+                          Dipilih
+                        </span>
+                      )}
+                    </span>
+                    <span className="block p-3">
+                      <span id={`goal-${option.id}`} className="block text-title text-ink">
+                        {option.label}
+                      </span>
+                      <span id={`goal-${option.id}-desc`} className="mt-1 block text-body-sm text-ink-soft">
+                        {option.description}
+                      </span>
+                    </span>
                   </button>
                 );
               })}
@@ -251,21 +266,30 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
         )}
 
         {step === 2 && (
-          <section>
-            <h2 className="mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              {goal === 'servis' ? 'Ceritakan masalahnya' : 'Berapa budget Anda?'}
-            </h2>
-            <p className="mb-4 text-meta text-zinc-500 dark:text-zinc-500">
+          <section className="rounded-lg border border-line bg-white p-5 sm:p-6">
+            <h2 className={stepTitle}>{goal === 'servis' ? 'Ceritakan masalahnya' : 'Berapa budget Anda?'}</h2>
+            <p className={`mb-4 ${stepHint}`}>
               {goal === 'servis'
                 ? 'Jelaskan gejala yang muncul agar teknisi bisa menyiapkan estimasi.'
-                : 'Geser slider untuk memperkirakan budget. Rekomendasi mengikuti angka ini.'}
+                : 'Pilih angka terdekat, lalu geser bila perlu. Rekomendasi mengikuti angka ini.'}
             </p>
 
             {goal !== 'servis' ? (
               <>
-                <div className="mb-2 font-mono text-2xl font-bold tracking-tight text-zinc-900 tabular-nums dark:text-zinc-100">
-                  {formatIDR(budget)}
+                <div role="group" aria-label="Pilihan budget" className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                  {BUDGET_PRESETS.map((juta) => (
+                    <button
+                      key={juta}
+                      type="button"
+                      aria-pressed={budget === juta * 1_000_000}
+                      onClick={() => setBudget(juta * 1_000_000)}
+                      className={`${chip(budget === juta * 1_000_000)} justify-center`}
+                    >
+                      <span className="kss-num">{juta}</span> juta
+                    </button>
+                  ))}
                 </div>
+                <Price value={budget} className="mt-5 text-3xl text-ink" />
                 <input
                   type="range"
                   min={BUDGET_MIN}
@@ -273,55 +297,45 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
                   step={BUDGET_STEP}
                   value={budget}
                   onChange={(event) => setBudget(Number(event.target.value))}
-                  className="w-full accent-orange-600"
+                  className="mt-2 h-11 w-full accent-zinc-900"
                   aria-label="Budget konsultasi"
                 />
-                <div className="mt-1 flex justify-between font-mono text-micro text-zinc-500">
+                <div className="kss-num flex justify-between text-micro text-ink-soft">
                   <span>{formatIDR(BUDGET_MIN)}</span>
                   <span>{formatIDR(BUDGET_MAX)}+</span>
                 </div>
               </>
             ) : (
               <textarea
-                rows={4}
+                rows={5}
                 value={problem}
                 onChange={(event) => setProblem(event.target.value)}
+                aria-label="Keluhan perangkat"
                 placeholder="Contoh: PC menyala tapi tidak ada tampilan, kipas berputar kencang..."
-                className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                className="kss-input h-auto py-3 text-base sm:text-sm"
               />
             )}
           </section>
         )}
 
         {step === 3 && (
-          <section>
-            <h2 className="mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              {goal === 'servis' ? 'Jenis penanganan' : 'Kebutuhan utama'}
-            </h2>
-            <p className="mb-4 text-meta text-zinc-500 dark:text-zinc-500">
-              Boleh pilih lebih dari satu.
-            </p>
+          <section className="rounded-lg border border-line bg-white p-5 sm:p-6">
+            <h2 className={stepTitle}>{goal === 'servis' ? 'Jenis penanganan' : 'Kebutuhan utama'}</h2>
+            <p className={`mb-4 ${stepHint}`}>Boleh pilih lebih dari satu.</p>
             <div className="flex flex-wrap gap-2">
-              {(goal === 'servis'
-                ? SERVICE_NEEDS
-                : USAGE_OPTIONS.map((option) => option.label)
-              ).map((label) => {
-                const id = goal === 'servis'
-                  ? label
-                  : USAGE_OPTIONS.find((option) => option.label === label)?.id || label;
+              {(goal === 'servis' ? SERVICE_NEEDS : USAGE_OPTIONS.map((option) => option.label)).map((label) => {
+                const id =
+                  goal === 'servis' ? label : USAGE_OPTIONS.find((option) => option.label === label)?.id || label;
                 const isActive = needs.includes(id);
                 return (
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => toggleNeed(id)}
-                    className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-meta font-semibold transition-colors ${
-                      isActive
-                        ? 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400'
-                        : 'border-zinc-200 text-zinc-600 hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-500 dark:hover:border-zinc-700'
-                    }`}
+                    className={chip(isActive)}
                   >
-                    {isActive && <Check className="h-3 w-3" />}
+                    {isActive && <Check aria-hidden className="h-3.5 w-3.5" />}
                     <span>{label}</span>
                   </button>
                 );
@@ -331,21 +345,19 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
         )}
 
         {step === 4 && (
-          <section>
-            <h2 className="mb-4 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Preferensi terakhir
-            </h2>
+          <section className="rounded-lg border border-line bg-white p-5 sm:p-6">
+            <h2 className={`mb-4 ${stepTitle}`}>Preferensi terakhir</h2>
 
             {goal === 'servis' ? (
               <div>
-                <label htmlFor="device-type" className="mb-1 block text-micro font-bold text-zinc-500">
+                <label htmlFor="device-type" className={FIELD_LABEL}>
                   Tipe perangkat
                 </label>
                 <select
                   id="device-type"
                   value={deviceType}
                   onChange={(event) => setDeviceType(event.target.value)}
-                  className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-orange-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                  className="kss-input h-11"
                 >
                   {SERVICE_DEVICE_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -355,77 +367,34 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
                 </select>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div>
-                  <span className="mb-1 block text-micro font-bold text-zinc-500">
-                    Platform
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['Bebas', 'AMD', 'Intel'].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => setPlatform(value)}
-                        className={`rounded-md border px-2.5 py-1.5 text-meta font-semibold ${
-                          platform === value
-                            ? 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400'
-                            : 'border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-500'
-                        }`}
-                      >
-                        {value}
-                      </button>
-                    ))}
+              <div className="space-y-4">
+                {[
+                  { label: 'Platform', values: ['Bebas', 'AMD', 'Intel'], value: platform, set: setPlatform },
+                  { label: 'Warna casing', values: ['Bebas', 'Hitam', 'Putih'], value: color, set: setColor },
+                  { label: 'Kelengkapan', values: ['PC only', 'Fullset'], value: formFactor, set: setFormFactor },
+                ].map((field) => (
+                  <div key={field.label} role="group" aria-label={field.label}>
+                    <span className={FIELD_LABEL}>{field.label}</span>
+                    <div className="flex flex-wrap gap-2">
+                      {field.values.map((value) => (
+                        <button
+                          key={value}
+                          type="button"
+                          aria-pressed={field.value === value}
+                          onClick={() => field.set(value)}
+                          className={chip(field.value === value)}
+                        >
+                          {value}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-
-                <div>
-                  <span className="mb-1 block text-micro font-bold text-zinc-500">
-                    Warna casing
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['Bebas', 'Hitam', 'Putih'].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => setColor(value)}
-                        className={`rounded-md border px-2.5 py-1.5 text-meta font-semibold ${
-                          color === value
-                            ? 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400'
-                            : 'border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-500'
-                        }`}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="mb-1 block text-micro font-bold text-zinc-500">
-                    Kelengkapan
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['PC only', 'Fullset'].map((value) => (
-                      <button
-                        key={value}
-                        type="button"
-                        onClick={() => setFormFactor(value)}
-                        className={`rounded-md border px-2.5 py-1.5 text-meta font-semibold ${
-                          formFactor === value
-                            ? 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-400'
-                            : 'border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-500'
-                        }`}
-                      >
-                        {value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
             )}
 
             <div className="mt-4">
-              <label htmlFor="consult-name" className="mb-1 block text-micro font-bold text-zinc-500">
+              <label htmlFor="consult-name" className={FIELD_LABEL}>
                 Nama (opsional)
               </label>
               <input
@@ -434,7 +403,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
                 value={customerName}
                 onChange={(event) => setCustomerName(event.target.value)}
                 placeholder="Nama Anda"
-                className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                className="kss-input h-11 text-base sm:text-sm"
               />
             </div>
           </section>
@@ -442,149 +411,85 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
 
         {step === 5 && (
           <section>
-            <h2 className="mb-1 text-sm font-bold text-zinc-900 dark:text-zinc-100">
-              Rekomendasi untuk Anda
-            </h2>
-            <p className="mb-4 text-meta text-zinc-500 dark:text-zinc-500">
+            <h2 className={stepTitle}>Rekomendasi untuk Anda</h2>
+            <p className={`mb-4 ${stepHint}`}>
               {goal === 'servis'
-                ? 'Layanan yang paling sering dipilih untuk keluhan serupa.'
+                ? 'Layanan ini bisa jadi titik awal. Teknisi memastikan setelah mengetahui keluhan Anda.'
                 : `Paket terdekat dari budget ${formatIDR(budget)} dan kebutuhan Anda.`}
             </p>
 
-            {goal === 'servis' ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {recommendations.map((service) => {
-                  const srv = service as ServicePackage;
-                  return (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {goal === 'servis'
+                ? (recommendations as ServicePackage[]).map((srv) => (
                     <Link
                       key={srv.id}
                       href={`/jasa/${srv.slug}`}
-                      className="flex flex-col justify-between rounded-md border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+                      className="kss-focusable group flex flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float"
                     >
-                      <div>
-                        <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                          {srv.title}
-                        </div>
-                        <p className="mt-1 line-clamp-3 text-meta leading-relaxed text-zinc-500 dark:text-zinc-500">
-                          {srv.description}
-                        </p>
-                      </div>
-                      <div className="mt-3 flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
-                          {srv.price === 0 ? 'GRATIS' : formatIDR(srv.price)}
+                      <ServiceMedia slug={srv.slug} sizes="(min-width: 640px) 430px, 100vw" />
+                      <span className="flex flex-1 flex-col p-4">
+                        <span className="text-title text-ink group-hover:underline">{srv.title}</span>
+                        <span className="mt-1 line-clamp-2 text-body-sm text-ink-soft">{srv.description}</span>
+                        <span className="mt-auto flex items-baseline justify-between gap-3 pt-3">
+                          {srv.price === 0 ? (
+                            <span className="text-xl font-bold text-ink">Gratis</span>
+                          ) : (
+                            <Price value={srv.price} className="text-xl text-ink" />
+                          )}
+                          <span className="text-meta text-ink-soft">{srv.duration}</span>
                         </span>
-                        <span className="text-micro text-zinc-500">{srv.duration}</span>
-                      </div>
+                      </span>
                     </Link>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {recommendations.map((pkg) => {
-                  const prebuilt = pkg as PublicPrebuiltPCDTO;
-                  return (
-                    <Link
-                      key={prebuilt.id}
-                      href={`/paket-rakitan/${prebuilt.slug}`}
-                      className="flex flex-col justify-between rounded-md border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
-                    >
-                      <div>
-                        <div className="mb-1 text-micro font-bold text-orange-700 dark:text-orange-400">
-                          {prebuilt.categoryTag.replace(/-/g, ' ')}
-                        </div>
-                        <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                          {prebuilt.name}
-                        </div>
-                        <div className="mt-1 text-micro text-zinc-500">
-                          {prebuilt.parts.length} komponen · {prebuilt.targetResolution}
-                        </div>
-                      </div>
-                      <div className="mt-3 font-mono text-sm font-bold text-zinc-900 tabular-nums dark:text-zinc-100">
-                        {formatIDR(prebuilt.totalBundlePrice)}
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
+                  ))
+                : (recommendations as KonsultasiPrebuilt[]).map(({ card, totalBundlePrice }) => (
+                    <CatalogCard key={card.key} item={{ ...card, priceIdr: totalBundlePrice }} heading="h3" wide />
+                  ))}
+            </div>
 
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <a
-                href={buildWaUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2 rounded-md bg-zinc-900 hover:bg-zinc-700 px-3 py-2.5 text-xs font-bold text-white transition-colors"
-              >
-                <PhoneCall className="h-4 w-4" />
-                <span>{goal === 'servis' ? 'Booking Servis via WA' : 'Minta Racikan Kustom via WA'}</span>
+              <a href={buildWaUrl()} target="_blank" rel="noopener noreferrer" className="kss-btn-wa h-12 flex-1 text-sm">
+                <MessageCircle aria-hidden className="h-4 w-4" />
+                {goal === 'servis' ? 'Booking servis via WA' : 'Minta rakitan custom via WA'}
               </a>
-              <Link
-                href={goal === 'servis' ? '/jasa' : '/paket-rakitan'}
-                className="flex flex-1 items-center justify-center gap-2 rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-xs font-bold text-zinc-800 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900"
-              >
-                <span>{goal === 'servis' ? 'Lihat Semua Layanan' : 'Lihat Paket Siap Pakai'}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+              <Link href={goal === 'servis' ? '/jasa' : '/paket-rakitan'} className="kss-btn-outline h-12 flex-1 text-sm">
+                {goal === 'servis' ? 'Lihat semua layanan' : 'Lihat paket siap pakai'}
+                <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
             </div>
           </section>
         )}
 
         {error && (
-          <p className="mt-4 rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600 dark:text-red-400">
+          <p role="alert" className="mt-4 rounded-md border border-red-700/25 bg-red-50 px-3 py-2 text-body-sm font-semibold text-red-700">
             {error}
           </p>
         )}
 
-        <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4 dark:border-zinc-800">
+        <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
           {step > 1 ? (
-            <button
-              type="button"
-              onClick={handleBack}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Kembali</span>
+            <button type="button" onClick={handleBack} className="kss-btn-outline h-11">
+              <ArrowLeft aria-hidden className="h-4 w-4" />
+              Kembali
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Reset</span>
+            <button type="button" onClick={handleReset} className="kss-btn-outline h-11">
+              <RotateCcw aria-hidden className="h-4 w-4" />
+              Reset
             </button>
           )}
 
           {step < 5 ? (
-            <button
-              type="button"
-              onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-md bg-orange-700 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-orange-800"
-            >
-              <span>Lanjut</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+            <button type="button" onClick={handleNext} className="kss-btn-primary h-11 px-6">
+              Lanjut
+              <ArrowRight aria-hidden className="h-4 w-4" />
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Mulai ulang</span>
+            <button type="button" onClick={handleReset} className="kss-btn-outline h-11">
+              <RotateCcw aria-hidden className="h-4 w-4" />
+              Mulai ulang
             </button>
           )}
         </div>
-      </div>
-
-      <div className="mt-4 flex items-start gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-4 py-3 text-meta leading-relaxed text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-500">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-        <span>
-          Harga paket yang tampil adalah harga total siap pakai. Harga satuan komponen
-          tidak ditampilkan; upgrade hanya mengubah total harga PC.
-        </span>
       </div>
     </div>
   );
