@@ -148,7 +148,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
                 KSS Komputer
               </span>
               <span className="mt-1 text-[11px] text-zinc-500">
-                PC Builder · Mangga Dua
+                Bengkel PC · Mangga Dua
               </span>
             </span>
           </Link>

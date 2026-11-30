@@ -1499,7 +1499,7 @@ export const MOCK_SERVICES: ServicePackage[] = [
     includes: ['Bongkar pasang', 'Cleaning', 'Thermal paste CPU', 'Tes suhu'],
     excludes: ['Thermal paste GPU (tambahan Rp 50.000)', 'Ganti thermal pad'],
     popular: true,
-    badge: 'Best Value',
+    badge: 'Hemat',
     isActive: true,
   },
   {
@@ -1636,7 +1636,7 @@ export const MOCK_SERVICES: ServicePackage[] = [
     ],
     includes: ['Konsultasi', 'Rekomendasi', 'Estimasi harga'],
     excludes: ['Jasa pengerjaan (terpisah)'],
-    badge: 'GRATIS',
+    badge: 'Gratis',
     isActive: true,
   },
 ];

@@ -58,3 +58,39 @@ test('hero jasa: kontrol tidak tertutup tombol melayang', async ({ page }) => {
     }
   }
 });
+
+test('hero jasa: satu judul halaman tetap, tidak menimpa judul slide', async ({ page }) => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1024, height: 600 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const heading = page.locator('h1');
+    await expect(heading).toHaveText('Servis, rakit & upgrade PC di Mangga Dua');
+    const tabs = carousel(page).locator('button[aria-controls^="hero-slide-"]');
+    for (let index = 0; index < (await tabs.count()); index += 1) {
+      await tabs.nth(index).click();
+      await expect(heading).toBeVisible();
+      const top = await heading.boundingBox();
+      const slide = await carousel(page).locator('[aria-roledescription="slide"]:not([inert]) h2').boundingBox();
+      const label = await carousel(page)
+        .locator('[aria-roledescription="slide"]:not([inert])')
+        .getByText('Ilustrasi', { exact: true })
+        .boundingBox();
+      expect(top!.y + top!.height, `${viewport.width}px slide ${index}`).toBeLessThan(slide!.y);
+      expect(top!.x + top!.width, `label di ${viewport.width}px`).toBeLessThanOrEqual(label!.x);
+    }
+  }
+});
+
+test('bahasa: label antarmuka berbahasa Indonesia', async ({ page }) => {
+  for (const path of ['/', '/jasa']) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await expect(page.locator('body')).not.toContainText(/assembly center|pc builder ·|system integrator/i);
+    await expect(page.locator('main').getByText('Best Value', { exact: true })).toHaveCount(0);
+  }
+  await expect(page.locator('main').getByText('Hemat', { exact: true }).first()).toBeVisible();
+});
