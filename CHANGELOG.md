@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (sinkron Toko)
+
+- Lonjakan harga satu produk tidak lagi menahan sinkron; situs mengikuti harga Tokopedia. Pengaman untuk pengambilan data rusak (banyak produk hilang atau berubah sekaligus) tetap berlaku.
+
 ### Fixed (klaim garansi dan faktur)
 
 - Janji garansi toko, garansi pengerjaan, tukar baru 7 hari, faktur pajak, dan alur klaim yang ditangani toko dihapus karena belum pasti.

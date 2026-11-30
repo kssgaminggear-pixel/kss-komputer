@@ -8,7 +8,6 @@ import { parseSold } from '../../marketplace/parse-sold.mjs';
 const STORE_PREFIX = 'https://www.tokopedia.com/ksskomputer/';
 
 export const LIMITS = {
-  priceJump: 0.4, // perubahan harga satu produk
   missingShare: 0.2, // produk hilang dalam satu run
   changedShare: 0.3, // produk yang harganya berubah
   visibleDrop: 0.25, // penurunan jumlah produk tampil
@@ -143,8 +142,8 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot) {
   if (shownAfter === 0) return abort('tidak ada produk yang memenuhi syarat tampil');
 
   const flags = [];
-  const jumps = summary.priceChanges.filter((c) => Math.abs(c.ratio) > LIMITS.priceJump);
-  if (jumps.length) flags.push(`${jumps.length} produk berubah harga lebih dari ${LIMITS.priceJump * 100}%`);
+  // Keputusan pemilik: Tokopedia jadi patokan, jadi besar perubahan harga satu produk tidak menahan sinkron.
+  // Pengaman di bawah menangkap tanda pengambilan data yang rusak.
   if (massMissing) flags.push(`${newlyMissing.length} dari ${present.length} produk hilang sekaligus (lebih dari ${LIMITS.missingShare * 100}%); hitungan takedown tidak dinaikkan`);
   if (oldProducts.length && summary.priceChanges.length / oldProducts.length > LIMITS.changedShare) {
     flags.push(`${summary.priceChanges.length} produk berubah harga sekaligus`);

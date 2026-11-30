@@ -60,9 +60,10 @@ describe('diff sinkron katalog', () => {
     expect(find(run(renamed), 0).slug).toBe(find(first, 0).slug);
   });
 
-  it('harga naik lebih dari 40% perlu tinjauan, 40% pas tidak', () => {
-    expect(run([row(0, 150_000), ...rows.slice(1)]).flags).toHaveLength(1);
-    expect(run([row(0, 140_000), ...rows.slice(1)]).flags).toEqual([]);
+  it('lonjakan harga satu produk mengikuti Tokopedia tanpa menahan sinkron', () => {
+    const next = run([row(0, 250_000), ...rows.slice(1)]);
+    expect(next.flags).toEqual([]);
+    expect(find(next, 0)).toMatchObject({ priceIdr: 250_000 });
   });
 
   it('lebih dari 20% hilang: perlu tinjauan dan hitungan takedown tidak naik', () => {
