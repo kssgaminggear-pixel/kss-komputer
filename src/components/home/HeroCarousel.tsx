@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
+import { AmbientVideo } from '@/components/ui/AmbientVideo';
+import { getSlot } from '@/lib/media/slots';
 import { Price } from '@/components/ui/Price';
 import { NAV_FORWARD } from '@/lib/motion';
 
@@ -113,6 +115,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
       {slides.map((slide, i) => {
         const active = i === index;
+        const media = getSlot(slide.slot);
         return (
           <div
             key={slide.slug}
@@ -130,6 +133,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 lcp={i === 0}
                 labelClassName="right-4 top-4 md:right-6 md:top-6"
               />
+            )}
+            {media?.video && (i === 0 || allImages) && (
+              <AmbientVideo video={media.video} focus={media.focus} active={active && playing} />
             )}
             {/* Scrim fungsional agar teks di atas foto tetap terbaca. */}
             <div

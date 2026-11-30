@@ -51,6 +51,19 @@ describe('media', () => {
     expect(errors).toHaveLength(2);
   });
 
+  it('menolak video AI di slot foto, tanpa mp4, atau tanpa awalan ilu-', () => {
+    const manifest = { '/images/a.webp': { width: 900 } };
+    const slot = { desktop: '/images/a.webp', alt: 'Foto', kind: 'photo' };
+    const errors = validate(
+      { 'toko.contoh': { ...slot, video: { source: 'ai', mobile: { webm: '/videos/a.webm' } } } },
+      manifest
+    );
+    expect(errors).toHaveLength(3);
+    expect(
+      validate({ 'toko.contoh': { ...slot, video: { source: 'owner', mobile: { mp4: '/videos/a.mp4' } } } }, manifest)
+    ).toEqual([]);
+  });
+
   it('placeholder blur kecil dan hanya untuk gambar raster', () => {
     for (const [url, entry] of Object.entries(MEDIA_MANIFEST)) {
       expect(entry.width > 0 && entry.height > 0).toBe(true);

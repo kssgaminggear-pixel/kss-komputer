@@ -1,0 +1,103 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const PHONE = { width: 390, height: 844 };
+
+const carousel = (page: Page) => page.locator('[aria-roledescription="carousel"]:visible');
+const firstSlide = (page: Page) => carousel(page).locator('#hero-slide-0');
+const video = (page: Page) => firstSlide(page).locator('video');
+const state = (page: Page) =>
+  video(page).evaluate((el: HTMLVideoElement) => ({ paused: el.paused, time: el.currentTime }));
+
+/** Jaringan dan perangkat dibuat pasti agar tidak bergantung pada mesin penguji. */
+async function fakeDevice(page: Page, hints: { saveData?: boolean; effectiveType?: string } = {}) {
+  await page.addInitScript((connection) => {
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: connection });
+    Object.defineProperty(navigator, 'deviceMemory', { configurable: true, value: 8 });
+    Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, value: 8 });
+  }, { saveData: false, effectiveType: '4g', ...hints });
+}
+
+test('video hero: baru dibuat setelah halaman dimuat, berputar di atas gambar, label tetap tampil', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fakeDevice(page);
+  await page.addInitScript(() => {
+    const log = window as unknown as { __videoEarly: boolean };
+    log.__videoEarly = false;
+    new MutationObserver(() => {
+      if (document.readyState !== 'complete' && document.querySelector('video')) log.__videoEarly = true;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/', { waitUntil: 'load' });
+
+  await expect(video(page)).toHaveAttribute('preload', 'none');
+  await expect.poll(async () => (await state(page)).time, { timeout: 15_000 }).toBeGreaterThan(0.2);
+  expect(await page.evaluate(() => (window as unknown as { __videoEarly: boolean }).__videoEarly)).toBe(false);
+  await expect(video(page)).toHaveCSS('opacity', '1');
+  expect(await video(page).evaluate((el: HTMLVideoElement) => [el.muted, el.loop, el.videoWidth > 0])).toEqual([
+    true,
+    true,
+    true,
+  ]);
+
+  const poster = firstSlide(page).locator('img').first();
+  expect(await poster.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  const [posterBox, videoBox] = [await poster.boundingBox(), await video(page).boundingBox()];
+  expect(videoBox).toEqual(posterBox);
+  expect(await video(page).evaluate((el) => getComputedStyle(el).objectPosition)).toBe(
+    await poster.evaluate((el) => getComputedStyle(el).objectPosition)
+  );
+  await expect(firstSlide(page).getByText('Ilustrasi', { exact: true })).toBeVisible();
+});
+
+test('video hero: berhenti saat dijeda dan saat slide berganti', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fakeDevice(page);
+  await page.goto('/', { waitUntil: 'load' });
+  await expect.poll(async () => (await state(page)).paused, { timeout: 15_000 }).toBe(false);
+
+  await carousel(page).getByRole('button', { name: 'Jeda putar otomatis' }).click();
+  await expect.poll(async () => (await state(page)).paused).toBe(true);
+  await carousel(page).getByRole('button', { name: 'Putar otomatis' }).click();
+  await expect.poll(async () => (await state(page)).paused).toBe(false);
+
+  await carousel(page).locator('button[aria-controls="hero-slide-1"]').click();
+  await expect.poll(async () => (await state(page)).paused).toBe(true);
+});
+
+for (const scenario of [
+  { name: 'gerak dikurangi', motion: 'reduce' as const, hints: {}, size: PHONE },
+  { name: 'hemat data', motion: 'no-preference' as const, hints: { saveData: true }, size: PHONE },
+  { name: 'jaringan 3g', motion: 'no-preference' as const, hints: { effectiveType: '3g' }, size: PHONE },
+  { name: 'layar desktop', motion: 'no-preference' as const, hints: {}, size: { width: 1440, height: 900 } },
+]) {
+  test(`video hero: ${scenario.name} tetap gambar diam tanpa unduhan video`, async ({ page }) => {
+    await page.setViewportSize(scenario.size);
+    await page.emulateMedia({ reducedMotion: scenario.motion });
+    await fakeDevice(page, scenario.hints);
+    const requested: string[] = [];
+    page.on('request', (request) => request.url().includes('/videos/') && requested.push(request.url()));
+    await page.goto('/', { waitUntil: 'networkidle' });
+    // Lebih lama dari batas tunggu requestIdleCallback (3 detik).
+    await page.waitForTimeout(3800);
+    await expect(page.locator('video')).toHaveCount(0);
+    expect(requested).toEqual([]);
+    await expect(firstSlide(page).locator('img').first()).toBeAttached();
+  });
+}
+
+test('video hero: berkas gagal dimuat tetap menampilkan gambar', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fakeDevice(page);
+  let blocked = 0;
+  await page.route('**/videos/**', (route) => {
+    blocked += 1;
+    return route.abort();
+  });
+  await page.goto('/', { waitUntil: 'load' });
+  await expect.poll(() => blocked, { timeout: 15_000 }).toBeGreaterThan(0);
+  await expect(page.locator('video')).toHaveCount(0);
+  await expect(firstSlide(page).locator('img').first()).toBeAttached();
+});
