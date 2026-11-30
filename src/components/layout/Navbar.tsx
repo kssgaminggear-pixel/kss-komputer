@@ -105,7 +105,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
             <span className="hidden lg:inline">Sen–Sab · 09.00–18.00 WIB</span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="hidden md:inline">Garansi resmi distributor</span>
+            <span className="hidden md:inline">Garansi distributor</span>
             <a
               href={TOKOPEDIA_OFFICIAL_STORE_URL}
               target="_blank"

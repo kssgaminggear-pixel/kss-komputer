@@ -33,7 +33,7 @@ export function HomeFacts({ services }: { services: ServicePackage[] }) {
             </li>
           )}
           <li>
-            <span className={`kss-num block font-semibold ${NUMBER}`}>Gratis</span>
+            <span className={`block font-semibold ${NUMBER}`}>Gratis</span>
             <span className="mt-2 block text-body text-ink-soft">konsultasi kebutuhan PC</span>
           </li>
         </ul>

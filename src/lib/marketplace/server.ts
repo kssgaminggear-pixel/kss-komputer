@@ -7,6 +7,7 @@ import productsJson from '../../../data/marketplace/products.json';
 import etalaseJson from '../../../data/marketplace/etalase.json';
 import metaJson from '../../../data/marketplace/meta.json';
 import { sortProducts } from './search';
+import { isQuoteListing, toDisplayName, toDisplayShelf } from './display';
 import type {
   MarketplaceEtalase,
   MarketplaceMeta,
@@ -18,7 +19,7 @@ import type {
 } from './types';
 
 const allProducts = productsJson as MarketplaceProduct[];
-const allEtalase = etalaseJson as MarketplaceEtalase[];
+const allEtalase = (etalaseJson as MarketplaceEtalase[]).map((shelf) => ({ ...shelf, name: toDisplayShelf(shelf.name) }));
 
 /** Syarat tampil dari pemilik: aktif, punya rating, dan pernah terjual. */
 export function isVisible(product: MarketplaceProduct): boolean {
@@ -30,7 +31,7 @@ function toPublic(product: MarketplaceProduct): PublicMarketplaceProduct {
   return {
     id: product.id,
     slug: product.slug,
-    name: product.name,
+    name: toDisplayName(product.name),
     etalaseIds: product.etalaseIds,
     priceIdr: product.priceIdr,
     rating: product.rating,
@@ -52,9 +53,10 @@ export function getMarketplaceProducts(): PublicMarketplaceProduct[] {
 
 export function getMarketplaceProductBySlug(slug: string): PublicMarketplaceDetail | undefined {
   const product = visible.find((item) => item.slug === slug);
-  return product
-    ? { ...toPublic(product), description: product.description, syncedAt: product.syncedAt }
-    : undefined;
+  if (!product) return undefined;
+  // syncedAt hanya maju saat isi berubah. Produk yang terbaca di sinkron terakhir sudah dicek pada tanggal itu.
+  const checkedAt = product.missingRuns > 0 ? product.syncedAt : getMarketplaceMeta().lastSuccessAt;
+  return { ...toPublic(product), description: product.description, checkedAt };
 }
 
 /** Hanya etalase yang berisi produk tampil, sesuai urutan di toko. */
@@ -81,7 +83,7 @@ export function getRelatedProducts(
 }
 
 export function getTopSellers(limit = 6): PublicMarketplaceProduct[] {
-  return listing.slice(0, limit);
+  return listing.filter((product) => !isQuoteListing(product.name)).slice(0, limit);
 }
 
 export function getMarketplaceMeta(): MarketplaceMeta {

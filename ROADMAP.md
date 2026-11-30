@@ -207,7 +207,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] Halaman Toko: daftar lengkap produk diunduh saat dipakai.
 - [x] Ringankan skrip awal: widget CS dimuat saat dipakai.
 - [x] V4-1 Tombol CS di kepala halaman, tidak menutupi tombol lain.
-- [ ] V4-2 Rapikan nama produk, angka, dan progres konsultasi.
+- [x] V4-2 Rapikan nama produk, angka, dan progres konsultasi.
 - [ ] V4-3 Gambar 6 jasa dari model 3D sendiri.
 - [ ] V4-4 Halaman paket gaya V3.
 - [ ] V4-5 Halaman konsultasi bergambar.

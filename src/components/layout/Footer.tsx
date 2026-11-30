@@ -42,7 +42,7 @@ export function Footer() {
     [
       'Email',
       <span key="mail">
-        <span className="kss-num">{STORE_EMAIL_SAMPLE}</span> (contoh)
+        <span>{STORE_EMAIL_SAMPLE}</span> (contoh)
       </span>,
     ],
   ];
@@ -127,7 +127,7 @@ export function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h3 className="kss-label text-zinc-400">Distributor resmi</h3>
+          <h3 className="kss-label text-zinc-400">Distributor</h3>
           <ul className="mt-4 divide-y divide-zinc-900 border-y border-zinc-900">
             {DISTRIBUTORS.map((d) => (
               <li key={d.name} className="py-2.5">

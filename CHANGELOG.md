@@ -26,6 +26,14 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (rapikan tampilan data)
+
+- Nama produk dan etalase dirapikan hanya di tampilan: awalan [Baru]/[New] dibuang dan tulisan serba kapital ditenangkan tanpa mengubah kode model, data, atau slug.
+- Listing wadah penawaran rakitan tidak lagi tampil sebagai produk terlaris di Beranda.
+- Detail produk menampilkan tanggal terakhir dicek di Tokopedia, bukan tanggal isi terakhir berubah.
+- Jumlah di Toko menyebut produk dan paket terpisah; progres konsultasi menjadi empat langkah tanpa persen.
+- Kata "resmi" dihapus dari keterangan garansi dan distributor; huruf mono tidak lagi dipakai untuk teks.
+
 ### Fixed (tombol CS)
 
 - Tombol CS pindah dari posisi melayang ke kepala halaman, sehingga tidak lagi menutupi tombol beli, lanjut, atau tab di HP maupun desktop.

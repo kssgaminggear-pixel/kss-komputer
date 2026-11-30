@@ -130,6 +130,15 @@ export function TokoCatalog({
   const holdResults = waiting && searching;
   const productTotal = partial ? productCount : flat.length;
   const resultTotal = partial ? productCount + (filters.jenis === 'semua' ? paket.length : 0) : results.length;
+  const paketTotal = partial
+    ? filters.jenis === 'semua'
+      ? paket.length
+      : 0
+    : results.filter((item) => item.kind === 'paket').length;
+  const countLabel =
+    filters.jenis === 'paket'
+      ? `${resultTotal} paket`
+      : `${resultTotal - paketTotal} produk${paketTotal ? ` · ${paketTotal} paket` : ''}`;
 
   const update = (patch: Partial<Filters>) => {
     setLimit(PAGE_SIZE);
@@ -244,9 +253,7 @@ export function TokoCatalog({
           <span />
         )}
         <p aria-live="polite" className="kss-num text-meta text-zinc-500">
-          {holdResults
-            ? ''
-            : `${resultTotal} ${filters.jenis === 'paket' ? 'paket' : activeShelf || filters.jenis === 'produk' ? 'produk' : 'barang'}`}
+          {holdResults ? '' : countLabel}
         </p>
       </div>
 
