@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (sisa tinjauan)
+
+- "Layanan terkait" di detail jasa selalu berisi tiga layanan.
+- Berkas gambar bawaan kerangka yang tidak dipakai dihapus; checklist roadmap disesuaikan.
+
 ### Added (transisi halaman)
 
 - Gambar kartu layanan dan paket bergerak ke halaman detail saat dibuka. Kepala halaman dan menu bawah diam. Animasi mati bila gerak dikurangi; browser tanpa dukungan berpindah seperti biasa.
