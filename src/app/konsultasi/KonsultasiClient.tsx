@@ -198,10 +198,9 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
       <div className="mb-5">
         <div className="mb-2 flex items-center justify-between text-micro font-bold text-zinc-500">
           <span>{step < 5 ? `Pertanyaan ${step} dari 4` : 'Rekomendasi'}</span>
-          <span>{Math.round((step / 5) * 100)}%</span>
         </div>
-        <div className="grid grid-cols-5 gap-1.5">
-          {[1, 2, 3, 4, 5].map((index) => (
+        <div aria-hidden className="grid grid-cols-4 gap-1.5">
+          {[1, 2, 3, 4].map((index) => (
             <div
               key={index}
               className={`h-1.5 rounded-md ${

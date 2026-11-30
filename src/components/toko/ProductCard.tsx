@@ -11,12 +11,12 @@ export const formatRating = (value: number) =>
 
 export function RatingLine({ rating, soldLabel }: { rating: number; soldLabel: string }) {
   return (
-    <p className="kss-num flex items-center gap-1 text-meta text-zinc-500">
+    <p className="flex items-center gap-1 text-meta text-zinc-500">
       <Star aria-hidden className="h-3 w-3 fill-amber-500 text-amber-500" />
       <span className="sr-only">Rating </span>
-      {formatRating(rating)}
+      <span className="kss-num">{formatRating(rating)}</span>
       <span aria-hidden>·</span>
-      {soldLabel} terjual
+      <span className="kss-num">{soldLabel}</span> terjual
     </p>
   );
 }

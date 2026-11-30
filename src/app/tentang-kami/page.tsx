@@ -110,7 +110,7 @@ export default function TentangKamiPage() {
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end rounded-md bg-white p-3 sm:p-5">
               <dt className="mt-1 text-meta text-zinc-600">{stat.label}</dt>
-              <dd className="kss-num text-xl font-semibold text-ink sm:text-3xl">{stat.value}</dd>
+              <dd className={`${/^\d+$/.test(stat.value) ? 'kss-num ' : ''}text-xl font-semibold text-ink sm:text-3xl`}>{stat.value}</dd>
             </div>
           ))}
         </dl>

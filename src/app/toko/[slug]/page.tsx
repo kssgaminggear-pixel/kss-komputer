@@ -147,8 +147,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </section>
 
           <p className="mt-6 text-meta text-zinc-500">
-            Data per{' '}
-            {new Date(product.syncedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}.
+            Dicek di Tokopedia {' '}
+            {new Date(product.checkedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}.
             Harga normal toko; harga di Tokopedia dapat berbeda karena promo.
           </p>
         </div>

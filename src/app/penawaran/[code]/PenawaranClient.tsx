@@ -151,7 +151,7 @@ export default function CustomerQuotationContent({ quote }: { quote: PublicQuote
                     {item.quantity} Unit
                   </td>
                   <td className="py-2.5 px-3 text-center font-mono text-meta text-emerald-700 font-semibold whitespace-nowrap">
-                    Resmi Distributor
+                    Distributor
                   </td>
                 </tr>
               ))}

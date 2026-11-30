@@ -62,7 +62,10 @@ export type PublicMarketplaceProduct = Pick<
 >;
 
 export type PublicMarketplaceDetail = PublicMarketplaceProduct &
-  Pick<MarketplaceProduct, 'description' | 'syncedAt'>;
+  Pick<MarketplaceProduct, 'description'> & {
+    /** Tanggal terakhir produk terbaca dari Tokopedia. */
+    checkedAt: string;
+  };
 
 export type PublicEtalase = MarketplaceEtalase & { count: number };
 

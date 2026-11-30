@@ -151,7 +151,7 @@ export default function AdminQuotesClient({
       `\n👉 *Lihat Rincian Spek & Cetak Dokumen:*`,
       quoteUrl,
       `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `Semua part 100% baru bergaransi resmi distributor. Mohon konfirmasi jika ada komponen yang ingin disesuaikan kembali. Terima kasih!`,
+      `Semua part 100% baru bergaransi distributor. Mohon konfirmasi jika ada komponen yang ingin disesuaikan kembali. Terima kasih!`,
     ];
 
     const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
