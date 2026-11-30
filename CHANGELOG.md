@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (halaman paket)
+
+- `/paket-rakitan` memakai gaya V3: kepala halaman blok biru-abu, kartu foto 4:3 dengan nama, dua label, total paket, dan satu tombol. Tabel spesifikasi, perkiraan FPS, serta tombol pesan tetap ada di halaman detail; tautan "Ubah spesifikasi via WhatsApp" per kartu digantikan tombol "Rakit custom via WA" di kepala halaman.
+- Di HP, baris filter tidak lagi menempel di atas layar. Data komponen paket tidak lagi dikirim ke halaman daftar.
+
 ### Removed (rating rata-rata dan email contoh)
 
 - Angka rata-rata rating di kepala Toko dihapus agar tidak terbaca sebagai rating toko; rating per produk tetap tampil.
