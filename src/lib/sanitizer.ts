@@ -93,7 +93,7 @@ export function sanitizePrebuiltPCForPublic(
   partsMap: Record<string, HardwarePart>
 ): PublicPrebuiltPCDTO {
   const partsList: PublicPrebuiltPartDTO[] = [];
-  const rawParts: HardwarePart[] = [];
+  let partsTotal = 0;
 
   for (const [cat, item] of Object.entries(pkg.baseParts)) {
     if (!item) continue;
@@ -106,13 +106,11 @@ export function sanitizePrebuiltPCForPublic(
         quantity: item.quantity,
         part: sanitizeHardwarePartForPublic(part),
       });
-      rawParts.push(part);
+      partsTotal += (part.sellPrice || part.price || 0) * item.quantity;
     }
   }
 
-  const totalBundlePrice =
-    rawParts.reduce((sum, part) => sum + (part.sellPrice || part.price || 0), 0) +
-    Math.max(0, pkg.assemblyFee);
+  const totalBundlePrice = partsTotal + Math.max(0, pkg.assemblyFee);
 
   return {
     id: pkg.id,
@@ -159,7 +157,7 @@ export function sanitizePrebuiltDetailForPublic(
       .filter((part) => part.category === category)
       .map((part) => ({
         part: sanitizeHardwarePartForPublic(part),
-        deltaPrice: part.sellPrice - basePart.sellPrice,
+        deltaPrice: (part.sellPrice - basePart.sellPrice) * baseItem.quantity,
       }));
   }
 

@@ -417,3 +417,6 @@ export interface ComputerService {
   features: string[];
   warrantyInfo: string;
 }
+
+/** Bentuk yang dikirim ke browser: tanpa nomor WhatsApp pelanggan. */
+export type PublicBuildTracking = Omit<BuildOrderTracking, 'customerWa'>;

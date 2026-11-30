@@ -3,7 +3,8 @@ import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 import { getCsHealth } from '@/lib/cs-health';
 
 /**
- * Health check untuk uptime monitoring.
+ * Health check untuk uptime monitoring. Status mengikuti kesehatan situs;
+ * keadaan chat CS dilaporkan di `checks.cs` tanpa membuat situs dianggap rusak.
  * Tidak mengembalikan harga part, token, atau detail internal.
  */
 export async function GET() {
@@ -16,7 +17,7 @@ export async function GET() {
   );
   const cs = await getCsHealth();
 
-  const ok = catalogOk && pricingOk && cs.ok;
+  const ok = catalogOk && pricingOk;
 
   return NextResponse.json(
     {

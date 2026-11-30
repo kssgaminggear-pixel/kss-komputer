@@ -1,3 +1,4 @@
+import 'server-only';
 import {
   MOCK_BUILD_TRACKINGS,
   MOCK_CONSULTATION_QUOTES,
@@ -8,6 +9,7 @@ import {
 } from './mock-data';
 import {
   BuildOrderTracking,
+  PublicBuildTracking,
   PublicHardwarePart,
   ProductCategory,
   ServicePackage,
@@ -63,8 +65,13 @@ export function getPublicPrebuiltDetail(slug: string): PublicPrebuiltDetailDTO |
   );
 }
 
-export function getPublicBuildTrackings(): BuildOrderTracking[] {
-  return MOCK_BUILD_TRACKINGS;
+/** Nomor WhatsApp tidak dikirim ke browser karena halaman tidak menampilkannya. */
+export function getPublicBuildTrackings(): PublicBuildTracking[] {
+  return MOCK_BUILD_TRACKINGS.map((tracking) => {
+    const shown: Partial<BuildOrderTracking> = { ...tracking };
+    delete shown.customerWa;
+    return shown as PublicBuildTracking;
+  });
 }
 
 export function getPublicQuoteByCode(code: string) {

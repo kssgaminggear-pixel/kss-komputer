@@ -16,7 +16,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useHydrated } from '@/lib/useHydrated';
-import { BuildOrderTracking } from '@/lib/types';
+import type { PublicBuildTracking } from '@/lib/types';
 import { TRACKING_STAGES_ORDER, TRACKING_STAGE_LABELS, TECHNICIAN_WHATSAPP } from '@/lib/constants';
 import { formatDateID } from '@/lib/utils';
 
@@ -28,7 +28,7 @@ const ORDER_TYPE_LABELS: Record<string, string> = {
   upgrade: 'Upgrade Hardware',
 };
 
-function TrackingStatusContent({ trackings }: { trackings: BuildOrderTracking[] }) {
+function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isHydrated = useHydrated();
@@ -285,7 +285,7 @@ function TrackingStatusContent({ trackings }: { trackings: BuildOrderTracking[] 
   );
 }
 
-export default function CekPesananClient({ trackings }: { trackings: BuildOrderTracking[] }) {
+export default function CekPesananClient({ trackings }: { trackings: PublicBuildTracking[] }) {
   return (
     <div className="min-h-screen">
     <Suspense

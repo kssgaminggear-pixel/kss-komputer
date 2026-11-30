@@ -1,3 +1,4 @@
+import 'server-only';
 import { PARTS_BY_ID } from './mock-data';
 import { ProductCategory } from './types';
 
