@@ -185,6 +185,24 @@ body {
 @keyframes hinge-down { from { opacity: 0; transform: perspective(900px) rotateX(-12deg); } }
 @keyframes hinge-item { from { opacity: 0; transform: perspective(600px) translateZ(-30px); } }
 
+/* Kartu masuk dari sedikit miring saat digulir. Guliran tetap asli; opacity tidak pernah di bawah 0,7. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="lite"]) .kss-depth-in {
+      animation: depth-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+/* translateZ negatif mengimbangi tepi bawah yang mendekat agar halaman tidak melebar. */
+@keyframes depth-in { from { opacity: 0.7; transform: perspective(900px) translate3d(0, 16px, -40px) rotateX(9deg); } }
+/* Kartu terangkat sedikit di perangkat bermouse. Memakai translate agar tidak menimpa transform di atas. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kss-lift { transition: translate 150ms var(--ease-snap), box-shadow 150ms var(--ease-snap); }
+  .kss-lift:hover { translate: 0 -3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

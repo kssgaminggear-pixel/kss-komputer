@@ -10,7 +10,7 @@ import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/cat
 import { NAV_FORWARD } from '@/lib/motion';
 
 const CARD =
-  'flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float';
+  'kss-depth-in kss-lift flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float';
 const NAME = 'mt-2 line-clamp-2 min-h-10 text-body-sm font-medium leading-5 text-ink group-hover:underline';
 
 /** `highlight` memberi bingkai orange; pakai untuk satu kartu saja agar tetap menonjol. */

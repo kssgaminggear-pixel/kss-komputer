@@ -32,7 +32,9 @@ test('kartu produk: satu tombol Tokopedia dan ikon keranjang, tinggi 44 px', asy
   for (const path of ['/', '/toko']) {
     await phone(page, path);
     const card = page.locator('main article:visible', { has: page.locator('.kss-btn-tokopedia') }).first();
-    await card.scrollIntoViewIfNeeded();
+    // Diukur saat kartu sudah tegak; kartu yang baru masuk layar masih miring (kedalaman saat digulir).
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect.poll(async () => (await card.locator('.kss-btn-tokopedia').boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await expect(card.locator('.kss-btn-tokopedia')).toHaveCount(1);
     for (const target of [card.locator('.kss-btn-tokopedia'), card.getByRole('button', { name: /ke keranjang$/ })]) {
       const box = await target.boundingBox();
