@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (ilustrasi jasa)
+
+- Enam layanan yang sebelumnya hanya berikon (tambah RAM, instal ulang OS, perbaikan hardware, instalasi warnet/kantor/lab, perawatan bulanan, konsultasi spesifikasi) kini memakai gambar ilustrasi buatan AI berlabel "Ilustrasi".
+
 ### Changed (halaman paket)
 
 - `/paket-rakitan` memakai gaya V3: kepala halaman blok biru-abu, kartu foto 4:3 dengan nama, dua label, total paket, dan satu tombol. Tabel spesifikasi, perkiraan FPS, serta tombol pesan tetap ada di halaman detail; tautan "Ubah spesifikasi via WhatsApp" per kartu digantikan tombol "Rakit custom via WA" di kepala halaman.
