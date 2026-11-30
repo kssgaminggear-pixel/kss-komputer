@@ -106,6 +106,8 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   const relatedServices = [
     ...allServices.filter((item) => item.category === service.category && item.slug !== service.slug),
     ...allServices.filter((item) => item.category !== service.category && item.popular),
+    // Pengisi agar barisan selalu berisi tiga layanan.
+    ...allServices.filter((item) => item.slug !== service.slug),
   ]
     .filter((item, index, list) => list.findIndex((entry) => entry.slug === item.slug) === index)
     .slice(0, 3);

@@ -300,7 +300,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 
 **Delegasi:** Sonnet · review Opus.
 
-- [ ] V2.1 `PrebuiltCard` versi foto-dominan (B-01); spec ringkas pill; `Price` total.
+- [x] V2.1 `PrebuiltCard` versi foto-dominan (B-01); spec ringkas pill; `Price` total.
 - [ ] V2.2 Filter jadi chip visual horizontal di mobile (tanpa overflow body).
 - [ ] V2.3 Sementara foto baru belum ada: pakai `package-*.webp` 700×700 asli, bukan
   potongan 240×300.
@@ -314,7 +314,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [ ] V3.1 Galeri 5–8 foto + lightbox zoom (B-02).
 - [ ] V3.2 Ringkasan 3–5 spec pill + FPS bar di dekat foto; rincian komponen, benchmark,
   dan opsi upgrade pindah ke tab/accordion.
-- [ ] V3.3 Bar total + CTA sticky di mobile (aman safe-area, tidak menutupi konten).
+- [x] V3.3 Bar total + CTA sticky di mobile (aman safe-area, tidak menutupi konten).
 - [ ] V3.4 Bersihkan kelas `dark:` dan judul Title Case; sentence case.
 - [ ] V3.5 Audit ulang kontrak data paket agar selaras aturan "hanya total" sampai ke
   payload (bukan hanya UI).
@@ -343,7 +343,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [ ] V5.1 `/jasa`: kartu layanan bergambar 4:3 (D-01) + harga jasa via `Price`.
 - [ ] V5.2 `/jasa/[slug]`: galeri proses sebelum/sesudah (D-02); fitur jadi baris ikon.
 - [ ] V5.3 `/tentang-kami`: foto bengkel (E-01) dan peta; FAQ di accordion.
-- [ ] V5.4 `/konsultasi`: langkah kebutuhan memakai kartu foto pilihan (F-01).
+- [x] V5.4 `/konsultasi`: langkah kebutuhan memakai kartu foto pilihan (F-01).
 - [ ] V5.5 Bersihkan kelas `dark:` gaya lama di halaman-halaman ini.
 
 **Quality Gate:** QG-W · QG-V (informasi ≥ 45 %) · QG-A.

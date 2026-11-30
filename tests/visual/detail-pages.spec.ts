@@ -44,3 +44,17 @@ test('tentang kami: dipimpin gambar berlabel ilustrasi dan tanpa gulir samping',
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   }
 });
+
+test('detail jasa: layanan terkait selalu tiga dan tidak memuat dirinya sendiri', async ({ page }) => {
+  await page.goto('/jasa', { waitUntil: 'networkidle' });
+  const paths = await page
+    .locator('main a[href^="/jasa/"]:visible')
+    .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')!))]);
+  expect(paths.length).toBe(10);
+  for (const path of paths) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const related = page.locator('section[aria-labelledby="terkait"]:visible li a');
+    await expect(related, path).toHaveCount(3);
+    await expect(page.locator(`section[aria-labelledby="terkait"]:visible a[href="${path}"]`)).toHaveCount(0);
+  }
+});
