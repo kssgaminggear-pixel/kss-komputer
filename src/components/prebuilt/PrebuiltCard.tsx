@@ -158,9 +158,9 @@ export function PrebuiltCard({ pkg }: PrebuiltCardProps) {
           </div>
           <div className="text-right text-micro leading-4 text-zinc-500">
             <div>Termasuk rakit</div>
-            <div className="flex items-center justify-end gap-1 text-emerald-700">
+            <div className="flex items-center justify-end gap-1 text-zinc-700">
               <ShieldCheck aria-hidden className="h-3 w-3" />
-              Garansi {pkg.warrantyYears} th
+              Garansi distributor
             </div>
           </div>
         </div>

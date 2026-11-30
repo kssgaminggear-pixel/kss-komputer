@@ -6,7 +6,7 @@ const PROCESS_STEPS: Array<[string, string]> = [
   ['Validasi', 'Cek socket, RAM, clearance, dan daya.'],
   ['Rakit', 'Perakitan rapi dengan cable management.'],
   ['Stress test', 'Uji beban CPU/GPU, pantau suhu.'],
-  ['Serah terima', 'QC akhir, packing aman, garansi aktif.'],
+  ['Serah terima', 'QC akhir dan packing aman.'],
 ];
 
 const NUMBER = 'text-[clamp(2.5rem,5vw,4.5rem)] leading-none text-ink';

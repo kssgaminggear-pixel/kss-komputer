@@ -91,7 +91,7 @@ export function generateWhatsAppOrderUrl(
   lines.push(`\n*STATUS UNIT:*`);
   lines.push(`✓ Sudah Dirakit Rapi (Clean Cable Management)`);
   lines.push(`✓ Lulus Stress-Test Hardware 24 Jam`);
-  lines.push(`✓ Garansi Resmi Distributor & Garansi Toko`);
+  lines.push(`✓ Garansi Distributor`);
 
   if (payload.notes) {
     lines.push(`\n*Catatan Khusus:* ${payload.notes}`);
@@ -349,7 +349,7 @@ export function generateWhatsAppBuildOrder(
     ),
     '━━━━━━━━━━━━━━━━━━━━━━━━━',
     `*Total Harga Paket:* ${formatIDR(totalPrice)}`,
-    'Sudah termasuk perakitan, cable management, stress test, dan garansi toko.',
+    'Sudah termasuk perakitan, cable management, dan stress test. Garansi komponen mengikuti ketentuan distributor.',
   ];
 
   if (notes?.trim()) {

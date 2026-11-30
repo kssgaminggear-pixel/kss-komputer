@@ -5,7 +5,7 @@ import { getPublicPrebuilts } from '@/lib/server-catalog';
 export const metadata: Metadata = {
   title: 'Paket PC Rakitan Siap Pakai — KSS Komputer',
   description:
-    'Paket PC gaming, workstation, office, dan AI dengan satu harga total. Sudah dirakit, cable management, stress test, dan bergaransi toko KSS Komputer.',
+    'Paket PC gaming, workstation, office, dan AI dengan satu harga total. Sudah dirakit, cable management, dan stress test di KSS Komputer.',
   alternates: {
     canonical: '/paket-rakitan',
   },

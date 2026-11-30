@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { DEFAULT_WHATSAPP_PHONE, DEFAULT_WHATSAPP_DISPLAY } from '@/lib/format';
 import { STORE_ADDRESS, STORE_EMAIL_SAMPLE, STORE_OPERATIONAL_HOURS } from '@/lib/constants';
 
@@ -21,11 +21,6 @@ const FOOTER_LINKS = [
   { href: '/cek-pesanan', label: 'Cek status pengerjaan (contoh)' },
   { href: '/toko', label: 'Toko produk' },
   { href: '/tentang-kami', label: 'Tentang KSS Komputer' },
-];
-
-const POLICIES = [
-  'Garansi 1 to 1 replacement (7 hari pertama)',
-  'Dukungan faktur pajak untuk pengadaan kantor',
 ];
 
 export function Footer() {
@@ -106,7 +101,7 @@ export function Footer() {
           </div>
           <p className="mt-4 max-w-[40ch] text-body-sm text-zinc-400">
             System integrator PC rakitan &amp; pusat jasa komputer. Paket siap pakai, upgrade
-            terukur, servis bergaransi.
+            terukur, dan jasa servis.
           </p>
           <dl className="mt-6 space-y-3 text-body-sm">
             {contact.map(([k, v]) => (
@@ -144,15 +139,8 @@ export function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h3 className="kss-label text-zinc-400">Kebijakan</h3>
-          <ul className="mt-4 space-y-2.5 text-body-sm text-zinc-300">
-            {POLICIES.map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="kss-label text-zinc-400">Garansi</h3>
+          <p className="mt-4 text-body-sm text-zinc-300">Garansi distributor, mengikuti ketentuan masing-masing produk.</p>
           <h3 className="kss-label mt-8 text-zinc-400">Pembayaran</h3>
           <p className="mt-3 text-body-sm text-zinc-300">Pembayaran dikonfirmasi lewat WhatsApp.</p>
           <span className="kss-tag kss-tag-on-dark mt-3">Tokopedia</span>
@@ -163,7 +151,7 @@ export function Footer() {
       <div className="border-t border-zinc-800">
         <div className="kss-container flex flex-col gap-2 py-4 text-micro text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
           <span>© {currentYear} KSS Komputer · Jakarta</span>
-          <span>Garansi resmi · Faktur pajak</span>
+          <span>Garansi distributor</span>
         </div>
       </div>
     </footer>

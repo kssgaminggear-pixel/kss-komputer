@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowUpRight, MapPin, MessageCircle, Plus, Truck } from 'lucide-react';
+import { ArrowUpRight, MapPin, MessageCircle, Plus } from 'lucide-react';
 import {
   STORE_ADDRESS,
   STORE_AREA,
@@ -19,7 +19,7 @@ import { getPublicServices } from '@/lib/server-catalog';
 export const metadata: Metadata = {
   title: 'Tentang Kami — Bengkel Rakit & Servis PC KSS Komputer',
   description:
-    'Profil KSS Komputer: bengkel rakit dan servis PC di Mangga Dua, Jakarta. Standar QC, garansi toko, dan alur klaim yang jelas.',
+    'Profil KSS Komputer: bengkel rakit dan servis PC di Mangga Dua, Jakarta. Standar kerja, QC, lokasi, dan jam buka.',
   alternates: {
     canonical: '/tentang-kami',
   },
@@ -57,16 +57,9 @@ const STANDARDS = [
     body: 'Pengujian beban CPU/GPU, pemantauan suhu, dan verifikasi stabilitas sebelum unit diserahkan.',
   },
   {
-    title: 'Garansi & after-sales',
-    body: 'Garansi resmi distributor ditambah garansi toko. Klaim ditangani langsung oleh teknisi yang merakit.',
+    title: 'Garansi distributor',
+    body: 'Garansi komponen mengikuti ketentuan distributor masing-masing produk.',
   },
-];
-
-const CLAIM_STEPS = [
-  'Hubungi teknisi dengan kode order / nota.',
-  'Jelaskan gejala dan sertakan foto bila ada.',
-  'Unit dicek ulang untuk verifikasi penyebab.',
-  'Perbaikan atau penggantian sesuai cakupan garansi.',
 ];
 
 const SECTION_TITLE = 'font-display text-2xl font-bold text-ink lg:text-3xl';
@@ -162,26 +155,7 @@ export default function TentangKamiPage() {
         </div>
       </section>
 
-      <section aria-labelledby="klaim-garansi" className="kss-container py-10 lg:py-14">
-        <h2 id="klaim-garansi" className={SECTION_TITLE}>
-          Prosedur klaim garansi
-        </h2>
-        <ol className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {CLAIM_STEPS.map((step, index) => (
-            <li key={step} className="rounded-md bg-block-clay p-5">
-              <span className="kss-num text-body-sm font-semibold text-orange-800">0{index + 1}</span>
-              <p className="mt-3 text-body-sm text-ink">{step}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 flex items-start gap-2 text-body-sm text-zinc-600">
-          <Truck aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
-          Untuk unit kiriman luar kota, biaya ekspedisi klaim ditanggung konsumen kecuali disepakati lain saat
-          pembelian.
-        </p>
-      </section>
-
-      <section aria-labelledby="lokasi" className="kss-container grid grid-cols-1 gap-4 pb-10 lg:grid-cols-12 lg:pb-14">
+      <section aria-labelledby="lokasi" className="kss-container grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:py-14">
         <div className="overflow-hidden rounded-lg border border-line lg:col-span-8">
           <iframe
             title={`Lokasi KSS Komputer di ${STORE_AREA}`}

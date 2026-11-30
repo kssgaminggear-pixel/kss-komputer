@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, X } from 'lucide-react';
 import {
   getPublicServiceBySlug,
   getPublicServiceSlugs,
@@ -74,7 +74,7 @@ const WORK_STEPS = [
   'Konfirmasi jadwal & keluhan via WhatsApp',
   'Pemeriksaan awal dan estimasi biaya',
   'Pengerjaan oleh teknisi + quality check',
-  'Serah terima, garansi, dan laporan hasil',
+  'Serah terima dan laporan hasil',
 ];
 
 function ServicePrice({ price, priceMax, className }: { price: number; priceMax?: number; className: string }) {
@@ -246,18 +246,11 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
           </section>
         </div>
 
-        <aside className="space-y-3 lg:sticky lg:top-24 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <div id={formId} data-booking-form className="scroll-mt-24 rounded-lg border border-line bg-white p-5">
             <h2 className="font-display text-xl font-bold text-ink">Booking jadwal</h2>
             <p className="mb-4 mt-1 text-body-sm text-zinc-600">Isi form singkat, lalu pesan WhatsApp terbuka otomatis.</p>
             <BookingForm serviceTitle={service.title} />
-          </div>
-          <div className="flex items-start gap-2.5 rounded-md border border-line bg-white p-4 text-body-sm text-zinc-600">
-            <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-            <p>
-              <span className="font-semibold text-ink">Garansi pengerjaan KSS.</span> Jika masalah yang sama muncul
-              kembali dalam masa garansi, pengecekan ulang tidak dikenakan biaya jasa.
-            </p>
           </div>
         </aside>
       </div>

@@ -20,10 +20,6 @@ export const SERVICE_FAQS: FaqItem[] = [
     a: 'Rakit standar 1 - 3 hari kerja, tergantung antrean dan ketersediaan komponen. Paket premium 2 - 4 hari kerja karena cable management dan dokumentasi build.',
   },
   {
-    q: 'Apakah ada garansi untuk jasa servis?',
-    a: 'Ya. Pengerjaan jasa bergaransi toko. Jika keluhan yang sama muncul kembali dalam masa garansi, pengecekan ulang tidak dikenakan biaya jasa.',
-  },
-  {
     q: 'Bisakah booking di luar jam operasional?',
     a: 'Jadwal normal Senin - Sabtu, 09:00 - 18:00 WIB. Untuk kebutuhan mendesak, silakan chat teknisi via WhatsApp terlebih dahulu.',
   },
@@ -36,11 +32,11 @@ export const SERVICE_FAQS: FaqItem[] = [
 export const STORE_FAQS: FaqItem[] = [
   {
     q: 'Apakah KSS Komputer hanya toko online?',
-    a: 'Bukan. KSS Komputer adalah bengkel rakit dan servis PC dengan lokasi fisik di Mangga Dua Orion Dusit, Jakarta. Anda bisa datang langsung untuk konsultasi, perakitan, maupun klaim garansi.',
+    a: 'Bukan. KSS Komputer adalah bengkel rakit dan servis PC dengan lokasi fisik di Mangga Dua Orion Dusit, Jakarta. Anda bisa datang langsung untuk konsultasi maupun perakitan.',
   },
   {
-    q: 'Bagaimana prosedur klaim garansi?',
-    a: 'Hubungi teknisi via WhatsApp dengan menyertakan kode order atau nota. Unit akan dicek ulang untuk memastikan penyebab masalah. Jika termasuk cakupan garansi, perbaikan dilakukan tanpa biaya jasa.',
+    q: 'Bagaimana garansi komponennya?',
+    a: 'Garansi mengikuti ketentuan distributor masing-masing produk. Untuk menanyakan klaim, hubungi kami lewat WhatsApp dengan menyertakan nota.',
   },
   {
     q: 'Apakah komponen yang dibeli di luar KSS bisa dirakit?',

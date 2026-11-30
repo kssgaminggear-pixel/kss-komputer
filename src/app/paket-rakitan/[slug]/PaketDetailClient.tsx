@@ -336,7 +336,7 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
           <ul className="space-y-2 border-t border-line pt-3 text-body-sm text-zinc-600">
             <li className="flex items-start gap-2">
               <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-              Garansi resmi toko &amp; distributor Indonesia
+              Garansi distributor sesuai ketentuan tiap komponen
             </li>
             <li className="flex items-start gap-2">
               <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />

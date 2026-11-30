@@ -2,12 +2,14 @@ import { expect, test } from '@playwright/test';
 
 /** Klaim yang tidak dikonfirmasi pemilik tidak boleh muncul lagi. */
 const REMOVED =
-  /anti.?stati[ck]|mangga dua mall|harco|ksskomputer\.id|2\.500\+|4\.9\/5|tahun pengalaman|bebas biaya rakit|gratis packing kayu|garansi 99|\b99 th\b|tokopedia (resmi|official)|toko resmi|kryonaut|mx-[46]\b|real-time/i;
+  /anti.?stati[ck]|mangga dua mall|harco|ksskomputer\.id|2\.500\+|4\.9\/5|tahun pengalaman|bebas biaya rakit|gratis packing kayu|garansi 99|\b99 th\b|tokopedia (resmi|official)|toko resmi|kryonaut|mx-[46]\b|real-time|garansi toko|garansi pengerjaan|bergaransi toko|faktur pajak|tukar baru|1 to 1|7 hari pertama|after.?sales/i;
 
 const PAGES = [
   '/',
   '/jasa',
   '/jasa/deep-cleaning-repaste',
+  '/jasa/rakit-pc-custom',
+  '/konsultasi',
   '/tentang-kami',
   '/toko',
   '/paket-rakitan',

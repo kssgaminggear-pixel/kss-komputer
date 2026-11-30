@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'KSS Komputer — Servis, Rakit & Upgrade PC di Jakarta',
     description:
-      'Paket PC siap pakai dengan satu harga total, pilihan upgrade, dan layanan jasa komputer bergaransi.',
+      'Paket PC siap pakai dengan satu harga total, pilihan upgrade, dan layanan jasa komputer.',
     images: [
       {
         url: '/images/tokopedia/banner-pc-store.webp',
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'KSS Komputer — Servis, Rakit & Upgrade PC di Jakarta',
     description:
-      'Paket PC siap pakai, upgrade terukur, dan jasa servis bergaransi di Mangga Dua, Jakarta.',
+      'Paket PC siap pakai, upgrade terukur, dan jasa servis di Mangga Dua, Jakarta.',
     images: ['/images/tokopedia/banner-pc-store.webp'],
   },
 };
