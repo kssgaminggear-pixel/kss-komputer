@@ -8,8 +8,7 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { RetailCartDrawer } from '@/components/cart/RetailCartDrawer';
 import { CsAgent } from '@/components/cs/CsAgent';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { getMarketplaceEtalase, getSearchEntries } from '@/lib/marketplace/server';
-import { getPaketItems } from '@/lib/catalog/server';
+import { getMarketplaceEtalase } from '@/lib/marketplace/server';
 import { getPublicServices } from '@/lib/server-catalog';
 import { SITE_URL } from '@/lib/constants';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
@@ -88,8 +87,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const searchEntries = getSearchEntries();
-  const paketEntries = getPaketItems().map((item) => ({ slug: item.slug, name: item.name, specs: item.specs.join(' · ') }));
   const serviceEntries = getPublicServices()
     .filter((service) => service.isActive)
     .map((service) => ({ slug: service.slug, name: service.title }));
@@ -121,13 +118,7 @@ export default function RootLayout({
         </a>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Suspense fallback={null}>
-          <Navbar
-            searchEntries={searchEntries}
-            paketEntries={paketEntries}
-            serviceEntries={serviceEntries}
-            serviceLinks={serviceLinks}
-            shopLinks={shopLinks}
-          />
+          <Navbar serviceLinks={serviceLinks} shopLinks={shopLinks} />
         </Suspense>
         <main id="konten" tabIndex={-1} className="flex-1 w-full focus:outline-none">{children}</main>
         <Footer />

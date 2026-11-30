@@ -5,29 +5,14 @@ import Link from 'next/link';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { matchesTokens, normalizeSearch, searchTokens } from '@/lib/marketplace/search';
-import type { SearchEntry } from '@/lib/marketplace/types';
+import { loadSearchIndex, type SearchIndex } from '@/lib/search-index';
 
 export interface CommandSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
-  products: SearchEntry[];
-  packages: PaketSearchEntry[];
-  services: ServiceSearchEntry[];
 }
 
-/** Layanan jasa dalam pencarian global. */
-export interface ServiceSearchEntry {
-  slug: string;
-  name: string;
-}
-
-/** Paket dalam pencarian global: tanpa harga. */
-export interface PaketSearchEntry {
-  slug: string;
-  name: string;
-  specs: string;
-}
-
+const EMPTY: SearchIndex = { products: [], packages: [], services: [] };
 const PAGES = [
   { href: '/paket-rakitan', name: 'Paket PC rakitan siap pakai' },
   { href: '/jasa', name: 'Jasa rakit dan servis' },
@@ -36,9 +21,12 @@ const PAGES = [
   { href: '/cek-pesanan', name: 'Cek pesanan' },
 ];
 
-/** Pencarian lintas situs. Sengaja tanpa harga: indeksnya ikut di setiap halaman. */
-export function CommandSearchModal({ isOpen, onClose, products, packages, services }: CommandSearchModalProps) {
+/** Pencarian lintas situs, tanpa harga. Indeksnya baru diunduh saat pencarian dibuka. */
+export function CommandSearchModal({ isOpen, onClose }: CommandSearchModalProps) {
   const [query, setQuery] = useState('');
+  const [data, setData] = useState<SearchIndex | null>(null);
+  const [failed, setFailed] = useState(false);
+  const { products, packages, services } = data ?? EMPTY;
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Reset query jika modal ditutup
@@ -47,6 +35,23 @@ export function CommandSearchModal({ isOpen, onClose, products, packages, servic
     setPrevIsOpen(isOpen);
     if (!isOpen) setQuery('');
   }
+
+  useEffect(() => {
+    if (!isOpen || data) return;
+    let cancelled = false;
+    loadSearchIndex()
+      .then((next) => {
+        if (cancelled) return;
+        setData(next);
+        setFailed(false);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, data]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -114,7 +119,13 @@ export function CommandSearchModal({ isOpen, onClose, products, packages, servic
         </div>
 
         <div className="overflow-y-auto p-1">
-          {pages.length === 0 && results.length === 0 && paket.length === 0 && jasa.length === 0 && (
+          {!data && (
+            <p role="status" className="px-3 py-2 text-sm text-zinc-500">
+              {failed ? 'Daftar produk gagal dimuat. Tutup lalu buka lagi, atau cari lewat halaman Toko.' : 'Memuat daftar produk…'}
+            </p>
+          )}
+
+          {data && pages.length === 0 && results.length === 0 && paket.length === 0 && jasa.length === 0 && (
             <p className="py-12 text-center text-sm text-zinc-500">Tidak ada hasil untuk &quot;{query}&quot;.</p>
           )}
 

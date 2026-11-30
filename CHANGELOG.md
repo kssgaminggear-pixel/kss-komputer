@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Performance (pencarian)
+
+- Indeks pencarian dan kode jendela pencarian baru diunduh saat pencarian dibuka (`/api/search-index`, dirender saat build, tanpa harga). Data tertanam di Tentang kami turun dari sekitar 210 KB menjadi 47 KB sebelum kompresi.
+- Pencarian menampilkan status memuat dan pesan bila daftar gagal dimuat.
+
 ### Changed (sinkron Toko)
 
 - Lonjakan harga satu produk tidak lagi menahan sinkron; situs mengikuti harga Tokopedia. Pengaman untuk pengambilan data rusak (banyak produk hilang atau berubah sekaligus) tetap berlaku.
