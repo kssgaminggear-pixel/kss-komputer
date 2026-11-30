@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Performance (halaman Toko)
+
+- Halaman Toko hanya membawa 24 produk pertama; daftar lengkap (`/api/toko-index`, dirender saat build) baru diunduh saat mencari, mengubah urutan, atau memuat lebih banyak.
+- Katalog menampilkan status memuat, pesan gagal, dan tombol coba lagi.
+- Pengecek harga mengizinkan harga produk Toko di berkas data tersebut; larangan harga modal dan harga komponen tetap berlaku di sana.
+
 ### Performance (pencarian)
 
 - Indeks pencarian dan kode jendela pencarian baru diunduh saat pencarian dibuka (`/api/search-index`, dirender saat build, tanpa harga). Data tertanam di Tentang kami turun dari sekitar 210 KB menjadi 47 KB sebelum kompresi.

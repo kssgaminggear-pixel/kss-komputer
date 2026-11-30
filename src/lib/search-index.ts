@@ -1,4 +1,5 @@
 import type { SearchEntry } from '@/lib/marketplace/types';
+import { onceJson } from '@/lib/once-json';
 
 /** Layanan jasa dalam pencarian global. */
 export interface ServiceSearchEntry {
@@ -19,18 +20,5 @@ export interface SearchIndex {
   services: ServiceSearchEntry[];
 }
 
-let pending: Promise<SearchIndex> | null = null;
-
-/** Diunduh sekali saat pencarian pertama dibuka; kegagalan tidak disimpan agar bisa dicoba lagi. */
-export function loadSearchIndex(): Promise<SearchIndex> {
-  pending ??= fetch('/api/search-index')
-    .then((response) => {
-      if (!response.ok) throw new Error(`indeks pencarian: ${response.status}`);
-      return response.json() as Promise<SearchIndex>;
-    })
-    .catch((error: unknown) => {
-      pending = null;
-      throw error;
-    });
-  return pending;
-}
+/** Diunduh saat pencarian pertama dibuka. */
+export const loadSearchIndex = onceJson<SearchIndex>('/api/search-index');
