@@ -216,6 +216,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V4-8 Detail paket: bingkai foto, "Isi paket" 3D, deskripsi faktual.
 - [x] V4-10 Pemolesan 3D (uji HP asli belum).
 - [x] V4-11 Transisi halaman kartu ke detail.
+- [x] V4-PWA Bisa dipasang di HP dengan halaman offline (uji pasang di HP asli belum).
 - [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).
 - [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).
 - [ ] V3-7 Gambar ilustrasi V3 dari Google Flow.
