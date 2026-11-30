@@ -51,5 +51,41 @@
     "alt": "Ilustrasi pemasangan SSD NVMe di motherboard",
     "kind": "illustration",
     "maxCssWidth": 420
+  },
+  "jasa.upgrade-tambah-ram": {
+    "desktop": "/images/ilustrasi/ilu-jasa-upgrade-tambah-ram-v1.webp",
+    "alt": "Ilustrasi keping RAM di samping slot motherboard",
+    "kind": "illustration",
+    "maxCssWidth": 420
+  },
+  "jasa.instalasi-ulang-os": {
+    "desktop": "/images/ilustrasi/ilu-jasa-instalasi-ulang-os-v1.webp",
+    "alt": "Ilustrasi flashdisk dan layar yang sedang memproses pemasangan",
+    "kind": "illustration",
+    "maxCssWidth": 420
+  },
+  "jasa.service-troubleshoot-hardware": {
+    "desktop": "/images/ilustrasi/ilu-jasa-service-troubleshoot-hardware-v1.webp",
+    "alt": "Ilustrasi pemeriksaan motherboard dengan alat ukur dan kaca pembesar",
+    "kind": "illustration",
+    "maxCssWidth": 420
+  },
+  "jasa.instalasi-warnet-kantor-lab": {
+    "desktop": "/images/ilustrasi/ilu-jasa-instalasi-warnet-kantor-lab-v1.webp",
+    "alt": "Ilustrasi beberapa PC yang dihubungkan ke perangkat jaringan",
+    "kind": "illustration",
+    "maxCssWidth": 420
+  },
+  "jasa.maintenance-bulanan": {
+    "desktop": "/images/ilustrasi/ilu-jasa-maintenance-bulanan-v1.webp",
+    "alt": "Ilustrasi kipas, saringan debu, dan alat pembersih PC",
+    "kind": "illustration",
+    "maxCssWidth": 420
+  },
+  "jasa.konsultasi-cek-spesifikasi": {
+    "desktop": "/images/ilustrasi/ilu-jasa-konsultasi-cek-spesifikasi-v1.webp",
+    "alt": "Ilustrasi komponen PC di samping buku catatan",
+    "kind": "illustration",
+    "maxCssWidth": 420
   }
 }
