@@ -29,4 +29,18 @@ for (const [mode, label] of [['rakit', 'Rakit'], ['cleaning', 'Cleaning'], ['upg
   const info = await sharp(shot).resize({ width: 1200 }).webp({ quality: 80 }).toFile(file);
   console.log(path.basename(file), `${info.width}x${info.height}`, `${Math.round(info.size / 1024)}KB`);
 }
+// Poster "isi paket": diambil dari halaman detail paket, tanpa bagian yang disorot.
+await page.goto(new URL('/paket-rakitan/kss-esports-champion-1080p', base).href, { waitUntil: 'networkidle' });
+const isi = page.locator('[data-isi-paket] [data-bedah-stage]:visible');
+await isi.scrollIntoViewIfNeeded();
+await page.locator('[data-isi-paket] [data-bedah-stage][data-state="3d"]').waitFor({ timeout: 20_000 });
+await page.addStyleTag({
+  content: '[data-bedah-overlay], header.sticky, nav.fixed, button.fixed, a.fixed { visibility: hidden !important }',
+});
+await page.waitForTimeout(2200);
+const isiInfo = await sharp(await isi.screenshot())
+  .resize({ width: 1200 })
+  .webp({ quality: 80 })
+  .toFile(path.join(out, 'ilu-bedah-pc-isi.webp'));
+console.log('ilu-bedah-pc-isi.webp', `${isiInfo.width}x${isiInfo.height}`, `${Math.round(isiInfo.size / 1024)}KB`);
 await browser.close();

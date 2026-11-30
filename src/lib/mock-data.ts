@@ -1207,12 +1207,12 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'office',
     platform: 'Intel Core',
     description:
-      'Solusi PC produktivitas cepat dan stabil untuk kasir toko, administrasi kantor, pembukuan Excel ribuan baris, hingga multitasking browsing tanpa hambatan. Dingin, hening, dan hemat daya listrik.',
+      'PC untuk kasir toko, administrasi, pembukuan, dan pekerjaan kantor sehari-hari.',
     highlights: [
-      'Intel Core i3 12th Gen 4C/8T Responsif',
-      'RAM 16GB Dual Channel Multitasking Lancar',
-      'SSD NVMe 512GB Booting & Buka App Dalam 3 Detik',
-      'Konsumsi Daya Sangat Rendah (< 150 Watt)',
+      'Intel Core i3 generasi 12, 4 core 8 thread',
+      'RAM 16GB dual channel',
+      'SSD NVMe 512GB',
+      'Untuk kasir dan administrasi',
     ],
     targetResolution: 'Office',
     estimatedFps: [
@@ -1244,11 +1244,11 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'gaming-1080p',
     platform: 'AMD Ryzen',
     description:
-      'Pilihan nomor satu untuk pemain Valorant, Dota 2, CS2, dan Apex Legends. Mengombinasikan prosesor legendaris Ryzen 5 5600 dan GPU Radeon RX 6600 8GB untuk performa frame rate tinggi dan stabil di monitor 144Hz–180Hz.',
+      'PC untuk game kompetitif seperti Valorant, Dota 2, CS2, dan Apex Legends di resolusi 1080p, dengan Ryzen 5 5600 dan Radeon RX 6600 8GB.',
     highlights: [
-      'Ryzen 5 5600 6-Core dengan Cache Besar',
-      'Radeon RX 6600 8GB GDDR6 Hemat Daya & Kencang',
-      'RAM 16GB 3200MHz Dual Channel Low-Latency',
+      'AMD Ryzen 5 5600, 6 core',
+      'Radeon RX 6600 8GB GDDR6',
+      'RAM 16GB 3200MHz dual channel',
       'SSD NVMe 512GB PCIe 3.0',
     ],
     targetResolution: '1080p',
@@ -1283,12 +1283,12 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'gaming-1080p',
     platform: 'AMD Ryzen',
     description:
-      'Arsitektur masa depan Socket AM5 dengan memori DDR5 berkecepatan 6000MHz dan RTX 4060 8GB. Siap melibas seluruh game AAA modern seperti Cyberpunk 2077 dan Black Myth: Wukong dengan fitur DLSS 3 Frame Generation.',
+      'PC gaming socket AM5 dengan memori DDR5-6000 dan RTX 4060 8GB untuk game 1080p.',
     highlights: [
-      'Platform Modern Socket AM5 (Bisa Upgrade CPU hingga 2027+)',
-      'NVIDIA RTX 4060 8GB + DLSS 3 + Ray Tracing Generasi Terbaru',
-      'RAM 32GB (2x16GB) DDR5-6000 CL30 Sweetspot',
-      'Storage Kencang 1TB NVMe Gen4 Up to 5000 MB/s',
+      'Platform socket AM5',
+      'NVIDIA RTX 4060 8GB dengan DLSS 3',
+      'RAM 32GB (2x16GB) DDR5-6000 CL30',
+      'SSD NVMe Gen4 1TB',
     ],
     targetResolution: '1080p',
     estimatedFps: [
@@ -1322,12 +1322,12 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'creator',
     platform: 'Intel Core',
     description:
-      'Mesin bertenaga untuk Premiere Pro, After Effects, DaVinci Resolve, Blender 3D, serta gaming 1440p resolusi tajam. Diperkuat Intel Core i5 14-Core dan RTX 4070 SUPER 12GB dengan CUDA & NVENC encoder generasi ke-8.',
+      'PC untuk editing video dan 3D (Premiere Pro, After Effects, DaVinci Resolve, Blender) serta game 1440p, dengan Core i5 14 core dan RTX 4070 SUPER 12GB.',
     highlights: [
-      'Intel Core i5-14600K 14-Core (QuickSync Hardware Accelerated)',
-      'NVIDIA GeForce RTX 4070 SUPER 12GB GDDR6X',
+      'Intel Core i5-14600K, 14 core',
+      'NVIDIA RTX 4070 SUPER 12GB GDDR6X',
       'RAM 32GB DDR5-6000 CL30',
-      'Airflow Casing Luas NZXT H6 Flow Dual-Chamber',
+      'Casing NZXT H6 Flow',
     ],
     targetResolution: '1440p',
     estimatedFps: [
@@ -1361,12 +1361,12 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'workstation',
     platform: 'Intel Core',
     description:
-      'Rig workstation komputasi berat untuk Machine Learning / LLM local training (Stable Diffusion, Ollama), rendering arsitektur Unreal Engine 5, serta simulasi teknik. Dilengkapi memori besar 64GB DDR5 dan pendingin cair 360mm.',
+      'Workstation untuk rendering, pekerjaan AI lokal (Stable Diffusion, Ollama), Unreal Engine 5, dan simulasi, dengan RAM 64GB DDR5 dan pendingin cair 360mm.',
     highlights: [
-      'Intel Core i7-14700K 20-Core / 28-Thread',
-      'RTX 4080 SUPER 16GB dengan Tensor Cores Generasi ke-4',
-      'RAM Super Lega 64GB (2x32GB) DDR5-6000 CL30',
-      'Storage Flagship 2TB Samsung 990 PRO Gen4 7450 MB/s',
+      'Intel Core i7-14700K, 20 core 28 thread',
+      'NVIDIA RTX 4080 SUPER 16GB',
+      'RAM 64GB (2x32GB) DDR5-6000 CL30',
+      'SSD Samsung 990 PRO 2TB Gen4',
     ],
     targetResolution: '4K',
     estimatedFps: [
@@ -1400,12 +1400,12 @@ export const MOCK_PREBUILT_PCS: PrebuiltPC[] = [
     categoryTag: 'sultan-4k',
     platform: 'AMD Ryzen',
     description:
-      'Puncak performa komputer tanpa kompromi. Memadukan CPU gaming nomor satu di dunia Ryzen 7 7800X3D dengan monster grafis NVIDIA GeForce RTX 4090 24GB dalam balutan casing akuarium kaca Lian Li O11 Vision yang memukau.',
+      'PC gaming 4K dengan Ryzen 7 7800X3D dan RTX 4090 24GB dalam casing berpanel kaca Lian Li O11 Vision.',
     highlights: [
-      'AMD Ryzen 7 7800X3D Processor Gaming Terbaik Dunia',
-      'ASUS ROG Strix RTX 4090 24GB GDDR6X Terkencang',
-      'Casing Showpiece 3-Sides Seamless Glass Lian Li O11 Vision',
-      'PSU Monster 1000W 80+ Gold ATX 3.0 Seasonic Vertex',
+      'AMD Ryzen 7 7800X3D',
+      'ASUS ROG Strix RTX 4090 24GB GDDR6X',
+      'Casing Lian Li O11 Vision, kaca tiga sisi',
+      'PSU Seasonic Vertex 1000W 80+ Gold',
     ],
     targetResolution: '4K',
     estimatedFps: [

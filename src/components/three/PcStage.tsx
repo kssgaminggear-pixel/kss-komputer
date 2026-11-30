@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Pause, Play } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { SceneHandle, SceneMode } from '@/components/three/PcExplodeScene';
+import type { PartName } from '@/components/three/pcModel';
 
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
@@ -35,19 +36,34 @@ const getSupport = () => {
 };
 
 /** Panggung model PC di atas latar gelap: gambar cadangan lebih dulu, 3D menyusul bila didekati. */
-export function PcStage({ mode, label, sizes }: { mode: SceneMode; label: string; sizes: string }) {
+export function PcStage({
+  mode,
+  label,
+  sizes,
+  focus = null,
+}: {
+  mode: SceneMode;
+  label: string;
+  sizes: string;
+  focus?: PartName | null;
+}) {
   const [paused, setPaused] = useState(false);
   const [status, setStatus] = useState<'poster' | 'ready' | 'failed'>('poster');
   const enabled = useSyncExternalStore(subscribe, getSupport, () => false);
   const stage = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
   const scene = useRef<SceneHandle | null>(null);
-  const latest = useRef({ mode, paused: false });
+  const latest = useRef({ mode, paused: false, focus });
 
   useEffect(() => {
     latest.current.mode = mode;
     scene.current?.setMode(mode);
   }, [mode]);
+
+  useEffect(() => {
+    latest.current.focus = focus;
+    scene.current?.setFocus(focus);
+  }, [focus]);
 
   useEffect(() => {
     latest.current.paused = paused;
@@ -74,6 +90,7 @@ export function PcStage({ mode, label, sizes }: { mode: SceneMode; label: string
         host.appendChild(canvas);
         scene.current = createPcScene(canvas, latest.current.mode, () => setStatus('ready'));
         scene.current.setPaused(latest.current.paused);
+        scene.current.setFocus(latest.current.focus);
       } catch {
         if (!cancelled) setStatus('failed');
       }
@@ -110,7 +127,13 @@ export function PcStage({ mode, label, sizes }: { mode: SceneMode; label: string
 
   return (
     <>
-      <div ref={stage} data-bedah-stage data-state={live ? '3d' : 'poster'} className="relative aspect-[4/3] w-full">
+      <div
+        ref={stage}
+        data-bedah-stage
+        data-state={live ? '3d' : 'poster'}
+        data-focus={focus ?? undefined}
+        className="relative aspect-[4/3] w-full"
+      >
         {!live && (
           <MediaImage
             src={`/images/3d/ilu-bedah-pc-${mode}.webp`}

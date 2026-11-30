@@ -6,11 +6,13 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildPcModel, type PartName } from './pcModel';
 
-export type SceneMode = 'rakit' | 'cleaning' | 'upgrade';
+export type SceneMode = 'rakit' | 'cleaning' | 'upgrade' | 'isi';
 
 export interface SceneHandle {
   setMode: (mode: SceneMode) => void;
   setPaused: (paused: boolean) => void;
+  /** Hanya berlaku pada mode "isi": satu bagian disorot dan sedikit dilepas. */
+  setFocus: (part: PartName | null) => void;
   dispose: () => void;
 }
 
@@ -30,7 +32,16 @@ const MODES: Record<SceneMode, ModeSpec> = {
   rakit: { explode: Object.fromEntries(ALL.map((name) => [name, 1])), highlight: ['cables'], dim: false, cycle: ALL },
   cleaning: { explode: { glass: 1, cooler: 0.75, fans: 0.7 }, highlight: ['cooler', 'fans'], dim: true, cycle: [] },
   upgrade: { explode: { glass: 1, ram: 0.7, ssd: 0.7 }, highlight: ['ram', 'ssd'], dim: true, cycle: ['ram', 'ssd'] },
+  isi: { explode: { glass: 1 }, highlight: [], dim: false, cycle: [] },
 };
+
+/** Mode "isi" (detail paket): kaca samping dibuka, sorotan mengikuti bagian yang dipilih. */
+function specFor(mode: SceneMode, focus: PartName | null): ModeSpec {
+  if (mode !== 'isi' || !focus) return MODES[mode];
+  const explode: ModeSpec['explode'] = { glass: 1 };
+  if (focus !== 'case') explode[focus] = 0.6;
+  return { explode, highlight: [focus], dim: true, cycle: [] };
+}
 
 const ACCENT = new THREE.Color('#ea580c');
 const SHADE = new THREE.Color('#202328');
@@ -63,6 +74,7 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
 
   let mode = initial;
   let paused = false;
+  let focus: PartName | null = null;
   let visible = false;
   let frame = 0;
   let last = 0;
@@ -83,7 +95,7 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
     last = now;
     if (!paused) clock += delta;
 
-    const spec = MODES[mode];
+    const spec = specFor(mode, focus);
     const open = clock % CYCLE_SECONDS < 4;
     const ease = 1 - Math.exp(-delta * 5);
     let moving = false;
@@ -180,6 +192,10 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
     setPaused(next) {
       paused = next;
       last = 0;
+      request();
+    },
+    setFocus(next) {
+      focus = next;
       request();
     },
     dispose() {
