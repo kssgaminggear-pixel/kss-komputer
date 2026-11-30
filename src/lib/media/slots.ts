@@ -1,6 +1,20 @@
 import slots from './slots.json';
 
+export interface VideoClip {
+  mp4: string;
+  webm?: string;
+}
+
+export interface SlotVideo {
+  /** Dipakai di layar < 768px. Layar tanpa klip tetap menampilkan gambar. */
+  mobile?: VideoClip;
+  desktop?: VideoClip;
+  /** `ai` = ilustrasi buatan AI; `owner` = rekaman asli pemilik. */
+  source: 'ai' | 'owner';
+}
+
 export interface MediaSlot {
+  video?: SlotVideo;
   desktop: string;
   /** Dipakai di layar < 768px. */
   mobile?: string;

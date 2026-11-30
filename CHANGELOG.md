@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (video ilustrasi di Beranda)
+
+- Di HP, kipas pada gambar slide servis kini berputar: video pendek tanpa suara berlabel "Ilustrasi" (187 KB). Video baru dimuat setelah halaman selesai, ikut berhenti saat tombol jeda ditekan atau slide berganti, dan tidak diunduh saat gerak dikurangi, hemat data, perangkat lemah, atau jaringan 2G/3G.
+
 ### Added (kedalaman saat digulir)
 
 - Kartu layanan, paket, dan produk masuk dari sedikit miring saat digulir (CSS saja; guliran tetap asli dan tinggi halaman tidak berubah). Kartu terangkat saat diarahkan kursor. Perangkat lemah dan gerak dikurangi tetap diam.
