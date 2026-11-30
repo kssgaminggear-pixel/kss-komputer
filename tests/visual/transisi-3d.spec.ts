@@ -46,6 +46,8 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     await openJasaDetail(page);
     const forward = await seen(page);
     expect(forward.map((x) => x.name)).toContain('pg-depth-in');
+    // Halaman lama harus ikut mundur, bukan sekadar memudar.
+    expect(forward.filter((x) => x.name === 'pg-depth-out').map((x) => x.ms)).toEqual([160]);
     for (const item of forward) expect(item.ms, item.pseudo).toBeLessThanOrEqual(380);
     // Kartu tanpa pasangan tidak boleh membayang lama di atas halaman baru.
     for (const item of forward.filter((x) => x.pseudo.includes('upgrade-ssd'))) {
@@ -56,7 +58,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
     await page.locator('nav[aria-label="Breadcrumb"]:visible a[href="/jasa"]').click();
     await expect(page).toHaveURL(/\/jasa$/);
     await page.waitForTimeout(700);
-    expect((await seen(page)).map((x) => x.name)).toContain('pg-depth-in');
+    const back = (await seen(page)).map((x) => x.name);
+    expect(back).toContain('pg-depth-in');
+    expect(back).toContain('pg-depth-out');
     await page.goBack();
     await expect(page).toHaveURL(/\/jasa\/.+/);
     expect(errors).toEqual([]);
@@ -72,6 +76,7 @@ test('transisi: perangkat lemah hanya memudar', async ({ page }) => {
   const names = (await seen(page)).map((x) => x.name);
   expect(names).toContain('pg-fade-in');
   expect(names).not.toContain('pg-depth-in');
+  expect(names).not.toContain('pg-depth-out');
 });
 
 test('transisi: gerak dikurangi berpindah tanpa durasi', async ({ page }) => {
