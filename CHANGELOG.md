@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (PWA)
+
+- Situs bisa dipasang di HP: manifest diperbarui, ikon maskable, dan pintasan Jasa, Toko, Konsultasi.
+- Saat tidak ada internet tampil halaman pemberitahuan berisi nomor WhatsApp. Halaman, harga, dan katalog sengaja tidak disimpan agar tidak tampil data lama.
+
 ### Changed (pengerasan tahap 1)
 
 - Header keamanan dasar untuk semua halaman dan lapis pemeriksaan tambahan pada area admin.

@@ -1,22 +1,22 @@
 {
+  "id": "/",
   "name": "KSS Komputer — Servis, Rakit & Upgrade PC",
   "short_name": "KSS Komputer",
-  "description": "Paket PC rakitan siap pakai, rakit custom via WhatsApp, konsultasi, dan jasa servis komputer di Mangga Dua Jakarta.",
+  "description": "Jasa servis, rakit, cleaning, dan upgrade PC di Mangga Dua Jakarta. Paket PC siap pakai dan toko komponen.",
+  "lang": "id",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#ea580c",
-  "orientation": "portrait-primary",
+  "background_color": "#f6f2ea",
+  "theme_color": "#141414",
   "icons": [
-    {
-      "src": "/icons/kss-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/kss-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icons/kss-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/kss-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/kss-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Layanan jasa", "url": "/jasa" },
+    { "name": "Toko", "url": "/toko" },
+    { "name": "Konsultasi gratis", "url": "/konsultasi" }
   ]
 }
