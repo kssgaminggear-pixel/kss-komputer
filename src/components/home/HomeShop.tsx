@@ -4,6 +4,7 @@ import { ArrowRight, Search } from 'lucide-react';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
 import type { PublicEtalase } from '@/lib/marketplace/types';
+import { NAV_FORWARD } from '@/lib/motion';
 
 /** Jumlah yang tampil di HP; sisanya disembunyikan di bawah 768px. */
 const MOBILE_PAKET = 2;
@@ -45,11 +46,11 @@ export function HomeShop({ paket, produk, shelves, totalProducts }: HomeShopProp
         </div>
 
         <nav aria-label="Kategori toko" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-          <Link href="/paket-rakitan" className={CHIP}>
+          <Link transitionTypes={NAV_FORWARD} href="/paket-rakitan" className={CHIP}>
             PC siap pakai
           </Link>
           {shelves.map((shelf) => (
-            <Link key={shelf.id} href={`/toko/etalase/${shelf.slug}`} className={CHIP}>
+            <Link transitionTypes={NAV_FORWARD} key={shelf.id} href={`/toko/etalase/${shelf.slug}`} className={CHIP}>
               {shelf.name}
             </Link>
           ))}
@@ -63,7 +64,7 @@ export function HomeShop({ paket, produk, shelves, totalProducts }: HomeShopProp
         </Group>
 
         <div className="mt-8 flex justify-center">
-          <Link href="/toko" className="kss-btn-outline h-12 px-6 text-sm">
+          <Link transitionTypes={NAV_FORWARD} href="/toko" className="kss-btn-outline h-12 px-6 text-sm">
             Lihat {totalProducts.toLocaleString('id-ID')} produk di Toko
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
@@ -92,7 +93,7 @@ function Group({
         <h3 className="text-title text-ink">
           {title} <span className="font-normal text-zinc-500">· {note}</span>
         </h3>
-        <Link href={href} className="kss-link shrink-0 text-body-sm">
+        <Link transitionTypes={NAV_FORWARD} href={href} className="kss-link shrink-0 text-body-sm">
           {action}
         </Link>
       </div>

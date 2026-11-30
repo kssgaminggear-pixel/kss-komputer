@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import KonsultasiClient from './KonsultasiClient';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 import { toPaketItem } from '@/lib/catalog/server';
+import { PageShell } from '@/components/ui/PageShell';
 
 export const metadata: Metadata = {
   title: 'Konsultasi Rakit & Servis PC Sesuai Budget — KSS Komputer',
@@ -18,5 +19,9 @@ export default function KonsultasiPage() {
     const { priceIdr, ...card } = toPaketItem(pkg);
     return { card, totalBundlePrice: priceIdr, categoryTag: pkg.categoryTag };
   });
-  return <KonsultasiClient prebuilts={prebuilts} services={getPublicServices()} />;
+  return (
+    <PageShell>
+      <KonsultasiClient prebuilts={prebuilts} services={getPublicServices()} />
+    </PageShell>
+  );
 }

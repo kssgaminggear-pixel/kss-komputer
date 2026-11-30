@@ -6,6 +6,7 @@ import { getPublicPrebuiltDetail, getPublicPrebuilts } from '@/lib/server-catalo
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema, productSchema } from '@/lib/seo';
 import { getPackageImage } from '@/lib/package-images';
+import { PageShell } from '@/components/ui/PageShell';
 
 interface PaketDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -61,18 +62,20 @@ export default async function PaketDetailPage({ params }: PaketDetailPageProps) 
   }
 
   return (
-    <>
-      <JsonLd
-        data={[
-          productSchema(pkg),
-          breadcrumbSchema([
-            { name: 'Beranda', path: '/' },
-            { name: 'Paket Rakitan', path: '/paket-rakitan' },
-            { name: pkg.name, path: `/paket-rakitan/${pkg.slug}` },
-          ]),
-        ]}
-      />
-      <PaketDetailContent pkg={pkg} />
-    </>
+    <PageShell>
+      <>
+        <JsonLd
+          data={[
+            productSchema(pkg),
+            breadcrumbSchema([
+              { name: 'Beranda', path: '/' },
+              { name: 'Paket Rakitan', path: '/paket-rakitan' },
+              { name: pkg.name, path: `/paket-rakitan/${pkg.slug}` },
+            ]),
+          ]}
+        />
+        <PaketDetailContent pkg={pkg} />
+      </>
+    </PageShell>
   );
 }

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { SERVICE_FAQS } from '@/lib/faq';
+import { NAV_FORWARD } from '@/lib/motion';
 
 const TILES = [
   'jasa.rakit-pc-custom',
@@ -27,7 +28,7 @@ export function HomeFaqMosaic() {
           <h2 id="judul-faq" className="text-h2 text-ink">
             Pertanyaan yang sering muncul
           </h2>
-          <Link href="/jasa#faq" className="kss-btn-outline">
+          <Link transitionTypes={NAV_FORWARD} href="/jasa#faq" className="kss-btn-outline">
             Semua pertanyaan
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>

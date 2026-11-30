@@ -13,6 +13,7 @@ import { Price } from '@/components/ui/Price';
 import { Morph } from '@/components/ui/Morph';
 import { MobileActionBar } from '@/components/ui/MobileActionBar';
 import { PaketIsi3d } from '@/components/three/PaketIsi3d';
+import { NAV_BACK } from '@/lib/motion';
 
 const UPGRADEABLE_CATEGORIES: ProductCategory[] = ['gpu', 'ram', 'ssd', 'cooler', 'case'];
 
@@ -152,11 +153,11 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltDetailD
       <section className="mx-2 mt-2 rounded-lg bg-block-steel md:mx-3 md:mt-3 md:rounded-xl">
         <div className="kss-container py-6 lg:py-10">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm text-zinc-600">
-            <Link href="/" className="hover:text-ink">Beranda</Link>
+            <Link transitionTypes={NAV_BACK} href="/" className="hover:text-ink">Beranda</Link>
             <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-            <Link href="/toko" className="hover:text-ink">Toko</Link>
+            <Link transitionTypes={NAV_BACK} href="/toko" className="hover:text-ink">Toko</Link>
             <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-            <Link href="/paket-rakitan" className="hover:text-ink">Paket PC siap pakai</Link>
+            <Link transitionTypes={NAV_BACK} href="/paket-rakitan" className="hover:text-ink">Paket PC siap pakai</Link>
             <ChevronRight aria-hidden className="h-3.5 w-3.5" />
             <span aria-current="page" className="font-semibold text-ink">{pkg.name}</span>
           </nav>

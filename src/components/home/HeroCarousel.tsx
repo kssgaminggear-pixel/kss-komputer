@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { Price } from '@/components/ui/Price';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export interface HeroSlide {
   slug: string;
@@ -158,7 +159,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   )}
                 </p>
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                  <Link href={`/jasa/${slide.slug}`} className="kss-btn-primary h-12 px-6 text-sm">
+                  <Link transitionTypes={NAV_FORWARD} href={`/jasa/${slide.slug}`} className="kss-btn-primary h-12 px-6 text-sm">
                     Lihat layanan
                     <ArrowRight aria-hidden className="h-4 w-4" />
                   </Link>

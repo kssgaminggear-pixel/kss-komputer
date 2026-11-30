@@ -2,6 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import PenawaranClient from './PenawaranClient';
 import { getPublicQuoteByCode, getPublicQuoteCodes } from '@/lib/server-catalog';
+import { PageShell } from '@/components/ui/PageShell';
 
 interface PenawaranPageProps {
   params: Promise<{ code: string }>;
@@ -22,5 +23,9 @@ export default async function PenawaranPage({ params }: PenawaranPageProps) {
     notFound();
   }
 
-  return <PenawaranClient quote={quote} />;
+  return (
+    <PageShell>
+      <PenawaranClient quote={quote} />
+    </PageShell>
+  );
 }

@@ -17,6 +17,7 @@ import {
   DEFAULT_WHATSAPP_PHONE,
 } from '@/lib/format';
 import { SERVICE_DEVICE_TYPES } from '@/lib/constants';
+import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
 
 type Goal = 'rakit' | 'upgrade' | 'servis';
 
@@ -192,7 +193,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
       <header className="kss-block kss-block-clay">
         <div className="kss-container max-w-4xl py-5 sm:py-8">
           <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
-            <Link href="/" className="kss-link">
+            <Link transitionTypes={NAV_BACK} href="/" className="kss-link">
               Beranda
             </Link>
             <span aria-hidden className="px-2">›</span>
@@ -421,7 +422,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {goal === 'servis'
                 ? (recommendations as ServicePackage[]).map((srv) => (
-                    <Link
+                    <Link transitionTypes={NAV_FORWARD}
                       key={srv.id}
                       href={`/jasa/${srv.slug}`}
                       className="kss-focusable group flex flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float"
@@ -451,7 +452,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
                 <MessageCircle aria-hidden className="h-4 w-4" />
                 {goal === 'servis' ? 'Booking servis via WA' : 'Minta rakitan custom via WA'}
               </a>
-              <Link href={goal === 'servis' ? '/jasa' : '/paket-rakitan'} className="kss-btn-outline h-12 flex-1 text-sm">
+              <Link transitionTypes={NAV_FORWARD} href={goal === 'servis' ? '/jasa' : '/paket-rakitan'} className="kss-btn-outline h-12 flex-1 text-sm">
                 {goal === 'servis' ? 'Lihat semua layanan' : 'Lihat paket siap pakai'}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>

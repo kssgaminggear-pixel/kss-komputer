@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export interface NavDropdownLink {
   href: string;
@@ -70,7 +71,7 @@ export function NavDropdown({ label, links, active }: { label: string; links: Na
       >
         {links.map((link) => (
           <li key={link.href}>
-            <Link
+            <Link transitionTypes={NAV_FORWARD}
               href={link.href}
               onClick={() => setOpen(false)}
               aria-current={pathname === link.href ? 'page' : undefined}

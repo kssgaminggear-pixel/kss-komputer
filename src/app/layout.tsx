@@ -12,6 +12,7 @@ import { getMarketplaceEtalase } from '@/lib/marketplace/server';
 import { getPublicServices } from '@/lib/server-catalog';
 import { SITE_URL } from '@/lib/constants';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
+import { MotionPolicy } from '@/components/layout/MotionPolicy';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -127,6 +128,7 @@ export default function RootLayout({
         </Suspense>
         <RetailCartDrawer />
         <ServiceWorkerRegister />
+        <MotionPolicy />
       </body>
     </html>
   );

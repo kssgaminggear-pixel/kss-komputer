@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export function HomeServiceIntro({ total }: { total: number }) {
   return (
@@ -14,7 +15,7 @@ export function HomeServiceIntro({ total }: { total: number }) {
             Dari rakit PC baru sampai servis dan perawatan. Lihat durasi dan biaya jasanya, lalu booking lewat
             WhatsApp.
           </p>
-          <Link href="/jasa" className="kss-btn-outline mt-5">
+          <Link transitionTypes={NAV_FORWARD} href="/jasa" className="kss-btn-outline mt-5">
             Semua layanan · {total}
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>

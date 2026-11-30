@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { TokoView } from '@/components/toko/TokoView';
+import { PageShell } from '@/components/ui/PageShell';
 
 export const metadata: Metadata = {
   title: 'Toko KSS Komputer',
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function TokoPage() {
-  return <TokoView />;
+  return (
+    <PageShell>
+      <TokoView />
+    </PageShell>
+  );
 }

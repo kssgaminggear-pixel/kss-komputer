@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { selectCartCount, useRetailCartStore } from '@/store/useRetailCartStore';
 import { useHydrated } from '@/lib/useHydrated';
+import { NAV_FORWARD, NAV_TAB } from '@/lib/motion';
 
 export function BottomNav() {
   const pathname = usePathname();
@@ -79,6 +80,7 @@ export function BottomNav() {
                 <Link
                   key={href}
                   href={href}
+                  transitionTypes={NAV_FORWARD}
                   onClick={() => setIsMoreOpen(false)}
                   className="flex h-12 items-center gap-3 text-[15px] text-zinc-800"
                 >
@@ -115,6 +117,7 @@ export function BottomNav() {
             <Link
               key={href}
               href={href}
+              transitionTypes={NAV_TAB}
               aria-current={isActive ? 'page' : undefined}
               className={`${itemBase} ${
                 isActive ? 'font-semibold text-zinc-950' : 'font-medium text-zinc-500'

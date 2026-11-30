@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (transisi 3D)
+
+- Perpindahan halaman terasa berkedalaman (maju, mundur, dan pindah tab berbeda), paling lama 0,38 detik, dengan CSS dan View Transitions tanpa pustaka baru.
+- Perangkat lemah atau hemat data hanya memudar; gerak dikurangi berpindah instan.
+- Kartu tanpa pasangan di halaman tujuan tidak lagi membayang di atas halaman baru.
+
 ### Added (PWA)
 
 - Situs bisa dipasang di HP: manifest diperbarui, ikon maskable, dan pintasan Jasa, Toko, Konsultasi.

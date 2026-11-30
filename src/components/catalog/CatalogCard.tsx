@@ -7,6 +7,7 @@ import { Morph } from '@/components/ui/Morph';
 import { AddToCartButton } from '@/components/toko/AddToCartButton';
 import { RatingLine } from '@/components/toko/ProductCard';
 import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
+import { NAV_FORWARD } from '@/lib/motion';
 
 const CARD =
   'flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float';
@@ -49,7 +50,7 @@ function PaketCard({
     <article className={`${CARD} relative`}>
       {/* Bingkai di lapisan atas agar tidak tertutup bidang foto. */}
       {highlight && <span aria-hidden className="kss-ring-selected pointer-events-none absolute inset-0 z-10 rounded-md" />}
-      <Link href={item.href} className="kss-focusable group flex h-full flex-col">
+      <Link transitionTypes={NAV_FORWARD} href={item.href} className="kss-focusable group flex h-full flex-col">
         {/* Foto unit asli hanya 240px, jadi tidak dibentangkan memenuhi kartu. */}
         <span
           className={`relative flex items-center justify-center bg-block-steel ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}
@@ -86,7 +87,7 @@ function ProdukCard({ item, Name }: { item: CatalogProdukItem; Name: 'h3' | 'h4'
   const soldOut = item.stock === 'out_of_stock';
   return (
     <article className={CARD}>
-      <Link href={item.href} className="kss-focusable group block">
+      <Link transitionTypes={NAV_FORWARD} href={item.href} className="kss-focusable group block">
         <span className={`relative block aspect-square bg-white ${soldOut ? 'opacity-60' : ''}`}>
           <MediaImage
             src={item.image}

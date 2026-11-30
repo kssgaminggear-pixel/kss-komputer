@@ -30,6 +30,7 @@ import dynamic from 'next/dynamic';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavDropdown, type NavDropdownLink } from '@/components/layout/NavDropdown';
 import { useCsAvailable } from '@/components/cs/useCsAvailable';
+import { NAV_FORWARD, NAV_TAB } from '@/lib/motion';
 
 // Panel chat dan pencarian (kode serta datanya) baru diunduh saat pertama kali dibuka.
 const CsPanel = dynamic(() => import('@/components/cs/CsPanel'), { ssr: false });
@@ -130,7 +131,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
 
       <header className="sticky top-0 z-40 border-b border-line bg-paper [view-transition-name:site-header]">
         <div className="kss-container flex h-14 items-center gap-4 md:h-16 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <Link
+          <Link transitionTypes={NAV_TAB}
             href="/"
             className="flex shrink-0 items-center gap-2.5 lg:order-2"
             aria-label="KSS Komputer — Beranda"
@@ -164,7 +165,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 lg:order-3 lg:ml-0 lg:justify-end">
-            <Link
+            <Link transitionTypes={NAV_FORWARD}
               href="/cek-pesanan"
               aria-current={isActiveLink('/cek-pesanan') ? 'page' : undefined}
               className="hidden h-9 items-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold text-zinc-700 hover:bg-paper-deep hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-white lg:flex"
@@ -179,7 +180,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
             >
               <Search aria-hidden className="h-4 w-4" />
             </button>
-            <Link href="/konsultasi" className="kss-btn-dark hidden h-9 px-3 lg:inline-flex">
+            <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-dark hidden h-9 px-3 lg:inline-flex">
               Konsultasi
             </Link>
 
@@ -238,7 +239,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
                 const Icon = item.icon;
                 const active = isActiveLink(item.href);
                 return (
-                  <Link
+                  <Link transitionTypes={NAV_FORWARD}
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
@@ -257,7 +258,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
               })}
             </nav>
             <div className="kss-container grid grid-cols-2 gap-2 border-t border-zinc-200 py-3">
-              <Link href="/konsultasi" className="kss-btn-primary">
+              <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-primary">
                 Konsultasi
               </Link>
               <a
