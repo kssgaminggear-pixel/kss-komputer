@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (transisi 3D)
+
+- Halaman lama kembali mundur dan berputar saat berpindah; sebelumnya aturan pembersih bayangan kartu membuatnya hanya memudar.
+
 ### Added (transisi 3D)
 
 - Perpindahan halaman terasa berkedalaman (maju, mundur, dan pindah tab berbeda), paling lama 0,38 detik, dengan CSS dan View Transitions tanpa pustaka baru.
