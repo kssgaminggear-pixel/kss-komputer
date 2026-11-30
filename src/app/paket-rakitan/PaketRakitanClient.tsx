@@ -92,7 +92,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
         }
         eyebrow="Katalog paket PC"
         title="Paket PC rakitan siap pakai"
-        description="Part baru bergaransi resmi. Sudah termasuk perakitan, cable management, update BIOS, instalasi OS, dan stress test."
+        description="Part baru bergaransi distributor. Sudah termasuk perakitan, cable management, update BIOS, instalasi OS, dan stress test."
         actions={
           <>
             <Link href="/konsultasi" className="kss-btn-primary">

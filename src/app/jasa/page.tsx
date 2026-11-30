@@ -79,7 +79,7 @@ export default function JasaLayananPage() {
             Pilih layanan
           </h2>
           <p className="text-body-sm text-zinc-500">
-            <span className="kss-num font-semibold text-ink">{services.length}</span> layanan · garansi pengerjaan toko
+            <span className="kss-num font-semibold text-ink">{services.length}</span> layanan
           </p>
         </div>
 
