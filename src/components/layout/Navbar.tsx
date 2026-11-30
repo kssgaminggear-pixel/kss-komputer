@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -29,8 +29,10 @@ import {
 import dynamic from 'next/dynamic';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavDropdown, type NavDropdownLink } from '@/components/layout/NavDropdown';
+import { useCsAvailable } from '@/components/cs/useCsAvailable';
 
-// Kode dan datanya baru diunduh saat pencarian pertama kali dibuka.
+// Panel chat dan pencarian (kode serta datanya) baru diunduh saat pertama kali dibuka.
+const CsPanel = dynamic(() => import('@/components/cs/CsPanel'), { ssr: false });
 const CommandSearchModal = dynamic(() => import('@/components/layout/CommandSearchModal'), { ssr: false });
 
 export interface NavbarProps {
@@ -46,6 +48,16 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
   if (isSearchOpen && !searchUsed) setSearchUsed(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMounted = useHydrated();
+
+  const csAvailable = useCsAvailable() && !pathname.startsWith('/penawaran') && !pathname.startsWith('/admin');
+  const [isCsOpen, setIsCsOpen] = useState(false);
+  // Tetap terpasang setelah dibuka agar percakapan tidak hilang saat panel ditutup.
+  const [csUsed, setCsUsed] = useState(false);
+  const csButton = useRef<HTMLButtonElement>(null);
+  const closeCs = useCallback(() => {
+    setIsCsOpen(false);
+    csButton.current?.focus();
+  }, []);
 
   // Reset mobile menu saat pathname berubah
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -171,6 +183,24 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
               Konsultasi
             </Link>
 
+            {csAvailable && (
+              <button
+                ref={csButton}
+                type="button"
+                onClick={() => {
+                  setCsUsed(true);
+                  setIsCsOpen((open) => !open);
+                }}
+                aria-label="Buka CS 24 Jam"
+                aria-expanded={isCsOpen}
+                data-cs-trigger
+                className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-zinc-900"
+              >
+                <MessageCircle aria-hidden className="h-4 w-4" />
+                <span className="max-[359px]:hidden lg:hidden xl:inline">CS 24 Jam</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={openRetailCart}
@@ -244,6 +274,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
         )}
       </header>
 
+      {csUsed && csAvailable && <CsPanel isOpen={isCsOpen} onClose={closeCs} />}
       {searchUsed && <CommandSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />}
     </>
   );

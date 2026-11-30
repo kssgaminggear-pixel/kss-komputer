@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (tombol CS)
+
+- Tombol CS pindah dari posisi melayang ke kepala halaman, sehingga tidak lagi menutupi tombol beli, lanjut, atau tab di HP maupun desktop.
+- Panel chat baru diunduh saat dibuka; gayanya disamakan dengan V3 dan statusnya ditulis "Asisten otomatis · 24 jam".
+
 ### Performance (halaman Toko)
 
 - Halaman Toko hanya membawa 24 produk pertama; daftar lengkap (`/api/toko-index`, dirender saat build) baru diunduh saat mencari, mengubah urutan, atau memuat lebih banyak.

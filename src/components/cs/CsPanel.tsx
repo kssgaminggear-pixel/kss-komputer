@@ -2,8 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { Loader2, MessageCircle, PhoneCall, Send, ShieldCheck, X } from 'lucide-react';
+import { Loader2, PhoneCall, Send, ShieldCheck, X } from 'lucide-react';
 import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
 import { drainSseBuffer } from '@/lib/sse';
 
@@ -27,10 +26,7 @@ const GREETING: ChatMessage = {
     'Halo, saya KSS CS Agent. Saya aktif 24 jam. Ceritakan budget dan kebutuhan Anda—gaming, desain, office, atau servis—nanti saya arahkan ke paket atau layanan yang paling cocok.',
 };
 
-export function CsAgent() {
-  const pathname = usePathname();
-  const [isEnabled, setIsEnabled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+export default function CsPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -40,42 +36,21 @@ export function CsAgent() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    let cancelled = false;
-
-    fetch('/api/cs', { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { configured?: boolean } | null) => {
-        if (!cancelled) setIsEnabled(Boolean(data?.configured));
-      })
-      .catch(() => {
-        if (!cancelled) setIsEnabled(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
-
-  if (!isEnabled || pathname.startsWith('/admin') || pathname.startsWith('/penawaran')) {
-    return null;
-  }
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -228,33 +203,16 @@ export function CsAgent() {
     'Halo KSS Komputer, saya ingin konsultasi dari website.'
   )}`;
 
-  return (
-    <>
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          data-cs-fab
-          className="fixed bottom-20 right-4 z-40 inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-zinc-800 md:bottom-6 print:hidden"
-          aria-label="Buka CS 24 Jam"
-        >
-          <MessageCircle className="h-4 w-4" />
-          <span>CS 24 Jam</span>
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-        </button>
-      )}
+  if (!isOpen) return null;
 
-      {isOpen && (
-        <div
+  return (
+    <div
           role="dialog"
           aria-label="KSS CS Agent 24 jam"
-          className="fixed bottom-20 right-4 z-50 flex h-[min(560px,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-md border border-zinc-200 bg-white shadow-sm md:bottom-6 print:hidden"
+          className="fixed bottom-20 right-4 z-50 flex h-[min(560px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-[20px] border border-line bg-white shadow-sm md:bottom-6 print:hidden"
         >
           {/* Header */}
-          <div className="flex items-center gap-2.5 bg-orange-700 px-3.5 py-3 text-white">
+          <div className="flex items-center gap-2.5 bg-ink px-3.5 py-3 text-white">
             <Image
               src="/images/brand/kss-logo-light.png"
               width={32}
@@ -264,24 +222,24 @@ export function CsAgent() {
             />
             <div className="min-w-0 flex-1">
               <div className="text-xs font-bold tracking-tight">KSS CS Agent</div>
-              <div className="flex items-center gap-1.5 font-mono text-micro text-orange-100">
+              <div className="flex items-center gap-1.5 text-micro text-white/80">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                <span>Online 24 Jam · AI + teknisi</span>
+                <span>Asisten otomatis · 24 jam</span>
               </div>
             </div>
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-7 items-center gap-1 rounded-sm bg-white/15 px-2 text-micro font-bold text-white transition-colors hover:bg-white/25"
+              className="inline-flex h-9 items-center gap-1 rounded-full bg-white/15 px-1 px-2 text-micro font-bold text-white transition-colors hover:bg-white/25"
             >
               <PhoneCall className="h-3 w-3" />
               WA
             </a>
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+              onClick={onClose}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white"
               aria-label="Tutup CS Agent"
             >
               <X className="h-4 w-4" />
@@ -289,17 +247,17 @@ export function CsAgent() {
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 space-y-2.5 overflow-y-auto bg-zinc-50 p-3" aria-live="polite">
+          <div ref={scrollRef} className="flex-1 space-y-2.5 overflow-y-auto bg-paper p-3" aria-live="polite">
             {messages.map((message, index) => (
               <div
                 key={index}
                 className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-md px-3 py-2 text-meta leading-relaxed ${
+                  className={`max-w-[85%] rounded-lg px-3 py-2 text-meta leading-relaxed ${
                     message.role === 'user'
-                      ? 'bg-orange-700 text-white'
-                      : 'border border-zinc-200 bg-white text-zinc-700'
+                      ? 'bg-ink text-white'
+                      : 'border border-line bg-white text-zinc-700'
                   }`}
                 >
                   {message.content}
@@ -315,7 +273,7 @@ export function CsAgent() {
 
             {isLoading && !hasStreaming && (
               <div className="flex justify-start">
-                <div className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-meta text-zinc-500">
+                <div className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-meta text-zinc-500">
                   <Loader2 className="h-3 w-3 animate-spin" />
                   Mengetik...
                 </div>
@@ -329,7 +287,7 @@ export function CsAgent() {
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="rounded-sm border border-zinc-200 bg-white px-2 py-1 text-left text-micro font-semibold text-zinc-600 transition-colors hover:border-orange-300 hover:text-orange-700"
+                    className="min-h-9 rounded-full border border-line bg-white px-3 py-1 text-left text-micro font-semibold text-ink transition-colors hover:border-ink"
                   >
                     {prompt}
                   </button>
@@ -349,18 +307,18 @@ export function CsAgent() {
                 onKeyDown={handleKeyDown}
                 maxLength={1000}
                 placeholder="Tulis pertanyaan Anda..."
-                className="max-h-24 min-h-9 flex-1 resize-none rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-500 focus:outline-none"
+                className="max-h-24 min-h-9 flex-1 resize-none rounded-lg border border-line bg-white px-2.5 py-2 text-base text-ink placeholder:text-zinc-500 focus:border-ink focus:outline-none sm:text-xs"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-orange-700 text-white transition-colors hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-700 text-white transition-colors hover:bg-orange-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
                 aria-label="Kirim pesan"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
             </form>
-            <div className="mt-1.5 flex items-center justify-between gap-2 font-mono text-micro text-zinc-500">
+            <div className="mt-1.5 flex items-center justify-between gap-2 text-micro text-zinc-500">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="h-3 w-3 text-emerald-500" />
                 Harga part tidak ditampilkan
@@ -377,8 +335,6 @@ export function CsAgent() {
               </a>
             </div>
           </div>
-        </div>
-      )}
-    </>
+    </div>
   );
 }

@@ -6,7 +6,6 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { RetailCartDrawer } from '@/components/cart/RetailCartDrawer';
-import { CsAgent } from '@/components/cs/CsAgent';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getMarketplaceEtalase } from '@/lib/marketplace/server';
 import { getPublicServices } from '@/lib/server-catalog';
@@ -126,7 +125,6 @@ export default function RootLayout({
           <BottomNav />
         </Suspense>
         <RetailCartDrawer />
-        <CsAgent />
       </body>
     </html>
   );
