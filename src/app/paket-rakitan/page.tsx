@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PaketRakitanClient from './PaketRakitanClient';
 import { getPublicPrebuilts } from '@/lib/server-catalog';
+import { toPaketItem } from '@/lib/catalog/server';
 
 export const metadata: Metadata = {
   title: 'Paket PC Rakitan Siap Pakai — KSS Komputer',
@@ -12,5 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default function PaketRakitanPage() {
-  return <PaketRakitanClient packages={getPublicPrebuilts()} />;
+  // Daftar hanya butuh data kartu dan filter; rincian komponen tidak dikirim ke browser.
+  // Total paket dikirim sebagai totalBundlePrice; nama field harga eceran khusus data Toko.
+  const packages = getPublicPrebuilts().map((pkg) => {
+    const { priceIdr, ...card } = toPaketItem(pkg);
+    return { card, totalBundlePrice: priceIdr, platform: pkg.platform, categoryTag: pkg.categoryTag };
+  });
+  return <PaketRakitanClient packages={packages} />;
 }

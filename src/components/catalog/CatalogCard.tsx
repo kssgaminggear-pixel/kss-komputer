@@ -17,6 +17,7 @@ export function CatalogCard({
   highlight = false,
   showTokopedia = false,
   heading = 'h4',
+  wide = false,
 }: {
   item: CatalogItem;
   highlight?: boolean;
@@ -24,28 +25,46 @@ export function CatalogCard({
   showTokopedia?: boolean;
   /** Tingkat judul kartu mengikuti judul kelompok di atasnya. */
   heading?: 'h3' | 'h4';
+  /** Kartu paket lebar dengan foto 4:3 (dipakai di halaman daftar paket). */
+  wide?: boolean;
 }) {
   return item.kind === 'paket' ? (
-    <PaketCard item={item} highlight={highlight} Name={heading} />
+    <PaketCard item={item} highlight={highlight} wide={wide} Name={heading} />
   ) : (
     <ProdukCard item={item} showTokopedia={showTokopedia} Name={heading} />
   );
 }
 
 /** Paket hanya menampilkan harga total dan tidak masuk keranjang eceran. */
-function PaketCard({ item, highlight, Name }: { item: CatalogPaketItem; highlight: boolean; Name: 'h3' | 'h4' }) {
+function PaketCard({
+  item,
+  highlight,
+  wide,
+  Name,
+}: {
+  item: CatalogPaketItem;
+  highlight: boolean;
+  wide: boolean;
+  Name: 'h3' | 'h4';
+}) {
   return (
-    <article className={`${CARD} ${highlight ? 'kss-ring-selected' : ''}`}>
+    <article className={`${CARD} relative`}>
+      {/* Bingkai di lapisan atas agar tidak tertutup bidang foto. */}
+      {highlight && <span aria-hidden className="kss-ring-selected pointer-events-none absolute inset-0 z-10 rounded-md" />}
       <Link href={item.href} className="kss-focusable group flex h-full flex-col">
         {/* Foto unit asli hanya 240px, jadi tidak dibentangkan memenuhi kartu. */}
-        <span className="relative flex aspect-square items-center justify-center bg-block-steel">
-          <span className="relative block aspect-[4/5] w-[min(66%,160px)] overflow-hidden rounded-sm">
-            <MediaImage src={item.image} alt="" sizes="160px" fallbackLabel="Foto menyusul" />
+        <span
+          className={`relative flex items-center justify-center bg-block-steel ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}
+        >
+          <span
+            className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[88%] max-h-[250px]' : 'w-[min(66%,160px)]'}`}
+          >
+            <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" />
           </span>
           <span className="kss-tag kss-tag-ink absolute left-2 top-2">PC siap pakai</span>
         </span>
-        <div className="flex flex-1 flex-col p-3">
-          <Name className={`font-sans ${NAME}`}>{item.name}</Name>
+        <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'}`}>
+          <Name className={wide ? 'text-title text-ink group-hover:underline' : `font-sans ${NAME}`}>{item.name}</Name>
           <span className="mt-2 flex flex-wrap gap-1">
             {item.specs.map((spec) => (
               <span key={spec} className="kss-spec-pill">{spec}</span>
@@ -53,8 +72,8 @@ function PaketCard({ item, highlight, Name }: { item: CatalogPaketItem; highligh
           </span>
           <span className="mt-auto block pt-3">
             <span className="kss-label block text-zinc-500">{item.priceLabel}</span>
-            <Price value={item.priceIdr} className="text-base text-ink" />
-            <span className="kss-btn-dark mt-2 h-9 w-full px-2 text-meta">Lihat detail</span>
+            <Price value={item.priceIdr} className={`text-ink ${wide ? 'text-2xl' : 'text-base'}`} />
+            <span className={`kss-btn-dark w-full px-2 ${wide ? 'mt-3 h-11' : 'mt-2 h-9 text-meta'}`}>Lihat detail</span>
           </span>
         </div>
       </Link>

@@ -208,8 +208,8 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] Ringankan skrip awal: widget CS dimuat saat dipakai.
 - [x] V4-1 Tombol CS di kepala halaman, tidak menutupi tombol lain.
 - [x] V4-2 Rapikan nama produk, angka, dan progres konsultasi.
-- [ ] V4-3 Gambar 6 jasa dari model 3D sendiri.
-- [ ] V4-4 Halaman paket gaya V3.
+- [ ] V4-3 Gambar 6 jasa (render 3D belum layak; diganti ilustrasi Google Flow, menunggu gambar uji).
+- [x] V4-4 Halaman paket gaya V3.
 - [ ] V4-5 Halaman konsultasi bergambar.
 - [ ] V4-6 Beranda dan Toko lebih pendek di HP.
 - [ ] V4-7 Bahasa Indonesia dan judul utama Beranda.

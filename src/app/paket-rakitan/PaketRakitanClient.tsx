@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { RotateCcw, MessageCircle } from 'lucide-react';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import { generateCustomBuildWAMessage } from '@/lib/format';
-import { PrebuiltCard } from '@/components/prebuilt/PrebuiltCard';
-import { PageHeader } from '@/components/ui/PageHeader';
+import { CatalogCard } from '@/components/catalog/CatalogCard';
+import type { CatalogPaketItem } from '@/lib/catalog/types';
 
 type BudgetFilter = 'all' | 'under-7m' | '7-12m' | '12-20m' | 'above-20m';
 type PlatformFilter = 'all' | 'AMD Ryzen' | 'Intel Core';
@@ -14,7 +14,12 @@ type UsageFilter = 'all' | 'gaming-1080p' | 'gaming-1440p' | 'creator' | 'office
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
 export interface PaketRakitanClientProps {
-  packages: PublicPrebuiltPCDTO[];
+  packages: Array<{
+    card: Omit<CatalogPaketItem, 'priceIdr'>;
+    totalBundlePrice: number;
+    platform: PublicPrebuiltPCDTO['platform'];
+    categoryTag: PublicPrebuiltPCDTO['categoryTag'];
+  }>;
 }
 
 export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) {
@@ -53,7 +58,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
       if (sortBy === 'price-asc') return priceA - priceB;
       if (sortBy === 'price-desc') return priceB - priceA;
       // Default: featured first
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      return Number(b.card.featured) - Number(a.card.featured);
     });
   }, [selectedPlatform, selectedUsage, selectedBudget, sortBy, packages]);
 
@@ -80,43 +85,47 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
 
   return (
     <div>
-      <PageHeader
-        breadcrumb={
-          <nav aria-label="Breadcrumb" className="text-body-sm text-zinc-500">
+      <header className="kss-block kss-block-steel">
+        <div className="kss-container py-6 sm:py-10">
+          <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
             <Link href="/toko" className="kss-link">
               Toko
             </Link>
             <span aria-hidden className="px-2">›</span>
             <span aria-current="page">Paket PC siap pakai</span>
           </nav>
-        }
-        eyebrow="Katalog paket PC"
-        title="Paket PC rakitan siap pakai"
-        description="Part baru bergaransi distributor. Sudah termasuk perakitan, cable management, update BIOS, instalasi OS, dan stress test."
-        actions={
-          <>
-            <Link href="/konsultasi" className="kss-btn-primary">
-              Konsultasi budget
-            </Link>
-            <a
-              href={generateCustomBuildWAMessage()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kss-btn-outline"
-            >
-              <MessageCircle aria-hidden className="h-4 w-4" />
-              Rakit custom via WA
-            </a>
-          </>
-        }
-      />
+          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0 max-w-2xl">
+              <h1 className="text-h1-page text-balance text-ink">Paket PC rakitan siap pakai</h1>
+              <p className="mt-2 text-body text-pretty text-ink-soft">
+                Part baru bergaransi distributor. Sudah termasuk perakitan, cable management, update BIOS, instalasi
+                OS, dan stress test.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 lg:shrink-0">
+              <Link href="/konsultasi" className="kss-btn-primary h-11">
+                Konsultasi budget
+              </Link>
+              <a
+                href={generateCustomBuildWAMessage()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kss-btn-wa h-11"
+              >
+                <MessageCircle aria-hidden className="h-4 w-4" />
+                Rakit custom via WA
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
-      <div className="sticky top-[57px] z-30 border-b border-zinc-200 bg-white">
+      <div className="border-b border-line bg-paper lg:sticky lg:top-[57px] lg:z-30">
         <div className="kss-container flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:gap-4">
           <div
             role="group"
             aria-label="Kebutuhan"
-            className="-mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:px-0"
+            className="-mx-4 flex gap-1.5 overflow-x-auto px-4 py-0.5 lg:mx-0 lg:px-0"
           >
             {usageOptions.map(([id, label]) => (
               <button
@@ -131,7 +140,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
             ))}
           </div>
 
-          <div className="grid grid-cols-3 gap-2 lg:ml-auto lg:flex lg:w-auto">
+          <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2 lg:ml-auto lg:flex lg:w-auto">
             <label htmlFor="f-platform" className="sr-only">
               Platform
             </label>
@@ -139,7 +148,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               id="f-platform"
               value={selectedPlatform}
               onChange={(e) => setSelectedPlatform(e.target.value as PlatformFilter)}
-              className="kss-input h-9 lg:w-36"
+              className="kss-input h-9 rounded-full lg:w-36"
             >
               <option value="all">Platform</option>
               <option value="AMD Ryzen">AMD Ryzen</option>
@@ -153,7 +162,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               id="f-budget"
               value={selectedBudget}
               onChange={(e) => setSelectedBudget(e.target.value as BudgetFilter)}
-              className="kss-input h-9 lg:w-36"
+              className="kss-input h-9 rounded-full lg:w-36"
             >
               <option value="all">Budget</option>
               <option value="under-7m">&lt; Rp 7 juta</option>
@@ -169,7 +178,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               id="f-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="kss-input h-9 lg:w-40"
+              className="kss-input h-9 rounded-full lg:w-40"
             >
               <option value="featured">Rekomendasi</option>
               <option value="price-asc">Harga terendah</option>
@@ -179,7 +188,8 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
         </div>
       </div>
 
-      <div className="kss-container py-8 lg:py-12">
+      <div className="kss-container py-6 lg:py-10">
+        <h2 className="sr-only">Daftar paket</h2>
         <div className="mb-6 flex items-center justify-between gap-3">
           <p className="text-body-sm text-zinc-600" aria-live="polite">
             <span className="kss-num font-semibold text-zinc-950">{filteredPackages.length}</span>{' '}
@@ -198,7 +208,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
         </div>
 
         {filteredPackages.length === 0 ? (
-          <div className="rounded-md border border-dashed border-zinc-300 bg-white p-12 text-center">
+          <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center sm:p-12">
             <p className="text-[15px] font-semibold text-zinc-900">
               Tidak ditemukan paket PC yang cocok dengan filter.
             </p>
@@ -216,8 +226,14 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {filteredPackages.map((pkg) => (
-              <PrebuiltCard key={pkg.id} pkg={pkg} />
+            {filteredPackages.map(({ card, totalBundlePrice }, index) => (
+              <CatalogCard
+                key={card.key}
+                item={{ ...card, priceIdr: totalBundlePrice }}
+                heading="h3"
+                wide
+                highlight={index === 0 && card.featured}
+              />
             ))}
           </div>
         )}
