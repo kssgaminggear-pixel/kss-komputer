@@ -90,11 +90,6 @@ export function getMarketplaceMeta(): MarketplaceMeta {
   return metaJson as MarketplaceMeta;
 }
 
-export function getAverageRating(): number {
-  if (listing.length === 0) return 0;
-  return listing.reduce((sum, item) => sum + item.rating, 0) / listing.length;
-}
-
 export function getSearchEntries(): SearchEntry[] {
   const names = new Map(allEtalase.map((shelf) => [shelf.id, shelf.name]));
   return listing.map((product) => ({

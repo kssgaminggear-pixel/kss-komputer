@@ -4,7 +4,6 @@ import { ExternalLink } from 'lucide-react';
 import bannersJson from '../../../data/marketplace/banners.json';
 import { TOKOPEDIA_STORE_URL } from '@/lib/constants';
 import {
-  getAverageRating,
   getMarketplaceEtalase,
   getMarketplaceMeta,
   getMarketplaceProducts,
@@ -13,7 +12,6 @@ import { getPaketItems } from '@/lib/catalog/server';
 import { CATALOG_PAGE_SIZE } from '@/lib/catalog/search';
 import { PromoBanner, type PromoBannerItem } from './PromoBanner';
 import { TokoCatalog, TokoCatalogFromUrl } from './TokoCatalog';
-import { formatRating } from './ProductCard';
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
@@ -48,7 +46,6 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
 
   const stats = [
     { label: 'Produk tampil', value: String(products.length) },
-    { label: 'Rata-rata rating produk', value: formatRating(getAverageRating()) },
     { label: 'Data per', value: formatDate(meta.lastSuccessAt) },
   ];
 

@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Removed (rating rata-rata dan email contoh)
+
+- Angka rata-rata rating di kepala Toko dihapus agar tidak terbaca sebagai rating toko; rating per produk tetap tampil.
+- Email contoh di footer disembunyikan sampai ada email resmi yang aktif.
+
 ### Fixed (rapikan tampilan data)
 
 - Nama produk dan etalase dirapikan hanya di tampilan: awalan [Baru]/[New] dibuang dan tulisan serba kapital ditenangkan tanpa mengubah kode model, data, atau slug.

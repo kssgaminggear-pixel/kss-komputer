@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { DEFAULT_WHATSAPP_PHONE, DEFAULT_WHATSAPP_DISPLAY } from '@/lib/format';
-import { STORE_ADDRESS, STORE_EMAIL_SAMPLE, STORE_OPERATIONAL_HOURS } from '@/lib/constants';
+import { STORE_ADDRESS, STORE_OPERATIONAL_HOURS } from '@/lib/constants';
 
 const DISTRIBUTORS = [
   { name: 'PT Astrindo Senayasa', brands: 'ASUS, Intel, ASRock' },
@@ -38,12 +38,6 @@ export function Footer() {
       >
         {DEFAULT_WHATSAPP_DISPLAY}
       </a>,
-    ],
-    [
-      'Email',
-      <span key="mail">
-        <span>{STORE_EMAIL_SAMPLE}</span> (contoh)
-      </span>,
     ],
   ];
 
