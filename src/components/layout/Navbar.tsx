@@ -26,23 +26,24 @@ import {
   DEFAULT_WHATSAPP_PHONE,
   DEFAULT_WHATSAPP_DISPLAY,
 } from '@/lib/format';
-import { CommandSearchModal } from '@/components/layout/CommandSearchModal';
+import dynamic from 'next/dynamic';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavDropdown, type NavDropdownLink } from '@/components/layout/NavDropdown';
-import type { PaketSearchEntry, ServiceSearchEntry } from '@/components/layout/CommandSearchModal';
-import type { SearchEntry } from '@/lib/marketplace/types';
+
+// Kode dan datanya baru diunduh saat pencarian pertama kali dibuka.
+const CommandSearchModal = dynamic(() => import('@/components/layout/CommandSearchModal'), { ssr: false });
 
 export interface NavbarProps {
-  searchEntries: SearchEntry[];
-  paketEntries: PaketSearchEntry[];
-  serviceEntries: ServiceSearchEntry[];
   serviceLinks: NavDropdownLink[];
   shopLinks: NavDropdownLink[];
 }
 
-export function Navbar({ searchEntries, paketEntries, serviceEntries, serviceLinks, shopLinks }: NavbarProps) {
+export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
   const pathname = usePathname();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchUsed, setSearchUsed] = useState(false);
+  // Setelah pernah dibuka, modal dibiarkan terpasang agar indeksnya tidak dimuat ulang.
+  if (isSearchOpen && !searchUsed) setSearchUsed(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMounted = useHydrated();
 
@@ -243,13 +244,7 @@ export function Navbar({ searchEntries, paketEntries, serviceEntries, serviceLin
         )}
       </header>
 
-      <CommandSearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        products={searchEntries}
-        packages={paketEntries}
-        services={serviceEntries}
-      />
+      {searchUsed && <CommandSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />}
     </>
   );
 }
