@@ -108,7 +108,7 @@ export function BottomNav() {
 
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] [view-transition-name:site-bottom-nav] md:hidden"
       >
         <div className="grid h-14 grid-cols-5">
           {navItems.map(({ href, label, icon: Icon, isActive }) => (

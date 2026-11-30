@@ -93,7 +93,7 @@ export default function JasaLayananPage() {
               }`}
             >
               <Link href={`/jasa/${service.slug}`} tabIndex={-1} aria-hidden className="block">
-                <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
+                <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" morph />
               </Link>
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex min-h-5 flex-wrap items-center gap-2">

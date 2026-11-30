@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (transisi halaman)
+
+- Gambar kartu layanan dan paket bergerak ke halaman detail saat dibuka. Kepala halaman dan menu bawah diam. Animasi mati bila gerak dikurangi; browser tanpa dukungan berpindah seperti biasa.
+
 ### Changed (model 3D)
 
 - Model PC diperhalus: sudut tumpul, penutup ruang power supply, baja satin, dan bayangan kontak. Kamera mendekat ke bagian yang dikerjakan pada tab Cleaning dan Upgrade; bagian hanya terurai penuh pada tab Rakit.

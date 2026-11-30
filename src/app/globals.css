@@ -133,7 +133,24 @@ body {
   outline-offset: 2px;
 }
 
+/* ---------- Transisi antarhalaman: hanya gambar kartu yang bergerak ke halaman detail ---------- */
+::view-transition { pointer-events: none; }
+::view-transition-group(.morph) { animation-duration: 320ms; z-index: 1; }
+/* Kepala halaman dan menu bawah diam dan tetap di atas gambar yang bergerak. */
+::view-transition-group(site-header),
+::view-transition-group(site-bottom-nav) { animation: none; z-index: 10; }
+::view-transition-old(site-header),
+::view-transition-old(site-bottom-nav) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(site-bottom-nav) { animation: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

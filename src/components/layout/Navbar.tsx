@@ -128,7 +128,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <header className="sticky top-0 z-40 border-b border-line bg-paper [view-transition-name:site-header]">
         <div className="kss-container flex h-14 items-center gap-4 md:h-16 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"

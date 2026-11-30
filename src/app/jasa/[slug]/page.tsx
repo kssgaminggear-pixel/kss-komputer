@@ -176,7 +176,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
               </div>
             </div>
             <div className="order-1 overflow-hidden rounded-lg lg:order-2 lg:col-span-5">
-              <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 520px, 100vw" lcp />
+              <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 520px, 100vw" lcp morph />
             </div>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
             {relatedServices.map((related) => (
               <li key={related.slug} className="overflow-hidden rounded-md border border-line bg-white">
                 <Link href={`/jasa/${related.slug}`} className="flex h-full flex-col">
-                  <ServiceMedia slug={related.slug} sizes="(min-width: 640px) 33vw, 100vw" />
+                  <ServiceMedia slug={related.slug} sizes="(min-width: 640px) 33vw, 100vw" morph />
                   <span className="flex flex-1 flex-col p-4">
                     <span className="kss-label text-zinc-500">{related.duration}</span>
                     <span className="mt-1 font-display text-lg font-bold leading-snug text-ink">{related.title}</span>
