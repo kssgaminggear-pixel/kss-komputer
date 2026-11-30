@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (halaman konsultasi)
+
+- `/konsultasi` memakai gaya V3: langkah pertama berupa tiga kartu bergambar, pilihan berupa tombol besar, tombol budget cepat di atas penggeser, dan rekomendasi berupa kartu bergambar. Cara menghitung rekomendasi dan isi pesan WhatsApp tidak berubah.
+- Teks rekomendasi servis tidak lagi menyatakan layanan dipilih berdasarkan keluhan serupa. Di HP, pertanyaan baru langsung terlihat setelah pindah langkah.
+
 ### Added (ilustrasi jasa)
 
 - Enam layanan yang sebelumnya hanya berikon (tambah RAM, instal ulang OS, perbaikan hardware, instalasi warnet/kantor/lab, perawatan bulanan, konsultasi spesifikasi) kini memakai gambar ilustrasi buatan AI berlabel "Ilustrasi".

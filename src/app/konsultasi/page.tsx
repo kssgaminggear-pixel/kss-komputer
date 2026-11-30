@@ -1,21 +1,22 @@
 import type { Metadata } from 'next';
 import KonsultasiClient from './KonsultasiClient';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
+import { toPaketItem } from '@/lib/catalog/server';
 
 export const metadata: Metadata = {
   title: 'Konsultasi Rakit & Servis PC Sesuai Budget — KSS Komputer',
   description:
-    'Wizard konsultasi 5 langkah: pilih tujuan, budget, kebutuhan, preferensi, lalu dapatkan rekomendasi paket dan kirim kebutuhan via WhatsApp.',
+    'Jawab empat pertanyaan: tujuan, budget, kebutuhan, dan preferensi. Lihat rekomendasi terdekat lalu kirim kebutuhan lewat WhatsApp.',
   alternates: {
     canonical: '/konsultasi',
   },
 };
 
 export default function KonsultasiPage() {
-  return (
-    <KonsultasiClient
-      prebuilts={getPublicPrebuilts()}
-      services={getPublicServices()}
-    />
-  );
+  // Rekomendasi hanya butuh data kartu, kategori, dan total paket.
+  const prebuilts = getPublicPrebuilts().map((pkg) => {
+    const { priceIdr, ...card } = toPaketItem(pkg);
+    return { card, totalBundlePrice: priceIdr, categoryTag: pkg.categoryTag };
+  });
+  return <KonsultasiClient prebuilts={prebuilts} services={getPublicServices()} />;
 }
