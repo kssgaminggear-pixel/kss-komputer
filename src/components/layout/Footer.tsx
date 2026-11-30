@@ -45,7 +45,7 @@ export function Footer() {
     <footer className="kss-chapter-dark kss-wave-top mt-3.5 md:mt-6">
       {/* CTA band */}
       <div className="border-b border-zinc-800">
-        <div className="kss-container flex flex-col gap-6 py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
+        <div className="kss-container flex flex-col gap-5 py-8 sm:gap-6 sm:py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
           <div className="max-w-xl">
             <p className="kss-eyebrow text-orange-400">
               <span aria-hidden className="h-1.5 w-1.5 bg-orange-500" />
@@ -58,8 +58,8 @@ export function Footer() {
               Ngobrol dengan teknisi KSS, tanpa harus langsung membeli.
             </p>
           </div>
-          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-            <Link href="/konsultasi" className="kss-btn-dark h-11 bg-paper px-5 text-sm text-ink hover:bg-white">
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
+            <Link href="/konsultasi" className="kss-btn-dark h-11 flex-1 bg-paper px-4 text-sm text-ink hover:bg-white sm:flex-none sm:px-5">
               Konsultasi budget
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
@@ -67,7 +67,7 @@ export function Footer() {
               href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="kss-btn-inverse h-11 px-5 text-sm"
+              className="kss-btn-inverse h-11 px-4 text-sm sm:px-5"
             >
               <MessageCircle aria-hidden className="h-4 w-4" />
               WhatsApp
@@ -77,7 +77,7 @@ export function Footer() {
       </div>
 
       {/* Kolom */}
-      <div className="kss-container grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="kss-container grid grid-cols-1 gap-7 py-8 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="flex items-center gap-2.5">
             <span className="rounded-sm bg-white p-1">
@@ -109,10 +109,10 @@ export function Footer() {
 
         <div className="lg:col-span-2">
           <h3 className="kss-label text-zinc-400">Navigasi</h3>
-          <ul className="mt-4 space-y-2.5 text-body-sm">
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 text-body-sm sm:mt-4 sm:block sm:space-y-2.5">
             {FOOTER_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-zinc-300 transition-colors hover:text-white">
+                <Link href={link.href} className="text-zinc-300 transition-colors hover:text-white max-sm:flex max-sm:min-h-11 max-sm:items-center">
                   {link.label}
                 </Link>
               </li>
@@ -122,9 +122,9 @@ export function Footer() {
 
         <div className="lg:col-span-3">
           <h3 className="kss-label text-zinc-400">Distributor</h3>
-          <ul className="mt-4 divide-y divide-zinc-900 border-y border-zinc-900">
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 border-y border-zinc-900 sm:mt-4 sm:block sm:divide-y sm:divide-zinc-900">
             {DISTRIBUTORS.map((d) => (
-              <li key={d.name} className="py-2.5">
+              <li key={d.name} className="py-2 sm:py-2.5">
                 <div className="text-body-sm text-zinc-200">{d.name}</div>
                 <div className="text-micro text-zinc-400">{d.brands}</div>
               </li>
@@ -135,7 +135,7 @@ export function Footer() {
         <div className="lg:col-span-3">
           <h3 className="kss-label text-zinc-400">Garansi</h3>
           <p className="mt-4 text-body-sm text-zinc-300">Garansi distributor, mengikuti ketentuan masing-masing produk.</p>
-          <h3 className="kss-label mt-8 text-zinc-400">Pembayaran</h3>
+          <h3 className="kss-label mt-5 text-zinc-400 sm:mt-8">Pembayaran</h3>
           <p className="mt-3 text-body-sm text-zinc-300">Pembayaran dikonfirmasi lewat WhatsApp.</p>
           <span className="kss-tag kss-tag-on-dark mt-3">Tokopedia</span>
         </div>

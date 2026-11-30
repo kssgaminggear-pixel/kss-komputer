@@ -8,10 +8,13 @@ export function AddToCartButton({
   product,
   disabled = false,
   className = '',
+  iconOnly = false,
 }: {
   product: RetailCartInput;
   disabled?: boolean;
   className?: string;
+  /** Tombol bulat 44px; teksnya tetap dibacakan pembaca layar. */
+  iconOnly?: boolean;
 }) {
   const addItem = useRetailCartStore((state) => state.addItem);
   const [added, setAdded] = useState(false);
@@ -26,10 +29,11 @@ export function AddToCartButton({
         window.setTimeout(() => setAdded(false), 1600);
       }}
       aria-label={`Tambah ${product.name} ke keranjang`}
-      className={`kss-btn-outline disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+      title={iconOnly ? 'Tambah ke keranjang' : undefined}
+      className={`kss-btn-outline disabled:cursor-not-allowed disabled:opacity-50 ${iconOnly ? 'h-11 w-11 shrink-0 px-0' : ''} ${className}`}
     >
-      {added ? <Check aria-hidden className="h-3.5 w-3.5" /> : <ShoppingBag aria-hidden className="h-3.5 w-3.5" />}
-      <span>{added ? 'Ditambahkan' : 'Keranjang'}</span>
+      {added ? <Check aria-hidden className="h-4 w-4" /> : <ShoppingBag aria-hidden className="h-4 w-4" />}
+      <span className={iconOnly ? 'sr-only' : undefined}>{added ? 'Ditambahkan' : 'Keranjang'}</span>
     </button>
   );
 }

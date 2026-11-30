@@ -45,7 +45,7 @@ export function HomeServiceShelf({ services }: { services: ShelfService[] }) {
   };
 
   return (
-    <section aria-labelledby="rak-jasa" className="kss-block-clay kss-wave-top mt-3.5 py-12 md:mt-6 lg:py-20">
+    <section aria-labelledby="rak-jasa" className="kss-block-clay kss-wave-top mt-3.5 py-8 sm:py-12 md:mt-6 lg:py-20">
       <div className="kss-container">
         <div className="flex items-end justify-between gap-4">
           <h2 id="rak-jasa" className="text-h2 text-ink">

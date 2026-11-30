@@ -12,22 +12,22 @@ export function HomeConsultBanner() {
       aria-labelledby="judul-konsultasi"
       className="mx-2 mt-3 scroll-mt-20 rounded-lg bg-block-steel py-5 text-ink md:mx-3 md:rounded-xl lg:py-14"
     >
-      <div className="kss-container grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg lg:order-2">
+      <div className="kss-container grid items-center gap-4 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="relative aspect-[2/1] overflow-hidden rounded-lg sm:aspect-[4/3] lg:order-2">
           <SlotImage slot="home.konsultasi" sizes="(max-width: 1023px) 100vw, 592px" />
         </div>
-        <div className="flex flex-col items-center pb-4 text-center lg:pb-0">
+        <div className="flex flex-col items-center text-center sm:pb-4 lg:pb-0">
           <p className="kss-eyebrow">Konsultasi gratis</p>
           <h2
             id="judul-konsultasi"
-            className="mt-3 max-w-[14ch] text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance"
+            className="mt-2 text-[1.625rem] sm:mt-3 sm:max-w-[14ch] sm:text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance"
           >
             Belum yakin spesifikasinya?
           </h2>
-          <p className="mt-4 max-w-[42ch] text-body text-ink-soft">
-            Tanpa biaya konsultasi. Penawaran resmi dengan satu harga total.
+          <p className="mt-2 max-w-[42ch] text-body text-ink-soft sm:mt-4">
+            Tanpa biaya konsultasi. Penawaran dengan satu harga total.
           </p>
-          <div className="mt-7 flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <div className="mt-4 flex w-full flex-col gap-2 sm:mt-7 sm:w-auto sm:flex-row">
             <Link href="/konsultasi" className="kss-btn-primary h-12 px-6 text-sm">
               Mulai konsultasi
               <ArrowRight aria-hidden className="h-4 w-4" />

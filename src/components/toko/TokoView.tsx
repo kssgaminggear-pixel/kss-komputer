@@ -42,6 +42,12 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
     paket: activeEtalaseSlug ? [] : getPaketItems(),
     etalase,
     activeEtalaseSlug,
+    banner:
+      !activeEtalaseSlug && banners.length > 0 ? (
+        <div className="mt-6 md:mx-auto md:max-w-2xl">
+          <PromoBanner banners={banners} />
+        </div>
+      ) : null,
   };
 
   const stats = [
@@ -52,34 +58,29 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
   return (
     <div>
       <header>
-        <div className="kss-container flex flex-col gap-4 pb-2 pt-8 sm:pt-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="kss-container flex flex-col gap-2 pb-1 pt-4 sm:gap-4 sm:pb-2 sm:pt-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <p className="kss-eyebrow">Toko KSS di Tokopedia</p>
-            <h1 className="mt-2 text-h1-page text-balance text-ink">
+            <p className="kss-eyebrow max-sm:hidden">Toko KSS di Tokopedia</p>
+            <h1 className="text-h1-page text-balance text-ink sm:mt-2">
               {activeShelf ? activeShelf.name : 'Toko KSS Komputer'}
             </h1>
-            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+            <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1 sm:mt-4 sm:gap-x-8 sm:gap-y-2">
               {stats.map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.label} className="max-sm:flex max-sm:items-baseline max-sm:gap-1.5">
                   <dt className="kss-label text-zinc-500">{stat.label}</dt>
-                  <dd className="kss-num mt-1 text-sm text-ink">{stat.value}</dd>
+                  <dd className="kss-num text-meta text-ink sm:mt-1 sm:text-sm">{stat.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-outline w-fit shrink-0">
+          <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-outline w-fit shrink-0 max-sm:hidden">
             Kunjungi toko di Tokopedia
             <ExternalLink aria-hidden className="h-3.5 w-3.5" />
           </a>
         </div>
       </header>
 
-      <div className="kss-container space-y-4 py-4">
-        {!activeEtalaseSlug && (
-          <div className="mx-auto max-w-2xl">
-            <PromoBanner banners={banners} />
-          </div>
-        )}
+      <div className="kss-container space-y-3 py-2 sm:space-y-4 sm:py-4">
         {stale && (
           <p className="rounded-md border border-amber-700/30 bg-amber-50 px-3 py-2 text-sm text-amber-800">
             Harga terakhir diperbarui {formatDate(meta.lastSuccessAt)}. Cek Tokopedia untuk harga terkini.
@@ -88,6 +89,10 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
         <Suspense fallback={<TokoCatalog {...catalog} />}>
           <TokoCatalogFromUrl {...catalog} />
         </Suspense>
+        <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-outline h-11 w-full sm:hidden">
+          Kunjungi toko di Tokopedia
+          <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+        </a>
         <p className="border-t border-line pt-4 text-meta text-zinc-500">
           Harga normal toko dan stok mengikuti listing Tokopedia pada tanggal data di atas. Harga di Tokopedia
           dapat berbeda karena promo.

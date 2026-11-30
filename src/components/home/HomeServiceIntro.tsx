@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function HomeServiceIntro({ total }: { total: number }) {
   return (
-    <section className="py-12 lg:py-24">
+    <section className="py-7 sm:py-12 lg:py-24">
       <div className="kss-container grid gap-5 lg:grid-cols-12 lg:items-end">
         <h2 className="max-w-[18ch] text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance text-ink lg:col-span-6">
           Layanan jasa rakit, servis &amp; maintenance
