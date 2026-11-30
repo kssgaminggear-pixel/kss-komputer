@@ -5,24 +5,12 @@ import { Pause, Play } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { SceneHandle, SceneMode } from '@/components/three/PcExplodeScene';
 import type { PartName } from '@/components/three/pcModel';
+import { canRun3d, REDUCED_MOTION } from '@/lib/motion';
 
-const REDUCED = '(prefers-reduced-motion: reduce)';
-
-interface DeviceHints {
-  deviceMemory?: number;
-  connection?: { saveData?: boolean };
-}
 
 /** 3D hanya untuk perangkat yang mampu dan pengguna yang tidak membatasi gerak atau data. */
-function canRun3d(): boolean {
-  const hints = navigator as Navigator & DeviceHints;
-  if (window.matchMedia(REDUCED).matches || hints.connection?.saveData) return false;
-  if ((hints.deviceMemory ?? 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return false;
-  return Boolean(document.createElement('canvas').getContext('webgl2'));
-}
-
 function subscribe(notify: () => void) {
-  const query = window.matchMedia(REDUCED);
+  const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener('change', notify);
   return () => query.removeEventListener('change', notify);
 }
@@ -30,7 +18,7 @@ function subscribe(notify: () => void) {
 let supported: boolean | undefined;
 /** Hasil disimpan agar konteks WebGL percobaan tidak dibuat berulang. */
 const getSupport = () => {
-  if (window.matchMedia(REDUCED).matches) return false;
+  if (window.matchMedia(REDUCED_MOTION).matches) return false;
   supported ??= canRun3d();
   return supported;
 };

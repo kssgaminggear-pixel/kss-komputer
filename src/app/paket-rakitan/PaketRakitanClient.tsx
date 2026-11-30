@@ -7,6 +7,7 @@ import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import { generateCustomBuildWAMessage } from '@/lib/format';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import type { CatalogPaketItem } from '@/lib/catalog/types';
+import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
 
 type BudgetFilter = 'all' | 'under-7m' | '7-12m' | '12-20m' | 'above-20m';
 type PlatformFilter = 'all' | 'AMD Ryzen' | 'Intel Core';
@@ -88,7 +89,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
       <header className="kss-block kss-block-steel">
         <div className="kss-container py-6 sm:py-10">
           <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
-            <Link href="/toko" className="kss-link">
+            <Link transitionTypes={NAV_BACK} href="/toko" className="kss-link">
               Toko
             </Link>
             <span aria-hidden className="px-2">›</span>
@@ -103,7 +104,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               </p>
             </div>
             <div className="flex flex-wrap gap-2 lg:shrink-0">
-              <Link href="/konsultasi" className="kss-btn-primary h-11">
+              <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-primary h-11">
                 Konsultasi budget
               </Link>
               <a
@@ -219,7 +220,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               <button type="button" onClick={handleResetFilters} className="kss-btn-dark">
                 Reset filter
               </button>
-              <Link href="/konsultasi" className="kss-btn-outline">
+              <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-outline">
                 Konsultasi custom
               </Link>
             </div>

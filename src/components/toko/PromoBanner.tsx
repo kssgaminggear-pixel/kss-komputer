@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export interface PromoBannerItem {
   id: string;
@@ -55,7 +56,7 @@ export function PromoBanner({ banners }: { banners: PromoBannerItem[] }) {
             inert={index !== active}
             className="relative aspect-[2/1] w-full shrink-0 snap-center"
           >
-            <Link href={banner.href} className="kss-focusable block h-full">
+            <Link transitionTypes={NAV_FORWARD} href={banner.href} className="kss-focusable block h-full">
               <MediaImage
                 src={banner.image}
                 alt={banner.alt}

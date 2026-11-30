@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { Price } from '@/components/ui/Price';
 import type { ServicePackage } from '@/lib/types';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export type ShelfService = Pick<ServicePackage, 'slug' | 'title' | 'duration' | 'price' | 'badge'>;
 
@@ -72,7 +73,7 @@ export function HomeServiceShelf({ services }: { services: ShelfService[] }) {
                 service.badge === SELECTED_BADGE ? 'kss-ring-selected' : ''
               }`}
             >
-              <Link href={`/jasa/${service.slug}`} className="flex h-full flex-col">
+              <Link transitionTypes={NAV_FORWARD} href={`/jasa/${service.slug}`} className="flex h-full flex-col">
                 <ServiceMedia slug={service.slug} sizes="(min-width: 768px) 320px, 280px" morph />
                 <span className="flex flex-1 flex-col p-4">
                   <span className="flex min-h-5 flex-wrap items-center gap-2">

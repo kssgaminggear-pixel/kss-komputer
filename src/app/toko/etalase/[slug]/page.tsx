@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { TokoView } from '@/components/toko/TokoView';
 import { getMarketplaceEtalase } from '@/lib/marketplace/server';
+import { PageShell } from '@/components/ui/PageShell';
 
 interface EtalasePageProps {
   params: Promise<{ slug: string }>;
@@ -31,5 +32,9 @@ export async function generateMetadata({ params }: EtalasePageProps): Promise<Me
 export default async function EtalasePage({ params }: EtalasePageProps) {
   const shelf = await findShelf(params);
   if (!shelf) notFound();
-  return <TokoView activeEtalaseSlug={shelf.slug} />;
+  return (
+    <PageShell>
+      <TokoView activeEtalaseSlug={shelf.slug} />
+    </PageShell>
+  );
 }

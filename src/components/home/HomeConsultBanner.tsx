@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
+import { NAV_FORWARD } from '@/lib/motion';
 
 /** Banner dua kolom; di HP gambar berada di atas teks. */
 export function HomeConsultBanner() {
@@ -28,7 +29,7 @@ export function HomeConsultBanner() {
             Tanpa biaya konsultasi. Penawaran dengan satu harga total.
           </p>
           <div className="mt-4 flex w-full flex-col gap-2 sm:mt-7 sm:w-auto sm:flex-row">
-            <Link href="/konsultasi" className="kss-btn-primary h-12 px-6 text-sm">
+            <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-primary h-12 px-6 text-sm">
               Mulai konsultasi
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>

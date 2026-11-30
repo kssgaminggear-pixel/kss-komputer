@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import CekPesananClient from './CekPesananClient';
 import { getPublicBuildTrackings } from '@/lib/server-catalog';
+import { PageShell } from '@/components/ui/PageShell';
 
 export const metadata: Metadata = {
   title: 'Contoh Pelacakan Pesanan — KSS Komputer',
@@ -14,5 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function CekPesananPage() {
-  return <CekPesananClient trackings={getPublicBuildTrackings()} />;
+  return (
+    <PageShell>
+      <CekPesananClient trackings={getPublicBuildTrackings()} />
+    </PageShell>
+  );
 }

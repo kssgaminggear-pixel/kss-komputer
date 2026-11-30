@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { PcStage } from '@/components/three/PcStage';
 import { Price } from '@/components/ui/Price';
 import type { SceneMode } from '@/components/three/PcExplodeScene';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export interface ExplodeTab {
   mode: SceneMode;
@@ -85,7 +86,7 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
                 'Gratis'
               )}
             </p>
-            <Link href={`/jasa/${active.slug}`} className="kss-btn-outline-dark mt-5 h-11 border-white/40 px-5 text-white">
+            <Link transitionTypes={NAV_FORWARD} href={`/jasa/${active.slug}`} className="kss-btn-outline-dark mt-5 h-11 border-white/40 px-5 text-white">
               Lihat layanan
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>

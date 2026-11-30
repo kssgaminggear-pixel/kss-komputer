@@ -5,6 +5,7 @@ import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import type { PublicMarketplaceProduct } from '@/lib/marketplace/types';
 import { AddToCartButton } from './AddToCartButton';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export const formatRating = (value: number) =>
   value.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -26,7 +27,7 @@ export function ProductCard({ product }: { product: PublicMarketplaceProduct }) 
 
   return (
     <article className="flex min-w-0 flex-col p-3">
-      <Link href={`/toko/${product.slug}`} className="kss-focusable group block">
+      <Link transitionTypes={NAV_FORWARD} href={`/toko/${product.slug}`} className="kss-focusable group block">
         <div className={`relative aspect-square overflow-hidden rounded-md bg-zinc-100 ${soldOut ? 'opacity-60' : ''}`}>
           <MediaImage
             src={product.image}

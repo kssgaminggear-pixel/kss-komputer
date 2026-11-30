@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { NAV_FORWARD } from '@/lib/motion';
 
 export interface SectionHeaderProps {
   eyebrow?: string;
@@ -28,7 +29,7 @@ export function SectionHeader({ eyebrow, title, description, action }: SectionHe
         )}
       </div>
       {action && (
-        <Link
+        <Link transitionTypes={NAV_FORWARD}
           href={action.href}
           className="group inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-zinc-900 transition-colors hover:text-orange-700"
         >

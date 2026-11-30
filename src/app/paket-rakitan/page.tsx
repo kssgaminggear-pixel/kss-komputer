@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PaketRakitanClient from './PaketRakitanClient';
 import { getPublicPrebuilts } from '@/lib/server-catalog';
 import { toPaketItem } from '@/lib/catalog/server';
+import { PageShell } from '@/components/ui/PageShell';
 
 export const metadata: Metadata = {
   title: 'Paket PC Rakitan Siap Pakai — KSS Komputer',
@@ -19,5 +20,9 @@ export default function PaketRakitanPage() {
     const { priceIdr, ...card } = toPaketItem(pkg);
     return { card, totalBundlePrice: priceIdr, platform: pkg.platform, categoryTag: pkg.categoryTag };
   });
-  return <PaketRakitanClient packages={packages} />;
+  return (
+    <PageShell>
+      <PaketRakitanClient packages={packages} />
+    </PageShell>
+  );
 }

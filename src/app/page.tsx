@@ -10,6 +10,7 @@ import { HomeShop } from '@/components/home/HomeShop';
 import { getHomeCatalog } from '@/lib/catalog/server';
 import { getMarketplaceEtalase, getMarketplaceProducts } from '@/lib/marketplace/server';
 import { getPublicServices } from '@/lib/server-catalog';
+import { PageShell } from '@/components/ui/PageShell';
 
 export default function HomePage() {
   const catalog = getHomeCatalog();
@@ -23,19 +24,21 @@ export default function HomePage() {
     .map(({ slug, title, duration, price, badge }) => ({ slug, title, duration, price, badge }));
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <HomeHeroServices services={services} />
-      <HomeServiceIntro total={shelf.length} />
-      <HomeServiceShelf services={shelf} />
-      <HomeBedahPc services={services} />
-      <HomeFacts services={services.filter((service) => service.isActive)} />
-      <HomeConsultBanner />
-      <HomeShop
-        {...catalog}
-        shelves={[...getMarketplaceEtalase()].sort((a, b) => b.count - a.count).slice(0, 6)}
-        totalProducts={getMarketplaceProducts().length}
-      />
-      <HomeFaqMosaic />
-    </div>
+    <PageShell>
+      <div className="flex min-h-screen flex-col">
+        <HomeHeroServices services={services} />
+        <HomeServiceIntro total={shelf.length} />
+        <HomeServiceShelf services={shelf} />
+        <HomeBedahPc services={services} />
+        <HomeFacts services={services.filter((service) => service.isActive)} />
+        <HomeConsultBanner />
+        <HomeShop
+          {...catalog}
+          shelves={[...getMarketplaceEtalase()].sort((a, b) => b.count - a.count).slice(0, 6)}
+          totalProducts={getMarketplaceProducts().length}
+        />
+        <HomeFaqMosaic />
+      </div>
+    </PageShell>
   );
 }
