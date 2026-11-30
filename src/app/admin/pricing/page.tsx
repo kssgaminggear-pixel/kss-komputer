@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { requireAdmin } from '@/lib/require-admin';
 import { MOCK_HARDWARE_PARTS } from '@/lib/mock-data';
 import AdminPricingClient from './AdminPricingClient';
 
@@ -12,6 +14,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/admin/pricing' },
 };
 
-export default function AdminPricingPage() {
+async function GuardedPricing() {
+  await requireAdmin();
   return <AdminPricingClient parts={MOCK_HARDWARE_PARTS} />;
+}
+
+export default function AdminPricingPage() {
+  return (
+    <Suspense fallback={null}>
+      <GuardedPricing />
+    </Suspense>
+  );
 }

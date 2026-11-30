@@ -26,6 +26,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (pengerasan tahap 1)
+
+- Header keamanan dasar untuk semua halaman dan lapis pemeriksaan tambahan pada area admin.
+- Status situs di pemeriksaan kesehatan tidak lagi bergantung pada chat CS; keadaan chat tetap dilaporkan di `checks.cs`.
+- Modul sisi server ditandai khusus server; data contoh pelacakan dikirim tanpa nomor WhatsApp.
+- Total paket dan selisih upgrade ikut menghitung jumlah komponen. Harga yang tampil tidak berubah.
+
 ### Fixed (sisa tinjauan)
 
 - "Layanan terkait" di detail jasa selalu berisi tiga layanan.

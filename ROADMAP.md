@@ -380,11 +380,11 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 
 **Delegasi:** Opus (rencana) · Sonnet.
 
-- [ ] P1.1 Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
+- [ ] P1.1 (header dan area admin selesai; izin CI menunggu) Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
   minimal, pembaruan dependensi otomatis).
-- [ ] P1.2 Pisahkan kesehatan situs dari kesehatan CS agar uptime tidak alarm palsu.
-- [ ] P1.3 `import 'server-only'` di modul server; hapus/aktifkan `server-pricing.ts`.
-- [ ] P1.4 Rumus total paket menghormati `quantity` dan override + test.
+- [x] P1.2 Pisahkan kesehatan situs dari kesehatan CS agar uptime tidak alarm palsu.
+- [x] P1.3 `import 'server-only'` di modul server; hapus/aktifkan `server-pricing.ts`.
+- [x] P1.4 Rumus total paket menghormati `quantity` dan override + test.
 - [ ] P1.5 Halaman `/cara-bayar` (setelah rekening ditetapkan) dan kebijakan privasi awal.
 
 **Quality Gate:** QG-W · QG-B · test baru untuk P1.4.
