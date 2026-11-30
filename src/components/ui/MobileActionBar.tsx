@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * Bar aksi yang menempel di atas menu bawah pada layar HP. Menghilang saat elemen
  * `hideNear` (misalnya formulir) terlihat agar tidak menutupinya.
- * Jarak tombol CS dan ruang bawah halaman diatur lewat [data-action-bar-active] di globals.css.
+ * Ruang bawah halaman diatur lewat [data-action-bar-active] di globals.css.
  */
 export function MobileActionBar({ hideNear, children }: { hideNear?: string; children: React.ReactNode }) {
   const [hidden, setHidden] = useState(false);

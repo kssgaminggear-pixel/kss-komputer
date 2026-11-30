@@ -281,6 +281,5 @@ body {
 
 /* Bar aksi HP: beri ruang di bawah halaman dan angkat tombol CS agar tidak tertutup. */
 @media (max-width: 767px) {
-  body:has([data-action-bar-active]) [data-cs-fab] { bottom: calc(7.75rem + env(safe-area-inset-bottom)); }
   body:has([data-action-bar]) main:has([data-action-bar-active]) ~ footer { padding-bottom: 4rem; }
 }

@@ -2,7 +2,7 @@
  * Utilitas Server-Sent Events minimal.
  *
  * Dipakai bersama oleh route `/api/cs` (membaca stream 9Router dan menulis SSE
- * ke browser) dan widget `CsAgent` (membaca SSE). Modul ini murni supaya bisa
+ * ke browser) dan `CsPanel` (membaca SSE). Modul ini murni supaya bisa
  * diuji tanpa jaringan.
  */
 

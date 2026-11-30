@@ -24,15 +24,12 @@ test('detail jasa memakai ulang model 3D hanya pada jasa yang cocok', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('detail jasa di HP: bar aksi menempel, tidak menutupi tombol CS, hilang di formulir', async ({ page }) => {
+test('detail jasa di HP: bar aksi menempel lalu hilang di formulir', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/jasa/upgrade-ssd-nvme', { waitUntil: 'networkidle' });
   const bar = page.locator('[data-action-bar]');
   await expect(bar).toBeVisible();
   await expect(page.locator('main .kss-btn-primary:visible')).toHaveCount(1);
-  const barBox = (await bar.boundingBox())!;
-  const csBox = (await page.locator('[data-cs-fab]').boundingBox())!;
-  expect(csBox.y + csBox.height).toBeLessThanOrEqual(barBox.y);
   await bar.getByRole('link', { name: 'Booking' }).click();
   await expect(page.locator('#booking-upgrade-ssd-nvme')).toBeInViewport();
   await expect(bar).toBeHidden();
@@ -45,14 +42,9 @@ test('detail jasa di desktop tanpa bar aksi', async ({ page }) => {
   await expect(page.locator('[data-action-bar]')).toBeHidden();
 });
 
-test('pindah antarjasa lalu keluar: bar aksi tetap benar dan tombol CS kembali turun', async ({ page }) => {
+test('pindah antarjasa lalu keluar: bar aksi tetap benar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/jasa/upgrade-ssd-nvme', { waitUntil: 'networkidle' });
-  const csGap = async () => {
-    const box = (await page.locator('[data-cs-fab]').boundingBox())!;
-    return 844 - (box.y + box.height);
-  };
-  const raised = await csGap();
 
   await page.locator('section[aria-labelledby="terkait"]:visible a').first().click();
   await expect(page).not.toHaveURL(/upgrade-ssd-nvme/);
@@ -64,5 +56,5 @@ test('pindah antarjasa lalu keluar: bar aksi tetap benar dan tombol CS kembali t
 
   await page.locator('nav.fixed').getByRole('link', { name: 'Toko' }).click();
   await expect(page).toHaveURL(/\/toko$/);
-  await expect.poll(csGap).toBeLessThan(raised);
+  await expect(page.locator('[data-action-bar-active]')).toHaveCount(0);
 });
