@@ -31,7 +31,8 @@ for (const path of PAGES) {
     );
     expect(text.match(REMOVED)?.[0] ?? null).toBeNull();
     await expect(page.locator('footer')).toContainText('Mangga Dua Orion Dusit Lt 1 No 8');
-    await expect(page.locator('footer')).toContainText('halo@kssgo.com (contoh)');
+    // Email disembunyikan sampai pemilik punya kotak surat aktif.
+    await expect(page.locator('body')).not.toContainText(/halo@kssgo|rata-rata rating/i);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   });
 }

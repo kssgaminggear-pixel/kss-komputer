@@ -213,7 +213,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [ ] V4-5 Halaman konsultasi bergambar.
 - [ ] V4-6 Beranda dan Toko lebih pendek di HP.
 - [ ] V4-7 Bahasa Indonesia dan judul utama Beranda.
-- [ ] Ganti email contoh dengan email resmi yang aktif.
+- [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).
 - [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).
 - [ ] V3-7 Gambar ilustrasi V3 dari Google Flow.
 - [ ] V3-8 Foto asli (6 unit paket diutamakan).
