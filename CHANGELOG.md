@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (klaim garansi dan faktur)
+
+- Janji garansi toko, garansi pengerjaan, tukar baru 7 hari, faktur pajak, dan alur klaim yang ditangani toko dihapus karena belum pasti.
+- Garansi kini ditulis satu rumusan: mengikuti ketentuan distributor. Agen CS dilarang menjanjikan yang lain.
+- Uji klaim diperluas untuk menjaga teks tersebut tidak muncul lagi.
+
 ### Fixed (jadwal dan pembayaran)
 
 - Detail paket tidak lagi menjanjikan rakit Same-Day; jadwal selesai dikonfirmasi lewat WhatsApp. Same-Day hanya untuk servis ringan.

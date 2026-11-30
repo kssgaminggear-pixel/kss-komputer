@@ -37,7 +37,7 @@ export function organizationSchema() {
     logo: absoluteUrl('/images/brand/kss-logo-light.png'),
     image: absoluteUrl('/images/tokopedia/banner-pc-store.webp'),
     description:
-      'Custom PC system integrator dan pusat layanan jasa komputer di Mangga Dua, Jakarta. Paket PC rakitan siap pakai, upgrade terukur, dan servis bergaransi.',
+      'Custom PC system integrator dan pusat layanan jasa komputer di Mangga Dua, Jakarta. Paket PC rakitan siap pakai, upgrade terukur, dan jasa servis.',
     telephone: `+${DEFAULT_WHATSAPP_PHONE}`,
     address: {
       '@type': 'PostalAddress',

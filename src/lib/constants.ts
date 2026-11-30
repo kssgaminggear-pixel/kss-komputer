@@ -12,7 +12,7 @@ export const STORE_ADDRESS = `${STORE_STREET}, Jakarta`;
 export const STORE_EMAIL_SAMPLE = 'halo@kssgo.com';
 export const STORE_OPERATIONAL_HOURS = 'Senin - Sabtu, 09:00 - 18:00 WIB';
 export const STORE_WARRANTY_TEXT =
-  'Garansi resmi distributor + garansi toko KSS Komputer. Stress-tested & QC verified.';
+  'Garansi distributor, mengikuti ketentuan masing-masing produk.';
 
 export const ADMIN_WHATSAPP = '6289675437066';
 export const TECHNICIAN_WHATSAPP = '6289675437066';

@@ -1452,7 +1452,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
       'Cable management rapi & bersih',
       'Stress-test hardware OCCT & FurMark 24 jam',
       'Instalasi Windows + driver lengkap',
-      'Garansi toko 1 tahun untuk unit rakitan',
     ],
     includes: ['Rakit', 'Cable management', 'Stress-test', 'Instal OS + driver'],
     excludes: ['Harga komponen (terpisah)', 'Lisensi Windows original'],
@@ -2292,7 +2291,7 @@ export const KSS_COMPUTER_SERVICES: ComputerService[] = [
     durationEstimate: service.duration,
     features: service.features,
     warrantyInfo:
-      'Garansi pengerjaan toko KSS. Pengecekan ulang keluhan yang sama tidak dikenakan biaya jasa selama masa garansi.',
+      'Garansi komponen mengikuti ketentuan distributor masing-masing produk.',
   };
 });
 
