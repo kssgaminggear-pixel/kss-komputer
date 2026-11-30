@@ -47,20 +47,20 @@ export function ProductCard({ product }: { product: PublicMarketplaceProduct }) 
         <RatingLine rating={product.rating} soldLabel={product.soldLabel} />
       </div>
 
-      <div className="mt-auto flex flex-col gap-1.5 pt-3">
+      <div className="mt-auto flex gap-1.5 pt-3">
         <a
           href={product.tokopediaUrl}
           target="_blank"
           rel="noopener noreferrer nofollow"
           aria-label={`${soldOut ? 'Lihat' : 'Beli'} ${product.name} di Tokopedia (tab baru)`}
-          className="kss-btn-tokopedia h-9 w-full px-2 text-meta"
+          className="kss-btn-tokopedia h-11 min-w-0 flex-1 gap-1 px-2 text-meta"
         >
-          <span>{soldOut ? 'Lihat di Tokopedia' : 'Beli di Tokopedia'}</span>
-          <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+          <span className="truncate">Tokopedia</span>
+          <ExternalLink aria-hidden className="h-3.5 w-3.5 shrink-0" />
         </a>
         <AddToCartButton
+          iconOnly
           disabled={soldOut}
-          className="h-9 w-full px-2 text-meta"
           product={{
             id: product.id,
             slug: product.slug,

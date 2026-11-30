@@ -21,7 +21,7 @@ export function HomeFaqMosaic() {
   });
 
   return (
-    <section aria-labelledby="judul-faq" className="mt-3 bg-paper-deep py-12 lg:py-20">
+    <section aria-labelledby="judul-faq" className="mt-3 bg-paper-deep py-8 sm:py-12 lg:py-20">
       <div className="kss-container">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="judul-faq" className="text-h2 text-ink">
@@ -41,8 +41,8 @@ export function HomeFaqMosaic() {
 function Question({ question, answer }: { question: string; answer: string }) {
   return (
     <details className="group h-full rounded-lg bg-white open:h-auto lg:min-h-full">
-      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg p-5 [&::-webkit-details-marker]:hidden lg:min-h-48 lg:flex-col lg:justify-between">
-        <span className="font-display text-lg font-bold leading-snug text-ink lg:text-xl">{question}</span>
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg p-4 sm:p-5 [&::-webkit-details-marker]:hidden lg:min-h-48 lg:flex-col lg:justify-between">
+        <span className="font-display text-base font-bold leading-snug text-ink sm:text-lg lg:text-xl">{question}</span>
         <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-white">
           <Plus aria-hidden className="h-4 w-4 transition-transform group-open:rotate-45" />
         </span>

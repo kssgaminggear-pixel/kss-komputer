@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (tampilan HP lebih ringkas)
+
+- Beranda di HP: tiga angka dalam satu baris, alur kerja menjadi rak geser, Toko menampilkan 2 paket dan 6 produk, serta jarak antar bagian dan bagian konsultasi diperkecil (tinggi sekitar 9.100 px menjadi di bawah 7.000 px pada lebar 390 px).
+- Toko di HP: kepala halaman diringkas sehingga barang terlihat di layar pertama; banner promo pindah ke bawah deretan pertama.
+- Kartu produk di semua halaman memakai satu tombol Tokopedia dan satu ikon keranjang setinggi 44 px. Footer di HP disusun dua kolom.
+- Teks "Penawaran resmi" di ajakan konsultasi Beranda menjadi "Penawaran".
 ### Changed (halaman konsultasi)
 
 - `/konsultasi` memakai gaya V3: langkah pertama berupa tiga kartu bergambar, pilihan berupa tombol besar, tombol budget cepat di atas penggeser, dan rekomendasi berupa kartu bergambar. Cara menghitung rekomendasi dan isi pesan WhatsApp tidak berubah.

@@ -15,14 +15,11 @@ const NAME = 'mt-2 line-clamp-2 min-h-10 text-body-sm font-medium leading-5 text
 export function CatalogCard({
   item,
   highlight = false,
-  showTokopedia = false,
   heading = 'h4',
   wide = false,
 }: {
   item: CatalogItem;
   highlight?: boolean;
-  /** Tampilkan tombol beli Tokopedia di kartu produk (dipakai di halaman Toko). */
-  showTokopedia?: boolean;
   /** Tingkat judul kartu mengikuti judul kelompok di atasnya. */
   heading?: 'h3' | 'h4';
   /** Kartu paket lebar dengan foto 4:3 (dipakai di halaman daftar paket). */
@@ -31,7 +28,7 @@ export function CatalogCard({
   return item.kind === 'paket' ? (
     <PaketCard item={item} highlight={highlight} wide={wide} Name={heading} />
   ) : (
-    <ProdukCard item={item} showTokopedia={showTokopedia} Name={heading} />
+    <ProdukCard item={item} Name={heading} />
   );
 }
 
@@ -81,15 +78,7 @@ function PaketCard({
   );
 }
 
-function ProdukCard({
-  item,
-  showTokopedia,
-  Name,
-}: {
-  item: CatalogProdukItem;
-  showTokopedia: boolean;
-  Name: 'h3' | 'h4';
-}) {
+function ProdukCard({ item, Name }: { item: CatalogProdukItem; Name: 'h3' | 'h4' }) {
   const soldOut = item.stock === 'out_of_stock';
   return (
     <article className={CARD}>
@@ -113,29 +102,31 @@ function ProdukCard({
           <Price value={item.priceIdr} className="text-base text-ink" />
           <RatingLine rating={item.rating} soldLabel={item.soldLabel} />
         </div>
-        {showTokopedia && item.tokopediaUrl && (
-          <a
-            href={item.tokopediaUrl}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            aria-label={`${soldOut ? 'Lihat' : 'Beli'} ${item.name} di Tokopedia (tab baru)`}
-            className="kss-btn-tokopedia mt-2 h-9 w-full px-2 text-meta"
-          >
-            <span>{soldOut ? 'Lihat di Tokopedia' : 'Beli di Tokopedia'}</span>
-            <ExternalLink aria-hidden className="h-3.5 w-3.5" />
-          </a>
-        )}
-        <AddToCartButton
-          disabled={soldOut}
-          className="mt-2 h-9 w-full px-2 text-meta"
-          product={{
-            id: item.productId,
-            slug: item.slug,
-            name: item.name,
-            unitPrice: item.priceIdr,
-            tokopediaUrl: item.tokopediaUrl ?? '',
-          }}
-        />
+        <div className="mt-2 flex justify-end gap-1.5">
+          {item.tokopediaUrl && (
+            <a
+              href={item.tokopediaUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label={`${soldOut ? 'Lihat' : 'Beli'} ${item.name} di Tokopedia (tab baru)`}
+              className="kss-btn-tokopedia h-11 min-w-0 flex-1 gap-1 px-2 text-meta"
+            >
+              <span className="truncate">Tokopedia</span>
+              <ExternalLink aria-hidden className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          )}
+          <AddToCartButton
+            iconOnly
+            disabled={soldOut}
+            product={{
+              id: item.productId,
+              slug: item.slug,
+              name: item.name,
+              unitPrice: item.priceIdr,
+              tokopediaUrl: item.tokopediaUrl ?? '',
+            }}
+          />
+        </div>
       </div>
     </article>
   );

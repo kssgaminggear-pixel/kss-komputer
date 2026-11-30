@@ -33,7 +33,7 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
   return (
     <section
       aria-labelledby="judul-bedah"
-      className="mx-2 mb-4 mt-3 rounded-lg bg-block-ink py-10 text-zinc-100 md:mx-3 md:mb-6 md:rounded-xl lg:py-16"
+      className="mx-2 mb-4 mt-3 rounded-lg bg-block-ink py-10 text-zinc-100 md:mx-3 md:mb-6 md:rounded-xl max-sm:py-7 lg:py-16"
     >
       <div className="kss-container grid gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">

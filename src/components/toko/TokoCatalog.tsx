@@ -25,7 +25,7 @@ const loadProducts = onceJson<PublicMarketplaceProduct[]>('/api/toko-index');
 /** Mulai mengunduh saat kotak cari atau urutan disentuh; kegagalan ditangani saat daftar dipakai. */
 const preloadProducts = () => void loadProducts().catch(() => {});
 const CHIP =
-  'inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors';
+  'inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors';
 const chipTone = (active: boolean) =>
   active ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink';
 
@@ -38,6 +38,8 @@ export interface TokoCatalogProps {
   paket: CatalogPaketItem[];
   etalase: PublicEtalase[];
   activeEtalaseSlug?: string;
+  /** Banner promo, tampil di bawah deretan barang pertama. */
+  banner?: React.ReactNode;
 }
 
 interface Filters {
@@ -80,6 +82,7 @@ export function TokoCatalog({
   paket,
   etalase,
   activeEtalaseSlug,
+  banner,
   filters = DEFAULT_FILTERS,
 }: TokoCatalogProps & { filters?: Filters }) {
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -153,7 +156,7 @@ export function TokoCatalog({
 
   return (
     <div>
-      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-2 sm:mx-0 sm:px-0 md:top-16">
+      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-16">
         <div className="relative min-w-0 flex-1">
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
@@ -214,7 +217,7 @@ export function TokoCatalog({
           })}
         </ul>
         <details className="group mt-1">
-          <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-ink underline decoration-line underline-offset-4 [&::-webkit-details-marker]:hidden">
+          <summary className="inline-flex h-11 cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-ink underline decoration-line underline-offset-4 [&::-webkit-details-marker]:hidden">
             Semua etalase ({etalase.length})
             <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" />
           </summary>
@@ -223,7 +226,7 @@ export function TokoCatalog({
               <li key={shelf.id}>
                 <Link
                   href={shelfHref(shelf.slug)}
-                  className="flex min-h-10 items-center justify-between gap-2 text-body-sm text-ink hover:underline"
+                  className="flex min-h-11 items-center justify-between gap-2 text-body-sm text-ink hover:underline"
                 >
                   <span className="min-w-0">{shelf.name}</span>
                   <span className="kss-num text-meta text-zinc-500">{shelf.count}</span>
@@ -234,7 +237,7 @@ export function TokoCatalog({
         </details>
       </nav>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-3">
         {!activeShelf && paket.length > 0 ? (
           <div role="group" aria-label="Jenis barang" className="flex gap-2">
             {JENIS_OPTIONS.map((option) => (
@@ -290,7 +293,7 @@ export function TokoCatalog({
         <>
           {grouped && (
             <>
-              <div className="mt-5 flex items-end justify-between gap-3">
+              <div className="mt-3 flex items-end justify-between gap-3 sm:mt-5">
                 <h2 className="text-title text-ink">
                   PC siap pakai <span className="font-sans font-normal text-zinc-500">· harga total satu paket</span>
                 </h2>
@@ -299,11 +302,13 @@ export function TokoCatalog({
                 </Link>
               </div>
               <Grid items={paket} highlightKey={highlightKey} />
+              {banner}
               <h2 className="mt-8 text-title text-ink">Produk toko</h2>
             </>
           )}
           {!grouped && <h2 className="sr-only">Hasil</h2>}
           <Grid items={flat.slice(0, limit)} highlightKey={highlightKey} />
+          {!grouped && banner}
           {waiting && failed ? (
             <div className="mt-6 flex flex-col items-center gap-3">
               <p role="status" className="text-sm text-ink-soft">
@@ -341,7 +346,7 @@ function Grid({ items, highlightKey }: { items: CatalogItem[]; highlightKey?: st
     <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
       {items.map((item) => (
         <li key={item.key} className="min-w-0">
-          <CatalogCard item={item} highlight={item.key === highlightKey} showTokopedia heading="h3" />
+          <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" />
         </li>
       ))}
     </ul>

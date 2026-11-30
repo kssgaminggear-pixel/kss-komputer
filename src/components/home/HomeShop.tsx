@@ -6,10 +6,10 @@ import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/cat
 import type { PublicEtalase } from '@/lib/marketplace/types';
 
 /** Jumlah yang tampil di HP; sisanya disembunyikan di bawah 768px. */
-const MOBILE_PAKET = 4;
-const MOBILE_PRODUK = 8;
+const MOBILE_PAKET = 2;
+const MOBILE_PRODUK = 6;
 const CHIP =
-  'inline-flex h-10 shrink-0 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink hover:border-ink';
+  'inline-flex h-11 shrink-0 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink hover:border-ink';
 
 export interface HomeShopProps {
   paket: CatalogPaketItem[];
@@ -21,7 +21,7 @@ export interface HomeShopProps {
 /** Toko gabungan bergaya marketplace. Tanpa state klien: pencarian adalah form GET ke /toko. */
 export function HomeShop({ paket, produk, shelves, totalProducts }: HomeShopProps) {
   return (
-    <section id="toko-kss" aria-labelledby="judul-toko" className="scroll-mt-20 py-12 lg:py-20">
+    <section id="toko-kss" aria-labelledby="judul-toko" className="scroll-mt-20 py-8 sm:py-12 lg:py-20">
       <div className="kss-container">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 id="judul-toko" className="text-h2 text-ink">
