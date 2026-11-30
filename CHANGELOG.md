@@ -29,6 +29,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Fixed (jawaban CS)
 
 - Instruksi CS tidak lagi memakai atau mengizinkan kata "resmi"/"official" untuk garansi, distributor, produk, dan toko.
+- CS tidak menjanjikan dan tidak menyangkal garansi toko, garansi pengerjaan, tukar baru, atau faktur pajak; pertanyaannya diarahkan ke WhatsApp.
 
 ### Changed (bahasa dan judul Beranda)
 
