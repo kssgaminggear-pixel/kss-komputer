@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (jawaban CS)
+
+- Instruksi CS tidak lagi memakai atau mengizinkan kata "resmi"/"official" untuk garansi, distributor, produk, dan toko.
+
 ### Changed (bahasa dan judul Beranda)
 
 - Beranda punya satu judul halaman yang tetap: "Servis, rakit & upgrade PC di Mangga Dua"; judul slide menjadi subjudul. Judul tab dan metadata berbagi tidak berubah.
