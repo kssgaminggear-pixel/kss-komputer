@@ -35,8 +35,9 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
       aria-labelledby="judul-bedah"
       className="mx-2 mb-4 mt-3 rounded-lg bg-block-ink py-10 text-zinc-100 md:mx-3 md:mb-6 md:rounded-xl max-sm:py-7 lg:py-16"
     >
-      <div className="kss-container grid gap-6 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-5">
+      {/* Urutan HP: judul dan tab, model, lalu teks tab. Di desktop model berada di kolom kanan. */}
+      <div className="kss-container grid gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
+        <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
           <h2 id="judul-bedah" className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">
             Bedah PC
           </h2>
@@ -65,8 +66,14 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
               </button>
             ))}
           </div>
+        </div>
 
-          <div id="bedah-panel" role="tabpanel" aria-labelledby={`bedah-tab-${active.mode}`} className="mt-6 min-h-52">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <PcStage mode={active.mode} label={active.tab} sizes="(min-width: 1024px) 700px, 100vw" />
+        </div>
+
+        <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div id="bedah-panel" role="tabpanel" aria-labelledby={`bedah-tab-${active.mode}`} className="min-h-52 lg:mt-6">
             <h3 className="font-display text-xl font-bold text-white">{active.title}</h3>
             <p className="mt-2 max-w-[46ch] text-body-sm text-zinc-300">{active.summary}</p>
             <p className="mt-3 flex items-baseline gap-1.5 text-body-sm text-zinc-300">
@@ -83,10 +90,6 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-
-        <div className="lg:col-span-7">
-          <PcStage mode={active.mode} label={active.tab} sizes="(min-width: 1024px) 700px, 100vw" />
         </div>
       </div>
     </section>

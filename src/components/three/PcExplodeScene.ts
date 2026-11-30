@@ -24,14 +24,30 @@ interface ModeSpec {
   dim: boolean;
   /** Bagian yang bolak-balik terpasang dan terlepas selama diputar. */
   cycle: PartName[];
+  /** Titik yang dilihat kamera dan jaraknya (1 = seluruh PC). */
+  view?: { x: number; y: number; zoom: number };
 }
+
+const WHOLE = { x: 0, y: -0.05, zoom: 1 };
 
 const ALL: PartName[] = ['case', 'glass', 'board', 'cooler', 'ram', 'gpu', 'ssd', 'psu', 'fans', 'cables'];
 
 const MODES: Record<SceneMode, ModeSpec> = {
   rakit: { explode: Object.fromEntries(ALL.map((name) => [name, 1])), highlight: ['cables'], dim: false, cycle: ALL },
-  cleaning: { explode: { glass: 1, cooler: 0.75, fans: 0.7 }, highlight: ['cooler', 'fans'], dim: true, cycle: [] },
-  upgrade: { explode: { glass: 1, ram: 0.7, ssd: 0.7 }, highlight: ['ram', 'ssd'], dim: true, cycle: ['ram', 'ssd'] },
+  cleaning: {
+    explode: { glass: 1, cooler: 0.75 },
+    highlight: ['cooler', 'fans'],
+    dim: true,
+    cycle: [],
+    view: { x: -0.25, y: 0.3, zoom: 0.9 },
+  },
+  upgrade: {
+    explode: { glass: 1, ram: 0.7, ssd: 0.7 },
+    highlight: ['ram', 'ssd'],
+    dim: true,
+    cycle: ['ram', 'ssd'],
+    view: { x: 0, y: 0.35, zoom: 0.9 },
+  },
   isi: { explode: { glass: 1 }, highlight: [], dim: false, cycle: [] },
 };
 
@@ -53,6 +69,29 @@ const MAX_PITCH = 0.18;
 const CYCLE_SECONDS = 6;
 const SETTLE = 0.002;
 
+/** Bayangan kontak tiruan: tekstur dibuat dari kode, tanpa peta bayangan yang berat. */
+function buildContactShadow() {
+  const size = 128;
+  const paper = document.createElement('canvas');
+  paper.width = paper.height = size;
+  const context = paper.getContext('2d');
+  if (context) {
+    const fade = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    fade.addColorStop(0, 'rgba(0,0,0,0.55)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    context.fillStyle = fade;
+    context.fillRect(0, 0, size, size);
+  }
+  const texture = new THREE.CanvasTexture(paper);
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.2, 3.4),
+    new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(0, -2.54, 0);
+  return { mesh, texture };
+}
+
 export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onReady: () => void): SceneHandle {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -70,6 +109,9 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
 
   const { root, parts, spinners } = buildPcModel();
   scene.add(root);
+  const shadow = buildContactShadow();
+  root.add(shadow.mesh);
+  const view = { ...(MODES[initial].view ?? WHOLE) };
   const camera = new THREE.PerspectiveCamera(30, 4 / 3, 0.1, 100);
 
   let mode = initial;
@@ -130,12 +172,24 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
     // Kamera mundur saat bagian terurai agar semuanya tetap muat.
     const spread = Math.max(...parts.filter((p) => p.name !== 'glass').map((p) => progress.get(p.name)!));
     const fit = Math.max(1, 1.34 / camera.aspect);
-    camera.position.set(0, 0.5, (11.4 + spread * 4.2) * fit);
-    camera.lookAt(0, -0.05, 0);
+    const goal = spec.view ?? WHOLE;
+    for (const key of ['x', 'y', 'zoom'] as const) {
+      view[key] += (goal[key] - view[key]) * ease;
+      if (Math.abs(goal[key] - view[key]) > SETTLE) moving = true;
+    }
+    camera.position.set(view.x, view.y + 0.55, (11.4 + spread * 4.2) * fit * view.zoom);
+    camera.lookAt(view.x, view.y, 0);
 
     renderer.render(scene, camera);
     if (!ready) {
       ready = true;
+      // Dipakai uji anggaran performa.
+      let meshes = 0;
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh) meshes += 1;
+      });
+      canvas.dataset.meshes = String(meshes);
+      canvas.dataset.triangles = String(renderer.info.render.triangles);
       onReady();
     }
     if (!paused || moving || drag) request();
@@ -212,6 +266,7 @@ export function createPcScene(canvas: HTMLCanvasElement, initial: SceneMode, onR
         object.geometry.dispose();
         for (const material of [object.material].flat()) material.dispose();
       });
+      shadow.texture.dispose();
       environment.dispose();
       room.dispose();
       pmrem.dispose();

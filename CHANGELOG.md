@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (model 3D)
+
+- Model PC diperhalus: sudut tumpul, penutup ruang power supply, baja satin, dan bayangan kontak. Kamera mendekat ke bagian yang dikerjakan pada tab Cleaning dan Upgrade; bagian hanya terurai penuh pada tab Rakit.
+- Di HP, model berada di antara tab dan teks tab. Geometri digabung agar model tetap di bawah 60 mesh dan 40.000 segitiga (diuji otomatis).
+
 ### Changed (detail paket)
 
 - Bagian "Isi paket" dengan model ilustrasi 3D: bagian yang dipilih disorot, juga saat baris "Ubah spesifikasi" dihover atau difokus. Tanpa harga per bagian.
