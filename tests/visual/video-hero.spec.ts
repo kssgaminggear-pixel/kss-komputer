@@ -73,6 +73,19 @@ test('video hero: layar desktop memakai klip desktop yang menindih gambar dengan
   await expect(firstSlide(page).getByText('Ilustrasi', { exact: true })).toBeVisible();
 });
 
+test('video hero: di tablet tegak gambar berada di bagian atas, terpisah dari teks', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'load' });
+  const slide = (await firstSlide(page).boundingBox())!;
+  const media = (await firstSlide(page).locator('[data-hero-media]').boundingBox())!;
+  expect(media.height / slide.height).toBeLessThan(0.63);
+
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const wide = (await firstSlide(page).locator('[data-hero-media]').boundingBox())!;
+  expect(Math.abs(wide.height - (await firstSlide(page).boundingBox())!.height)).toBeLessThan(1);
+});
+
 test('video hero: berhenti saat dijeda dan saat slide berganti', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
