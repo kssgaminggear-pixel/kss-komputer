@@ -46,6 +46,31 @@ test('cek pesanan diberi tanda contoh dan tidak diindeks', async ({ page, reques
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/cek-pesanan');
 });
 
+test('pesanan hanya lewat WhatsApp admin atau Tokopedia, tanpa tujuan transfer', async ({ page }) => {
+  await page.goto('/paket-rakitan/kss-paket-bronze');
+  const paket = page.locator('[data-cara-pesan]:visible');
+  await expect(paket).toContainText('WhatsApp admin atau Tokopedia');
+
+  await page.goto('/');
+  await page.locator('#toko-kss button[aria-label$="ke keranjang"]:enabled').first().click();
+  const drawer = page.getByRole('dialog', { name: 'Keranjang toko' });
+  await expect(drawer.getByRole('button', { name: 'Pesan via WhatsApp admin' })).toBeVisible();
+  await expect(drawer.getByRole('link', { name: /^Beli .+ di Tokopedia$/ })).toHaveAttribute('href', /^https:\/\/www\.tokopedia\.com\/[^/]+\/.+/);
+  await expect(drawer).not.toContainText(/transfer|rekening|midtrans/i);
+
+  await page.evaluate(() => {
+    window.open = (url) => {
+      (window as unknown as { __wa: string }).__wa = String(url);
+      return null;
+    };
+  });
+  await drawer.getByRole('button', { name: 'Pesan via WhatsApp admin' }).click();
+  const message = decodeURIComponent(await page.evaluate(() => (window as unknown as { __wa: string }).__wa));
+  expect(message).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+  expect(message).toContain('cara pembayarannya');
+  expect(message).not.toMatch(/transfer|rekening/i);
+});
+
 test('pembayaran lewat WhatsApp dan janji same-day tidak berlaku untuk rakitan', async ({ page }) => {
   await page.goto('/paket-rakitan/kss-paket-bronze', { waitUntil: 'networkidle' });
   await expect(page.locator('main')).not.toContainText(/same.?day|1 hari/i);

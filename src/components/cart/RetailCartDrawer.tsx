@@ -144,6 +144,16 @@ export function RetailCartDrawer() {
                   <h3 className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 line-clamp-2">
                     {item.name}
                   </h3>
+                  <a
+                    href={item.tokopediaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Beli ${item.name} di Tokopedia`}
+                    className="mt-1 inline-flex items-center gap-1 py-1 text-meta font-semibold text-[#00803F] hover:underline"
+                  >
+                    Beli di Tokopedia
+                    <ExternalLink aria-hidden className="h-3 w-3" />
+                  </a>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="font-mono text-xs font-bold text-orange-700 dark:text-orange-400 tabular-nums">
                       {formatIDR(item.unitPrice)}
@@ -221,7 +231,7 @@ export function RetailCartDrawer() {
                 className="flex w-full items-center justify-center gap-2 rounded-md bg-zinc-900 hover:bg-zinc-700 px-4 py-2.5 text-xs font-bold text-white transition-colors shadow-xs"
               >
                 <MessageCircle className="h-4 w-4" />
-                Checkout Pesanan via WhatsApp
+                Pesan via WhatsApp admin
               </button>
 
               <div className="flex gap-2">
@@ -232,7 +242,7 @@ export function RetailCartDrawer() {
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-meta font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-emerald-700" />
-                  Buka Tokopedia
+                  Toko KSS di Tokopedia
                 </a>
                 <button
                   onClick={clearCart}
