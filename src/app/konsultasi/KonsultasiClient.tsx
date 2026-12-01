@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, MessageCircle, RotateCcw } from 'lucide-react';
-import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import type { CatalogPaketItem } from '@/lib/catalog/types';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
@@ -24,7 +23,6 @@ type Goal = 'rakit' | 'upgrade' | 'servis';
 export interface KonsultasiPrebuilt {
   card: Omit<CatalogPaketItem, 'priceIdr'>;
   totalBundlePrice: number;
-  categoryTag: PublicPrebuiltPCDTO['categoryTag'];
 }
 
 interface KonsultasiClientProps {
@@ -53,12 +51,12 @@ const GOAL_OPTIONS: { id: Goal; label: string; description: string; image: strin
   },
 ];
 const USAGE_OPTIONS = [
-  { id: 'gaming-1080p', label: 'Gaming 1080p', tags: ['gaming-1080p'] },
-  { id: 'gaming-1440p', label: 'Gaming 1440p', tags: ['gaming-1440p'] },
-  { id: 'gaming-4k', label: 'Gaming 4K', tags: ['sultan-4k'] },
-  { id: 'creator', label: 'Editing / Desain', tags: ['creator'] },
-  { id: 'workstation', label: '3D / AI / Workstation', tags: ['workstation'] },
-  { id: 'office', label: 'Office / Administrasi', tags: ['office'] },
+  { id: 'gaming-1080p', label: 'Gaming 1080p' },
+  { id: 'gaming-1440p', label: 'Gaming 1440p' },
+  { id: 'gaming-4k', label: 'Gaming 4K' },
+  { id: 'creator', label: 'Editing / Desain' },
+  { id: 'workstation', label: '3D / AI / Workstation' },
+  { id: 'office', label: 'Office / Administrasi' },
 ];
 
 const SERVICE_NEEDS = [
@@ -105,12 +103,6 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
     setNeeds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
-  const selectedUsageTags = useMemo(
-    () =>
-      USAGE_OPTIONS.filter((option) => needs.includes(option.id)).flatMap((option) => option.tags),
-    [needs]
-  );
-
   const recommendations = useMemo(() => {
     if (goal === 'servis') {
       return [...services]
@@ -118,15 +110,13 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
         .slice(0, 2);
     }
 
-    const ranked = [...prebuilts].sort((a, b) => {
-      const aMatch = selectedUsageTags.includes(a.categoryTag) ? 0 : 1;
-      const bMatch = selectedUsageTags.includes(b.categoryTag) ? 0 : 1;
-      if (aMatch !== bMatch) return aMatch - bMatch;
-      return Math.abs(a.totalBundlePrice - budget) - Math.abs(b.totalBundlePrice - budget);
-    });
+    // Semua paket toko berlabel serbaguna di Tokopedia, jadi urutan hanya berdasarkan kedekatan budget.
+    const ranked = [...prebuilts].sort(
+      (a, b) => Math.abs(a.totalBundlePrice - budget) - Math.abs(b.totalBundlePrice - budget)
+    );
 
     return ranked.slice(0, 2);
-  }, [goal, services, prebuilts, selectedUsageTags, budget]);
+  }, [goal, services, prebuilts, budget]);
 
   const activeNeeds = needs;
   const needsLabel = goal === 'servis'

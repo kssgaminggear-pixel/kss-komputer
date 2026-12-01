@@ -78,7 +78,7 @@ export function productSchema(pkg: PublicPrebuiltPCDTO) {
     description: pkg.description,
     sku: pkg.slug,
     brand: { '@type': 'Brand', name: STORE_NAME },
-    category: pkg.categoryTag,
+    category: 'PC rakitan',
     ...(image ? { image: absoluteUrl(image) } : {}),
     offers: {
       '@type': 'Offer',

@@ -23,7 +23,7 @@ export function toPaketItem(pkg: PublicPrebuiltPCDTO): CatalogPaketItem {
     priceIdr: pkg.totalBundlePrice,
     tokopediaUrl: pkg.tokopediaUrl,
     priceLabel: 'Total paket',
-    specs: [pkg.targetResolution, pkg.platform].filter(Boolean),
+    specs: pkg.highlights,
     featured: Boolean(pkg.featured),
   };
 }

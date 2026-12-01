@@ -86,6 +86,12 @@ export function getTopSellers(limit = 6): PublicMarketplaceProduct[] {
   return listing.filter((product) => !isQuoteListing(product.name)).slice(0, limit);
 }
 
+/** Listing aktif menurut ID, tanpa syarat tampil Toko. Dipakai untuk total paket. */
+export function getActiveListing(id: string): { priceIdr: number; tokopediaUrl: string } | undefined {
+  const product = allProducts.find((item) => item.id === id && item.status === 'active');
+  return product ? { priceIdr: product.priceIdr, tokopediaUrl: product.tokopediaUrl } : undefined;
+}
+
 export function getMarketplaceMeta(): MarketplaceMeta {
   return metaJson as MarketplaceMeta;
 }

@@ -49,7 +49,8 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
 export interface WhatsAppOrderPayload {
   buildName: string;
   items: {
-    category: ProductCategory;
+    /** Kategori komponen, atau label bebas untuk kelengkapan paket. */
+    category: string;
     name: string;
     quantity: number;
   }[];
@@ -83,7 +84,7 @@ export function generateWhatsAppOrderUrl(
   lines.push(`\n*RINCIAN SPESIFIKASI RAKITAN:*`);
 
   payload.items.forEach((item, idx) => {
-    const catLabel = CATEGORY_LABELS[item.category] || item.category;
+    const catLabel = CATEGORY_LABELS[item.category as ProductCategory] || item.category;
     const qtyStr = item.quantity > 1 ? ` (${item.quantity}x)` : '';
     lines.push(`${idx + 1}. *${catLabel}*: ${item.name}${qtyStr}`);
   });

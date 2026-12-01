@@ -7,7 +7,7 @@ import { PageShell } from '@/components/ui/PageShell';
 export const metadata: Metadata = {
   title: 'Paket PC Rakitan Siap Pakai — KSS Komputer',
   description:
-    'Paket PC gaming, workstation, office, dan AI dengan satu harga total. Sudah dirakit, cable management, dan stress test di KSS Komputer.',
+    'Paket PC rakitan KSS Komputer dengan satu harga total, sesuai paket yang dijual di Tokopedia. Sudah termasuk perakitan dan instalasi.',
   alternates: {
     canonical: '/paket-rakitan',
   },
@@ -18,7 +18,7 @@ export default function PaketRakitanPage() {
   // Total paket dikirim sebagai totalBundlePrice; nama field harga eceran khusus data Toko.
   const packages = getPublicPrebuilts().map((pkg) => {
     const { priceIdr, ...card } = toPaketItem(pkg);
-    return { card, totalBundlePrice: priceIdr, platform: pkg.platform, categoryTag: pkg.categoryTag };
+    return { card, totalBundlePrice: priceIdr };
   });
   return (
     <PageShell>
