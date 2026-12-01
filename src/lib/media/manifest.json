@@ -334,5 +334,37 @@
     "source": "katalog-toko-kss",
     "alt": "",
     "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoNABAAA4BaJaQAAucIrTsrLQAA/t7e6N+ya1LFo8jegWgC7Ax+Z2mT3FuBZIxZgBtwYQocQYtE55ifcMfh61ywJCZp1pgQAAA="
+  },
+  "/images/tokopedia/pc-i5-12400f-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoNABAAA4BaJZQC7AELhkTg7yAA/qbOglrM5lAlE2+Tq2VWWqI2hPPaKgAJZ3R4XD6qTOs/+Zn9Kt6PjUE4/Ogu85Q6EWmQoGp1MMZsQ4AAAA=="
+  },
+  "/images/tokopedia/pc-i7-12700f-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoNABAAA4BaJZQAD5Vtpzj7PzwgAAD+ySZLMO9R/TLn5mI5KAvv28JbdyXTcNeeGULw1ik3R8ZtGUPRFoPNSMgkee2LVD7BXfhEH8RxYSPCGYw7J9pJCcLIAABqAAAA"
+  },
+  "/images/tokopedia/pc-i7-14700kf-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoNABAAA4BaJZwAD4/MjRmjh44AAP1rUmp8866DX6fFHlL8WpVL6saleLqnPYuB/GuIGsI+cW3DoI+9D5lPlylBzrV6s3SvRHDWppnHWtgABMAA"
+  },
+  "/images/tokopedia/pc-i9-14900k-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoNABAAA4BaJaQAD5VnekEAAP7JQx3MuW7S2rw0VicGeYy/mBjVlnpWx3FojHux1yl9m/+chZ4gzC6ESGg18o7/5BLyP/ZN4Rot5wckTGI6NYAA"
   }
 }

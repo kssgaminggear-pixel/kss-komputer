@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (enam PC siap pakai, semuanya berfoto)
+- Paket Gold dan Platinum (belum punya foto) diganti empat PC dari listing toko: i5-12400F + GTX 1660 Super, i7-12700F + RX 7600, i7-14700KF + RTX 5060 Ti, dan i9-14900K + RTX 5070. Bronze dan Silver tetap.
+- Foto dipotong ke unit PC saja dari foto listing.
+
 ### Removed (angka dan janji tanpa sumber)
 - Semua harga layanan jasa contoh, termasuk biaya tambahan di rincian layanan dan tulisan "gratis". Situs menampilkan "Tanya harga lewat WhatsApp" sampai daftar harga toko diisi; chat CS tidak menyebut harga jasa.
 - Halaman surat penawaran contoh (/penawaran); alamat lama diarahkan ke /konsultasi.

@@ -8,7 +8,7 @@ test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', as
   expect(await response!.text(), 'rincian komponen tidak ikut terkirim').not.toMatch(/\\?"parts\\?"/);
 
   const cards = page.locator('main article:visible');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(6);
   for (const card of await cards.all()) {
     await expect(card.locator('a, button')).toHaveCount(1);
     await expect(card).toContainText('Total paket');
@@ -19,6 +19,7 @@ test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', as
 
   const photo = cards.first().locator('img');
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('main [data-media-fallback]:visible'), 'tidak ada kartu tanpa foto').toHaveCount(0);
   const frame = await cards.first().locator('a > span').first().boundingBox();
   expect(frame!.width / frame!.height).toBeCloseTo(4 / 3, 1);
 });
@@ -31,7 +32,7 @@ test('daftar paket: filter dan urutan tetap bekerja', async ({ page }) => {
   await page.getByLabel('Budget').selectOption('under-7m');
   await expect(cards).toHaveCount(1);
   await page.getByRole('button', { name: 'Reset filter' }).first().click();
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(6);
 
   await page.getByLabel('Urutkan').selectOption('price-asc');
   const ascending = await prices();
