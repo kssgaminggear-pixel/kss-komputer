@@ -16,10 +16,15 @@ export function isLiteDevice(): boolean {
   return (hints.deviceMemory ?? 8) < 4 || (navigator.hardwareConcurrency || 8) < 4;
 }
 
-/** Video hias: tidak diunduh saat gerak dikurangi, perangkat lemah, atau jaringan 2G/3G. */
-export function allowsAmbientVideo(): boolean {
-  if (window.matchMedia(REDUCED_MOTION).matches || isLiteDevice()) return false;
+/** Video hanya diunduh bila perangkat dan jaringan memadai: bukan hemat data, perangkat lemah, atau 2G/3G. */
+export function allowsVideoData(): boolean {
+  if (isLiteDevice()) return false;
   return !/[23]g$/.test((navigator as Navigator & DeviceHints).connection?.effectiveType ?? '');
+}
+
+/** Video hias yang berputar sendiri: juga tidak diunduh saat gerak dikurangi. */
+export function allowsAmbientVideo(): boolean {
+  return !window.matchMedia(REDUCED_MOTION).matches && allowsVideoData();
 }
 
 export function canRun3d(): boolean {

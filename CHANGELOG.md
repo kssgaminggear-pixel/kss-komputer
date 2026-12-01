@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (tombol putar video di beranda)
+- Pengunjung yang mengaktifkan pengaturan kurangi gerak kini melihat tombol "Putar video" di slide servis. Video tidak berputar atau diunduh sebelum tombol ditekan; tombol tidak tampil saat hemat data, jaringan lambat, atau perangkat lemah.
+
 ### Changed (video beranda dari model 3D)
 - Video dan gambar pembuka slide servis di beranda diganti dengan ilustrasi 3D: PC berputar pelan, komponennya lepas bergantian, lalu terpasang kembali (12 detik, berulang), dari model yang sama dengan bagian "Bedah PC".
 - Video desktop kini 1600x894 (sebelumnya 1280x714). Video tampilan HP lebih besar, sekitar 630 KB (sebelumnya 190 KB), masih dalam anggaran; tetap tidak diunduh saat hemat data, jaringan lambat, atau gerak dikurangi.
