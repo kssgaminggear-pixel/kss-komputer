@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (video ilustrasi di tampilan layar lebar)
+- Slide servis di beranda memakai klip ilustrasi 12 detik pada layar lebar: kamera bergerak mengelilingi PC lalu kembali. Tetap berlabel "Ilustrasi"; gambar diam dipakai saat gerak dikurangi, hemat data, atau jaringan lambat.
+
 ### Changed (enam PC siap pakai, semuanya berfoto)
 - Paket Gold dan Platinum (belum punya foto) diganti empat PC dari listing toko: i5-12400F + GTX 1660 Super, i7-12700F + RX 7600, i7-14700KF + RTX 5060 Ti, dan i9-14900K + RTX 5070. Bronze dan Silver tetap.
 - Foto dipotong ke unit PC saja dari foto listing.

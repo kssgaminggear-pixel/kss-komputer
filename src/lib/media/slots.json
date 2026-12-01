@@ -14,7 +14,11 @@
     "kind": "illustration",
     "focus": { "desktop": "70% 50%", "mobile": "50% 20%" },
     "maxCssWidth": 1416,
-    "video": { "mobile": { "mp4": "/videos/ilu-hero-servis-m-v1.mp4" }, "source": "ai" }
+    "video": {
+      "mobile": { "mp4": "/videos/ilu-hero-servis-m-v1.mp4" },
+      "desktop": { "mp4": "/videos/ilu-hero-servis-d-v1.mp4" },
+      "source": "ai"
+    }
   },
   "home.hero.rawat": {
     "desktop": "/images/ilustrasi/ilu-jasa-cleaning-v1.webp",
