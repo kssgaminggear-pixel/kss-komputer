@@ -1,9 +1,10 @@
 import type { ProductCategory } from './types';
 
 /**
- * Paket PC yang dijual KSS Komputer di Tokopedia ("Khusus Tokopedia").
+ * PC siap pakai yang dijual KSS Komputer di Tokopedia dan punya foto di data sinkron.
  * Spesifikasi disalin dari deskripsi listing (diambil 2026-12-01); jangan menambah
- * isi yang tidak ada di listing. Harga total tidak ditulis di sini: dibaca dari
+ * isi yang tidak ada di listing. Bila judul listing berbeda dengan bagian
+ * "Spesifikasi", yang dipakai bagian "Spesifikasi". Harga total tidak ditulis di sini: dibaca dari
  * data sinkron lewat `listingId`, sehingga mengikuti Tokopedia.
  * Sinkron harian tidak mengambil deskripsi, jadi perubahan spek perlu disalin manual.
  */
@@ -43,8 +44,14 @@ const LABELS: Record<string, string> = {
 
 const ORDER = ['cpu', 'cooler', 'motherboard', 'gpu', 'ram', 'ssd', 'case', 'psu', 'input', 'wireless'] as const;
 
-function specs(names: Record<(typeof ORDER)[number], string>): PackageSpec[] {
-  return ORDER.map((category) => ({ category, label: LABELS[category], name: names[category] }));
+type SpecNames = Record<Exclude<(typeof ORDER)[number], 'wireless'>, string> & { wireless?: string };
+
+/** Baris yang tidak tertulis di listing tidak ditampilkan. */
+function specs(names: SpecNames): PackageSpec[] {
+  return ORDER.flatMap((category) => {
+    const name = names[category];
+    return name ? [{ category, label: LABELS[category], name }] : [];
+  });
 }
 
 export const STORE_PACKAGES: StorePackage[] = [
@@ -92,45 +99,85 @@ export const STORE_PACKAGES: StorePackage[] = [
     }),
   },
   {
-    id: 'paket-gold',
-    listingId: '102553562141',
-    slug: 'kss-paket-gold',
-    name: 'Paket Gold',
+    id: 'pc-i5-12400f',
+    listingId: '14946880701',
+    slug: 'kss-pc-i5-12400f-gtx-1660-super',
+    name: 'PC Core i5-12400F + GTX 1660 Super',
     platform: 'Intel Core',
-    description: 'PC rakitan dengan Core Ultra 7 265K, GeForce RTX 3050 6GB, RAM 16GB DDR5, dan SSD NVMe 512GB.',
-    highlights: ['Core Ultra 7 265K', 'RTX 3050 6GB'],
+    description: 'PC rakitan dengan Core i5-12400F, GeForce GTX 1660 Super 6GB, RAM 16GB DDR4, dan SSD NVMe 512GB.',
+    highlights: ['Core i5-12400F', 'GTX 1660 Super 6GB'],
     specs: specs({
-      cpu: 'Core Ultra 7 265K (cache 30MB, hingga 5,5GHz)',
-      cooler: 'Ruix X6000 tower 6 heatpipe',
-      motherboard: 'MSI PRO chipset H810M NVMe',
-      gpu: 'NVIDIA GeForce RTX 3050 6GB GDDR6 dual fan',
-      ram: '16GB DDR5 4800MHz PC38400',
-      ssd: 'SSD NVMe Team T-Force G50 512GB PCIe 4.0',
-      case: 'Paradox Ravenger + fan 17 inci ARGB',
-      psu: 'Bezzera Ultimax 550W 80 Plus Bronze',
-      input: 'Acer OCC307 berkabel',
-      wireless: 'Adapter wireless dan Bluetooth 4.0',
+      cpu: 'Core i5-12400F (cache 18MB, hingga 4,4GHz)',
+      cooler: 'Raptor X2000 RGB',
+      motherboard: 'Colorful H610M-E WIFI',
+      gpu: 'NVIDIA GTX 1660 Super 6GB 192-bit',
+      ram: '16GB DDR4 PC21300 2666MHz',
+      ssd: 'SSD NVMe 512GB M.2 SATA PCIe 3.0',
+      case: 'Infinity Vesta V6 + 5 fan RGB',
+      psu: 'Ruix Titan 600W 80+ Efficiency',
+      input: 'Acer OCC307',
+      wireless: 'M.2 Wi-Fi 6E dan Bluetooth 5.3',
     }),
   },
   {
-    id: 'paket-platinum',
-    listingId: '100839587531',
-    slug: 'kss-paket-platinum',
-    name: 'Paket Platinum',
+    id: 'pc-i7-12700f',
+    listingId: '102737515922',
+    slug: 'kss-pc-i7-12700f-rx-7600',
+    name: 'PC Core i7-12700F + RX 7600',
     platform: 'Intel Core',
-    description: 'PC rakitan dengan Core i9-14900K, Gigabyte RX 9060 XT 16GB, RAM 32GB DDR4, dan SSD NVMe 1TB.',
-    highlights: ['Core i9-14900K', 'RX 9060 XT 16GB'],
+    description: 'PC rakitan dengan Core i7-12700F, Radeon RX 7600 8GB, RAM 16GB DDR4, dan SSD NVMe 512GB.',
+    highlights: ['Core i7-12700F', 'RX 7600 8GB'],
     specs: specs({
-      cpu: 'Core i9-14900K (cache 36MB, hingga 6,0GHz)',
-      cooler: 'Thermalright Assassin X120R Digital ARGB',
+      cpu: 'Core i7-12700F (cache 25MB, hingga 4,9GHz)',
+      cooler: 'Thermalright Assassin X120R Digital',
+      motherboard: 'MSI H610M S WiFi DDR4',
+      gpu: 'AMD Radeon RX 7600 8GB GDDR6',
+      ram: '16GB DDR4 PC21300 2666MHz',
+      ssd: 'SSD NVMe ADATA Legend 710 512GB Gen3',
+      case: 'Tecware VX Trinity + 3 fan ARGB',
+      psu: 'Bezzera Ultimax 550W 80+ Bronze',
+      input: 'Acer OCC307 berkabel',
+      wireless: 'M.2 Wi-Fi 6E dan Bluetooth 5.3',
+    }),
+  },
+  {
+    id: 'pc-i7-14700kf',
+    listingId: '15233395785',
+    slug: 'kss-pc-i7-14700kf-rtx-5060-ti',
+    name: 'PC Core i7-14700KF + RTX 5060 Ti',
+    platform: 'Intel Core',
+    description: 'PC rakitan dengan Core i7-14700KF, GeForce RTX 5060 Ti 8GB, RAM 32GB DDR4, dan SSD NVMe 1TB.',
+    highlights: ['Core i7-14700KF', 'RTX 5060 Ti 8GB'],
+    specs: specs({
+      cpu: 'Core i7-14700KF (cache 33MB, hingga 5,4GHz)',
+      cooler: 'Pendingin cair Enlight AVA 240mm ARGB',
       motherboard: 'ASUS PRIME B760M-A WIFI D4',
-      gpu: 'Gigabyte RX 9060 XT OC 16GB GDDR6 triple fan',
-      ram: 'Kingston Hyper DDR4 32GB (16x2) 3200MHz',
+      gpu: 'NVIDIA RTX 5060 Ti 8GB GDDR7 dual fan',
+      ram: 'Kingbank heatsink DDR4 32GB (16x2) 3200MHz',
       ssd: 'SSD NVMe ADATA Legend 860 1TB PCIe 4.0',
-      case: 'Cougar Gemini M',
+      case: 'MSI Forge 120A Airflow + 6 fan',
       psu: 'Segotep BN750 750W 80+ Bronze PCIe 5.1',
       input: 'Rapoo mechanical V500 dan mouse V16 RGB',
-      wireless: 'M.2 Wi-Fi 6E dan Bluetooth 5.3',
+    }),
+  },
+  {
+    id: 'pc-i9-14900k',
+    listingId: '15277546458',
+    slug: 'kss-pc-i9-14900k-rtx-5070',
+    name: 'PC Core i9-14900K + RTX 5070',
+    platform: 'Intel Core',
+    description: 'PC rakitan dengan Core i9-14900K, GeForce RTX 5070 12GB, RAM 32GB DDR5, dan SSD NVMe 2TB.',
+    highlights: ['Core i9-14900K', 'RTX 5070 12GB'],
+    specs: specs({
+      cpu: 'Core i9-14900K (cache 36MB, hingga 6,0GHz)',
+      cooler: 'Pendingin cair Gamemax Iceberg 360 Digital White',
+      motherboard: 'MSI PRO B760M-A WIFI DDR5',
+      gpu: 'NVIDIA RTX 5070 12GB GDDR7 triple fan',
+      ram: 'Team Expert DDR5 32GB (16x2) 6000MHz',
+      ssd: 'SSD NVMe ADATA Elite 860 2TB M.2 PCIe 4.0',
+      case: 'DarkFlash DY470 White ATX mid tower',
+      psu: 'AIGO PMT 850W 80+ Gold PCIe 5.1 modular',
+      input: 'Rapoo mechanical V500 dan mouse V16 RGB',
     }),
   },
 ];

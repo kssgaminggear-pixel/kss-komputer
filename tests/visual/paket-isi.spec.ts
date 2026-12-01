@@ -49,7 +49,7 @@ test('detail paket: foto tidak diperbesar, tanpa klaim berlebihan, tidak melebar
     expect(box!.width).toBeLessThanOrEqual(241);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   }
-  for (const slug of ['kss-paket-gold', 'kss-paket-platinum']) {
+  for (const slug of ['kss-pc-i7-14700kf-rtx-5060-ti', 'kss-pc-i9-14900k-rtx-5070']) {
     await page.goto(`/paket-rakitan/${slug}`, { waitUntil: 'networkidle' });
     await expect(page.locator('main')).not.toContainText(
       /terbaik dunia|nomor satu|terkencang|tanpa kompromi|3 detik|Astrindo\/EMD/i

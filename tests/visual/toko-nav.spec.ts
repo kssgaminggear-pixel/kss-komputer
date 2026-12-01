@@ -8,11 +8,11 @@ test('toko gabungan: kelompok paket, tab jenis, pencarian, dan urutan tersimpan 
   await page.goto('/toko', { waitUntil: 'networkidle' });
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByRole('heading', { name: /^PC siap pakai/ })).toBeVisible();
-  await expect(cards(page)).toHaveCount(4 + 24);
+  await expect(cards(page)).toHaveCount(6 + 24);
 
   await page.getByRole('button', { name: 'Paket PC', exact: true }).click();
   await expect(page).toHaveURL(/jenis=paket/);
-  await expect(cards(page)).toHaveCount(4);
+  await expect(cards(page)).toHaveCount(6);
   await expect(cards(page).getByRole('button')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Produk toko', exact: true }).click();
@@ -27,7 +27,7 @@ test('toko gabungan: kelompok paket, tab jenis, pencarian, dan urutan tersimpan 
 
 test('toko: tautan langsung ke jenis paket dan halaman etalase', async ({ page }) => {
   await page.goto('/toko?jenis=paket', { waitUntil: 'networkidle' });
-  await expect(cards(page)).toHaveCount(4);
+  await expect(cards(page)).toHaveCount(6);
 
   const shelf = await page.locator('nav[aria-label="Etalase toko"] a[href^="/toko/etalase/"]').first().getAttribute('href');
   await page.goto(shelf!.split('?')[0], { waitUntil: 'networkidle' });
@@ -79,7 +79,7 @@ test('menu bawah HP dan pencarian paket', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Cari (Ctrl+K)' }).click();
   const dialog = page.getByRole('dialog', { name: 'Cari di situs' });
-  await dialog.getByRole('searchbox').fill('platinum');
-  await expect(dialog.locator('a[href="/paket-rakitan/kss-paket-platinum"]')).toBeVisible();
+  await dialog.getByRole('searchbox').fill('14900k');
+  await expect(dialog.locator('a[href="/paket-rakitan/kss-pc-i9-14900k-rtx-5070"]')).toBeVisible();
   await expect(dialog).not.toContainText('Rp');
 });

@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { getPackageImage } from '@/lib/package-images';
 import { sanitizeHardwarePartForPublic } from '@/lib/sanitizer';
 import {
   getPublicHardwareParts,
@@ -69,6 +72,16 @@ describe('harga jasa', () => {
       expect(service.price).toBeUndefined();
       expect(service.priceMax).toBeUndefined();
       expect(JSON.stringify(service)).not.toMatch(/Rp ?\d|gratis/i);
+    }
+  });
+});
+
+describe('foto paket', () => {
+  it('setiap PC siap pakai punya foto yang ada di folder publik', () => {
+    for (const pkg of getPublicPrebuilts()) {
+      const image = getPackageImage(pkg.slug);
+      expect(image, pkg.slug).toBeDefined();
+      expect(existsSync(join(process.cwd(), 'public', image!)), image).toBe(true);
     }
   });
 });
