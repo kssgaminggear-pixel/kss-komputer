@@ -4,7 +4,7 @@ const shop = (page: Page) => page.locator('#toko-kss');
 
 test('toko Beranda: 18 kartu di layar lebar, 8 di HP, gambar termuat', async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, cards: 18, paket: 6 },
+    { width: 1440, height: 900, cards: 18, paket: 4 },
     { width: 390, height: 844, cards: 8, paket: 2 },
   ]) {
     await page.setViewportSize(viewport);

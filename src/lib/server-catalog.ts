@@ -3,25 +3,22 @@ import {
   MOCK_BUILD_TRACKINGS,
   MOCK_CONSULTATION_QUOTES,
   MOCK_HARDWARE_PARTS,
-  MOCK_PREBUILT_PCS,
   MOCK_SERVICES,
-  PARTS_BY_ID,
 } from './mock-data';
 import {
   BuildOrderTracking,
   PublicBuildTracking,
   PublicHardwarePart,
-  ProductCategory,
   ServicePackage,
 } from './types';
 import {
-  PublicPrebuiltDetailDTO,
   PublicPrebuiltPCDTO,
   sanitizeHardwarePartForPublic,
-  sanitizePrebuiltDetailForPublic,
-  sanitizePrebuiltPCForPublic,
   sanitizeQuoteForPublic,
+  sanitizeStorePackageForPublic,
 } from './sanitizer';
+import { STORE_PACKAGES } from './store-packages';
+import { getActiveListing } from './marketplace/server';
 
 /**
  * Katalog publik sisi server.
@@ -30,8 +27,6 @@ import {
  * Modul ini yang menjadi satu-satunya jembatan ke `mock-data.ts`
  * (yang berisi `costPrice`/`sellPrice`).
  */
-
-export const UPGRADEABLE_CATEGORIES: ProductCategory[] = ['gpu', 'ram', 'ssd', 'cooler', 'case'];
 
 export function getPublicHardwareParts(): PublicHardwarePart[] {
   return MOCK_HARDWARE_PARTS.map(sanitizeHardwarePartForPublic);
@@ -49,20 +44,16 @@ export function getPublicServiceSlugs(): string[] {
   return MOCK_SERVICES.map((service) => service.slug);
 }
 
+/** Paket yang listing-nya tidak lagi aktif di data sinkron tidak ditampilkan. */
 export function getPublicPrebuilts(): PublicPrebuiltPCDTO[] {
-  return MOCK_PREBUILT_PCS.map((pkg) => sanitizePrebuiltPCForPublic(pkg, PARTS_BY_ID));
+  return STORE_PACKAGES.flatMap((pkg) => {
+    const listing = getActiveListing(pkg.listingId);
+    return listing && listing.priceIdr > 0 ? [sanitizeStorePackageForPublic(pkg, listing)] : [];
+  });
 }
 
-export function getPublicPrebuiltDetail(slug: string): PublicPrebuiltDetailDTO | undefined {
-  const pkg = MOCK_PREBUILT_PCS.find((item) => item.slug === slug);
-  if (!pkg) return undefined;
-
-  return sanitizePrebuiltDetailForPublic(
-    pkg,
-    MOCK_HARDWARE_PARTS,
-    PARTS_BY_ID,
-    UPGRADEABLE_CATEGORIES
-  );
+export function getPublicPrebuiltBySlug(slug: string): PublicPrebuiltPCDTO | undefined {
+  return getPublicPrebuilts().find((pkg) => pkg.slug === slug);
 }
 
 /** Nomor WhatsApp tidak dikirim ke browser karena halaman tidak menampilkannya. */

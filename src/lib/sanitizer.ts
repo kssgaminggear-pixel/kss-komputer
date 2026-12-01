@@ -1,11 +1,9 @@
 import {
   ConsultationQuote,
   HardwarePart,
-  PrebuiltPC,
-  PrebuiltPCItem,
-  ProductCategory,
   PublicHardwarePart,
 } from './types';
+import type { PackageSpec, StorePackage } from './store-packages';
 
 /**
  * Public Hardware Part — aman dikirim ke client.
@@ -14,53 +12,19 @@ import {
 export type PublicHardwarePartDTO = PublicHardwarePart;
 
 /**
- * Satu komponen di dalam paket PC rakitan yang boleh ditampilkan publik.
- */
-export interface PublicPrebuiltPartDTO {
-  category: ProductCategory;
-  partId: string;
-  name: string;
-  quantity: number;
-  part: PublicHardwarePart;
-}
-
-/**
- * Public Paket Rakitan PC — hanya 1 Total Bundle Price + daftar komponen.
+ * Paket PC publik: satu harga total dan daftar komponen tanpa harga.
  */
 export interface PublicPrebuiltPCDTO {
   id: string;
   name: string;
   slug: string;
-  tier: string;
-  categoryTag: string;
-  platform: string;
+  platform: StorePackage['platform'];
   description: string;
   highlights: string[];
-  targetResolution: string;
-  estimatedFps: PrebuiltPC['estimatedFps'];
+  specs: PackageSpec[];
   totalBundlePrice: number;
-  warrantyYears: number;
   tokopediaUrl: string;
   featured?: boolean;
-  baseParts: Partial<Record<ProductCategory, PrebuiltPCItem>>;
-  parts: PublicPrebuiltPartDTO[];
-}
-
-/**
- * Opsi upgrade dengan Delta Price (bukan harga satuan part).
- */
-export interface PublicUpgradeOptionDTO {
-  part: PublicHardwarePart;
-  deltaPrice: number;
-}
-
-/**
- * Detail paket untuk halaman /paket-rakitan/[slug].
- * Total paket dihitung server-side; client hanya menambahkan delta.
- */
-export interface PublicPrebuiltDetailDTO extends PublicPrebuiltPCDTO {
-  baseTotalPrice: number;
-  upgradeOptions: Partial<Record<ProductCategory, PublicUpgradeOptionDTO[]>>;
 }
 
 /**
@@ -86,85 +50,23 @@ export function sanitizeHardwarePartForPublic(part: HardwarePart): PublicHardwar
 }
 
 /**
- * Sanitize PrebuiltPC sebelum dikirim ke browser.
+ * Sanitize paket toko. Field ditulis satu per satu; `listing` hanya menyumbang total dan tautan.
  */
-export function sanitizePrebuiltPCForPublic(
-  pkg: PrebuiltPC,
-  partsMap: Record<string, HardwarePart>
+export function sanitizeStorePackageForPublic(
+  pkg: StorePackage,
+  listing: { priceIdr: number; tokopediaUrl: string }
 ): PublicPrebuiltPCDTO {
-  const partsList: PublicPrebuiltPartDTO[] = [];
-  let partsTotal = 0;
-
-  for (const [cat, item] of Object.entries(pkg.baseParts)) {
-    if (!item) continue;
-    const part = partsMap[item.partId];
-    if (part) {
-      partsList.push({
-        category: cat as ProductCategory,
-        partId: item.partId,
-        name: part.name,
-        quantity: item.quantity,
-        part: sanitizeHardwarePartForPublic(part),
-      });
-      partsTotal += (part.sellPrice || part.price || 0) * item.quantity;
-    }
-  }
-
-  const totalBundlePrice = partsTotal + Math.max(0, pkg.assemblyFee);
-
   return {
     id: pkg.id,
     name: pkg.name,
     slug: pkg.slug,
-    tier: pkg.tier,
-    categoryTag: pkg.categoryTag,
     platform: pkg.platform,
     description: pkg.description,
     highlights: pkg.highlights,
-    targetResolution: pkg.targetResolution,
-    estimatedFps: pkg.estimatedFps,
-    totalBundlePrice,
-    warrantyYears: pkg.warrantyYears,
-    tokopediaUrl: pkg.tokopediaUrl,
+    specs: pkg.specs.map(({ category, label, name }) => ({ category, label, name })),
+    totalBundlePrice: listing.priceIdr,
+    tokopediaUrl: listing.tokopediaUrl,
     featured: pkg.featured,
-    baseParts: pkg.baseParts,
-    parts: partsList,
-  };
-}
-
-/**
- * Detail paket + opsi upgrade ber-delta untuk halaman publik.
- * Hanya kategori yang sudah ada di baseParts yang boleh di-upgrade agar
- * Delta Price selalu punya harga pembanding.
- */
-export function sanitizePrebuiltDetailForPublic(
-  pkg: PrebuiltPC,
-  allParts: HardwarePart[],
-  partsMap: Record<string, HardwarePart>,
-  upgradeableCategories: ProductCategory[]
-): PublicPrebuiltDetailDTO {
-  const base = sanitizePrebuiltPCForPublic(pkg, partsMap);
-  const upgradeOptions: Partial<Record<ProductCategory, PublicUpgradeOptionDTO[]>> = {};
-
-  for (const category of upgradeableCategories) {
-    const baseItem = pkg.baseParts[category];
-    if (!baseItem) continue;
-
-    const basePart = partsMap[baseItem.partId];
-    if (!basePart) continue;
-
-    upgradeOptions[category] = allParts
-      .filter((part) => part.category === category)
-      .map((part) => ({
-        part: sanitizeHardwarePartForPublic(part),
-        deltaPrice: (part.sellPrice - basePart.sellPrice) * baseItem.quantity,
-      }));
-  }
-
-  return {
-    ...base,
-    baseTotalPrice: base.totalBundlePrice,
-    upgradeOptions,
   };
 }
 

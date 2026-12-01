@@ -1,4 +1,4 @@
-import { MOCK_HARDWARE_PARTS, MOCK_PREBUILT_PCS, MOCK_ACCESSORIES, MOCK_SERVICES } from '../src/lib/mock-data';
+import { MOCK_HARDWARE_PARTS, MOCK_ACCESSORIES, MOCK_SERVICES } from '../src/lib/mock-data';
 
 /**
  * Kontrak minimal Prisma Client yang dipakai seeder.
@@ -51,31 +51,7 @@ export async function seedDatabase(prisma: SeedPrismaClient) {
   }
   console.log(`✓ Seeded ${MOCK_HARDWARE_PARTS.length} Hardware Parts`);
 
-  // 2. Seed Prebuilts
-  for (const pkg of MOCK_PREBUILT_PCS) {
-    await prisma.prebuiltPC.upsert({
-      where: { slug: pkg.slug },
-      update: {},
-      create: {
-        id: pkg.id,
-        name: pkg.name,
-        slug: pkg.slug,
-        tier: pkg.tier,
-        categoryTag: pkg.categoryTag,
-        platform: pkg.platform,
-        description: pkg.description,
-        highlights: pkg.highlights,
-        targetResolution: pkg.targetResolution,
-        estimatedFps: pkg.estimatedFps,
-        assemblyFee: pkg.assemblyFee,
-        tokopediaUrl: pkg.tokopediaUrl,
-        warrantyYears: pkg.warrantyYears,
-      },
-    });
-  }
-  console.log(`✓ Seeded ${MOCK_PREBUILT_PCS.length} Prebuilt PCs`);
-
-  // 3. Seed Accessories
+  // 2. Seed Accessories
   for (const acc of MOCK_ACCESSORIES) {
     await prisma.accessory.upsert({
       where: { sku: acc.sku },

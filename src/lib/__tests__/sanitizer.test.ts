@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { sanitizeHardwarePartForPublic } from '@/lib/sanitizer';
 import {
   getPublicHardwareParts,
-  getPublicPrebuiltDetail,
+  getPublicPrebuiltBySlug,
   getPublicPrebuilts,
 } from '@/lib/server-catalog';
+import { STORE_PACKAGES } from '@/lib/store-packages';
 import type { HardwarePart } from '@/lib/types';
+import products from '../../../data/marketplace/products.json';
 
 const rawPart: HardwarePart = {
   id: 'cpu-1',
@@ -41,15 +43,21 @@ describe('DTO publik dari katalog', () => {
     expect(JSON.stringify(getPublicHardwareParts())).not.toMatch(PART_PRICE_FIELD);
   });
 
-  it('daftar dan detail paket hanya membawa total serta delta', () => {
+  it('paket hanya membawa harga total, sama dengan listing toko', () => {
     const packages = getPublicPrebuilts();
-    expect(packages.length).toBeGreaterThan(0);
+    expect(packages.map((pkg) => pkg.slug)).toEqual(STORE_PACKAGES.map((pkg) => pkg.slug));
     expect(JSON.stringify(packages)).not.toMatch(PART_PRICE_FIELD);
 
     for (const pkg of packages) {
-      const detail = getPublicPrebuiltDetail(pkg.slug);
-      expect(detail?.baseTotalPrice).toBeGreaterThan(0);
-      expect(JSON.stringify(detail)).not.toMatch(PART_PRICE_FIELD);
+      const source = STORE_PACKAGES.find((item) => item.slug === pkg.slug)!;
+      const listing = products.find((item) => item.id === source.listingId)!;
+      expect(pkg.totalBundlePrice).toBe(listing.priceIdr);
+      expect(pkg.tokopediaUrl).toBe(listing.tokopediaUrl);
+      expect(getPublicPrebuiltBySlug(pkg.slug)).toEqual(pkg);
     }
+  });
+
+  it('spek paket tidak memuat harga opsi, klaim garansi, atau perangkat lunak bonus', () => {
+    expect(JSON.stringify(STORE_PACKAGES)).not.toMatch(/Rp|resmi|official|garansi|windows|office|adobe|corel/i);
   });
 });

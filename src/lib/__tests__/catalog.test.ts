@@ -12,9 +12,9 @@ const PAKET_KEYS = [
 describe('katalog gabungan', () => {
   const catalog = getHomeCatalog();
 
-  it('berisi 6 paket dan 12 produk, unggulan di depan', () => {
-    expect(catalog.paket).toHaveLength(6);
-    expect(catalog.produk).toHaveLength(12);
+  it('berisi 4 paket dan 14 produk, unggulan di depan', () => {
+    expect(catalog.paket).toHaveLength(4);
+    expect(catalog.produk).toHaveLength(14);
     const flags = catalog.paket.map((item) => Number(item.featured));
     expect(flags).toEqual([...flags].sort((a, b) => b - a));
   });
@@ -31,8 +31,8 @@ describe('katalog gabungan', () => {
 
   it('urutan terlaris menaruh paket di depan, rating menaruhnya di belakang', () => {
     const kinds = (sort: 'terlaris' | 'rating') => sortCatalog(items, sort).map((item) => item.kind);
-    expect(kinds('terlaris').slice(0, 6)).toEqual(Array(6).fill('paket'));
-    expect(kinds('rating').slice(-6)).toEqual(Array(6).fill('paket'));
+    expect(kinds('terlaris').slice(0, 4)).toEqual(Array(4).fill('paket'));
+    expect(kinds('rating').slice(-4)).toEqual(Array(4).fill('paket'));
   });
 
   it('urutan harga berlaku lintas jenis', () => {
@@ -44,9 +44,9 @@ describe('katalog gabungan', () => {
 
   it('pencarian menemukan paket lewat nama dan label', () => {
     const index = new Map(items.map((item) => [item.key, searchText(item, new Map())]));
-    const found = filterCatalog(items, index, 'siap pakai 4K');
+    const found = filterCatalog(items, index, 'paket platinum');
     expect(found.length).toBeGreaterThan(0);
-    expect(found.every((item) => item.kind === 'paket')).toBe(true);
+    expect(found.some((item) => item.slug === 'kss-paket-platinum')).toBe(true);
   });
 
   it('tidak memuat rincian komponen paket', () => {

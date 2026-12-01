@@ -318,5 +318,21 @@
     "source": "katalog-toko-kss",
     "alt": "",
     "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQABAAA4BaJQBOgBwzMUSxv4JcAAD+8BbqivVJaEtDu0kj3FlhaDWsd8z9DVUH1WHDoEv3NxrP2M8iImEmXLrAY4A/F0eR4D5VUKE96IfuRc649LrHjr8z0NRPjxusyKKDLlrygoTAAA=="
+  },
+  "/images/tokopedia/paket-bronze-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoNABAAA4BaJQBdgB4WCWKmAAD+H+ukJhLkhD2n7cBevbAFxKHfTqOAiv5d7nIpQ4nIdwTxX6C/Nk/kgz96oHUg97NJtiTpAAA="
+  },
+  "/images/tokopedia/paket-silver-unit.webp": {
+    "width": 240,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoNABAAA4BaJaQAAucIrTsrLQAA/t7e6N+ya1LFo8jegWgC7Ax+Z2mT3FuBZIxZgBtwYQocQYtE55ifcMfh61ywJCZp1pgQAAA="
   }
 }

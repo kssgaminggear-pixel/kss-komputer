@@ -1,25 +1,23 @@
 import { expect, test } from '@playwright/test';
 
-const PAKET = '/paket-rakitan/kss-esports-champion-1080p';
+const PAKET = '/paket-rakitan/kss-paket-bronze';
 
-test('detail paket: upgrade dilipat, total berubah, tanpa selisih harga', async ({ page }) => {
+test('detail paket: spek lengkap, satu harga total, tanpa upgrade, FPS, atau harga part', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(PAKET, { waitUntil: 'networkidle' });
-  const card = page.locator('[data-order-card]');
-  const total = card.locator('.kss-price').first();
-  const before = await total.innerText();
-
-  const group = page.locator('[data-upgrade-group]').first();
-  await expect(group).not.toHaveAttribute('open', /.*/);
-  await group.locator('summary').click();
-  expect(await group.innerText(), 'pilihan upgrade tidak menampilkan harga').not.toMatch(/Rp/);
-  await group.locator('button[aria-pressed="false"]').first().click();
-  await expect.poll(() => total.innerText()).not.toBe(before);
-
-  const specs = page.locator('[data-spec-list]');
-  await specs.locator('summary').click();
+  const specs = page.locator('[data-spec-list]:visible');
+  await expect(specs.locator('dt')).toHaveCount(10);
+  await expect(specs).toContainText('Core i5-4590');
   expect(await specs.innerText(), 'rincian bagian tidak menampilkan harga').not.toMatch(/Rp/);
-  await expect(page.locator('[data-action-bar]')).toBeHidden();
+  await expect(page.locator('[data-upgrade-group]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(/FPS|Windows|Office|Adobe/i);
+  await expect(page.locator('[data-order-card] .kss-price')).toHaveCount(1);
+  await expect(page.locator('[data-order-card] a[href*="tokopedia.com/ksskomputer/pc-komputer-gaming-khusus-tokopedia-paket-bronze"]')).toBeVisible();
+});
+
+test('alamat paket contoh lama diarahkan ke daftar paket', async ({ page }) => {
+  await page.goto('/paket-rakitan/kss-esports-champion-1080p', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/paket-rakitan$/);
 });
 
 test('detail paket di HP: bar total menempel lalu hilang saat kartu pesan terlihat', async ({ page }) => {

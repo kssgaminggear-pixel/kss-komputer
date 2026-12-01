@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const PATH = '/paket-rakitan/kss-esports-champion-1080p';
+const PATH = '/paket-rakitan/kss-paket-bronze';
 // Halaman sebelumnya bisa tetap ada (tersembunyi) di DOM.
 const isi = (page: Page) => page.locator('[data-isi-paket]:visible');
 const stage = (page: Page) => isi(page).locator('[data-bedah-stage]');
@@ -23,11 +23,6 @@ test('isi paket: memilih bagian menyorot model, tanpa harga', async ({ page }) =
   await expect(isi(page)).not.toContainText(/Rp|harga/i);
   await gpu.click();
   await expect(stage(page)).not.toHaveAttribute('data-focus', /.+/);
-
-  // Baris "Ubah spesifikasi" ikut menyorot bagian yang sama saat difokus dengan keyboard.
-  const group = page.locator('[data-upgrade-group]:visible summary').first();
-  await group.focus();
-  await expect(stage(page)).toHaveAttribute('data-focus', /.+/);
   expect(errors).toEqual([]);
 });
 
@@ -54,7 +49,7 @@ test('detail paket: foto tidak diperbesar, tanpa klaim berlebihan, tidak melebar
     expect(box!.width).toBeLessThanOrEqual(241);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   }
-  for (const slug of ['kss-office-cashier-hemat', 'kss-valhalla-ultimate-4k-sultan']) {
+  for (const slug of ['kss-paket-gold', 'kss-paket-platinum']) {
     await page.goto(`/paket-rakitan/${slug}`, { waitUntil: 'networkidle' });
     await expect(page.locator('main')).not.toContainText(
       /terbaik dunia|nomor satu|terkencang|tanpa kompromi|3 detik|Astrindo\/EMD/i

@@ -3,10 +3,10 @@
 import React from 'react';
 import { PcStage } from '@/components/three/PcStage';
 import type { PartName } from '@/components/three/pcModel';
-import type { ProductCategory } from '@/lib/types';
+import type { PackageSpec, PackageSpecCategory } from '@/lib/store-packages';
 
 /** Kategori yang punya bentuk di model 3D. */
-const MODEL_PART: Partial<Record<ProductCategory, PartName>> = {
+const MODEL_PART: Partial<Record<PackageSpecCategory, PartName>> = {
   motherboard: 'board',
   gpu: 'gpu',
   ram: 'ram',
@@ -16,22 +16,15 @@ const MODEL_PART: Partial<Record<ProductCategory, PartName>> = {
   case: 'case',
 };
 
-export interface IsiPart {
-  category: ProductCategory;
-  label: string;
-  name: string;
-  quantity: number;
-}
-
 /** Model ilustrasi: menunjukkan letak bagian di dalam PC, bukan rupa produk aslinya. Tanpa harga. */
 export function PaketIsi3d({
   parts,
   active,
   onSelect,
 }: {
-  parts: IsiPart[];
-  active: ProductCategory | null;
-  onSelect: (category: ProductCategory | null) => void;
+  parts: PackageSpec[];
+  active: PackageSpecCategory | null;
+  onSelect: (category: PackageSpecCategory | null) => void;
 }) {
   const shown = parts.filter((part) => MODEL_PART[part.category]);
   const current = shown.find((part) => part.category === active);
@@ -71,7 +64,7 @@ export function PaketIsi3d({
             })}
           </div>
           <p aria-live="polite" className="mt-3 min-h-12 text-body-sm text-zinc-200">
-            {current ? `${current.label}: ${current.name}${current.quantity > 1 ? ` (${current.quantity}x)` : ''}` : ''}
+            {current ? `${current.label}: ${current.name}` : ''}
           </p>
         </div>
       </div>

@@ -17,7 +17,7 @@ export default function KonsultasiPage() {
   // Rekomendasi hanya butuh data kartu, kategori, dan total paket.
   const prebuilts = getPublicPrebuilts().map((pkg) => {
     const { priceIdr, ...card } = toPaketItem(pkg);
-    return { card, totalBundlePrice: priceIdr, categoryTag: pkg.categoryTag };
+    return { card, totalBundlePrice: priceIdr };
   });
   return (
     <PageShell>

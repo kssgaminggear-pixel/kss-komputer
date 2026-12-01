@@ -2,7 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PaketDetailContent from './PaketDetailClient';
-import { getPublicPrebuiltDetail, getPublicPrebuilts } from '@/lib/server-catalog';
+import { getPublicPrebuiltBySlug, getPublicPrebuilts } from '@/lib/server-catalog';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema, productSchema } from '@/lib/seo';
 import { getPackageImage } from '@/lib/package-images';
@@ -20,7 +20,7 @@ export async function generateMetadata({
   params,
 }: PaketDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const pkg = getPublicPrebuiltDetail(slug);
+  const pkg = getPublicPrebuiltBySlug(slug);
 
   if (!pkg) {
     return { title: 'Paket PC Tidak Ditemukan — KSS Komputer' };
@@ -55,7 +55,7 @@ export const instant = false;
 
 export default async function PaketDetailPage({ params }: PaketDetailPageProps) {
   const { slug } = await params;
-  const pkg = getPublicPrebuiltDetail(slug);
+  const pkg = getPublicPrebuiltBySlug(slug);
 
   if (!pkg) {
     notFound();

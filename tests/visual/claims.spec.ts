@@ -13,7 +13,7 @@ const PAGES = [
   '/tentang-kami',
   '/toko',
   '/paket-rakitan',
-  '/paket-rakitan/kss-esports-champion-1080p',
+  '/paket-rakitan/kss-paket-bronze',
   '/cek-pesanan',
   '/cek-pesanan?code=TRK-KSS-001',
 ];
@@ -47,7 +47,7 @@ test('cek pesanan diberi tanda contoh dan tidak diindeks', async ({ page, reques
 });
 
 test('pembayaran lewat WhatsApp dan janji same-day tidak berlaku untuk rakitan', async ({ page }) => {
-  await page.goto('/paket-rakitan/kss-esports-champion-1080p', { waitUntil: 'networkidle' });
+  await page.goto('/paket-rakitan/kss-paket-bronze', { waitUntil: 'networkidle' });
   await expect(page.locator('main')).not.toContainText(/same.?day|1 hari/i);
   const footer = page.locator('footer');
   await expect(footer).toContainText('Pembayaran dikonfirmasi lewat WhatsApp');
