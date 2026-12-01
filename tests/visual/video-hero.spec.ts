@@ -50,6 +50,29 @@ test('video hero: baru dibuat setelah halaman dimuat, berputar di atas gambar, l
   await expect(firstSlide(page).getByText('Ilustrasi', { exact: true })).toBeVisible();
 });
 
+test('video hero: layar desktop memakai klip desktop yang menindih gambar dengan tepat', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fakeDevice(page);
+  const requested: string[] = [];
+  page.on('request', (request) => request.url().includes('/videos/') && requested.push(new URL(request.url()).pathname));
+  await page.goto('/', { waitUntil: 'load' });
+  // Di layar lebar slide servis bisa bukan slide pertama; pastikan slide itu yang tampil.
+  await expect.poll(async () => (await state(page)).time, { timeout: 15_000 }).toBeGreaterThan(0.2);
+  await expect(video(page)).toHaveCSS('opacity', '1');
+  expect(new Set(requested)).toEqual(new Set(['/videos/ilu-hero-servis-d-v1.mp4']));
+
+  const poster = firstSlide(page).locator('img').first();
+  expect(await video(page).boundingBox()).toEqual(await poster.boundingBox());
+  expect(await video(page).evaluate((el) => getComputedStyle(el).objectPosition)).toBe(
+    await poster.evaluate((el) => getComputedStyle(el).objectPosition)
+  );
+  // Rasio klip sama dengan gambar agar tidak meloncat saat video muncul.
+  const ratio = await video(page).evaluate((el: HTMLVideoElement) => el.videoWidth / el.videoHeight);
+  expect(Math.abs(ratio - 2160 / 1206)).toBeLessThan(0.005);
+  await expect(firstSlide(page).getByText('Ilustrasi', { exact: true })).toBeVisible();
+});
+
 test('video hero: berhenti saat dijeda dan saat slide berganti', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -70,7 +93,7 @@ for (const scenario of [
   { name: 'gerak dikurangi', motion: 'reduce' as const, hints: {}, size: PHONE },
   { name: 'hemat data', motion: 'no-preference' as const, hints: { saveData: true }, size: PHONE },
   { name: 'jaringan 3g', motion: 'no-preference' as const, hints: { effectiveType: '3g' }, size: PHONE },
-  { name: 'layar desktop', motion: 'no-preference' as const, hints: {}, size: { width: 1440, height: 900 } },
+  { name: 'layar desktop dengan gerak dikurangi', motion: 'reduce' as const, hints: {}, size: { width: 1440, height: 900 } },
 ]) {
   test(`video hero: ${scenario.name} tetap gambar diam tanpa unduhan video`, async ({ page }) => {
     await page.setViewportSize(scenario.size);

@@ -220,7 +220,8 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-1 Transisi halaman berkedalaman (uji di HP asli belum).
 - [x] V5-2 Menu engsel 3D.
 - [x] V5-3 Kartu berkedalaman saat digulir (Safari, Firefox, dan HP asli belum diuji).
-- [x] V5-4 Video ilustrasi di slide servis, tampilan HP (Safari, Firefox, dan HP asli belum diuji; klip desktop belum dibuat).
+- [x] V5-4 Video ilustrasi di slide servis, tampilan HP (Safari, Firefox, dan HP asli belum diuji).
+- [x] V5-5 Klip ilustrasi desktop di slide servis (gerak kamera mengelilingi PC).
 - [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
 - [x] Enam PC siap pakai berfoto (Gold dan Platinum diganti karena belum ada fotonya).
 - [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).
