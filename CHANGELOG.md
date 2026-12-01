@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (hero di tablet tegak)
+- Pada layar 768–1023 px posisi tegak, gambar/video hero mengisi bagian atas dan teks berada di bawahnya,
+  sehingga judul dan tombol tidak lagi menimpa PC dan alat ukur.
+
 ### Changed (pemesanan hanya lewat WhatsApp admin atau Tokopedia)
 - Petunjuk transfer ke rekening dihapus dari halaman paket, keranjang, dan pesan WhatsApp otomatis; admin memberi tahu cara pembayaran.
 - Setiap barang di keranjang punya tautan ke halaman produknya di Tokopedia.

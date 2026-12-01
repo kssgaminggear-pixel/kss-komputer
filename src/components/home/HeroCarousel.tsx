@@ -126,23 +126,26 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             inert={!active}
             className={`absolute inset-0 transition-opacity duration-500 ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            {(i === 0 || allImages) && (
-              <SlotImage
-                slot={slide.slot}
-                sizes="(min-width: 1440px) 1416px, 100vw"
-                lcp={i === 0}
-                labelClassName="right-4 top-4 md:right-6 md:top-6"
-              />
-            )}
-            {media?.video && (i === 0 || allImages) && (
-              <AmbientVideo video={media.video} focus={media.focus} active={active && playing} />
-            )}
+            {/* Di tablet tegak gambar hanya mengisi bagian atas agar tidak tertimpa teks. */}
+            <div data-hero-media className="absolute inset-0 md:max-lg:portrait:bottom-[38%]">
+              {(i === 0 || allImages) && (
+                <SlotImage
+                  slot={slide.slot}
+                  sizes="(min-width: 1440px) 1416px, 100vw"
+                  lcp={i === 0}
+                  labelClassName="right-4 top-4 md:right-6 md:top-6"
+                />
+              )}
+              {media?.video && (i === 0 || allImages) && (
+                <AmbientVideo video={media.video} focus={media.focus} active={active && playing} />
+              )}
+            </div>
             {/* Scrim fungsional agar teks di atas foto tetap terbaca. */}
             <div
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(0deg,rgb(20_20_20/0.94)_0%,rgb(20_20_20/0.82)_38%,rgb(20_20_20/0)_68%)] md:bg-[linear-gradient(90deg,rgb(20_20_20/0.9)_0%,rgb(20_20_20/0.72)_36%,rgb(20_20_20/0)_68%)]"
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgb(20_20_20/0.94)_0%,rgb(20_20_20/0.82)_38%,rgb(20_20_20/0)_68%)] md:landscape:bg-[linear-gradient(90deg,rgb(20_20_20/0.9)_0%,rgb(20_20_20/0.72)_36%,rgb(20_20_20/0)_68%)] lg:bg-[linear-gradient(90deg,rgb(20_20_20/0.9)_0%,rgb(20_20_20/0.72)_36%,rgb(20_20_20/0)_68%)]"
             />
-            <div className="kss-container relative flex h-full flex-col justify-end pb-24 md:justify-center md:pb-20">
+            <div className="kss-container relative flex h-full flex-col justify-end pb-24 md:landscape:justify-center md:landscape:pb-20 lg:justify-center lg:pb-20">
               <div className="max-w-[36rem]" {...hold}>
                 <h2
                   data-hero-text
