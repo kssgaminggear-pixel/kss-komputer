@@ -123,6 +123,46 @@ for (const scenario of [
   });
 }
 
+for (const size of [PHONE, { width: 1440, height: 900 }]) {
+  test(`video hero: gerak dikurangi bisa memutar lewat tombol di lebar ${size.width}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await fakeDevice(page);
+    const requested: string[] = [];
+    page.on('request', (request) => request.url().includes('/videos/') && requested.push(request.url()));
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const play = carousel(page).getByRole('button', { name: 'Putar video' });
+    await expect(play).toBeVisible();
+    expect(requested).toEqual([]);
+    await expect(page.locator('video')).toHaveCount(0);
+
+    await play.click();
+    await expect.poll(async () => (await state(page)).time, { timeout: 15_000 }).toBeGreaterThan(0.2);
+    await expect(video(page)).toHaveCSS('opacity', '1');
+    await carousel(page).getByRole('button', { name: 'Jeda video' }).click();
+    await expect.poll(async () => (await state(page)).paused).toBe(true);
+
+    await play.click();
+    await expect.poll(async () => (await state(page)).paused).toBe(false);
+    // Pindah slide menghentikan video; kembali ke slide awal tidak memutarnya sendiri.
+    await carousel(page).locator('button[aria-controls="hero-slide-1"]').click();
+    await expect.poll(async () => (await state(page)).paused).toBe(true);
+    await expect(play).toHaveCount(0);
+    await carousel(page).locator('button[aria-controls="hero-slide-0"]').click();
+    await expect(play).toBeVisible();
+    expect((await state(page)).paused).toBe(true);
+  });
+}
+
+test('video hero: tombol putar tidak ditawarkan saat hemat data', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await fakeDevice(page, { saveData: true });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(carousel(page).locator('button[aria-controls="hero-slide-0"]')).toBeVisible();
+  await expect(carousel(page).getByRole('button', { name: 'Putar video' })).toHaveCount(0);
+});
+
 test('video hero: berkas gagal dimuat tetap menampilkan gambar', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.emulateMedia({ reducedMotion: 'no-preference' });

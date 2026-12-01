@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { REDUCED_MOTION, allowsAmbientVideo } from '@/lib/motion';
+import { REDUCED_MOTION, allowsAmbientVideo, allowsVideoData } from '@/lib/motion';
 import type { MediaSlot, SlotVideo } from '@/lib/media/slots';
 
 const NARROW = '(max-width: 767px)';
@@ -14,14 +14,18 @@ export interface AmbientVideoProps {
   focus?: MediaSlot['focus'];
   /** Salah bila slide tidak tampil atau pengunjung menekan jeda. */
   active: boolean;
+  /** Pengunjung menekan "Putar video", jadi pengaturan kurangi gerak tidak lagi menahan video. */
+  requested?: boolean;
+  onFail?: () => void;
 }
 
 /**
  * Video tanpa suara di atas gambar slot. Gambar tetap menjadi tampilan utama:
  * elemen video baru dibuat setelah halaman selesai dimuat, dan tidak dibuat sama sekali
- * saat gerak dikurangi, hemat data, perangkat lemah, atau jaringan lambat.
+ * saat hemat data, perangkat lemah, atau jaringan lambat. Saat gerak dikurangi, elemen hanya
+ * dibuat bila pengunjung memintanya.
  */
-export function AmbientVideo({ video, focus, active }: AmbientVideoProps) {
+export function AmbientVideo({ video, focus, active, requested = false, onFail }: AmbientVideoProps) {
   const [screen, setScreen] = useState<Screen | null>(null);
   const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
@@ -36,7 +40,10 @@ export function AmbientVideo({ video, focus, active }: AmbientVideoProps) {
     const reduced = window.matchMedia(REDUCED_MOTION);
     let idle = 0;
     let timer = 0;
-    const update = () => setScreen(allowsAmbientVideo() ? (narrow.matches ? 'mobile' : 'desktop') : null);
+    const update = () => {
+      const allowed = requested ? allowsVideoData() : allowsAmbientVideo();
+      setScreen(allowed ? (narrow.matches ? 'mobile' : 'desktop') : null);
+    };
     const start = () => {
       update();
       narrow.addEventListener('change', update);
@@ -46,7 +53,9 @@ export function AmbientVideo({ video, focus, active }: AmbientVideoProps) {
       if ('requestIdleCallback' in window) idle = window.requestIdleCallback(start, { timeout: 3000 });
       else timer = setTimeout(start, 1500) as unknown as number;
     };
-    if (document.readyState === 'complete') schedule();
+    // Permintaan pengunjung dijalankan tanpa menunggu browser senggang.
+    if (requested) timer = setTimeout(start, 0) as unknown as number;
+    else if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, { once: true });
     return () => {
       window.removeEventListener('load', schedule);
@@ -55,7 +64,7 @@ export function AmbientVideo({ video, focus, active }: AmbientVideoProps) {
       narrow.removeEventListener('change', update);
       reduced.removeEventListener('change', update);
     };
-  }, []);
+  }, [requested]);
 
   useEffect(() => {
     const node = box.current;
@@ -77,6 +86,10 @@ export function AmbientVideo({ video, focus, active }: AmbientVideoProps) {
   // Sekali dibuat, elemen dipertahankan agar berkas tidak diunduh ulang.
   if (shouldPlay && !created) setCreated(true);
   const mounted = created && !failed ? clip : undefined;
+
+  useEffect(() => {
+    if (failed) onFail?.();
+  }, [failed, onFail]);
 
   useEffect(() => {
     const element = player.current;

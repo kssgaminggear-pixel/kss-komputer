@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { AmbientVideo } from '@/components/ui/AmbientVideo';
 import { getSlot } from '@/lib/media/slots';
 import { Price } from '@/components/ui/Price';
-import { NAV_FORWARD } from '@/lib/motion';
+import { NAV_FORWARD, allowsVideoData } from '@/lib/motion';
 
 export interface HeroSlide {
   slug: string;
@@ -38,6 +38,9 @@ const useReducedMotion = () =>
     () => true
   );
 
+/** Benar bila perangkat dan jaringan sanggup memutar video; di server dianggap tidak. */
+const useVideoData = () => useSyncExternalStore(subscribeMotion, allowsVideoData, () => false);
+
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -45,6 +48,12 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   // Gambar slide lain baru dipasang setelah browser senggang agar tidak bersaing dengan LCP.
   const [allImages, setAllImages] = useState(false);
   const reducedMotion = useReducedMotion();
+  const videoData = useVideoData();
+  // Saat gerak dikurangi, video hanya berjalan atas permintaan pengunjung.
+  const [videoAsked, setVideoAsked] = useState(false);
+  const [videoOn, setVideoOn] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const onVideoFail = useCallback(() => setVideoFailed(true), []);
   const swipeStart = useRef<number | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -67,11 +76,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
   const total = slides.length;
   const autoplay = playing && !reducedMotion && total > 1;
+  const offerVideo = reducedMotion && videoData && !videoFailed && Boolean(getSlot(slides[index]?.slot)?.video);
 
   /** Pilihan manual menghentikan putar otomatis. */
   const choose = (next: number) => {
     setAllImages(true);
     setPlaying(false);
+    setVideoOn(false);
     setIndex((next + total) % total);
   };
 
@@ -137,7 +148,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 />
               )}
               {media?.video && (i === 0 || allImages) && (
-                <AmbientVideo video={media.video} focus={media.focus} active={active && playing} />
+                <AmbientVideo
+                  video={media.video}
+                  focus={media.focus}
+                  active={active && (reducedMotion ? videoOn : playing)}
+                  requested={reducedMotion && videoAsked}
+                  onFail={onVideoFail}
+                />
               )}
             </div>
             {/* Scrim fungsional agar teks di atas foto tetap terbaca. */}
@@ -249,6 +266,19 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
               </button>
             )}
+            {offerVideo && (
+              <button
+                type="button"
+                onClick={() => {
+                  setVideoAsked(true);
+                  setVideoOn((value) => !value);
+                }}
+                className={`${CONTROL_BASE} inline-flex gap-2 px-4 text-body-sm font-semibold`}
+              >
+                {videoOn ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
+                {videoOn ? 'Jeda video' : 'Putar video'}
+              </button>
+            )}
             <button type="button" onClick={() => choose(index + 1)} aria-label="Slide berikutnya" className={`${CONTROL} hidden md:inline-flex`}>
               <ChevronRight aria-hidden className="h-4 w-4" />
             </button>
@@ -259,5 +289,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   );
 }
 
-const CONTROL =
-  'h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-ink/70 text-white transition-colors hover:border-white';
+const CONTROL_BASE =
+  'h-11 items-center justify-center rounded-full border border-white/40 bg-ink/70 text-white transition-colors hover:border-white';
+const CONTROL = `w-11 ${CONTROL_BASE}`;
