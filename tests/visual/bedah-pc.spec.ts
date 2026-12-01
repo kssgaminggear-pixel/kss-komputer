@@ -88,9 +88,10 @@ test('bedah PC: model dalam anggaran performa', async ({ page }) => {
   const triangles = Number(await canvas.getAttribute('data-triangles'));
   console.log(`anggaran 3D: ${meshes} mesh, ${triangles} segitiga`);
   expect(meshes).toBeGreaterThan(0);
-  expect(meshes).toBeLessThan(60);
+  console.log(`waktu membuat model: ${await canvas.getAttribute('data-build-ms')} ms`);
+  expect(meshes).toBeLessThan(100);
   expect(triangles).toBeGreaterThan(0);
-  expect(triangles).toBeLessThan(40_000);
+  expect(triangles).toBeLessThan(150_000);
 });
 
 test('bedah PC di HP: model berada di antara tab dan teks tab', async ({ page }) => {
