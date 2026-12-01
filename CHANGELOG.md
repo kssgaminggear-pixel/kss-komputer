@@ -26,6 +26,14 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (model PC 3D baru)
+- Model ilustrasi dibangun ulang dari kode dengan casing krem, tepi membulat, kipas berbilah lengkung,
+  pendingin menara bersirip, kartu grafis dua kipas, dan kabel per helai. Tanpa berkas model, merek, atau teks.
+- Pencahayaan studio baru, sorotan oranye per komponen, dan kamera yang selalu memuat seluruh bagian.
+- Empat gambar cadangan dirender berkualitas tinggi dari model yang sama
+  (`node scripts/capture-3d-poster.mjs`, tidak perlu menjalankan situs).
+- Batas uji performa 3D disesuaikan: di bawah 100 mesh dan 150.000 segitiga.
+
 ### Fixed (hero di tablet tegak)
 - Pada layar 768–1023 px posisi tegak, gambar/video hero mengisi bagian atas dan teks berada di bawahnya,
   sehingga judul dan tombol tidak lagi menimpa PC dan alat ukur.
