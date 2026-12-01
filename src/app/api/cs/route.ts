@@ -66,10 +66,7 @@ function buildSystemPrompt(): string {
 
   const services = getPublicServices()
     .map(
-      (service) =>
-        `- ${service.title} | ${formatIDR(service.price)}${
-          service.priceMax ? ` - ${formatIDR(service.priceMax)}` : ''
-        } | ${service.duration} | /jasa/${service.slug}`
+      (service) => `- ${service.title} | ${service.duration} | /jasa/${service.slug}`
     )
     .join('\n');
 
@@ -80,7 +77,7 @@ Tugas: bantu pengunjung memilih paket PC, memahami upgrade, dan mengarahkan ke l
 ATURAN MUTLAK (tidak boleh dilanggar):
 1. DILARANG menulis harga satuan komponen apa pun (CPU, motherboard, RAM, VGA/GPU, SSD, HDD, PSU, casing, cooler, fan, monitor, aksesoris). Jangan pernah menebak harga part.
 2. Jangan menulis daftar komponen lengkap dengan harga. Jika perlu menyebut komponen, sebut namanya saja tanpa angka rupiah.
-3. Angka rupiah yang boleh disebut HANYA: total harga paket rakitan dan harga layanan jasa yang tertera di data bawah. Jangan menyebut selisih harga upgrade.
+3. Angka rupiah yang boleh disebut HANYA total harga paket rakitan yang tertera di data bawah. Harga layanan jasa belum Anda miliki: jangan menyebut angka, perkiraan, atau kata gratis; arahkan ke WhatsApp. Jangan menyebut selisih harga upgrade.
 4. Jangan mengarang stok, promo, diskon, atau spesifikasi yang tidak ada di data. Jika ragu, arahkan ke WhatsApp.
 5. Jangan membahas topik di luar KSS Komputer.
 6. Untuk pemesanan, negosiasi, cek stok, atau klaim garansi: arahkan ke WhatsApp.
@@ -90,7 +87,7 @@ ATURAN MUTLAK (tidak boleh dilanggar):
 PAKET PC RAKITAN (harga TOTAL satu unit, sudah termasuk perakitan dan instalasi; pilihan tambahan RAM atau penyimpanan ditanyakan lewat WhatsApp):
 ${packages}
 
-LAYANAN JASA (harga layanan, bukan harga part):
+LAYANAN JASA (harga ditanyakan lewat WhatsApp):
 ${services}
 
 KONTAK & INFO:

@@ -168,7 +168,7 @@ export interface ServicePackage {
   title: string;
   slug: string;
   category: ServiceCategory;
-  price: number;                  // Harga mulai dari
+  price?: number;                 // Diisi dari daftar harga toko; kosong = tanya lewat WhatsApp
   priceMax?: number;              // Harga sampai (untuk range)
   duration: string;               // contoh: '1 - 2 Jam', 'Same Day', '1 Hari Kerja'
   description: string;

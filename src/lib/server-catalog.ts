@@ -1,7 +1,6 @@
 import 'server-only';
 import {
   MOCK_BUILD_TRACKINGS,
-  MOCK_CONSULTATION_QUOTES,
   MOCK_HARDWARE_PARTS,
   MOCK_SERVICES,
 } from './mock-data';
@@ -14,7 +13,6 @@ import {
 import {
   PublicPrebuiltPCDTO,
   sanitizeHardwarePartForPublic,
-  sanitizeQuoteForPublic,
   sanitizeStorePackageForPublic,
 } from './sanitizer';
 import { STORE_PACKAGES } from './store-packages';
@@ -63,16 +61,4 @@ export function getPublicBuildTrackings(): PublicBuildTracking[] {
     delete shown.customerWa;
     return shown as PublicBuildTracking;
   });
-}
-
-export function getPublicQuoteByCode(code: string) {
-  const clean = code.trim().toUpperCase();
-  const quote = MOCK_CONSULTATION_QUOTES.find(
-    (item) => item.quoteCode.toUpperCase() === clean
-  );
-  return quote ? sanitizeQuoteForPublic(quote) : undefined;
-}
-
-export function getPublicQuoteCodes(): string[] {
-  return MOCK_CONSULTATION_QUOTES.map((quote) => quote.quoteCode);
 }

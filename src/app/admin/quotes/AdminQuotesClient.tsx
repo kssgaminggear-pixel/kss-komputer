@@ -7,7 +7,6 @@ import {
   Plus,
   Send,
   Trash2,
-  ExternalLink,
   ChevronRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -137,19 +136,15 @@ export default function AdminQuotesClient({
 
   const handleSendWA = (quote: typeof quotes[0]) => {
     const cleanPhone = quote.customerWa.replace(/[^0-9]/g, '');
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://ksskomputer.com';
-    const quoteUrl = `${origin}/penawaran/${quote.quoteCode}`;
 
     const lines: string[] = [
-      `*SURAT PENAWARAN RESMI PC RAKITAN — KSS KOMPUTER*`,
+      `*PENAWARAN PC RAKITAN — KSS KOMPUTER*`,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `Halo Kak *${quote.customerName}*, terima kasih telah berkonsultasi dengan teknisi kami.`,
-      `\nBerikut kami lampirkan dokumen spesifikasi dan penawaran resmi sesuai budget Anda:`,
+      `\nBerikut ringkasan penawaran sesuai budget Anda:`,
       `\n📄 *Kode Penawaran:* ${quote.quoteCode}`,
       `💰 *Total Harga Paket:* ${formatIDR(quote.finalBundlePrice)} (Sudah termasuk rakit & test)`,
       `⏳ *Masa Berlaku:* Hingga ${quote.validUntil}`,
-      `\n👉 *Lihat Rincian Spek & Cetak Dokumen:*`,
-      quoteUrl,
       `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `Semua part 100% baru bergaransi distributor. Mohon konfirmasi jika ada komponen yang ingin disesuaikan kembali. Terima kasih!`,
     ];
@@ -197,7 +192,7 @@ export default function AdminQuotesClient({
               Generator Surat Penawaran Konsultasi WhatsApp
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-500 max-w-3xl leading-relaxed">
-              Ketika konsumen meminta rakitan di WhatsApp dengan budget tertentu, buatkan penawaran resmi di sini. Anda dapat melihat modal riil toko dan menentukan harga paket final, lalu kirim link penawaran resmi langsung ke WA konsumen.
+              Ketika konsumen meminta rakitan di WhatsApp dengan budget tertentu, buatkan penawaran di sini. Anda dapat melihat modal riil toko dan menentukan harga paket final, lalu kirim ringkasannya ke WA konsumen.
             </p>
           </div>
 
@@ -410,20 +405,11 @@ export default function AdminQuotesClient({
                       type="button"
                       onClick={() => handleSendWA(quote)}
                       className="flex items-center gap-1 px-2.5 py-1 rounded-sm bg-zinc-900 hover:bg-zinc-700 text-white text-meta font-bold transition-colors"
-                      title="Kirim Link Penawaran Resmi via WhatsApp"
+                      title="Kirim ringkasan penawaran via WhatsApp"
                     >
                       <Send className="h-3 w-3" />
                       <span>Kirim WA</span>
                     </button>
-
-                    <Link
-                      href={`/penawaran/${quote.quoteCode}`}
-                      target="_blank"
-                      className="p-1 rounded-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                      title="Buka Lembar Penawaran Resmi"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </Link>
 
                     <button
                       type="button"

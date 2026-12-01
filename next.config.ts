@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
       { source: '/produk/:slug', destination: '/toko?q=:slug', permanent: true },
       { source: '/katalog', destination: '/toko', permanent: true },
       { source: '/simulasi', destination: '/paket-rakitan', permanent: true },
+      // Halaman surat penawaran contoh sudah dihapus.
+      { source: '/penawaran/:kode*', destination: '/konsultasi', permanent: false },
       // Paket contoh yang sudah diganti paket asli toko.
       {
         source:

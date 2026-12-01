@@ -1,3 +1,4 @@
+import { ServicePrice } from '@/components/ui/ServicePrice';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -6,7 +7,6 @@ import { getPublicServices } from '@/lib/server-catalog';
 import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { SlotImage } from '@/components/ui/SlotImage';
-import { Price } from '@/components/ui/Price';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqSchema } from '@/lib/seo';
 import { SERVICE_FAQS } from '@/lib/faq';
@@ -109,12 +109,8 @@ export default function JasaLayananPage() {
                   </div>
                   <h3 className="mt-2 font-display text-xl font-bold leading-snug text-ink">{service.title}</h3>
                   <div className="mt-3">
-                    <span className="kss-label block text-zinc-500">Biaya jasa mulai</span>
-                    {service.price === 0 ? (
-                      <span className="kss-price text-xl text-ink">Gratis</span>
-                    ) : (
-                      <Price value={service.price} className="text-xl text-ink" />
-                    )}
+                    <span className="kss-label block text-zinc-500">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
+                    <ServicePrice price={service.price} className="text-xl text-ink" />
                   </div>
 
                   <details className="group mt-3 border-t border-line">

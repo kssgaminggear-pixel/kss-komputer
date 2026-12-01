@@ -53,3 +53,21 @@ test('pembayaran lewat WhatsApp dan janji same-day tidak berlaku untuk rakitan',
   await expect(footer).toContainText('Pembayaran dikonfirmasi lewat WhatsApp');
   await expect(footer).not.toContainText(/\b(BCA|Mandiri|QRIS|Shopee)\b/);
 });
+
+test('halaman jasa tanpa angka harga dan tanpa janji gratis', async ({ page }) => {
+  for (const path of ['/jasa', '/jasa/rakit-pc-custom', '/jasa/konsultasi-cek-spesifikasi', '/konsultasi', '/tentang-kami']) {
+    const response = await page.goto(path, { waitUntil: 'networkidle' });
+    expect(response!.status(), path).toBe(200);
+    await expect(page.locator('body'), path).not.toContainText(/gratis|tanpa biaya/i);
+    if (path.startsWith('/jasa')) await expect(page.locator('main:visible'), path).not.toContainText(/Rp/);
+  }
+  await page.goto('/jasa', { waitUntil: 'networkidle' });
+  await expect(page.locator('main [data-service-card]:visible').first()).toContainText('Tanya harga lewat WhatsApp');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('body')).not.toContainText(/gratis|tanpa biaya|biaya jasa paling rendah/i);
+});
+
+test('alamat penawaran contoh lama diarahkan ke konsultasi', async ({ page }) => {
+  await page.goto('/penawaran/KSS-Q-202611-001', { waitUntil: 'networkidle' });
+  await expect(page).toHaveURL(/\/konsultasi$/);
+});

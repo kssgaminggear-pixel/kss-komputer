@@ -15,7 +15,7 @@ export interface ChatMessage {
 
 export interface PriceSource {
   packages: { totalBundlePrice: number }[];
-  services: { price: number; priceMax?: number }[];
+  services: { price?: number; priceMax?: number }[];
 }
 
 export const MAX_MESSAGES = 12;
@@ -33,7 +33,7 @@ export function getAllowedAmounts(source: PriceSource): Set<string> {
   }
 
   for (const service of source.services) {
-    if (service.price > 0) allowed.add(String(service.price));
+    if (service.price && service.price > 0) allowed.add(String(service.price));
     if (service.priceMax && service.priceMax > 0) allowed.add(String(service.priceMax));
   }
 

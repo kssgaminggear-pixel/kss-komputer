@@ -18,7 +18,7 @@ export function HomeConsultBanner() {
           <SlotImage slot="home.konsultasi" sizes="(max-width: 1023px) 100vw, 592px" />
         </div>
         <div className="flex flex-col items-center text-center sm:pb-4 lg:pb-0">
-          <p className="kss-eyebrow">Konsultasi gratis</p>
+          <p className="kss-eyebrow">Konsultasi</p>
           <h2
             id="judul-konsultasi"
             className="mt-2 text-[1.625rem] sm:mt-3 sm:max-w-[14ch] sm:text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance"
@@ -26,7 +26,7 @@ export function HomeConsultBanner() {
             Belum yakin spesifikasinya?
           </h2>
           <p className="mt-2 max-w-[42ch] text-body text-ink-soft sm:mt-4">
-            Tanpa biaya konsultasi. Penawaran dengan satu harga total.
+            Ceritakan kebutuhan dan budget Anda. Rakitan ditawarkan dengan satu harga total.
           </p>
           <div className="mt-4 flex w-full flex-col gap-2 sm:mt-7 sm:w-auto sm:flex-row">
             <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-primary h-12 px-6 text-sm">

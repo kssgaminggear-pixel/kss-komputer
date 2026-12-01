@@ -94,7 +94,7 @@ export default function RootLayout({
   const serviceLinks = [
     ...serviceEntries.map((service) => ({ href: `/jasa/${service.slug}`, label: service.name })),
     { href: '/jasa', label: 'Semua layanan' },
-    { href: '/konsultasi', label: 'Konsultasi gratis' },
+    { href: '/konsultasi', label: 'Konsultasi' },
   ];
   const shopLinks = [
     { href: '/paket-rakitan', label: 'Paket PC siap pakai' },

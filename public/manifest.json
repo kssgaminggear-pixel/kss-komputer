@@ -17,6 +17,6 @@
   "shortcuts": [
     { "name": "Layanan jasa", "url": "/jasa" },
     { "name": "Toko", "url": "/toko" },
-    { "name": "Konsultasi gratis", "url": "/konsultasi" }
+    { "name": "Konsultasi", "url": "/konsultasi" }
   ]
 }

@@ -102,23 +102,27 @@ export function serviceSchema(service: ServicePackage) {
     url: absoluteUrl(`/jasa/${service.slug}`),
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Jakarta' },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'IDR',
-      price: service.price,
-      availability: 'https://schema.org/InStock',
-      url: absoluteUrl(`/jasa/${service.slug}`),
-      ...(service.priceMax
-        ? {
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              minPrice: service.price,
-              maxPrice: service.priceMax,
-              priceCurrency: 'IDR',
-            },
-          }
-        : {}),
-    },
+    ...(service.price
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'IDR',
+            price: service.price,
+            availability: 'https://schema.org/InStock',
+            url: absoluteUrl(`/jasa/${service.slug}`),
+            ...(service.priceMax
+              ? {
+                  priceSpecification: {
+                    '@type': 'PriceSpecification',
+                    minPrice: service.price,
+                    maxPrice: service.priceMax,
+                    priceCurrency: 'IDR',
+                  },
+                }
+              : {}),
+          },
+        }
+      : {}),
   };
 }
 

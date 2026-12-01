@@ -92,5 +92,6 @@ test('bahasa: label antarmuka berbahasa Indonesia', async ({ page }) => {
     await expect(page.locator('body')).not.toContainText(/assembly center|pc builder ·|system integrator/i);
     await expect(page.locator('main').getByText('Best Value', { exact: true })).toHaveCount(0);
   }
-  await expect(page.locator('main').getByText('Hemat', { exact: true }).first()).toBeVisible();
+  await expect(page.locator('main').getByText('Premium', { exact: true }).first()).toBeVisible();
+  await expect(page.locator('main').getByText('Hemat', { exact: true })).toHaveCount(0);
 });

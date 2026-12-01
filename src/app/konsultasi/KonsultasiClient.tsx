@@ -1,5 +1,6 @@
 'use client';
 
+import { ServicePrice } from '@/components/ui/ServicePrice';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, MessageCircle, RotateCcw } from 'lucide-react';
@@ -422,11 +423,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
                         <span className="text-title text-ink group-hover:underline">{srv.title}</span>
                         <span className="mt-1 line-clamp-2 text-body-sm text-ink-soft">{srv.description}</span>
                         <span className="mt-auto flex items-baseline justify-between gap-3 pt-3">
-                          {srv.price === 0 ? (
-                            <span className="text-xl font-bold text-ink">Gratis</span>
-                          ) : (
-                            <Price value={srv.price} className="text-xl text-ink" />
-                          )}
+                          <ServicePrice price={srv.price} className="text-xl text-ink" />
                           <span className="text-meta text-ink-soft">{srv.duration}</span>
                         </span>
                       </span>
