@@ -5,9 +5,9 @@
 >
 > Harga publik hanya: **total harga paket**, **harga jasa**, dan **harga produk eceran
 > `/toko`** (harga normal toko, tanpa harga coret). Harga satuan part paket dan
-> selisih/delta upgrade **tidak** ditampilkan. Pembayaran: WhatsApp + transfer manual
-> (rekening belum ditetapkan); Midtrans menyusul. Total paket saat ini masih data contoh
-> dan sengaja dibiarkan oleh pemilik.
+> selisih/delta upgrade **tidak** ditampilkan. Pemesanan: WhatsApp admin atau
+> Tokopedia; payment gateway dan rekening ditunda (keputusan pemilik, 2026-12-01).
+> Total paket mengikuti data sinkron Tokopedia.
 >
 > Dokumen terkait: `CLAUDE.md` (aturan kerja), `AGENTS.md` (aturan bisnis),
 > `DESIGN.md` + `src/app/globals.css` (visual v2), `docs/ASSET_PLAN.md` (aset gambar),
@@ -155,6 +155,7 @@ Detail per commit: `CHANGELOG.md`.
 
 - [x] 12.1 Toko memakai harga normal (tanpa harga coret Tokopedia).
 - [x] 12.2 Pembayaran diarahkan ke WhatsApp + transfer manual (`PaymentInfo`).
+- [x] 12.4 Pemesanan hanya lewat WhatsApp admin atau Tokopedia; petunjuk transfer dihapus.
 - [x] 12.3 Pengerasan proxy CS dan pembersihan detail infrastruktur dari dokumentasi.
 - [x] 12.4 Detail paket hanya menampilkan total harga PC.
 
@@ -413,6 +414,8 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 
 ### P3 — Pesanan & pembayaran manual terstruktur
 
+> Ditunda (2026-12-01): bagian pembayaran menunggu rekening perusahaan.
+
 - [ ] P3.1 Checkout Toko/paket membuat pesanan bernomor dengan harga dihitung server.
 - [ ] P3.2 Instruksi bayar transfer + verifikasi oleh admin; WhatsApp memuat kode pesanan.
 - [ ] P3.3 Penawaran & cek pesanan berbasis kode acak, tanpa data pribadi terbuka.
@@ -421,6 +424,8 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 **Quality Gate:** QG-W · QG-V untuk layar baru · E2E Playwright alur pesanan.
 
 ### P4 — Midtrans (setelah pemilik mendaftar)
+
+> Ditunda (2026-12-01) atas keputusan pemilik.
 
 - [ ] P4.1 Integrasi sandbox dari pesanan server.
 - [ ] P4.2 Webhook terverifikasi, idempoten, rekonsiliasi harian.

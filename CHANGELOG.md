@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (pemesanan hanya lewat WhatsApp admin atau Tokopedia)
+- Petunjuk transfer ke rekening dihapus dari halaman paket, keranjang, dan pesan WhatsApp otomatis; admin memberi tahu cara pembayaran.
+- Setiap barang di keranjang punya tautan ke halaman produknya di Tokopedia.
+- Payment gateway ditunda.
+
 ### Added (video ilustrasi di tampilan layar lebar)
 - Slide servis di beranda memakai klip ilustrasi 12 detik pada layar lebar: kamera bergerak mengelilingi PC lalu kembali. Tetap berlabel "Ilustrasi"; gambar diam dipakai saat gerak dikurangi, hemat data, atau jaringan lambat.
 
