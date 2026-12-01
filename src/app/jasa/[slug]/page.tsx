@@ -1,3 +1,4 @@
+import { ServicePrice } from '@/components/ui/ServicePrice';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -17,7 +18,6 @@ import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { PcStage } from '@/components/three/PcStage';
 import type { SceneMode } from '@/components/three/PcExplodeScene';
 import { MobileActionBar } from '@/components/ui/MobileActionBar';
-import { Price } from '@/components/ui/Price';
 import { PageShell } from '@/components/ui/PageShell';
 import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
 
@@ -78,20 +78,6 @@ const WORK_STEPS = [
   'Pengerjaan oleh teknisi + quality check',
   'Serah terima dan laporan hasil',
 ];
-
-function ServicePrice({ price, priceMax, className }: { price: number; priceMax?: number; className: string }) {
-  if (price === 0) return <span className={`kss-price ${className}`}>Gratis</span>;
-  return (
-    <span className="inline-flex flex-wrap items-baseline gap-x-2">
-      <Price value={price} className={className} />
-      {priceMax && priceMax > price ? (
-        <span className="text-body-sm text-zinc-600">
-          sampai <Price value={priceMax} className="text-ink" />
-        </span>
-      ) : null}
-    </span>
-  );
-}
 
 // Detail layanan hanya berisi data statis; tidak perlu validasi instant navigation.
 export const instant = false;
@@ -166,7 +152,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
                 </h1>
                 <p className="mt-3 max-w-[56ch] text-body text-ink">{service.description}</p>
                 <div className="mt-5">
-                  <span className="kss-label block text-zinc-600">Biaya jasa mulai</span>
+                  <span className="kss-label block text-zinc-600">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
                   <ServicePrice price={service.price} priceMax={service.priceMax} className="text-2xl text-ink" />
                 </div>
                 <div className="mt-5 hidden gap-2 md:flex">
@@ -286,7 +272,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
 
         <MobileActionBar hideNear={formId}>
           <div className="min-w-0">
-            <span className="block text-meta text-zinc-600">Biaya jasa mulai</span>
+            <span className="block text-meta text-zinc-600">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
             <ServicePrice price={service.price} className="text-lg text-ink" />
           </div>
           <div className="flex shrink-0 gap-2">

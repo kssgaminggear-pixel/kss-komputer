@@ -1,5 +1,4 @@
 import {
-  ConsultationQuote,
   HardwarePart,
   PublicHardwarePart,
 } from './types';
@@ -70,27 +69,3 @@ export function sanitizeStorePackageForPublic(
   };
 }
 
-/**
- * Sanitize ConsultationQuote untuk tampilan publik.
- */
-export function sanitizeQuoteForPublic(quote: ConsultationQuote) {
-  return {
-    quoteCode: quote.quoteCode,
-    customerName: quote.customerName,
-    customerWa: quote.customerWa,
-    usageNeed: quote.usageNeed,
-    selectedParts: quote.selectedParts.map((p) => ({
-      category: p.category,
-      name: p.name,
-      quantity: p.quantity,
-    })),
-    finalBundlePrice: quote.finalBundlePrice,
-    totalWattage: quote.totalWattage,
-    recommendedPsuWatt: quote.recommendedPsuWatt,
-    notes: quote.notes,
-    validUntil: quote.validUntil,
-    createdAt: quote.createdAt,
-  };
-}
-
-export type PublicQuoteDTO = ReturnType<typeof sanitizeQuoteForPublic>;

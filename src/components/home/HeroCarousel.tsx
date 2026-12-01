@@ -16,7 +16,7 @@ export interface HeroSlide {
   title: string;
   summary: string;
   duration: string;
-  priceFrom: number;
+  priceFrom?: number;
   chatUrl: string;
 }
 
@@ -156,12 +156,12 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <p data-hero-text className="mt-4 flex flex-wrap items-baseline gap-x-2 text-body-sm text-zinc-200">
                   <span>{slide.duration}</span>
                   <span aria-hidden>·</span>
-                  {slide.priceFrom > 0 ? (
+                  {slide.priceFrom ? (
                     <span className="flex items-baseline gap-1.5">
                       Mulai <Price value={slide.priceFrom} className="text-[17px] text-white" />
                     </span>
                   ) : (
-                    <span>Gratis</span>
+                    <span>Tanya harga lewat WhatsApp</span>
                   )}
                 </p>
                 <div className="mt-6 flex flex-col gap-2 sm:flex-row">

@@ -187,7 +187,7 @@ function validateSelections(selections: BuildSelections): CompatibilityReport {
         severity: 'warning',
         title: 'Peringatan: Perlu Update BIOS',
         description:
-          'Motherboard ini memerlukan update versi BIOS terbaru agar dapat mengenali CPU generasi ini (Gratis di-update oleh teknisi KSS Komputer sebelum pengiriman).',
+          'Motherboard ini memerlukan update versi BIOS terbaru agar dapat mengenali CPU generasi ini. Beri tahu teknisi KSS Komputer sebelum perakitan.',
         affectedCategories: ['cpu', 'motherboard'],
       });
     }

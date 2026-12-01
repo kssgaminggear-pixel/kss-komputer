@@ -5,7 +5,6 @@ import {
   ConsultationQuote,
   BuildOrderTracking,
   ServiceBooking,
-  ComputerService,
 } from './types';
 
 /**
@@ -1196,8 +1195,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Rakit PC Custom Full Build',
     slug: 'rakit-pc-custom',
     category: 'rakit_custom',
-    price: 150000,
-    priceMax: 350000,
     duration: '1 - 3 Hari Kerja',
     description: 'Jasa perakitan PC dari nol sesuai spesifikasi pilihan Anda. Termasuk cable management rapi, stress-test OCCT/FurMark, dan instalasi OS.',
     features: [
@@ -1217,8 +1214,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Rakit PC + Cable Management Premium',
     slug: 'rakit-pc-cable-management-premium',
     category: 'rakit_custom',
-    price: 250000,
-    priceMax: 500000,
     duration: '2 - 4 Hari Kerja',
     description: 'Paket perakitan premium dengan cable management showcase-level, custom cable sleeves, dan dokumentasi foto build.',
     features: [
@@ -1238,8 +1233,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Deep Cleaning & Repaste Thermal',
     slug: 'deep-cleaning-repaste',
     category: 'deep_cleaning',
-    price: 150000,
-    priceMax: 250000,
     duration: '1 - 2 Jam',
     description: 'Pembersihan menyeluruh komponen PC dari debu, penggantian thermal paste CPU & GPU, dan pengecekan suhu operasional.',
     features: [
@@ -1250,9 +1243,8 @@ export const MOCK_SERVICES: ServicePackage[] = [
       'Tes suhu sebelum & sesudah',
     ],
     includes: ['Bongkar pasang', 'Cleaning', 'Thermal paste CPU', 'Tes suhu'],
-    excludes: ['Thermal paste GPU (tambahan Rp 50.000)', 'Ganti thermal pad'],
+    excludes: ['Thermal paste GPU (layanan tambahan)', 'Ganti thermal pad'],
     popular: true,
-    badge: 'Hemat',
     isActive: true,
   },
   {
@@ -1260,7 +1252,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Upgrade SSD NVMe + Migrasi OS',
     slug: 'upgrade-ssd-nvme',
     category: 'upgrade_ssd',
-    price: 100000,
     duration: 'Same Day',
     description: 'Pemasangan SSD NVMe baru dan migrasi OS + data dari drive lama tanpa instal ulang.',
     features: [
@@ -1278,7 +1269,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Upgrade / Tambah RAM',
     slug: 'upgrade-tambah-ram',
     category: 'upgrade_ram',
-    price: 50000,
     duration: '30 Menit',
     description: 'Pemasangan modul RAM tambahan atau upgrade ke kapasitas lebih besar. Termasuk pengecekan kompatibilitas & aktivasi XMP/EXPO.',
     features: [
@@ -1296,19 +1286,17 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Instalasi Ulang OS + Driver + Software',
     slug: 'instalasi-ulang-os',
     category: 'instalasi_os',
-    price: 100000,
-    priceMax: 150000,
     duration: '1 - 2 Jam',
     description: 'Fresh install Windows 10/11, driver hardware lengkap, dan software esensial sesuai kebutuhan.',
     features: [
       'Fresh install Windows 10 / 11',
       'Instalasi driver chipset, VGA, audio, LAN',
-      'Software esensial: browser, Office, WinRAR, dll',
+      'Software dasar sesuai lisensi yang Anda miliki',
       'Update Windows terbaru',
       'Backup data lama (opsional)',
     ],
     includes: ['Instal OS', 'Driver lengkap', 'Software dasar', 'Windows Update'],
-    excludes: ['Lisensi Windows original', 'Lisensi Office', 'Backup data (tambahan Rp 50.000)'],
+    excludes: ['Lisensi Windows original', 'Lisensi Office', 'Backup data (layanan tambahan)'],
     isActive: true,
   },
   {
@@ -1316,8 +1304,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Service & Troubleshoot Hardware',
     slug: 'service-troubleshoot-hardware',
     category: 'troubleshoot',
-    price: 100000,
-    priceMax: 300000,
     duration: '1 - 3 Hari Kerja',
     description: 'Diagnosis & perbaikan masalah hardware: PC tidak menyala, blue screen, overheat, noise abnormal, dan lain-lain.',
     features: [
@@ -1336,8 +1322,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Instalasi PC Warnet / Kantor / Lab',
     slug: 'instalasi-warnet-kantor-lab',
     category: 'instalasi_warnet',
-    price: 200000,
-    priceMax: 500000,
     duration: '1 - 7 Hari Kerja',
     description: 'Layanan rakit, instalasi, dan setup jaringan untuk warnet, kantor, atau laboratorium komputer. Harga per unit.',
     features: [
@@ -1356,8 +1340,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Maintenance Bulanan (Kontrak)',
     slug: 'maintenance-bulanan',
     category: 'maintenance',
-    price: 300000,
-    priceMax: 1000000,
     duration: 'Kunjungan 1x / Bulan',
     description: 'Paket perawatan rutin bulanan untuk warnet, kantor, atau pengguna pribadi. Termasuk cleaning, update, dan pengecekan kesehatan hardware.',
     features: [
@@ -1378,9 +1360,8 @@ export const MOCK_SERVICES: ServicePackage[] = [
     title: 'Konsultasi & Cek Spesifikasi',
     slug: 'konsultasi-cek-spesifikasi',
     category: 'troubleshoot',
-    price: 0,
     duration: '15 - 30 Menit',
-    description: 'Konsultasi gratis dengan teknisi KSS Komputer untuk membahas kebutuhan rakit PC, upgrade, atau permasalahan hardware.',
+    description: 'Konsultasi dengan teknisi KSS Komputer untuk membahas kebutuhan rakit PC, upgrade, atau permasalahan hardware.',
     features: [
       'Konsultasi tatap muka atau via WhatsApp',
       'Rekomendasi spesifikasi sesuai budget',
@@ -1389,7 +1370,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
     ],
     includes: ['Konsultasi', 'Rekomendasi', 'Estimasi harga'],
     excludes: ['Jasa pengerjaan (terpisah)'],
-    badge: 'Gratis',
     isActive: true,
   },
 ];
@@ -1967,45 +1947,3 @@ export const TRACKINGS_BY_CODE: Record<string, BuildOrderTracking> = MOCK_BUILD_
 export const KSS_HARDWARE_PARTS: HardwarePart[] = MOCK_HARDWARE_PARTS;
 export const KSS_PARTS_BY_ID: Record<string, HardwarePart> = PARTS_BY_ID;
 
-/** 4 Paket Layanan Jasa KSS Komputer. */
-export const KSS_COMPUTER_SERVICES: ComputerService[] = [
-  {
-    slug: 'rakit-pc-cable-management-premium',
-    category: 'rakit',
-  },
-  {
-    slug: 'upgrade-ssd-nvme',
-    category: 'upgrade',
-  },
-  {
-    slug: 'deep-cleaning-repaste',
-    category: 'cleaning',
-  },
-  {
-    slug: 'konsultasi-cek-spesifikasi',
-    category: 'konsultasi',
-  },
-].map(({ slug, category }) => {
-  const service = MOCK_SERVICES.find((item) => item.slug === slug);
-  if (!service) {
-    throw new Error(`Layanan KSS tidak ditemukan: ${slug}`);
-  }
-
-  return {
-    id: service.id,
-    slug: service.slug,
-    title: service.title,
-    category: category as ComputerService['category'],
-    priceStartFrom: service.price,
-    durationEstimate: service.duration,
-    features: service.features,
-    warrantyInfo:
-      'Garansi komponen mengikuti ketentuan distributor masing-masing produk.',
-  };
-});
-
-export const KSS_SERVICES_BY_SLUG: Record<string, ComputerService> =
-  KSS_COMPUTER_SERVICES.reduce((acc, service) => {
-    acc[service.slug] = service;
-    return acc;
-  }, {} as Record<string, ComputerService>);

@@ -1,4 +1,4 @@
-import { SITE_URL, TOKOPEDIA_STORE_URL } from './constants';
+import { TOKOPEDIA_STORE_URL } from './constants';
 import { PAYMENT_WA_LINE } from './payment';
 import { ProductCategory } from './types';
 
@@ -295,33 +295,6 @@ export function generateRetailCartWAMessage(
   lines.push(`━━━━━━━━━━━━━━━━━━━━━━━━━`);
   lines.push(`*TOTAL: ${formatIDR(totalPrice)}*`);
   lines.push(`Mohon info ketersediaan stok & ongkir. Terima kasih!`);
-  const message = lines.join('\n');
-  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
-}
-
-/**
- * Generate tautan WhatsApp untuk membagikan surat penawaran resmi ke konsumen
- */
-export function generateQuoteShareWAMessage(
-  phone: string,
-  quoteCode: string,
-  customerName: string,
-  finalPrice: number,
-  siteUrl: string = SITE_URL
-): string {
-  const cleanPhone = phone.replace(/[^0-9]/g, '');
-  const lines: string[] = [
-    `*SURAT PENAWARAN RESMI — KSS KOMPUTER*`,
-    `━━━━━━━━━━━━━━━━━━━━━━━━━`,
-    `Halo ${customerName}, berikut surat penawaran rakitan PC Anda:`,
-    ``,
-    `📄 *No. Dokumen:* ${quoteCode}`,
-    `💰 *Total Harga Paket:* ${formatIDR(finalPrice)}`,
-    `🔗 *Lihat Detail:* ${siteUrl}/penawaran/${quoteCode}`,
-    ``,
-    `Silakan buka link di atas untuk melihat rincian spesifikasi lengkap.`,
-    `Klik tombol "Setujui & Pesan" jika cocok. Terima kasih!`,
-  ];
   const message = lines.join('\n');
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }

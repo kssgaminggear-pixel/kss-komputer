@@ -49,7 +49,7 @@ export function Footer() {
           <div className="max-w-xl">
             <p className="kss-eyebrow text-orange-400">
               <span aria-hidden className="h-1.5 w-1.5 bg-orange-500" />
-              Konsultasi gratis
+              Konsultasi
             </p>
             <h2 className="mt-3 text-h2 text-balance text-zinc-50">
               Butuh bantuan memilih spesifikasi?

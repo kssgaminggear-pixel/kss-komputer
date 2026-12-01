@@ -1,5 +1,4 @@
 import React from 'react';
-import { Price } from '@/components/ui/Price';
 import type { ServicePackage } from '@/lib/types';
 
 const PROCESS_STEPS: Array<[string, string]> = [
@@ -12,9 +11,8 @@ const PROCESS_STEPS: Array<[string, string]> = [
 const NUMBER = 'text-[1.375rem] leading-none text-ink sm:text-[clamp(2.5rem,5vw,4.5rem)]';
 const LABEL = 'mt-1.5 block text-meta text-ink-soft sm:mt-2 sm:text-body';
 
-/** Angka hanya berasal dari data layanan atau copy yang sudah tayang. */
+/** Angka hanya berasal dari data layanan atau klaim yang sudah dikonfirmasi pemilik. */
 export function HomeFacts({ services }: { services: ServicePackage[] }) {
-  const prices = services.map((service) => service.price).filter((price) => price > 0);
   return (
     <section aria-labelledby="alur-kerja" className="kss-block-butter kss-wave-top py-8 sm:py-12 lg:py-20">
       <div className="kss-container">
@@ -22,20 +20,14 @@ export function HomeFacts({ services }: { services: ServicePackage[] }) {
           Dari cek sampai serah terima
         </h2>
 
-        <ul className="mt-5 grid grid-cols-3 gap-3 sm:mt-8 sm:gap-6">
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6">
           <li>
             <span className={`kss-num block font-semibold ${NUMBER}`}>{services.length}</span>
             <span className={LABEL}>layanan jasa</span>
           </li>
-          {prices.length > 0 && (
-            <li>
-              <Price value={Math.min(...prices)} className={`block ${NUMBER}`} />
-              <span className={LABEL}>biaya jasa paling rendah</span>
-            </li>
-          )}
           <li>
-            <span className={`block font-semibold ${NUMBER}`}>Gratis</span>
-            <span className={LABEL}>konsultasi kebutuhan PC</span>
+            <span className={`kss-num block font-semibold ${NUMBER}`}>24 jam</span>
+            <span className={LABEL}>stress test rakitan</span>
           </li>
         </ul>
 

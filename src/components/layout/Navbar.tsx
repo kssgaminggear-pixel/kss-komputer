@@ -50,7 +50,7 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMounted = useHydrated();
 
-  const csAvailable = useCsAvailable() && !pathname.startsWith('/penawaran') && !pathname.startsWith('/admin');
+  const csAvailable = useCsAvailable() && !pathname.startsWith('/admin');
   const [isCsOpen, setIsCsOpen] = useState(false);
   // Tetap terpasang setelah dibuka agar percakapan tidak hilang saat panel ditutup.
   const [csUsed, setCsUsed] = useState(false);

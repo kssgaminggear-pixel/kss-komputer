@@ -1,10 +1,10 @@
 'use client';
 
+import { ServicePrice } from '@/components/ui/ServicePrice';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
-import { Price } from '@/components/ui/Price';
 import type { ServicePackage } from '@/lib/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
@@ -86,12 +86,8 @@ export function HomeServiceShelf({ services }: { services: ShelfService[] }) {
                   </span>
                   <h3 className="mt-2 font-display text-xl font-bold leading-snug text-ink">{service.title}</h3>
                   <span className="mt-auto block pt-4">
-                    <span className="kss-label block text-zinc-500">Biaya jasa mulai</span>
-                    {service.price === 0 ? (
-                      <span className="kss-price text-xl text-ink">Gratis</span>
-                    ) : (
-                      <Price value={service.price} className="text-xl text-ink" />
-                    )}
+                    <span className="kss-label block text-zinc-500">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
+                    <ServicePrice price={service.price} className="text-xl text-ink" />
                   </span>
                   <span className="kss-btn-dark mt-4 w-full">Lihat detail</span>
                 </span>

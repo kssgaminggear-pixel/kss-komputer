@@ -14,7 +14,7 @@ export interface ExplodeTab {
   slug: string;
   title: string;
   summary: string;
-  priceFrom: number;
+  priceFrom?: number;
 }
 
 export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
@@ -78,12 +78,12 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
             <h3 className="font-display text-xl font-bold text-white">{active.title}</h3>
             <p className="mt-2 max-w-[46ch] text-body-sm text-zinc-300">{active.summary}</p>
             <p className="mt-3 flex items-baseline gap-1.5 text-body-sm text-zinc-300">
-              {active.priceFrom > 0 ? (
+              {active.priceFrom ? (
                 <>
                   Biaya jasa mulai <Price value={active.priceFrom} className="text-lg text-white" />
                 </>
               ) : (
-                'Gratis'
+                'Biaya jasa: tanya lewat WhatsApp'
               )}
             </p>
             <Link transitionTypes={NAV_FORWARD} href={`/jasa/${active.slug}`} className="kss-btn-outline-dark mt-5 h-11 border-white/40 px-5 text-white">

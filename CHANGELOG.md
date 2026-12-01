@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Removed (angka dan janji tanpa sumber)
+- Semua harga layanan jasa contoh, termasuk biaya tambahan di rincian layanan dan tulisan "gratis". Situs menampilkan "Tanya harga lewat WhatsApp" sampai daftar harga toko diisi; chat CS tidak menyebut harga jasa.
+- Halaman surat penawaran contoh (/penawaran); alamat lama diarahkan ke /konsultasi.
+
 ### Changed (paket rakitan sesuai Tokopedia)
 - Enam paket contoh diganti empat paket yang dijual di toko: Bronze, Silver, Gold, dan Platinum. Spesifikasi disalin dari listing; harga total dibaca dari data sinkron harian. Sinkron tidak memperbarui spesifikasi.
 - Detail paket kini berisi tabel spesifikasi. Pilihan upgrade, perkiraan FPS, estimasi daya, dan garansi per komponen dihapus karena tidak punya sumber.

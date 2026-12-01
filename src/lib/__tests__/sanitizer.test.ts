@@ -4,6 +4,7 @@ import {
   getPublicHardwareParts,
   getPublicPrebuiltBySlug,
   getPublicPrebuilts,
+  getPublicServices,
 } from '@/lib/server-catalog';
 import { STORE_PACKAGES } from '@/lib/store-packages';
 import type { HardwarePart } from '@/lib/types';
@@ -59,5 +60,15 @@ describe('DTO publik dari katalog', () => {
 
   it('spek paket tidak memuat harga opsi, klaim garansi, atau perangkat lunak bonus', () => {
     expect(JSON.stringify(STORE_PACKAGES)).not.toMatch(/Rp|resmi|official|garansi|windows|office|adobe|corel/i);
+  });
+});
+
+describe('harga jasa', () => {
+  it('tidak ada angka rupiah atau janji gratis selama daftar harga toko belum diisi', () => {
+    for (const service of getPublicServices()) {
+      expect(service.price).toBeUndefined();
+      expect(service.priceMax).toBeUndefined();
+      expect(JSON.stringify(service)).not.toMatch(/Rp ?\d|gratis/i);
+    }
   });
 });
