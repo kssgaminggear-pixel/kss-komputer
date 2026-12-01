@@ -22,7 +22,7 @@ const ROUTES: { path: string; kind: Kind }[] = [
   { path: '/paket-rakitan', kind: 'etalase' },
   { path: '/toko', kind: 'etalase' },
   { path: '/toko/etalase/pc-game-dan-desain-expert', kind: 'etalase' },
-  { path: '/paket-rakitan/kss-esports-champion-1080p', kind: 'detail' },
+  { path: '/paket-rakitan/kss-paket-bronze', kind: 'detail' },
   // Diisi dari tautan pertama di /toko agar tidak bergantung pada satu produk.
   { path: 'produk-pertama', kind: 'detail' },
   { path: '/jasa', kind: 'informasi' },

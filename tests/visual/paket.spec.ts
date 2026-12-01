@@ -8,7 +8,7 @@ test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', as
   expect(await response!.text(), 'rincian komponen tidak ikut terkirim').not.toMatch(/\\?"parts\\?"/);
 
   const cards = page.locator('main article:visible');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(4);
   for (const card of await cards.all()) {
     await expect(card.locator('a, button')).toHaveCount(1);
     await expect(card).toContainText('Total paket');
@@ -28,10 +28,10 @@ test('daftar paket: filter dan urutan tetap bekerja', async ({ page }) => {
   const cards = page.locator('main article:visible');
   const prices = async () => (await cards.locator('.kss-price').allInnerTexts()).map(rupiah);
 
-  await page.getByRole('button', { name: 'Office', exact: true }).click();
-  await expect.poll(() => cards.count()).toBeLessThan(6);
+  await page.getByLabel('Budget').selectOption('under-7m');
+  await expect(cards).toHaveCount(1);
   await page.getByRole('button', { name: 'Reset filter' }).first().click();
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(4);
 
   await page.getByLabel('Urutkan').selectOption('price-asc');
   const ascending = await prices();
@@ -46,6 +46,6 @@ test('daftar paket di HP: tidak melebar dan filter tidak menempel menutupi kartu
   await page.goto('/paket-rakitan', { waitUntil: 'networkidle' });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
-  const bar = page.getByRole('group', { name: 'Kebutuhan' }).locator('xpath=ancestor::div[2]');
+  const bar = page.getByLabel('Budget').locator('xpath=ancestor::div[3]');
   await expect(bar).toHaveCSS('position', 'static');
 });

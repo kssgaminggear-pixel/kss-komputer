@@ -30,7 +30,7 @@ for (const [mode, label] of [['rakit', 'Rakit'], ['cleaning', 'Cleaning'], ['upg
   console.log(path.basename(file), `${info.width}x${info.height}`, `${Math.round(info.size / 1024)}KB`);
 }
 // Poster "isi paket": diambil dari halaman detail paket, tanpa bagian yang disorot.
-await page.goto(new URL('/paket-rakitan/kss-esports-champion-1080p', base).href, { waitUntil: 'networkidle' });
+await page.goto(new URL('/paket-rakitan/kss-paket-bronze', base).href, { waitUntil: 'networkidle' });
 const isi = page.locator('[data-isi-paket] [data-bedah-stage]:visible');
 await isi.scrollIntoViewIfNeeded();
 await page.locator('[data-isi-paket] [data-bedah-stage][data-state="3d"]').waitFor({ timeout: 20_000 });

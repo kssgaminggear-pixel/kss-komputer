@@ -21,8 +21,8 @@ const search = async (page: Page, query: string) => {
 test('pencarian menemukan jasa dan paket bertanda hubung', async ({ page }) => {
   const cleaning = await search(page, 'cleaning');
   await expect(cleaning.locator('a[href="/jasa/deep-cleaning-repaste"]')).toBeVisible();
-  const esports = await search(page, 'esports');
-  await expect(esports.locator('a[href="/paket-rakitan/kss-esports-champion-1080p"]')).toBeVisible();
+  const paket = await search(page, 'paket bronze');
+  await expect(paket.locator('a[href="/paket-rakitan/kss-paket-bronze"]')).toBeVisible();
 });
 
 test('keranjang tidak terbuka sendiri setelah muat ulang dan bisa ditutup', async ({ page }) => {
@@ -52,7 +52,7 @@ test('data keranjang lama yang menyimpan panel terbuka diabaikan', async ({ page
 });
 
 test('paling banyak satu tombol orange terlihat per layar di halaman utama', async ({ page }) => {
-  for (const path of ['/', '/jasa', '/tentang-kami', '/paket-rakitan/kss-esports-champion-1080p']) {
+  for (const path of ['/', '/jasa', '/tentang-kami', '/paket-rakitan/kss-paket-bronze']) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('footer .kss-btn-primary')).toHaveCount(0);
   }

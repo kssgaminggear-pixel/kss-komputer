@@ -7,7 +7,6 @@ import {
   ServiceBooking,
   ComputerService,
 } from './types';
-import { TOKOPEDIA_OFFICIAL_STORE_URL } from './format';
 
 /**
  * 45+ Komponen Hardware Nyata di Pasar Indonesia

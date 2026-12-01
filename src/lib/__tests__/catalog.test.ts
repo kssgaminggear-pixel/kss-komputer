@@ -12,9 +12,9 @@ const PAKET_KEYS = [
 describe('katalog gabungan', () => {
   const catalog = getHomeCatalog();
 
-  it('berisi 4 paket dan 12 produk, unggulan di depan', () => {
+  it('berisi 4 paket dan 14 produk, unggulan di depan', () => {
     expect(catalog.paket).toHaveLength(4);
-    expect(catalog.produk).toHaveLength(12);
+    expect(catalog.produk).toHaveLength(14);
     const flags = catalog.paket.map((item) => Number(item.featured));
     expect(flags).toEqual([...flags].sort((a, b) => b - a));
   });

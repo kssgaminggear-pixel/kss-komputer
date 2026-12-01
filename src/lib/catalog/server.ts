@@ -36,7 +36,7 @@ export function getPaketItems(): CatalogPaketItem[] {
 }
 
 /** Isi bagian Toko di Beranda: paket dan produk terlaris. */
-export function getHomeCatalog(productLimit = 12): { paket: CatalogPaketItem[]; produk: CatalogProdukItem[] } {
+export function getHomeCatalog(productLimit = 14): { paket: CatalogPaketItem[]; produk: CatalogProdukItem[] } {
   return {
     paket: getPaketItems().slice(0, 6),
     produk: getTopSellers(productLimit).map(toProdukItem),

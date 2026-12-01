@@ -26,6 +26,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (paket rakitan sesuai Tokopedia)
+- Enam paket contoh diganti empat paket yang dijual di toko: Bronze, Silver, Gold, dan Platinum. Spesifikasi disalin dari listing; harga total dibaca dari data sinkron harian. Sinkron tidak memperbarui spesifikasi.
+- Detail paket kini berisi tabel spesifikasi. Pilihan upgrade, perkiraan FPS, estimasi daya, dan garansi per komponen dihapus karena tidak punya sumber.
+- Daftar paket hanya memakai filter budget dan urutan. Rekomendasi konsultasi diurutkan menurut kedekatan budget.
+- Foto Bronze dan Silver dipotong dari foto listing; Gold dan Platinum memakai gambar cadangan berlabel "Foto belum tersedia".
+- Alamat enam paket lama diarahkan ke /paket-rakitan. Rak Toko di Beranda menampilkan 4 paket dan 14 produk.
+
 ### Added (video ilustrasi di Beranda)
 
 - Di HP, kipas pada gambar slide servis kini berputar: video pendek tanpa suara berlabel "Ilustrasi" (187 KB). Video baru dimuat setelah halaman selesai, ikut berhenti saat tombol jeda ditekan atau slide berganti, dan tidak diunduh saat gerak dikurangi, hemat data, perangkat lemah, atau jaringan 2G/3G.

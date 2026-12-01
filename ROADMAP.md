@@ -221,6 +221,9 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-2 Menu engsel 3D.
 - [x] V5-3 Kartu berkedalaman saat digulir (Safari, Firefox, dan HP asli belum diuji).
 - [x] V5-4 Video ilustrasi di slide servis, tampilan HP (Safari, Firefox, dan HP asli belum diuji; klip desktop belum dibuat).
+- [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
+- [ ] Foto asli Paket Gold dan Platinum.
+- [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).
 - [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).
 - [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).
 - [ ] V3-7 Gambar ilustrasi V3 dari Google Flow.
