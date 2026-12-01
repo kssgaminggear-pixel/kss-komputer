@@ -60,7 +60,7 @@ test('video hero: layar desktop memakai klip desktop yang menindih gambar dengan
   // Di layar lebar slide servis bisa bukan slide pertama; pastikan slide itu yang tampil.
   await expect.poll(async () => (await state(page)).time, { timeout: 15_000 }).toBeGreaterThan(0.2);
   await expect(video(page)).toHaveCSS('opacity', '1');
-  expect(new Set(requested)).toEqual(new Set(['/videos/ilu-hero-servis-d-v1.mp4']));
+  expect(new Set(requested)).toEqual(new Set(['/videos/ilu-hero-servis-d-v2.mp4']));
 
   const poster = firstSlide(page).locator('img').first();
   expect(await video(page).boundingBox()).toEqual(await poster.boundingBox());
