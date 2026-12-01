@@ -225,6 +225,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-5 Hero tablet tegak: teks tidak lagi menimpa gambar.
 - [x] V5-6 Model PC 3D baru bergaya studio dan gambar cadangan kualitas tinggi (uji HP asli belum).
 - [x] V5-5 Klip ilustrasi desktop di slide servis (gerak kamera mengelilingi PC).
+- [x] V5-7 Video beranda dari model 3D, desktop dan HP (Safari, Firefox, dan HP asli belum diuji).
 - [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
 - [x] Enam PC siap pakai berfoto (Gold dan Platinum diganti karena belum ada fotonya).
 - [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).

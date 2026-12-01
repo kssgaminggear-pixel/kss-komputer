@@ -8,15 +8,15 @@
     "maxCssWidth": 760
   },
   "home.hero.servis": {
-    "desktop": "/images/ilustrasi/ilu-home-hero-servis-d-v3.webp",
-    "mobile": "/images/ilustrasi/ilu-home-hero-servis-m-v3.webp",
-    "alt": "Ilustrasi PC terbuka yang sedang diperiksa dengan multimeter",
+    "desktop": "/images/ilustrasi/ilu-home-hero-servis-d-v4.webp",
+    "mobile": "/images/ilustrasi/ilu-home-hero-servis-m-v4.webp",
+    "alt": "Ilustrasi 3D PC berpanel kaca dengan komponen di dalamnya",
     "kind": "illustration",
     "focus": { "desktop": "70% 50%", "mobile": "50% 20%" },
     "maxCssWidth": 1416,
     "video": {
-      "mobile": { "mp4": "/videos/ilu-hero-servis-m-v1.mp4" },
-      "desktop": { "mp4": "/videos/ilu-hero-servis-d-v1.mp4" },
+      "mobile": { "mp4": "/videos/ilu-hero-servis-m-v2.mp4" },
+      "desktop": { "mp4": "/videos/ilu-hero-servis-d-v2.mp4" },
       "source": "ai"
     }
   },
