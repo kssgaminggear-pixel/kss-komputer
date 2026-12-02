@@ -318,7 +318,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 **Delegasi:** Sonnet · review Opus.
 
 - [x] V2.1 `PrebuiltCard` versi foto-dominan (B-01); spec ringkas pill; `Price` total.
-- [ ] V2.2 Filter jadi chip visual horizontal di mobile (tanpa overflow body).
+- [x] V2.2 Filter budget jadi chip horizontal di mobile (tanpa overflow body); diuji di `tests/visual/filter-budget.spec.ts`.
 - [ ] V2.3 Sementara foto baru belum ada: pakai `package-*.webp` 700×700 asli, bukan
   potongan 240×300.
 
@@ -349,7 +349,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [ ] V4.3 `/toko/[slug]`: frame foto besar + zoom pada foto yang ada; galeri menunggu S3.
 - [ ] V4.4 Banner promo: sembunyikan otomatis yang kedaluwarsa (sudah) dan minta banner baru
   ke pemilik (C-04).
-- [ ] V4.5 Skeleton grid di `toko/loading.tsx` sesuai rasio kartu (tanpa shimmer gradient).
+- [x] V4.5 Skeleton grid di `toko/loading.tsx` sesuai rasio kartu (tanpa shimmer gradient).
 
 **Quality Gate:** QG-W · QG-V (≥ 65 %) · harga tampil = `priceIdr` harga normal.
 
