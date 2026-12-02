@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (ringkasan admin)
+- Halaman `/admin` berisi ringkasan: umur sinkron Toko, kesehatan CS AI (diperiksa dengan pesan uji), jumlah paket, jasa, produk, dan etalase, serta pintu ke alat Harga dan Penawaran. Setelah login, admin kini masuk ke halaman ini.
+
 ### Security (izin CI)
 - Workflow CI kini dibatasi hanya membaca isi repo (`contents: read`); deploy tetap memakai token Vercel sendiri.
 
