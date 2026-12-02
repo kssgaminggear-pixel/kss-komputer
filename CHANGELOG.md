@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (health check CS)
+- `/api/health` kini mencoba satu permintaan chat nyata ke CS AI, tidak hanya melihat daftar model. Status `cs` menjadi `not_answering` bila 9Router hidup tetapi model CS gagal menjawab; sebelumnya tetap `ok`.
+
 ### Added (tombol putar video di beranda)
 - Pengunjung yang mengaktifkan pengaturan kurangi gerak kini melihat tombol "Putar video" di slide servis. Video tidak berputar atau diunduh sebelum tombol ditekan; tombol tidak tampil saat hemat data, jaringan lambat, atau perangkat lemah.
 

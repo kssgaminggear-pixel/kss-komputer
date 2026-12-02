@@ -27,7 +27,7 @@ export async function GET() {
       checks: {
         catalog: catalogOk ? 'ok' : 'fail',
         pricing: pricingOk ? 'ok' : 'fail',
-        cs: cs.ok ? 'ok' : cs.configured ? 'unreachable' : 'not_configured',
+        cs: cs.ok ? 'ok' : !cs.configured ? 'not_configured' : cs.reachable ? 'not_answering' : 'unreachable',
       },
       counts: {
         packages: prebuilts.length,
