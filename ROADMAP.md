@@ -396,7 +396,7 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 
 **Delegasi:** Opus (rencana) · Sonnet.
 
-- [ ] P1.1 (header dan area admin selesai; izin CI menunggu) Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
+- [ ] P1.1 (header, area admin, dan izin CI selesai; tinggal pembaruan dependensi otomatis) Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
   minimal, pembaruan dependensi otomatis).
 - [x] P1.2 Pisahkan kesehatan situs dari kesehatan CS agar uptime tidak alarm palsu.
 - [x] P1.3 `import 'server-only'` di modul server; hapus/aktifkan `server-pricing.ts`.
