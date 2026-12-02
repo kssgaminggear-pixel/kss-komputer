@@ -14,7 +14,7 @@ interface AdminLoginPageProps {
 export default async function AdminLoginPage({ searchParams }: AdminLoginPageProps) {
   const params = await searchParams;
   const requested = Array.isArray(params.next) ? params.next[0] : params.next;
-  const nextPath = requested && requested.startsWith('/admin') ? requested : '/admin/pricing';
+  const nextPath = requested && requested.startsWith('/admin') ? requested : '/admin';
 
   return <LoginForm nextPath={nextPath} configured={isAdminConfigured()} />;
 }
