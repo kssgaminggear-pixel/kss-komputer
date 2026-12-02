@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (filter dan skeleton)
+- Filter budget di `/paket-rakitan` kini berupa chip yang bisa digeser mendatar di HP (tinggi sentuh 44px, tanpa overflow halaman); urutan tetap berupa pilihan.
+- Skeleton `/toko` mengikuti kisi dan susunan kartu produk asli (foto persegi, judul, harga, tombol), tanpa gradient.
+
 ### Added (ringkasan admin)
 - Halaman `/admin` berisi ringkasan: umur sinkron Toko, kesehatan CS AI (diperiksa dengan pesan uji), jumlah paket, jasa, produk, dan etalase, serta pintu ke alat Harga dan Penawaran. Setelah login, admin kini masuk ke halaman ini.
 

@@ -11,6 +11,17 @@ import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
 type BudgetFilter = 'all' | 'under-7m' | '7-12m' | '12-20m' | 'above-20m';
 type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
+const BUDGETS: Array<{ value: BudgetFilter; label: string }> = [
+  { value: 'all', label: 'Semua budget' },
+  { value: 'under-7m', label: '< Rp 7 juta' },
+  { value: '7-12m', label: 'Rp 7 - 12 juta' },
+  { value: '12-20m', label: 'Rp 12 - 20 juta' },
+  { value: 'above-20m', label: '> Rp 20 juta' },
+];
+
+const CHIP =
+  'inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors';
+
 export interface PaketRakitanClientProps {
   packages: Array<{
     card: Omit<CatalogPaketItem, 'priceIdr'>;
@@ -88,24 +99,28 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
       </header>
 
       <div className="border-b border-line bg-paper lg:sticky lg:top-[57px] lg:z-30">
-        <div className="kss-container flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:gap-4">
-          <div className="grid grid-cols-2 gap-2 lg:ml-auto lg:flex lg:w-auto">
-            <label htmlFor="f-budget" className="sr-only">
-              Budget
-            </label>
-            <select
-              id="f-budget"
-              value={selectedBudget}
-              onChange={(e) => setSelectedBudget(e.target.value as BudgetFilter)}
-              className="kss-input h-9 rounded-full lg:w-36"
-            >
-              <option value="all">Budget</option>
-              <option value="under-7m">&lt; Rp 7 juta</option>
-              <option value="7-12m">Rp 7 - 12 juta</option>
-              <option value="12-20m">Rp 12 - 20 juta</option>
-              <option value="above-20m">&gt; Rp 20 juta</option>
-            </select>
-
+        <div className="kss-container flex flex-col gap-2 py-3 lg:flex-row lg:items-center lg:gap-4">
+          <ul
+            aria-label="Budget"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
+          >
+            {BUDGETS.map((budget) => {
+              const active = budget.value === selectedBudget;
+              return (
+                <li key={budget.value}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedBudget(budget.value)}
+                    className={`${CHIP} ${active ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink'}`}
+                  >
+                    {budget.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="lg:ml-auto lg:w-auto">
             <label htmlFor="f-sort" className="sr-only">
               Urutkan
             </label>
@@ -113,7 +128,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
               id="f-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="kss-input h-9 rounded-full lg:w-40"
+              className="kss-input h-11 w-full rounded-full lg:w-44"
             >
               <option value="featured">Rekomendasi</option>
               <option value="price-asc">Harga terendah</option>
