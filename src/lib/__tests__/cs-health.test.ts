@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { isCsConfigured, isPrivateBase } from '@/lib/cs-health';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isCsConfigured, isPrivateBase, probeCsAnswer } from '@/lib/cs-health';
 
 const ENV_KEYS = ['NINEROUTER_BASE_URL', 'NINEROUTER_API_KEY', 'VERCEL'] as const;
 const saved = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   for (const key of ENV_KEYS) {
     const value = saved[key];
     if (value === undefined) delete process.env[key];
@@ -49,5 +50,37 @@ describe('isCsConfigured', () => {
     process.env.NINEROUTER_BASE_URL = 'https://api.9router.ai/v1';
     process.env.VERCEL = '1';
     expect(isCsConfigured()).toBe(true);
+  });
+});
+
+describe('probeCsAnswer', () => {
+  const upstream = (response: () => Response | Promise<Response>) => {
+    process.env.NINEROUTER_API_KEY = 'test-key';
+    process.env.NINEROUTER_BASE_URL = 'https://api.9router.ai/v1';
+    const fetchMock = vi.fn(async () => response());
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  };
+
+  it('berhasil bila model menjawab dengan pilihan balasan', async () => {
+    const fetchMock = upstream(() => Response.json({ choices: [{ message: { content: 'p' } }] }));
+    expect(await probeCsAnswer()).toBe(true);
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.9router.ai/v1/chat/completions');
+    expect(JSON.parse(String(init.body))).toMatchObject({ max_tokens: 1, stream: false });
+  });
+
+  it('gagal bila model menolak, mis. 503 karena model sudah tidak ada', async () => {
+    upstream(() => Response.json({ error: { message: 'NOT_FOUND' } }, { status: 503 }));
+    expect(await probeCsAnswer()).toBe(false);
+  });
+
+  it('gagal bila balasan kosong atau jaringan putus', async () => {
+    upstream(() => Response.json({ choices: [] }));
+    expect(await probeCsAnswer()).toBe(false);
+    upstream(() => {
+      throw new Error('putus');
+    });
+    expect(await probeCsAnswer()).toBe(false);
   });
 });
