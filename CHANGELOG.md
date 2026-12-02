@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Docs/Infra (peringatan CS di Uptime)
+- Workflow Uptime kini juga gagal, dan membuka isu `[uptime]`, bila `/api/health` melaporkan CS AI `not_answering` atau `unreachable`, sehingga kerusakan CS tidak lagi luput dari pemantauan.
+
 ### Fixed (health check CS)
 - `/api/health` kini mencoba satu permintaan chat nyata ke CS AI, tidak hanya melihat daftar model. Status `cs` menjadi `not_answering` bila 9Router hidup tetapi model CS gagal menjawab; sebelumnya tetap `ok`.
 

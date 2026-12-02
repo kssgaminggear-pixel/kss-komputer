@@ -228,6 +228,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-7 Video beranda dari model 3D, desktop dan HP (Safari, Firefox, dan HP asli belum diuji).
 - [x] V5-8 Tombol "Putar video" untuk pengunjung yang mengurangi gerak.
 - [x] V5-9 Health check CS mencoba menjawab nyata, bukan hanya melihat daftar model.
+- [x] V5-10 Uptime memberi peringatan saat CS AI tidak menjawab.
 - [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
 - [x] Enam PC siap pakai berfoto (Gold dan Platinum diganti karena belum ada fotonya).
 - [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).
