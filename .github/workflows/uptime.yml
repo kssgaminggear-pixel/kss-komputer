@@ -25,8 +25,12 @@ jobs:
             last_code=$(curl -sS -o health.json -w '%{http_code}' --max-time 15 "$url" || echo "000")
             echo "Attempt $attempt: HTTP $last_code"
             if [ "$last_code" = "200" ]; then
-              cat health.json
-              exit 0
+              if grep -Eq '"cs":"(not_answering|unreachable)"' health.json; then
+                last_code="200 tetapi CS AI tidak menjawab"
+              else
+                cat health.json
+                exit 0
+              fi
             fi
             sleep 15
           done
