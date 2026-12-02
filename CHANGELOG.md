@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Security (izin CI)
+- Workflow CI kini dibatasi hanya membaca isi repo (`contents: read`); deploy tetap memakai token Vercel sendiri.
+
 ### Docs/Infra (peringatan CS di Uptime)
 - Workflow Uptime kini juga gagal, dan membuka isu `[uptime]`, bila `/api/health` melaporkan CS AI `not_answering` atau `unreachable`, sehingga kerusakan CS tidak lagi luput dari pemantauan.
 
