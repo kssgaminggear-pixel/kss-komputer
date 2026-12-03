@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (SEO gambar)
+- Halaman produk Toko kini punya judul, deskripsi, alt gambar, dan kartu Twitter besar sendiri saat dibagikan; sitemap memuat gambar paket dan produk Toko.
+
 ### Changed (alat admin)
 - Halaman Harga paket dan Penawaran kini memuat catatan menonjol bahwa harga part adalah data contoh, bukan harga Tokopedia, supaya tidak terkirim ke pelanggan sebelum dicocokkan.
 

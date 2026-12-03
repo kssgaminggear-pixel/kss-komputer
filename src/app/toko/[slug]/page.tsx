@@ -33,11 +33,15 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getMarketplaceProductBySlug(slug);
   if (!product) return { title: 'Produk tidak ditemukan', robots: { index: false } };
+  const title = `${product.name} — Toko KSS Komputer`;
+  const description = `${product.name}. ${product.soldLabel} terjual di toko Tokopedia KSS Komputer.`;
+  const images = product.image ? [{ url: product.image, alt: product.name }] : undefined;
   return {
-    title: `${product.name} — Toko KSS Komputer`,
-    description: `${product.name}. ${product.soldLabel} terjual di toko Tokopedia KSS Komputer.`,
+    title,
+    description,
     alternates: { canonical: `/toko/${product.slug}` },
-    openGraph: product.image ? { images: [product.image] } : undefined,
+    openGraph: { title, description, url: `/toko/${product.slug}`, type: 'website', images },
+    twitter: { card: 'summary_large_image', title, description, images: images?.map((image) => image.url) },
   };
 }
 
