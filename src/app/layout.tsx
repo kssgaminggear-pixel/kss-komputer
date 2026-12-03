@@ -118,7 +118,8 @@ export default function RootLayout({
           Lewati ke konten
         </a>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        <Suspense fallback={null}>
+        {/* Tinggi sama dengan navbar asli (tes: tests/visual/navbar-tinggi.spec.ts) agar konten tidak terdorong saat navbar tiba. */}
+        <Suspense fallback={<div aria-hidden className="h-[57px] sm:h-[89px] md:h-[97px]" />}>
           <Navbar serviceLinks={serviceLinks} shopLinks={shopLinks} />
         </Suspense>
         <main id="konten" tabIndex={-1} className="flex-1 w-full focus:outline-none">{children}</main>
