@@ -27,6 +27,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ## [Unreleased]
 
 ### Added (anggaran performa)
+- Langkah Lighthouse di CI (job `verify`) menjalankan anggaran yang sama di setiap PR; sementara belum memblokir.
 - `npm run perf:lighthouse` mengukur 5 halaman dengan profil HP (performa, aksesibilitas, LCP, CLS, TBT, ukuran transfer) dan gagal bila melewati anggaran. Hasil lokal: skor 0,93–1,00, a11y 1,00. Menambah devDependency `lighthouse` dan `chrome-launcher`.
 
 ### Removed (kelas dark:)
