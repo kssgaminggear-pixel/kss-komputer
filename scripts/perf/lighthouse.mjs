@@ -36,6 +36,14 @@ function diagnose(lhr, row) {
       .filter((a) => lhr.categories.accessibility.auditRefs.some((ref) => ref.id === a.id) && a.score === 0)
       .map((a) => a.id);
     if (failed.length) notes.push(`a11y gagal: ${failed.join(', ')}`);
+    for (const id of failed) {
+      const items = lhr.audits[id].details?.items ?? [];
+      for (const item of items.slice(0, 3)) {
+        const node = item.node?.selector || item.node?.snippet?.slice(0, 70) || '?';
+        const why = (item.node?.explanation || '').replace(/\s+/g, ' ').slice(0, 160);
+        notes.push(`  ${id}: ${node} ${why}`);
+      }
+    }
   }
   return notes;
 }
