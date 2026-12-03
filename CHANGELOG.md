@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (hero otomatis tanpa tombol)
+- Hero beranda kini memutar video langsung dan berganti slide sesuai waktu, tanpa tombol jeda/putar untuk pengunjung biasa. Memilih slide sendiri hanya memindahkan slide (sebelumnya menghentikan putar otomatis dan video). Pengunjung dengan gerak dikurangi tetap mendapat gambar diam dan tombol "Putar video". Keputusan pemilik; DESIGN.md dicatat.
+
 ### Changed (diagnosa Lighthouse)
 - Skrip Lighthouse kini mencetak elemen dan penjelasan untuk audit aksesibilitas yang gagal (di CI kontras warna gagal, di PC tidak), supaya sumbernya bisa ditelusuri.
 

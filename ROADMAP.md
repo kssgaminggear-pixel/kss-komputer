@@ -230,6 +230,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-9 Health check CS mencoba menjawab nyata, bukan hanya melihat daftar model.
 - [x] V5-10 Uptime memberi peringatan saat CS AI tidak menjawab.
 - [x] V5-11 Halaman ringkasan `/admin` (status sinkron dan CS, jumlah isi situs, pintu ke alat). Belum termasuk P2 (login per pengguna, 2FA, audit log) yang menunggu keputusan database.
+- [ ] V5-12 Hero otomatis tanpa tombol jeda (kode selesai 2026-12-03). Tersisa: video untuk slide `rakit` dan `rawat` (rancangan Opus ada; dibuat di Google Flow setelah pemilik menyetujui batas kredit dan still), lalu `SLIDE_MS` 8000.
 - [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
 - [x] Enam PC siap pakai berfoto (Gold dan Platinum diganti karena belum ada fotonya).
 - [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).

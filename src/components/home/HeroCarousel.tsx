@@ -43,7 +43,6 @@ const useVideoData = () => useSyncExternalStore(subscribeMotion, allowsVideoData
 
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
   // Gambar slide lain baru dipasang setelah browser senggang agar tidak bersaing dengan LCP.
   const [allImages, setAllImages] = useState(false);
@@ -75,13 +74,14 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   }, []);
 
   const total = slides.length;
-  const autoplay = playing && !reducedMotion && total > 1;
+  // Pengunjung biasa: video langsung berjalan dan slide berganti sendiri tanpa tombol jeda.
+  // Gerak dikurangi: tetap diam; video hanya berjalan atas permintaan lewat tombol di bawah.
+  const autoplay = !reducedMotion && total > 1;
   const offerVideo = reducedMotion && videoData && !videoFailed && Boolean(getSlot(slides[index]?.slot)?.video);
 
-  /** Pilihan manual menghentikan putar otomatis. */
+  /** Pilihan manual hanya memindahkan slide; hitungan waktu dan video berlanjut dari slide itu. */
   const choose = (next: number) => {
     setAllImages(true);
-    setPlaying(false);
     setVideoOn(false);
     setIndex((next + total) % total);
   };
@@ -151,7 +151,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <AmbientVideo
                   video={media.video}
                   focus={media.focus}
-                  active={active && (reducedMotion ? videoOn : playing)}
+                  active={active && (reducedMotion ? videoOn : true)}
                   requested={reducedMotion && videoAsked}
                   onFail={onVideoFail}
                 />
@@ -205,7 +205,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         );
       })}
 
-      {/* Dirapatkan ke kiri agar tidak tertutup tombol CS di kanan bawah; di HP tombol jeda di depan. */}
+      {/* Dirapatkan ke kiri agar tidak tertutup tombol CS di kanan bawah; di HP tombol panah disembunyikan. */}
       {total > 1 && (
         <div className="kss-container pointer-events-none absolute inset-x-0 bottom-3 flex flex-row-reverse items-end justify-end gap-3 md:bottom-6 md:flex-row md:justify-start md:gap-4">
           <div className="pointer-events-auto grid w-[7.5rem] grid-cols-3 gap-2 md:w-[min(36rem,52vw)] md:gap-3">
@@ -253,19 +253,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <button type="button" onClick={() => choose(index - 1)} aria-label="Slide sebelumnya" className={`${CONTROL} hidden md:inline-flex`}>
               <ChevronLeft aria-hidden className="h-4 w-4" />
             </button>
-            {!reducedMotion && (
-              <button
-                type="button"
-                onClick={() => {
-                  setAllImages(true);
-                  setPlaying((value) => !value);
-                }}
-                aria-label={playing ? 'Jeda putar otomatis' : 'Putar otomatis'}
-                className={`${CONTROL} inline-flex`}
-              >
-                {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
-              </button>
-            )}
             {offerVideo && (
               <button
                 type="button"

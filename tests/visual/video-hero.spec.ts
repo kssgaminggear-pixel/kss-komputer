@@ -86,17 +86,14 @@ test('video hero: di tablet tegak gambar berada di bagian atas, terpisah dari te
   expect(Math.abs(wide.height - (await firstSlide(page).boundingBox())!.height)).toBeLessThan(1);
 });
 
-test('video hero: berhenti saat dijeda dan saat slide berganti', async ({ page }) => {
+test('video hero: berjalan sendiri tanpa tombol dan berhenti saat slide berganti', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await fakeDevice(page);
   await page.goto('/', { waitUntil: 'load' });
   await expect.poll(async () => (await state(page)).paused, { timeout: 15_000 }).toBe(false);
 
-  await carousel(page).getByRole('button', { name: 'Jeda putar otomatis' }).click();
-  await expect.poll(async () => (await state(page)).paused).toBe(true);
-  await carousel(page).getByRole('button', { name: 'Putar otomatis' }).click();
-  await expect.poll(async () => (await state(page)).paused).toBe(false);
+  await expect(carousel(page).getByRole('button', { name: /putar otomatis|jeda putar/i })).toHaveCount(0);
 
   await carousel(page).locator('button[aria-controls="hero-slide-1"]').click();
   await expect.poll(async () => (await state(page)).paused).toBe(true);
