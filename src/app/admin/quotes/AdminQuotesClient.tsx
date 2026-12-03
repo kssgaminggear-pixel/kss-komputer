@@ -1,5 +1,6 @@
 'use client';
 
+import { SampleDataNotice } from '@/components/admin/SampleDataNotice';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -194,6 +195,7 @@ export default function AdminQuotesClient({
             <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-500 max-w-3xl leading-relaxed">
               Ketika konsumen meminta rakitan di WhatsApp dengan budget tertentu, buatkan penawaran di sini. Anda dapat melihat modal riil toko dan menentukan harga paket final, lalu kirim ringkasannya ke WA konsumen.
             </p>
+            <SampleDataNotice />
           </div>
 
           <button
