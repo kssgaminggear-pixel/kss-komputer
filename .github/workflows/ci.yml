@@ -46,6 +46,15 @@ jobs:
       - name: Guard part-price leak
         run: node scripts/check-price-leak.mjs
 
+      - name: Lighthouse mobile (belum memblokir)
+        continue-on-error: true
+        env:
+          PERF_BASE_URL: http://localhost:3123
+        run: |
+          npx next start -p 3123 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3123/ > /dev/null && break; sleep 2; done
+          npm run perf:lighthouse
+
   deploy:
     needs: verify
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

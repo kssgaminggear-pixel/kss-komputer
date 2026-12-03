@@ -488,7 +488,7 @@ repo (web tetap di root agar sinkron harian & Vercel tidak berubah)
 - [ ] S3 Sinkron galeri hingga 5 foto per produk dari katalog toko sendiri
   (`docs/ASSET_PLAN.md` §4.4), resolusi master 1.000–1.200 px.
 - [x] S4 Open Graph per paket/produk memakai foto asli langsung (paket sudah, produk Toko dilengkapi 2026-12-03); tanpa gambar buatan.
-- [ ] S5 Anggaran performa di CI (LCP, CLS, ukuran gambar per halaman). Skrip `npm run perf:lighthouse` dengan anggaran sudah ada; tinggal dipasang sebagai langkah di `ci.yml`.
+- [x] S5 Anggaran performa di CI: langkah Lighthouse terpasang di `ci.yml` dan belum memblokir (`continue-on-error`). Lari pertama di mesin GitHub: beranda CLS 0,069 dan transfer 1307 KB (di PC 0,004 dan 691 KB), konsultasi LCP 3848 ms; selisih ini perlu ditelusuri sebelum langkahnya dijadikan pemblokir.
 - [x] S6 SEO gambar: `image` di JSON-LD Product memakai foto asli; sitemap memuat gambar paket dan produk Toko.
 - [ ] S7 Header tier paket (B-03), teknisi (E-02), tekstur chapter gelap (G-02).
 
