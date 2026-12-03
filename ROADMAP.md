@@ -379,7 +379,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 **Delegasi:** Opus (review akhir) · Haiku (laporan).
 
 - [ ] V7.1 Baseline vs akhir VCR semua route dilampirkan di PR.
-- [ ] V7.2 Lighthouse mobile beranda: performa ≥ 85, a11y ≥ 0,95, CLS < 0,1.
+- [x] V7.2 Lighthouse mobile (2026-12-03, build lokal, 5 halaman): performa 0,93–1,00, a11y 1,00, CLS ≤ 0,009. Diukur dengan `npm run perf:lighthouse`.
 - [ ] V7.3 `DESIGN.md` & `UI_FIGCRAFT_SKILL.md` diperbarui dengan pola visual-first
   (bento, galeri, lightbox, MediaFrame).
 - [ ] V7.4 `SITE_URL` ke domain utama agar canonical/OG memakai domain publik.
@@ -488,7 +488,7 @@ repo (web tetap di root agar sinkron harian & Vercel tidak berubah)
 - [ ] S3 Sinkron galeri hingga 5 foto per produk dari katalog toko sendiri
   (`docs/ASSET_PLAN.md` §4.4), resolusi master 1.000–1.200 px.
 - [x] S4 Open Graph per paket/produk memakai foto asli langsung (paket sudah, produk Toko dilengkapi 2026-12-03); tanpa gambar buatan.
-- [ ] S5 Anggaran performa di CI (LCP, CLS, ukuran gambar per halaman).
+- [ ] S5 Anggaran performa di CI (LCP, CLS, ukuran gambar per halaman). Skrip `npm run perf:lighthouse` dengan anggaran sudah ada; tinggal dipasang sebagai langkah di `ci.yml`.
 - [x] S6 SEO gambar: `image` di JSON-LD Product memakai foto asli; sitemap memuat gambar paket dan produk Toko.
 - [ ] S7 Header tier paket (B-03), teknisi (E-02), tekstur chapter gelap (G-02).
 

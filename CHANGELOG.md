@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (anggaran performa)
+- `npm run perf:lighthouse` mengukur 5 halaman dengan profil HP (performa, aksesibilitas, LCP, CLS, TBT, ukuran transfer) dan gagal bila melewati anggaran. Hasil lokal: skor 0,93–1,00, a11y 1,00. Menambah devDependency `lighthouse` dan `chrome-launcher`.
+
 ### Removed (kelas dark:)
 - 232 pemakaian kelas `dark:` dihapus dari 11 berkas karena kelas `.dark` tidak pernah dipasang, sehingga tidak ada perubahan tampilan. Judul di alat admin dibuat sentence case.
 

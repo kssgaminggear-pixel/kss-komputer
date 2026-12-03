@@ -15,7 +15,8 @@
     "sync:marketplace": "node scripts/sync/run.mjs",
     "media:build": "node scripts/media/build.mjs",
     "media:check": "node scripts/media/check.mjs",
-    "audit:visual": "playwright test"
+    "audit:visual": "playwright test",
+    "perf:lighthouse": "node scripts/perf/lighthouse.mjs"
   },
   "dependencies": {
     "@next/env": "16.4.6",
@@ -37,8 +38,10 @@
     "@types/react-dom": "^19",
     "@types/three": "0.187.0",
     "caniuse-lite": "^1.0.30001820",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^9",
     "eslint-config-next": "16.4.4",
+    "lighthouse": "^13.7.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vercel": "^65.11.0",
