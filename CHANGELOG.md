@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Removed (kelas dark:)
+- 232 pemakaian kelas `dark:` dihapus dari 11 berkas karena kelas `.dark` tidak pernah dipasang, sehingga tidak ada perubahan tampilan. Judul di alat admin dibuat sentence case.
+
 ### Changed (SEO gambar)
 - Halaman produk Toko kini punya judul, deskripsi, alt gambar, dan kartu Twitter besar sendiri saat dibagikan; sitemap memuat gambar paket dan produk Toko.
 

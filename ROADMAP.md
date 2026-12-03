@@ -332,7 +332,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [ ] V3.2 Ringkasan 3–5 spec pill + FPS bar di dekat foto; rincian komponen, benchmark,
   dan opsi upgrade pindah ke tab/accordion.
 - [x] V3.3 Bar total + CTA sticky di mobile (aman safe-area, tidak menutupi konten).
-- [ ] V3.4 Bersihkan kelas `dark:` dan judul Title Case; sentence case.
+- [x] V3.4 Kelas `dark:` dibersihkan (232 pemakaian mati karena kelas `.dark` tak pernah dipasang) dan judul admin jadi sentence case.
 - [x] V3.5 Audit kontrak data paket "hanya total" (2026-12-03): `costPrice`/`retailPrice` hanya ada di tipe, store admin, dan hitungan server; tidak ada komponen klien publik yang mengimpornya; `check:price` memindai 5129 file prerender.
 
 **Quality Gate:** QG-W · QG-V (detail ≥ 55 %/50 %) · QG-B (cek payload RSC) · QG-A.
@@ -360,7 +360,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [ ] V5.2 `/jasa/[slug]`: galeri proses sebelum/sesudah (D-02); fitur jadi baris ikon.
 - [ ] V5.3 `/tentang-kami`: foto bengkel (E-01) dan peta; FAQ di accordion.
 - [x] V5.4 `/konsultasi`: langkah kebutuhan memakai kartu foto pilihan (F-01).
-- [ ] V5.5 Bersihkan kelas `dark:` gaya lama di halaman-halaman ini.
+- [x] V5.5 Kelas `dark:` gaya lama dibersihkan (lihat V3.4).
 
 **Quality Gate:** QG-W · QG-V (informasi ≥ 45 %) · QG-A.
 

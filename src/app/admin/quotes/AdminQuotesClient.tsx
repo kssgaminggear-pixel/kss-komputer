@@ -173,26 +173,26 @@ export default function AdminQuotesClient({
         <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
         <Link href="/admin/pricing" className="hover:text-orange-700">Admin Portal</Link>
         <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-        <span className="text-zinc-900 dark:text-zinc-100 font-semibold">WA Consultation Quotation Maker</span>
+        <span className="text-zinc-900 font-semibold">Pembuat penawaran konsultasi WA</span>
         <AdminLogoutButton />
       </nav>
 
       {/* Header Banner */}
-      <div className="rounded-sm border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60 shadow-xs mb-6">
+      <div className="rounded-sm border border-zinc-200 bg-white p-6 shadow-xs mb-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="rounded-xs bg-orange-600/10 border border-orange-600/20 px-2 py-0.5 text-micro font-mono font-bold text-orange-700 dark:text-orange-400 uppercase">
-                Admin Quotation Generator
+              <span className="rounded-xs bg-orange-600/10 border border-orange-600/20 px-2 py-0.5 text-micro font-mono font-bold text-orange-700 uppercase">
+                Generator penawaran
               </span>
               <span className="text-xs font-mono text-zinc-500">
                 {quotes.length} Dokumen Penawaran
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              Generator Surat Penawaran Konsultasi WhatsApp
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
+              Generator surat penawaran konsultasi WhatsApp
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-500 max-w-3xl leading-relaxed">
+            <p className="mt-1 text-xs sm:text-sm text-zinc-600 max-w-3xl leading-relaxed">
               Ketika konsumen meminta rakitan di WhatsApp dengan budget tertentu, buatkan penawaran di sini. Anda dapat melihat modal riil toko dan menentukan harga paket final, lalu kirim ringkasannya ke WA konsumen.
             </p>
             <SampleDataNotice />
@@ -212,19 +212,19 @@ export default function AdminQuotesClient({
       {isCreating && (
         <form
           onSubmit={handleCreateSubmit}
-          className="rounded-sm border border-orange-600/30 bg-orange-600/5 p-6 mb-8 space-y-6 dark:bg-orange-950/10"
+          className="rounded-sm border border-orange-600/30 bg-orange-600/5 p-6 mb-8 space-y-6"
         >
           <div className="flex items-center justify-between border-b border-orange-600/20 pb-3">
-            <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <h2 className="text-base font-bold text-zinc-900 flex items-center gap-2">
               <FileText className="h-4 w-4 text-orange-700" />
-              <span>Formulir Racikan Surat Penawaran Konsumen</span>
+              <span>Formulir surat penawaran konsumen</span>
             </h2>
-            <span className="text-xs font-mono text-orange-700 font-bold">Auto Code Generated</span>
+            <span className="text-xs font-mono text-orange-700 font-bold">Kode dibuat otomatis</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-semibold text-zinc-700 mb-1">
                 Nama Konsumen
               </label>
               <input
@@ -233,12 +233,12 @@ export default function AdminQuotesClient({
                 placeholder="Contoh: Bima Satria"
                 value={custName}
                 onChange={(e) => setCustName(e.target.value)}
-                className="w-full rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-700"
+                className="w-full rounded-sm border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-orange-700"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-xs font-semibold text-zinc-700 mb-1">
                 No. WhatsApp Konsumen
               </label>
               <input
@@ -247,27 +247,27 @@ export default function AdminQuotesClient({
                 placeholder="0812xxxxxxxx"
                 value={custWa}
                 onChange={(e) => setCustWa(e.target.value)}
-                className="w-full rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-700"
+                className="w-full rounded-sm border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-orange-700"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                Budget Target Konsumen
+              <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                Budget target konsumen
               </label>
               <input
                 type="number"
                 step={500000}
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
-                className="w-full rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-700"
+                className="w-full rounded-sm border border-zinc-300 bg-white px-3 py-1.5 text-xs font-mono text-zinc-900 focus:outline-none focus:border-orange-700"
               />
             </div>
           </div>
 
           {/* Slot Picker */}
           <div>
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
+            <label className="block text-xs font-semibold text-zinc-700 mb-2">
               Pilih Komponen Racikan:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -281,7 +281,7 @@ export default function AdminQuotesClient({
                       onChange={(e) =>
                         setSelectedParts((prev) => ({ ...prev, [slot.category]: e.target.value }))
                       }
-                      className="w-full rounded-sm border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-2 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-orange-700"
+                      className="w-full rounded-sm border border-zinc-300 bg-white px-2 py-1.5 text-xs text-zinc-900 focus:outline-none focus:border-orange-700"
                     >
                       {candidates.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -296,17 +296,17 @@ export default function AdminQuotesClient({
           </div>
 
           {/* Kalkulasi Profit & Penetapan Harga Final */}
-          <div className="rounded-sm border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
+          <div className="rounded-sm border border-zinc-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
             <div className="font-mono text-xs">
               <span className="text-zinc-500 block">Total Modal Toko:</span>
-              <span className="text-sm font-bold text-zinc-700 dark:text-zinc-300 tabular-nums">
+              <span className="text-sm font-bold text-zinc-700 tabular-nums">
                 {formatIDR(totalCost)}
               </span>
             </div>
 
             <div className="font-mono text-xs">
               <span className="text-zinc-500 block">Harga Normal + Rakit:</span>
-              <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
+              <span className="text-sm font-bold text-zinc-900 tabular-nums">
                 {formatIDR(normalSellPrice)}
               </span>
             </div>
@@ -320,13 +320,13 @@ export default function AdminQuotesClient({
                 step={50000}
                 value={finalPrice}
                 onChange={(e) => setCustomFinalPrice(Number(e.target.value))}
-                className="w-full rounded-sm border border-orange-600 bg-orange-50/20 dark:bg-orange-950/30 px-2 py-1 text-xs font-mono font-bold text-orange-700 dark:text-orange-400 tabular-nums"
+                className="w-full rounded-sm border border-orange-600 bg-orange-50/20 px-2 py-1 text-xs font-mono font-bold text-orange-700 tabular-nums"
               />
             </div>
 
             <div className="font-mono text-xs">
               <span className="text-zinc-500 block">Estimasi Net Profit Toko:</span>
-              <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+              <span className="text-sm font-bold text-emerald-700 tabular-nums">
                 {formatIDR(netProfit)} (
                 {totalCost > 0 ? ((netProfit / totalCost) * 100).toFixed(1) : 0}%)
               </span>
@@ -337,7 +337,7 @@ export default function AdminQuotesClient({
             <button
               type="button"
               onClick={() => setIsCreating(false)}
-              className="px-4 py-2 rounded-sm border border-zinc-300 dark:border-zinc-700 text-xs font-semibold"
+              className="px-4 py-2 rounded-sm border border-zinc-300 text-xs font-semibold"
             >
               Batal
             </button>
@@ -345,37 +345,37 @@ export default function AdminQuotesClient({
               type="submit"
               className="px-5 py-2 rounded-sm bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold shadow-xs"
             >
-              Simpan &amp; Terbitkan Penawaran
+              Simpan &amp; terbitkan penawaran
             </button>
           </div>
         </form>
       )}
 
       {/* Tabel Riwayat Dokumen Penawaran */}
-      <div className="rounded-sm border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60 shadow-xs overflow-x-auto">
+      <div className="rounded-sm border border-zinc-200 bg-white shadow-xs overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-500 font-mono text-micro uppercase">
+            <tr className="border-b border-zinc-200 bg-zinc-50 text-zinc-500 font-mono text-micro uppercase">
               <th className="py-2.5 px-3">Kode Penawaran</th>
               <th className="py-2.5 px-3">Nama Konsumen &amp; WA</th>
               <th className="py-2.5 px-3">Target Budget</th>
-              <th className="py-2.5 px-3 text-right">Harga Paket Penawaran</th>
+              <th className="py-2.5 px-3 text-right">Harga paket penawaran</th>
               <th className="py-2.5 px-3 text-center">Status</th>
               <th className="py-2.5 px-3 text-center">Aksi Dokumen</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/80 font-mono">
+          <tbody className="divide-y divide-zinc-100 font-mono">
             {quotes.map((quote) => (
-              <tr key={quote.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+              <tr key={quote.id} className="hover:bg-zinc-50 transition-colors">
                 <td className="py-3 px-3 whitespace-nowrap">
-                  <span className="font-bold text-orange-700 dark:text-orange-400 block">
+                  <span className="font-bold text-orange-700 block">
                     {quote.quoteCode}
                   </span>
                   <span className="text-micro text-zinc-500">Dibuat: {quote.createdAt}</span>
                 </td>
 
                 <td className="py-3 px-3 font-sans whitespace-nowrap">
-                  <div className="font-bold text-zinc-900 dark:text-zinc-100">{quote.customerName}</div>
+                  <div className="font-bold text-zinc-900">{quote.customerName}</div>
                   <div className="font-mono text-meta text-zinc-500">{quote.customerWa}</div>
                 </td>
 
@@ -383,7 +383,7 @@ export default function AdminQuotesClient({
                   {formatIDR(quote.budget)}
                 </td>
 
-                <td className="py-3 px-3 text-right whitespace-nowrap font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                <td className="py-3 px-3 text-right whitespace-nowrap font-bold text-zinc-900 tabular-nums">
                   {formatIDR(quote.finalBundlePrice)}
                 </td>
 
@@ -394,7 +394,7 @@ export default function AdminQuotesClient({
                         ? 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20'
                         : quote.status === 'sent'
                         ? 'bg-orange-50 text-orange-700 border border-orange-700/25'
-                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'
+                        : 'bg-zinc-100 text-zinc-500'
                     }`}
                   >
                     {quote.status}

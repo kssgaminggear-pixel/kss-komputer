@@ -46,7 +46,7 @@ export function LoginForm({
 
   return (
     <div className="kss-container flex min-h-[70vh] items-center justify-center py-12">
-      <div className="w-full max-w-sm rounded-md border border-zinc-200 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/60">
+      <div className="w-full max-w-sm rounded-md border border-zinc-200 bg-white p-6 shadow-xs">
         <div className="mb-5 flex items-center gap-2">
           <Image
             src="/images/brand/kss-logo-dark.png"
@@ -56,14 +56,14 @@ export function LoginForm({
             className="h-8 w-8 object-contain"
           />
           <div>
-            <div className="font-mono text-micro font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400">
+            <div className="font-mono text-micro font-bold uppercase tracking-wider text-orange-700">
               Admin Portal
             </div>
-            <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">KSS Komputer</div>
+            <div className="text-xs font-bold text-zinc-900">KSS Komputer</div>
           </div>
         </div>
 
-        <h1 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <h1 className="text-lg font-bold tracking-tight text-zinc-900">
           Masuk untuk kelola harga
         </h1>
         <p className="mt-1 text-meta leading-relaxed text-zinc-500">
@@ -71,7 +71,7 @@ export function LoginForm({
         </p>
 
         {!configured && (
-          <div className="mt-4 flex items-start gap-2 rounded-sm border border-amber-300 bg-amber-50 p-3 text-meta leading-relaxed text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
+          <div className="mt-4 flex items-start gap-2 rounded-sm border border-amber-300 bg-amber-50 p-3 text-meta leading-relaxed text-amber-800">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               Admin belum dikonfigurasi. Set variabel <code className="font-mono">ADMIN_PASSWORD</code>{' '}
@@ -96,13 +96,13 @@ export function LoginForm({
                 onChange={(event) => setPassword(event.target.value)}
                 disabled={!configured || loading}
                 placeholder="••••••••••••"
-                className="w-full rounded-sm border border-zinc-300 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-600 focus:outline-none disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                className="w-full rounded-sm border border-zinc-300 bg-zinc-50 py-2 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-600 focus:outline-none disabled:opacity-50"
               />
             </div>
           </label>
 
           {error && (
-            <p className="rounded-sm border border-red-200 bg-red-50 px-2.5 py-2 text-meta font-semibold text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+            <p className="rounded-sm border border-red-200 bg-red-50 px-2.5 py-2 text-meta font-semibold text-red-700">
               {error}
             </p>
           )}

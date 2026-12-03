@@ -259,13 +259,13 @@ body {
   .kss-grid-hairline-dark > * { @apply bg-zinc-950; }
 
   /* ---------- Surface ---------- */
-  .kss-card { @apply rounded-md border border-line bg-white dark:border-zinc-800 dark:bg-zinc-900/60; }
-  .kss-card-hover { @apply transition-colors duration-150 ease-snap hover:border-zinc-400 dark:hover:border-zinc-600; }
+  .kss-card { @apply rounded-md border border-line bg-white; }
+  .kss-card-hover { @apply transition-colors duration-150 ease-snap hover:border-zinc-400; }
 
   /* ---------- Tipografi utilitas ---------- */
   .kss-label   { @apply text-meta font-semibold; }
   /* orange-800: lolos kontras juga di atas blok warna */
-  .kss-eyebrow { @apply inline-flex items-center gap-2 text-meta font-semibold text-orange-800 dark:text-orange-400; }
+  .kss-eyebrow { @apply inline-flex items-center gap-2 text-meta font-semibold text-orange-800; }
   .kss-price   { @apply font-mono font-semibold tracking-tight tabular-nums; }
   .kss-num     { @apply font-mono tracking-tight tabular-nums; }
   .kss-link    { @apply font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors duration-150 hover:decoration-orange-600; }
@@ -283,8 +283,7 @@ body {
   }
   .kss-btn-dark {
     @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-zinc-900 px-4
-           text-[13px] font-semibold text-white transition-colors duration-150 ease-snap hover:bg-zinc-700
-           dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300;
+           text-[13px] font-semibold text-white transition-colors duration-150 ease-snap hover:bg-zinc-700;
   }
   /* WhatsApp = ink (bukan hijau). Nama class dipertahankan agar pemakai lama ikut berubah. */
   .kss-btn-wa {
@@ -294,7 +293,7 @@ body {
   .kss-btn-outline {
     @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-zinc-300 bg-white px-4
            text-[13px] font-semibold text-zinc-900 transition-colors duration-150 ease-snap
-           hover:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-400;
+           hover:border-zinc-900;
   }
   .kss-btn-tokopedia {
     @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-tokopedia px-4
@@ -317,18 +316,16 @@ body {
   /* ---------- Form ---------- */
   .kss-input {
     @apply h-10 w-full rounded-sm border border-zinc-300 bg-white px-3 text-[13px] text-zinc-900 placeholder:text-zinc-500
-           transition-colors duration-150 hover:border-zinc-400 focus:border-orange-700 focus:outline-none
-           dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100;
+           transition-colors duration-150 hover:border-zinc-400 focus:border-orange-700 focus:outline-none;
   }
   .kss-field-label { @apply mb-1.5 block text-meta font-semibold text-zinc-600; }
 
   /* ---------- Chip filter (aktif = ink, BUKAN orange) ---------- */
   .kss-chip {
     @apply inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-300 bg-white px-3
-           text-[13px] font-medium text-zinc-700 transition-colors duration-150 ease-snap hover:border-zinc-900 hover:text-zinc-950
-           dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300;
+           text-[13px] font-medium text-zinc-700 transition-colors duration-150 ease-snap hover:border-zinc-900 hover:text-zinc-950;
   }
-  .kss-chip-active { @apply border-zinc-900 bg-zinc-900 text-white hover:text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900; }
+  .kss-chip-active { @apply border-zinc-900 bg-zinc-900 text-white hover:text-white; }
 
   /* ---------- Tag / badge (satu sistem) ---------- */
   .kss-tag { @apply inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-full border px-2 text-[11px] font-semibold leading-none; }
