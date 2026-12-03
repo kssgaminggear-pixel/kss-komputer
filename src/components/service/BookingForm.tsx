@@ -141,7 +141,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       </div>
 
       {error && (
-        <p className="rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600 dark:text-red-400">
+        <p className="rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600">
           {error}
         </p>
       )}
@@ -154,7 +154,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
         <span>Kirim booking via WhatsApp</span>
       </button>
 
-      <div className="flex items-start gap-2 border-t border-zinc-100 pt-3 text-meta text-zinc-500 dark:border-zinc-800">
+      <div className="flex items-start gap-2 border-t border-zinc-100 pt-3 text-meta text-zinc-500">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
         <span>
           Pesan akan dibuat otomatis dan dikirim ke teknisi KSS. Jadwal dikonfirmasi
