@@ -12,6 +12,11 @@ const PAGES = ['/', '/paket-rakitan', '/toko', '/jasa', '/konsultasi'];
 // Anggaran: hasil terukur 2026-12-03 di build lokal dan di mesin CI GitHub (paling buruk: skor 0,92, LCP 3,85 s,
 // TBT 208 ms). Transfer memperhitungkan video hero HP (sekitar 630 KB) yang dimuat saat gerak tidak dikurangi.
 // Catatan: di PC yang animasinya dimatikan Chrome melapor gerak dikurangi, video tidak dimuat, dan transfer jauh lebih kecil.
+// Pelajaran dari lari CI 2026-12-03:
+// - color-contrast pada .kss-spec-pill/.kss-label/.kss-tag di CI adalah positif palsu: warna terukur saat kartu masih
+//   memudar masuk (animasi .kss-depth-in berbasis gulir). CSS aslinya zinc-700 di atas putih, kontras sekitar 10:1.
+// - TBT di mesin GitHub sangat berfluktuasi (208 ms sampai 1398 ms untuk halaman yang sama). Sebelum langkah CI dijadikan
+//   pemblokir, ukur beberapa kali dan pakai median, atau hapus TBT dari syarat gagal.
 const BUDGET = {
   performance: 0.85, // skor 0-1
   accessibility: 0.95,
@@ -36,6 +41,14 @@ function diagnose(lhr, row) {
       .filter((a) => lhr.categories.accessibility.auditRefs.some((ref) => ref.id === a.id) && a.score === 0)
       .map((a) => a.id);
     if (failed.length) notes.push(`a11y gagal: ${failed.join(', ')}`);
+    for (const id of failed) {
+      const items = lhr.audits[id].details?.items ?? [];
+      for (const item of items.slice(0, 3)) {
+        const node = item.node?.selector || item.node?.snippet?.slice(0, 70) || '?';
+        const why = (item.node?.explanation || '').replace(/\s+/g, ' ').slice(0, 160);
+        notes.push(`  ${id}: ${node} ${why}`);
+      }
+    }
   }
   return notes;
 }

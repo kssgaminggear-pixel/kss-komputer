@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (diagnosa Lighthouse)
+- Skrip Lighthouse kini mencetak elemen dan penjelasan untuk audit aksesibilitas yang gagal (di CI kontras warna gagal, di PC tidak), supaya sumbernya bisa ditelusuri.
+
 ### Fixed (pergeseran tata letak beranda)
 - Beranda kadang bergeser (CLS 0,069) bila navbar tiba lebih lambat dari konten, terutama pada akses pertama setelah server menyala. Fallback Suspense navbar kini setinggi navbar asli (57/89/97 px), dengan tes yang menjaga angkanya. Skrip Lighthouse kini mencetak penyebab pergeseran dan audit aksesibilitas yang gagal, dan anggaran transfer disesuaikan dengan video hero.
 
