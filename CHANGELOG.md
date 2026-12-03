@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (pergeseran tata letak beranda)
+- Beranda kadang bergeser (CLS 0,069) bila navbar tiba lebih lambat dari konten, terutama pada akses pertama setelah server menyala. Fallback Suspense navbar kini setinggi navbar asli (57/89/97 px), dengan tes yang menjaga angkanya. Skrip Lighthouse kini mencetak penyebab pergeseran dan audit aksesibilitas yang gagal, dan anggaran transfer disesuaikan dengan video hero.
+
 ### Added (anggaran performa)
 - Langkah Lighthouse di CI (job `verify`) menjalankan anggaran yang sama di setiap PR; sementara belum memblokir.
 - `npm run perf:lighthouse` mengukur 5 halaman dengan profil HP (performa, aksesibilitas, LCP, CLS, TBT, ukuran transfer) dan gagal bila melewati anggaran. Hasil lokal: skor 0,93–1,00, a11y 1,00. Menambah devDependency `lighthouse` dan `chrome-launcher`.
