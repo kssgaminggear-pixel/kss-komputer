@@ -333,8 +333,7 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
   dan opsi upgrade pindah ke tab/accordion.
 - [x] V3.3 Bar total + CTA sticky di mobile (aman safe-area, tidak menutupi konten).
 - [ ] V3.4 Bersihkan kelas `dark:` dan judul Title Case; sentence case.
-- [ ] V3.5 Audit ulang kontrak data paket agar selaras aturan "hanya total" sampai ke
-  payload (bukan hanya UI).
+- [x] V3.5 Audit kontrak data paket "hanya total" (2026-12-03): `costPrice`/`retailPrice` hanya ada di tipe, store admin, dan hitungan server; tidak ada komponen klien publik yang mengimpornya; `check:price` memindai 5129 file prerender.
 
 **Quality Gate:** QG-W · QG-V (detail ≥ 55 %/50 %) · QG-B (cek payload RSC) · QG-A.
 

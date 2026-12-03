@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (alat admin)
+- Halaman Harga paket dan Penawaran kini memuat catatan menonjol bahwa harga part adalah data contoh, bukan harga Tokopedia, supaya tidak terkirim ke pelanggan sebelum dicocokkan.
+
 ### Changed (filter dan skeleton)
 - Filter budget di `/paket-rakitan` kini berupa chip yang bisa digeser mendatar di HP (tinggi sentuh 44px, tanpa overflow halaman); urutan tetap berupa pilihan.
 - Skeleton `/toko` mengikuti kisi dan susunan kartu produk asli (foto persegi, judul, harga, tombol), tanpa gradient.

@@ -1,5 +1,6 @@
 'use client';
 
+import { SampleDataNotice } from '@/components/admin/SampleDataNotice';
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Download, RotateCcw, Search, CheckCircle2, ChevronRight } from 'lucide-react';
@@ -145,6 +146,7 @@ export default function AdminPricingClient({ parts }: { parts: HardwarePart[] })
             <p className="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-500 max-w-3xl leading-relaxed">
               Atur harga modal riil distributor (`costPrice`), tetapkan markup margin toko, dan kelola harga bundel rakitan secara langsung. Data ini dirahasiakan dan tidak pernah bocor ke antarmuka publik.
             </p>
+            <SampleDataNotice />
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
