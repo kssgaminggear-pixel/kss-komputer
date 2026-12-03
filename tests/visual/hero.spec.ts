@@ -3,13 +3,12 @@ import { expect, test, type Page } from '@playwright/test';
 const carousel = (page: Page) => page.locator('[aria-roledescription="carousel"]');
 const activeTab = (page: Page) => carousel(page).locator('button[aria-current="true"]');
 
-test('hero jasa: satu H1, indikator, jeda, dan keyboard berfungsi', async ({ page }) => {
+test('hero jasa: satu H1, indikator, dan keyboard berfungsi tanpa tombol jeda', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('h1')).toHaveCount(1);
   const first = await activeTab(page).getAttribute('aria-label');
 
-  await carousel(page).getByRole('button', { name: 'Jeda putar otomatis' }).click();
-  await expect(carousel(page).getByRole('button', { name: 'Putar otomatis' })).toBeVisible();
+  await expect(carousel(page).getByRole('button', { name: /putar otomatis|jeda putar/i })).toHaveCount(0);
 
   await activeTab(page).focus();
   await page.keyboard.press('ArrowRight');
@@ -31,12 +30,18 @@ test('hero jasa: tanpa putar otomatis saat gerak dikurangi', async ({ page }) =>
   await expect(carousel(page).getByRole('button', { name: /putar otomatis/i })).toHaveCount(0);
 });
 
-test('hero jasa: berpindah sendiri bila tidak dijeda', async ({ page }) => {
+test('hero jasa: berpindah sendiri, juga sesudah pilihan manual', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.mouse.move(2, 2);
   const first = await activeTab(page).getAttribute('aria-label');
   await expect(activeTab(page)).not.toHaveAttribute('aria-label', first ?? '', { timeout: 12_000 });
+
+  // Memilih slide sendiri tidak menghentikan pergantian berikutnya.
+  await carousel(page).locator('button[aria-controls="hero-slide-0"]').click();
+  await page.mouse.move(2, 2);
+  await expect(activeTab(page)).toHaveAttribute('aria-controls', 'hero-slide-0');
+  await expect(activeTab(page)).not.toHaveAttribute('aria-controls', 'hero-slide-0', { timeout: 12_000 });
 });
 
 test('hero jasa: kontrol tidak tertutup tombol melayang', async ({ page }) => {

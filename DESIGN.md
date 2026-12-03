@@ -14,7 +14,7 @@ Ramah untuk orang awam yang datang membawa PC rusak, tetapi tetap terasa toko ko
 3. **Gambar memimpin.** Motif dekoratif hanya dari dunia PC (kipas, baut, jalur PCB), bukan blob acak.
 4. **Satu aksi orange per layar.**
 5. **Ikon fungsional:** garis monokrom 14–16px tanpa kotak/lingkaran latar berwarna, `aria-hidden` bila teks sudah menjelaskan.
-6. **Gerak 150–450ms** dan selalu patuh `prefers-reduced-motion`. Carousel otomatis wajib punya tombol jeda.
+6. **Gerak 150–450ms** dan selalu patuh `prefers-reduced-motion`. Hero beranda berputar dan memutar video otomatis tanpa tombol jeda (keputusan pemilik 2026-12-03; berbeda dari WCAG 2.2.2). Penyeimbangnya: berhenti saat kursor atau fokus di atas teks, titik slide dan panah untuk berpindah, dan pengunjung dengan gerak dikurangi tidak mendapat putar otomatis (hanya gambar diam dan tombol "Putar video").
 
 Diganti dari v2: radius maks 6px, hero/footer wajib `zinc-950`, label mono uppercase, larangan bayangan.
 
