@@ -6,7 +6,8 @@
 > Harga publik hanya: **total harga paket**, **harga jasa**, dan **harga produk eceran
 > `/toko`** (harga normal toko, tanpa harga coret). Harga satuan part paket dan
 > selisih/delta upgrade **tidak** ditampilkan. Pemesanan: WhatsApp admin atau
-> Tokopedia; payment gateway dan rekening ditunda (keputusan pemilik, 2026-12-01).
+> Tokopedia. Sejak 2026-12-04 pemilik meminta semua dibangun sekarang (admin CMS, akun,
+> checkout, pembayaran, invoice); data krusial menyusul. Rencana: `docs/PLATFORM_PLAN.md`.
 > Total paket mengikuti data sinkron Tokopedia.
 >
 > Dokumen terkait: `CLAUDE.md` (aturan kerja), `AGENTS.md` (aturan bisnis),
@@ -16,6 +17,40 @@
 **Status per 2026-11-28:** fondasi web, katalog paket, jasa, Toko (1.169 produk, 671
 tampil) dan sinkron harian sudah live. Fokus berikutnya: **Pilar V — redesign web
 visual-first** (MVP Go-Live), lalu fondasi backend dan aplikasi HP.
+
+## Prioritas aktif — Platform lengkap (rencana 2026-12-04)
+
+Permintaan pemilik 2026-12-04 menggantikan penundaan di bagian D, H1, P3–P6, K-8, K-14:
+bangun semua sekarang dengan penyimpanan lokal tanpa akun (PGlite) dan adaptor yang aktif
+hanya bila kunci ada; produksi tanpa env tetap seperti sekarang. Rincian kontrak, layar, dan
+file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh paralel.
+
+**Gelombang:** A1 ∥ B1 → B2 ∥ A2 → B3 ∥ A3 ∥ C1 → C2 ∥ D3 → C3 ∥ D1 ∥ D2 → C4 → E.
+
+- [ ] WP A1 `[A]` Visual V4 "Bengkel hangat, berani": token tampilan, komponen dasar (bento,
+  kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1
+- [ ] WP B1 `[A]` Lapisan data: mode penyimpanan (postgres/local/demo/off), skema Drizzle,
+  repositori + adaptor statis, akun admin per orang dengan sandi scrypt dan sesi server. ∥ A1
+- [ ] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media
+  (unggah), pratinjau draf dan terbitkan. ∥ A2
+- [ ] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
+- [ ] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
+- [ ] WP A3 `[A]` Redesign Jasa, detail jasa, Tentang kami, Konsultasi, Cek pesanan (UI). ∥ B3, C1
+- [ ] WP C1 `[A]` Akun pelanggan: daftar, masuk, lupa sandi (email opsional / tautan dari admin),
+  riwayat, hapus dan ekspor data. ∥ B3, A3
+- [ ] WP C2 `[A]` Keranjang terpadu (produk, paket, jasa), checkout dengan harga dihitung server,
+  pesanan, pembayaran simulator (non-produksi) dan transfer manual terverifikasi admin. ∥ D3
+- [ ] WP C3 `[A]` Invoice otomatis bernomor, halaman cetak/PDF, tautan publik ber-token. ∥ D1, D2
+- [ ] WP D1 `[A]` Tiket servis (kanban admin), booking tersimpan, pelanggan, `/cek-pesanan`
+  sungguhan. ∥ C3, D2
+- [ ] WP D2 `[A]` Penawaran tersimpan di server, alat lokal Harga paket/Penawaran dipensiunkan. ∥ C3, D1
+- [ ] WP D3 `[A]` Tim admin, peran, 2FA TOTP, log audit. ∥ C2
+- [ ] WP C4 `[A]` Midtrans (Xendit opsional): webhook terverifikasi, idempoten, rekonsiliasi harian.
+- [ ] WP E `[C]` Aktivasi produksi: pemilik menyiapkan database, penyimpanan file, kunci gateway,
+  legal L1–L3; migrasi, klaim akun pemilik, uji E2E preview, lalu aktif.
+
+**Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
+baru tetap berjalan (mode `off`) · `check:price` lulus.
 
 ## Ringkasan status untuk pemilik (audit kode 2026-12-04)
 
