@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { TokoView } from '@/components/toko/TokoView';
+import { EtalaseCovers } from '@/components/toko/TokoCatalog';
+import { getEtalaseCovers } from '@/components/toko/etalase-covers';
 import { getMarketplaceEtalase } from '@/lib/marketplace/server';
 import { PageShell } from '@/components/ui/PageShell';
 
@@ -34,7 +36,9 @@ export default async function EtalasePage({ params }: EtalasePageProps) {
   if (!shelf) notFound();
   return (
     <PageShell>
-      <TokoView activeEtalaseSlug={shelf.slug} />
+      <EtalaseCovers covers={getEtalaseCovers()}>
+        <TokoView activeEtalaseSlug={shelf.slug} />
+      </EtalaseCovers>
     </PageShell>
   );
 }

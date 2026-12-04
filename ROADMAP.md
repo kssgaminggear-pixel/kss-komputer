@@ -28,15 +28,15 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 **Gelombang:** A1 ∥ B1 → B2 ∥ A2 → B3 ∥ A3 ∥ C1 → C2 ∥ D3 → C3 ∥ D1 ∥ D2 → C4 → E.
 
 - [x] WP A1 `[A]` Visual V4 "Bengkel hangat, berani": token tampilan, komponen dasar (bento,
-  kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1 (di cabang `feat/visual-v4-a1`, belum tayang; pita pengumuman menyusul di WP B2)
-- [ ] WP B1 `[A]` Lapisan data: mode penyimpanan (postgres/local/demo/off), skema Drizzle,
+  kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1 (tayang PR #89)
+- [x] WP B1 `[A]` Lapisan data: mode penyimpanan (postgres/local/demo/off), skema Drizzle,
   repositori + adaptor statis, akun admin per orang dengan sandi scrypt dan sesi server. ∥ A1
 - [x] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media
-  (unggah), pratinjau draf dan terbitkan. ∥ A2 (di cabang `feat/platform-b2-cms`, belum tayang; teruji di mode lokal.
+  (unggah), pratinjau draf dan terbitkan. ∥ A2 (tayang PR #91; teruji di mode lokal.
   Belum: preview mode demo, unggah Blob sungguhan, unggah video, varian ukuran gambar, pencarian di bilah atas admin)
 - [ ] Selidiki: di `next start` lokal, kunjungan kedua kadang menahan prefetch ~30 dtk (`/toko`, juga
   `/` dan `/paket-rakitan`; terjadi pula di `main` sebelum B2). Periksa di produksi sebelum penyimpanan aktif.
-- [ ] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
+- [x] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
 - [ ] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
 - [ ] WP A3 `[A]` Redesign Jasa, detail jasa, Tentang kami, Konsultasi, Cek pesanan (UI). ∥ B3, C1
 - [ ] WP C1 `[A]` Akun pelanggan: daftar, masuk, lupa sandi (email opsional / tautan dari admin),
