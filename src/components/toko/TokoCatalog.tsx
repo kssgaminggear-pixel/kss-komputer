@@ -301,13 +301,13 @@ export function TokoCatalog({
                   Semua paket
                 </Link>
               </div>
-              <Grid items={paket} highlightKey={highlightKey} />
+              <Grid items={paket} highlightKey={highlightKey} lcpFirst />
               {banner}
               <h2 className="mt-8 text-title text-ink">Produk toko</h2>
             </>
           )}
           {!grouped && <h2 className="sr-only">Hasil</h2>}
-          <Grid items={flat.slice(0, limit)} highlightKey={highlightKey} />
+          <Grid items={flat.slice(0, limit)} highlightKey={highlightKey} lcpFirst={!grouped} />
           {!grouped && banner}
           {waiting && failed ? (
             <div className="mt-6 flex flex-col items-center gap-3">
@@ -341,12 +341,12 @@ export function TokoCatalog({
   );
 }
 
-function Grid({ items, highlightKey }: { items: CatalogItem[]; highlightKey?: string }) {
+function Grid({ items, highlightKey, lcpFirst = false }: { items: CatalogItem[]; highlightKey?: string; lcpFirst?: boolean }) {
   return (
     <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item.key} className="min-w-0">
-          <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" />
+          <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" lcp={lcpFirst && index === 0} />
         </li>
       ))}
     </ul>

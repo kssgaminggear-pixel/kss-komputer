@@ -19,6 +19,7 @@ export function CatalogCard({
   highlight = false,
   heading = 'h4',
   wide = false,
+  lcp = false,
 }: {
   item: CatalogItem;
   highlight?: boolean;
@@ -26,11 +27,13 @@ export function CatalogCard({
   heading?: 'h3' | 'h4';
   /** Kartu paket lebar dengan foto 4:3 (dipakai di halaman daftar paket). */
   wide?: boolean;
+  /** Hanya untuk kartu pertama yang terlihat di halaman. */
+  lcp?: boolean;
 }) {
   return item.kind === 'paket' ? (
-    <PaketCard item={item} highlight={highlight} wide={wide} Name={heading} />
+    <PaketCard item={item} highlight={highlight} wide={wide} lcp={lcp} Name={heading} />
   ) : (
-    <ProdukCard item={item} Name={heading} />
+    <ProdukCard item={item} lcp={lcp} Name={heading} />
   );
 }
 
@@ -39,11 +42,13 @@ function PaketCard({
   item,
   highlight,
   wide,
+  lcp,
   Name,
 }: {
   item: CatalogPaketItem;
   highlight: boolean;
   wide: boolean;
+  lcp: boolean;
   Name: 'h3' | 'h4';
 }) {
   return (
@@ -60,7 +65,7 @@ function PaketCard({
             <span
               className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[88%] max-h-[250px]' : 'w-[min(66%,160px)]'}`}
             >
-              <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" />
+              <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" lcp={lcp} />
             </span>
           </Morph>
           <span className="kss-tag kss-tag-ink absolute left-2 top-2">PC siap pakai</span>
@@ -83,7 +88,7 @@ function PaketCard({
   );
 }
 
-function ProdukCard({ item, Name }: { item: CatalogProdukItem; Name: 'h3' | 'h4' }) {
+function ProdukCard({ item, lcp, Name }: { item: CatalogProdukItem; lcp: boolean; Name: 'h3' | 'h4' }) {
   const soldOut = item.stock === 'out_of_stock';
   return (
     <article className={CARD}>
@@ -94,6 +99,7 @@ function ProdukCard({ item, Name }: { item: CatalogProdukItem; Name: 'h3' | 'h4'
             alt=""
             sizes="(min-width:1280px) 200px, (min-width:768px) 25vw, 50vw"
             className="object-contain"
+            lcp={lcp}
             fallbackLabel="Foto menyusul"
           />
           {soldOut && <span className="kss-tag kss-tag-warn absolute left-2 top-2">Stok habis</span>}
