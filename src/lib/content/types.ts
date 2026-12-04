@@ -32,6 +32,12 @@ export interface HeroSlide {
   endsAt?: string;
 }
 
+/** Durasi dan harga mulai jasa yang ditautkan slide; dihitung server, tidak disimpan. */
+export interface HeroFact {
+  duration: string;
+  priceFrom?: number;
+}
+
 export interface PromoBanner {
   id: string;
   title: string;

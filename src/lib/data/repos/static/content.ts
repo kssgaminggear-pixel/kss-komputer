@@ -2,8 +2,8 @@
  * Nilai awal konten, dibangun dari berkas repo yang sekarang dipakai situs.
  * Teks seksi disalin dari komponennya; B2/B3 yang menyambungkan komponen ke sini.
  */
-import bannersJson from '../../../../../data/marketplace/banners.json';
-import type { ContentKey, ContentMap, HeroSlide, MediaRef } from '@/lib/content/types';
+import { staticBanners, staticHeroSlides } from '@/lib/content/static';
+import type { ContentKey, ContentMap } from '@/lib/content/types';
 import {
   ADMIN_WHATSAPP,
   STORE_ADDRESS,
@@ -13,71 +13,10 @@ import {
   TOKOPEDIA_STORE_URL,
 } from '@/lib/constants';
 import { SERVICE_FAQS, STORE_FAQS } from '@/lib/faq';
-import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
-import { getSlot } from '@/lib/media/slots';
-import { getPublicServiceBySlug } from '@/lib/server-catalog';
-
-/** Sama dengan urutan di `HomeHeroServices`. */
-const HERO_SLIDES = [
-  { slug: 'service-troubleshoot-hardware', tab: 'Servis & troubleshoot', slot: 'home.hero.servis' },
-  { slug: 'rakit-pc-custom', tab: 'Rakit PC custom', slot: 'home.hero.rakit' },
-  { slug: 'deep-cleaning-repaste', tab: 'Perawatan & upgrade', slot: 'home.hero.rawat' },
-];
-
-const firstSentence = (value: string) => value.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? value;
-
-function slotMedia(id: string): MediaRef | undefined {
-  const slot = getSlot(id);
-  if (!slot) return undefined;
-  const { desktop, mobile, alt, kind, focus, video } = slot;
-  return { desktop, mobile, alt, kind, focus, video };
-}
-
-function heroSlides(): HeroSlide[] {
-  return HERO_SLIDES.flatMap((config) => {
-    const service = getPublicServiceBySlug(config.slug);
-    const media = slotMedia(config.slot);
-    if (!service || !media) return [];
-    const chat = `Halo KSS Komputer, saya ingin booking layanan: *${service.title}*`;
-    return [
-      {
-        id: config.slug,
-        tab: config.tab,
-        title: service.title,
-        body: firstSentence(service.description),
-        primary: { label: 'Lihat layanan', href: `/jasa/${config.slug}` },
-        secondary: {
-          label: 'Chat teknisi',
-          href: `https://wa.me/${DEFAULT_WHATSAPP_PHONE}?text=${encodeURIComponent(chat)}`,
-        },
-        media,
-      },
-    ];
-  });
-}
-
-interface BannerRow {
-  id: string;
-  image: string;
-  alt: string;
-  href: string;
-  activeFrom?: string;
-  activeUntil?: string;
-}
 
 const BUILDERS: { [K in ContentKey]: () => ContentMap[K] } = {
-  'home.hero': heroSlides,
-  'promo.banners': () =>
-    (bannersJson as BannerRow[]).map((banner) => ({
-      id: banner.id,
-      // Judul editor maks 60 karakter; teks tampil tetap dari alt utuh.
-      title: banner.alt.length <= 60 ? banner.alt : banner.alt.slice(0, 61).replace(/\s+\S*$/, ''),
-      href: banner.href,
-      media: { desktop: banner.image, alt: banner.alt, kind: 'photo' },
-      placement: 'toko',
-      startsAt: banner.activeFrom,
-      endsAt: banner.activeUntil,
-    })),
+  'home.hero': staticHeroSlides,
+  'promo.banners': staticBanners,
   'site.announcement': () => ({ enabled: false, text: '' }),
   'site.contact': () => ({
     whatsapp: ADMIN_WHATSAPP,

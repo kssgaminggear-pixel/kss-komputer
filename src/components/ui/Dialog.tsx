@@ -10,6 +10,8 @@ export interface DialogProps {
   children: React.ReactNode;
   /** `bottom` dipakai oleh Sheet (laci bawah di HP). */
   placement?: 'center' | 'bottom';
+  /** Dialog lebar, mis. pemilih media. */
+  wide?: boolean;
 }
 
 const PLACEMENT = {
@@ -18,7 +20,7 @@ const PLACEMENT = {
 };
 
 /** Dialog modal bawaan browser: fokus terkunci dan Esc menutup tanpa kode tambahan. */
-export function Dialog({ open, onClose, title, children, placement = 'center' }: DialogProps) {
+export function Dialog({ open, onClose, title, children, placement = 'center', wide }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -35,7 +37,7 @@ export function Dialog({ open, onClose, title, children, placement = 'center' }:
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
-      className={`max-h-[85svh] bg-paper p-0 text-ink backdrop:bg-ink/60 ${PLACEMENT[placement]}`}
+      className={`max-h-[85svh] bg-paper p-0 text-ink backdrop:bg-ink/60 ${wide ? 'm-auto w-[min(56rem,calc(100vw-1rem))] max-w-none rounded-lg' : PLACEMENT[placement]}`}
     >
       <div className="p-5">
         <div className="flex items-center justify-between gap-4">

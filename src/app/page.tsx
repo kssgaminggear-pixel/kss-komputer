@@ -10,7 +10,9 @@ import { HomeFaqMosaic } from '@/components/home/HomeFaqMosaic';
 import { HomeClosing } from '@/components/home/HomeClosing';
 import { PageShell } from '@/components/ui/PageShell';
 import { getHomeCatalog, getPaketItems } from '@/lib/catalog/server';
-import { buildStaticHomeContent } from '@/lib/content/static';
+import { getContent } from '@/lib/content/get';
+import { getHomeBanners, getLiveHero } from '@/lib/content/live';
+import type { HeroFact, HeroSlide } from '@/lib/content/types';
 import { getMarketplaceEtalase, getMarketplaceProducts } from '@/lib/marketplace/server';
 import { getPublicServices } from '@/lib/server-catalog';
 
@@ -38,9 +40,19 @@ function pickShelves() {
     });
 }
 
-export default function HomePage() {
+/** Fakta jasa mengikuti tujuan tombol utama, jadi tetap benar saat tautan slide diganti admin. */
+function heroFacts(slides: HeroSlide[], services: ReturnType<typeof getPublicServices>) {
+  const facts: Record<string, HeroFact> = {};
+  for (const slide of slides) {
+    const service = services.find((item) => slide.primary.href === `/jasa/${item.slug}`);
+    if (service) facts[slide.id] = { duration: service.duration, priceFrom: service.price };
+  }
+  return facts;
+}
+
+export default async function HomePage() {
   const services = getPublicServices().filter((service) => service.isActive);
-  const content = buildStaticHomeContent(services);
+  const [hero, banners, faq] = await Promise.all([getLiveHero(), getHomeBanners(), getContent('site.faq')]);
   // "Paling Dicari" paling depan, lalu layanan berlabel, lalu urutan data.
   const rank = (service: (typeof services)[number]) =>
     service.badge === 'Paling Dicari' ? 0 : service.popular || service.badge ? 1 : 2;
@@ -53,7 +65,10 @@ export default function HomePage() {
   return (
     <PageShell>
       <div className="flex min-h-screen flex-col">
-        {content.hero.length > 0 && <HeroCarousel slides={content.hero} facts={content.heroFacts} />}
+        {hero.length > 0 && (
+          // key: jumlah atau urutan slide berubah → hitungan carousel mulai dari awal.
+          <HeroCarousel key={hero.map((slide) => slide.id).join()} slides={hero} facts={heroFacts(hero, services)} />
+        )}
         <HomeTrust />
         <HomeServices services={featured} total={services.length} />
         <HomePackages paket={pickPackages()} total={totalPackages} />
@@ -69,10 +84,10 @@ export default function HomePage() {
         <HomeShop
           produk={getHomeCatalog(8).produk}
           shelves={pickShelves()}
-          banners={content.banners}
+          banners={banners}
           totalProducts={totalProducts}
         />
-        <HomeFaqMosaic faqs={content.faq} />
+        <HomeFaqMosaic faqs={faq.service} />
         <HomeClosing />
       </div>
     </PageShell>

@@ -397,3 +397,9 @@ body[data-home-closing] [data-footer-cta] { display: none; }
 @media (max-width: 767px) {
   body:has([data-action-bar]) main:has([data-action-bar-active]) ~ footer { padding-bottom: 4rem; }
 }
+
+/* Area admin punya kerangka sendiri. Next menyimpan halaman lama dalam keadaan tersembunyi
+   (Activity), jadi hanya kerangka admin yang sedang tampil yang dihitung. */
+body:has([data-admin-shell]:not([style*='display: none'])) [data-site-chrome] {
+  display: none;
+}

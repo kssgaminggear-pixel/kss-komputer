@@ -33,7 +33,6 @@ const shelfName = (name: string) =>
 
 /** Toko tanpa state klien: pencarian adalah form GET ke /toko. */
 export function HomeShop({ produk, shelves, banners, totalProducts }: HomeShopProps) {
-  const banner = banners.find((item) => item.placement !== 'toko');
   return (
     <section id="toko-kss" aria-labelledby="judul-toko" className="kss-block-steel kss-wave-top mt-3.5 scroll-mt-20 py-6 md:mt-6 lg:py-20">
       <div className="kss-container">
@@ -61,14 +60,23 @@ export function HomeShop({ produk, shelves, banners, totalProducts }: HomeShopPr
           }
         />
 
-        {banner && (
-          <Link
-            transitionTypes={NAV_FORWARD}
-            href={banner.href}
-            className="kss-focusable kss-reveal relative mt-6 block aspect-[2/1] overflow-hidden rounded-lg lg:mt-10"
-          >
-            <MediaImage src={banner.media.desktop} alt={banner.media.alt} sizes="(min-width: 1280px) 1216px, 100vw" />
-          </Link>
+        {banners.length > 0 && (
+          <ul className="kss-reveal mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto lg:mt-10">
+            {banners.map((banner) => (
+              <li key={banner.id} className={`relative shrink-0 snap-center ${banners.length > 1 ? 'w-[92%]' : 'w-full'}`}>
+                <Link
+                  transitionTypes={NAV_FORWARD}
+                  href={banner.href}
+                  className="kss-focusable relative block aspect-[2/1] overflow-hidden rounded-lg"
+                >
+                  <MediaImage src={banner.media.desktop} alt={banner.media.alt} sizes="(min-width: 1280px) 1216px, 100vw" />
+                  {banner.media.kind === 'illustration' && (
+                    <span className="kss-tag kss-tag-on-dark absolute left-3 top-3">Ilustrasi</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
 
         <nav aria-label="Kategori toko" className="mt-4">

@@ -2,15 +2,18 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Calculator, FileText } from 'lucide-react';
-import { AdminLogoutButton } from '@/components/admin/AdminLogoutButton';
+import { AdminHeading } from '@/components/admin/AdminPage';
+import { ContentCards } from './ContentCards';
+import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { csStatus, syncStatus, type Status } from '@/lib/admin-overview';
+import { getStorageStatus } from '@/lib/data/mode';
 import { getCsHealth } from '@/lib/cs-health';
 import { getMarketplaceEtalase, getMarketplaceMeta, getMarketplaceProducts } from '@/lib/marketplace/server';
-import { requireAdmin } from '@/lib/require-admin';
+import { can, requireAdmin } from '@/lib/dal/admin';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 
 export const metadata: Metadata = {
-  title: 'Ringkasan Admin — KSS Komputer',
+  title: 'Dasbor Admin — KSS Komputer',
   robots: { index: false, follow: false },
   alternates: { canonical: '/admin' },
 };
@@ -67,11 +70,19 @@ function Tool({ href, icon, title, text }: { href: string; icon: React.ReactNode
   );
 }
 
+const STORAGE_LABEL = {
+  postgres: 'Database',
+  local: 'Lokal di komputer ini',
+  demo: 'Mode demo, perubahan bisa hilang',
+  off: 'Belum aktif',
+} as const;
+
 async function Overview() {
-  await requireAdmin();
+  const user = await requireAdmin();
   const meta = getMarketplaceMeta();
   const sync = currentSyncStatus(meta.lastSuccessAt);
   const cs = csStatus(await getCsHealth());
+  const storage = getStorageStatus();
   const counts = [
     ['Paket rakitan', getPublicPrebuilts().length],
     ['Layanan jasa', getPublicServices().length],
@@ -80,16 +91,30 @@ async function Overview() {
   ] as const;
 
   return (
-    <div className="kss-container py-8 md:py-12">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="kss-eyebrow">Admin</p>
-          <h1 className="mt-1 font-display text-h2 font-extrabold tracking-tight text-ink">Ringkasan</h1>
-        </div>
-        <AdminLogoutButton />
+    <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <AdminHeading title="Dasbor" description={`Halo ${user.name}. Penyimpanan: ${STORAGE_LABEL[storage.mode]}.`} />
+        {can(user, 'content.read') && (
+          <Link href="/admin/konten/hero" className="kss-btn-primary h-11 w-full px-5 sm:w-auto">
+            Ubah hero beranda
+            <ArrowRight aria-hidden className="h-4 w-4" />
+          </Link>
+        )}
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      {!storage.writable && (
+        <div className="mt-4">
+          <StorageOffNotice reason="Penyimpanan belum aktif di server ini. Isi situs bisa dilihat, belum bisa diubah." />
+        </div>
+      )}
+
+      {can(user, 'content.read') && (
+        <section aria-label="Konten situs" className="mt-5">
+          <ContentCards />
+        </section>
+      )}
+
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
         <Panel title="Sinkron Toko" status={sync}>
           <p>
             Terakhir berhasil <span className="font-semibold text-ink">{dateTime(meta.lastSuccessAt)}</span>
@@ -111,7 +136,7 @@ async function Overview() {
         </Panel>
       </div>
 
-      <h2 className="mt-10 text-body font-semibold text-ink">Alat</h2>
+      <h2 className="mt-8 text-body font-semibold text-ink">Alat</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <Tool
           href="/admin/pricing"

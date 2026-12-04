@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers';
 import { NextResponse, type NextRequest } from 'next/server';
 import { ADMIN_COOKIE } from '@/lib/admin-auth';
 import { SESSION_COOKIES, sessionCookie } from '@/lib/auth/session';
@@ -22,6 +23,8 @@ export async function POST(request: NextRequest) {
     response.cookies.set(sessionCookie('admin', '', 0));
   }
 
+  // Keluar juga menutup pratinjau draf di browser ini.
+  (await draftMode()).disable();
   response.headers.set('Cache-Control', 'no-store');
   return response;
 }

@@ -31,8 +31,11 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
   kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1 (di cabang `feat/visual-v4-a1`, belum tayang; pita pengumuman menyusul di WP B2)
 - [ ] WP B1 `[A]` Lapisan data: mode penyimpanan (postgres/local/demo/off), skema Drizzle,
   repositori + adaptor statis, akun admin per orang dengan sandi scrypt dan sesi server. ∥ A1
-- [ ] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media
-  (unggah), pratinjau draf dan terbitkan. ∥ A2
+- [x] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media
+  (unggah), pratinjau draf dan terbitkan. ∥ A2 (di cabang `feat/platform-b2-cms`, belum tayang; teruji di mode lokal.
+  Belum: preview mode demo, unggah Blob sungguhan, unggah video, varian ukuran gambar, pencarian di bilah atas admin)
+- [ ] Selidiki: di `next start` lokal, kunjungan kedua kadang menahan prefetch ~30 dtk (`/toko`, juga
+  `/` dan `/paket-rakitan`; terjadi pula di `main` sebelum B2). Periksa di produksi sebelum penyimpanan aktif.
 - [ ] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
 - [ ] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
 - [ ] WP A3 `[A]` Redesign Jasa, detail jasa, Tentang kami, Konsultasi, Cek pesanan (UI). ∥ B3, C1

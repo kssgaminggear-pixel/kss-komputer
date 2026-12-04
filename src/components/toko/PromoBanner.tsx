@@ -11,6 +11,7 @@ export interface PromoBannerItem {
   image: string;
   alt: string;
   href: string;
+  illustration?: boolean;
 }
 
 /** Carousel tanpa autoplay. Satu banner tampil statis tanpa kontrol. */
@@ -64,6 +65,7 @@ export function PromoBanner({ banners }: { banners: PromoBannerItem[] }) {
                 sizes="(min-width:1100px) 1024px, 100vw"
                 fallbackLabel="Promo toko"
               />
+              {banner.illustration && <span className="kss-tag kss-tag-on-dark absolute left-2 top-2">Ilustrasi</span>}
             </Link>
           </div>
         ))}

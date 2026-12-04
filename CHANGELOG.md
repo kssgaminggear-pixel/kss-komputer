@@ -26,6 +26,16 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (WP B2: admin konten)
+- Admin baru yang nyaman di HP: menu samping di desktop, tab bawah di HP, dan dasbor dengan kartu bergambar.
+- Pemilik bisa mengubah slide hero (gambar, gambar HP, judul, teks, tombol, urutan, jadwal), banner promo Beranda dan Toko, serta pita pengumuman: simpan draf, pratinjau di situs, terbitkan, dan kembalikan versi lama.
+- Pustaka media dengan unggah seret-lepas; metadata foto dibuang, teks alternatif wajib, dan gambar buatan AI otomatis berlabel "Ilustrasi". Di mode `postgres` unggah aktif bila `BLOB_READ_WRITE_TOKEN` diisi.
+- Tanpa penyimpanan (mode `off`) editor hanya bisa dibaca dan menjelaskan alasannya.
+
+### Changed (WP B2)
+- Beranda dan Toko membaca konten yang diterbitkan; tanpa perubahan dari admin tampilannya sama seperti sebelumnya. Jadwal slide dan banner diperiksa tiap jam.
+- Nilai awal hero dan banner kini satu sumber.
+
 ### Changed (Beranda V4 "Bengkel hangat, berani")
 - Beranda dirombak: hero dengan judul besar dan tab pil (di HP gambar di atas, teks di bawah), baris info toko, bento jasa bergambar, tiga paket PC, bab 3D gelap, empat langkah bergambar dengan pita angka, rak etalase bergambar dengan banner toko, dan penutup gelap. Hero video otomatis dan Bedah PC dipertahankan.
 - Judul bab bernomor, motif jalur PCB, dan gerak masuk halus yang mati saat pengunjung mengurangi gerak.

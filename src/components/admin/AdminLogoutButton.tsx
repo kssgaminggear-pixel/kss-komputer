@@ -24,9 +24,9 @@ export function AdminLogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={loading}
-      className="ml-auto inline-flex items-center gap-1.5 rounded-sm border border-zinc-200 bg-white px-2.5 py-1 text-micro font-bold text-zinc-600 transition-colors hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+      className="ml-auto inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 text-body-sm font-semibold text-ink transition-colors hover:border-ink disabled:opacity-50"
     >
-      <LogOut className="h-3 w-3" />
+      <LogOut aria-hidden className="h-4 w-4" />
       {loading ? 'Keluar…' : 'Keluar'}
     </button>
   );

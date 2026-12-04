@@ -28,7 +28,13 @@ const nextConfig: NextConfig = {
   images: {
     // Wajib sejak Next 16; nilai di luar daftar dibulatkan ke yang terdekat.
     qualities: [60, 75, 85],
-    localPatterns: [{ pathname: '/images/**', search: '' }],
+    localPatterns: [
+      { pathname: '/images/**', search: '' },
+      // Unggahan admin mode lokal/demo.
+      { pathname: '/api/media/**', search: '' },
+    ],
+    // Unggahan admin di produksi (Vercel Blob).
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
     // 1 hari, bukan lebih lama: sinkron menimpa foto Toko dengan nama file yang sama.
     minimumCacheTTL: 86400,
   },

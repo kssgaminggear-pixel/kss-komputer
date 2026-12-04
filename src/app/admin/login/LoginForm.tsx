@@ -91,10 +91,10 @@ export function LoginForm({
         </div>
 
         <h1 className="text-lg font-bold tracking-tight text-zinc-900">
-          {claim || variant === 'setup' ? 'Klaim akun pemilik' : 'Masuk untuk kelola harga'}
+          {claim || variant === 'setup' ? 'Klaim akun pemilik' : 'Masuk admin'}
         </h1>
         <p className="mt-1 text-meta leading-relaxed text-zinc-500">
-          Area ini memuat harga modal dan markup toko. Sesi berlaku 12 jam.
+          Ubah hero, banner, dan pengumuman situs, serta alat harga. Sesi berlaku 12 jam.
         </p>
 
         {!configured && (
