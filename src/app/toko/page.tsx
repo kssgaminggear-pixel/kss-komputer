@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { TokoView } from '@/components/toko/TokoView';
+import { EtalaseCovers } from '@/components/toko/TokoCatalog';
+import { getEtalaseCovers } from '@/components/toko/etalase-covers';
 import { PageShell } from '@/components/ui/PageShell';
 
 export const metadata: Metadata = {
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
 export default function TokoPage() {
   return (
     <PageShell>
-      <TokoView />
+      <EtalaseCovers covers={getEtalaseCovers()}>
+        <TokoView />
+      </EtalaseCovers>
     </PageShell>
   );
 }

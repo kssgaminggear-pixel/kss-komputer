@@ -26,16 +26,18 @@ export function ProductCard({ product }: { product: PublicMarketplaceProduct }) 
   const soldOut = product.stock === 'out_of_stock';
 
   return (
-    <article className="kss-depth-in flex min-w-0 flex-col p-3">
+    <article className="kss-depth-in kss-zoom flex min-w-0 flex-col rounded-md border border-line bg-white p-3">
       <Link transitionTypes={NAV_FORWARD} href={`/toko/${product.slug}`} className="kss-focusable group block">
         <div className={`relative aspect-square overflow-hidden rounded-md bg-zinc-100 ${soldOut ? 'opacity-60' : ''}`}>
-          <MediaImage
-            src={product.image}
-            alt=""
-            sizes="(min-width:1280px) 240px, (min-width:640px) 30vw, 46vw"
-            className="object-contain"
-            fallbackLabel="Foto menyusul"
-          />
+          <span data-zoom className="absolute inset-0 block">
+            <MediaImage
+              src={product.image}
+              alt=""
+              sizes="(min-width:1280px) 290px, (min-width:640px) 30vw, 46vw"
+              className="object-contain"
+              fallbackLabel="Foto menyusul"
+            />
+          </span>
           {soldOut && <span className="kss-tag kss-tag-warn absolute left-1.5 top-1.5">Stok habis</span>}
         </div>
         <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm leading-snug text-zinc-900 group-hover:underline">

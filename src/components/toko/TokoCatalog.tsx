@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown, LayoutGrid, Search, SlidersHorizontal, X } from 'lucide-react';
+import { MediaImage } from '@/components/ui/MediaImage';
+import { Sheet } from '@/components/ui/Sheet';
 import { SORT_OPTIONS, isSortValue, type SortValue } from '@/lib/marketplace/search';
 import type { PublicEtalase, PublicMarketplaceProduct } from '@/lib/marketplace/types';
 import { toProdukItem } from '@/lib/catalog/produk';
@@ -21,6 +23,12 @@ import type { CatalogItem, CatalogPaketItem } from '@/lib/catalog/types';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 
 const TOP_SHELVES = 8;
+
+/** Sampul etalase (foto produk toko) disusun di server; kunci = id etalase. */
+const CoverContext = createContext<Record<string, string>>({});
+export function EtalaseCovers({ covers, children }: { covers: Record<string, string>; children: React.ReactNode }) {
+  return <CoverContext.Provider value={covers}>{children}</CoverContext.Provider>;
+}
 const loadProducts = onceJson<PublicMarketplaceProduct[]>('/api/toko-index');
 /** Mulai mengunduh saat kotak cari atau urutan disentuh; kegagalan ditangani saat daftar dipakai. */
 const preloadProducts = () => void loadProducts().catch(() => {});
@@ -86,6 +94,8 @@ export function TokoCatalog({
   filters = DEFAULT_FILTERS,
 }: TokoCatalogProps & { filters?: Filters }) {
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const [sheet, setSheet] = useState(false);
+  const covers = useContext(CoverContext);
   const activeShelf = etalase.find((shelf) => shelf.slug === activeEtalaseSlug);
 
   const [allProducts, setAllProducts] = useState<PublicMarketplaceProduct[] | null>(null);
@@ -154,8 +164,24 @@ export function TokoCatalog({
   const popular = [...etalase].sort((a, b) => b.count - a.count).slice(0, TOP_SHELVES);
   const chips = activeShelf && !popular.includes(activeShelf) ? [activeShelf, ...popular] : popular;
 
+  const jenisButtons = !activeShelf && paket.length > 0 && (
+    <div role="group" aria-label="Jenis barang" className="flex flex-wrap gap-2">
+      {JENIS_OPTIONS.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={filters.jenis === option.value}
+          onClick={() => update({ jenis: option.value })}
+          className={`${CHIP} ${chipTone(filters.jenis === option.value)}`}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
-    <div>
+    <div className="flex flex-col">
       <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-16">
         <div className="relative min-w-0 flex-1">
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
@@ -175,7 +201,7 @@ export function TokoCatalog({
           onChange={(event) => update({ sort: event.target.value as SortValue })}
           onFocus={preloadProducts}
           aria-label="Urutkan"
-          className="h-12 w-32 shrink-0 rounded-full border border-line bg-white px-3 text-[13px] font-semibold text-ink sm:w-48 sm:px-4"
+          className="hidden h-12 w-48 shrink-0 rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink sm:block"
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -183,40 +209,32 @@ export function TokoCatalog({
             </option>
           ))}
         </select>
+        <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={`${CHIP} h-12 sm:hidden ${chipTone(false)}`}>
+          <SlidersHorizontal aria-hidden className="h-4 w-4" />
+          Filter
+        </button>
       </div>
 
-      <nav aria-label="Etalase toko" className="mt-1">
-        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      <nav aria-label="Etalase toko" className="mt-1 sm:mt-3">
+        {/* Rak bergambar: chip bergeser di HP, kartu 1:1 mulai 640px. */}
+        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 md:grid-cols-5 lg:grid-cols-9">
           {activeShelf ? (
-            <li>
-              <Link href={shelfHref()} className={`${CHIP} ${chipTone(false)}`}>
-                Semua produk
-              </Link>
-            </li>
+            <ShelfTile href={shelfHref()} name="Semua produk" />
           ) : (
-            <li>
-              <Link href="/paket-rakitan" className={`${CHIP} ${chipTone(false)}`}>
-                PC siap pakai
-              </Link>
-            </li>
+            <ShelfTile href="/paket-rakitan" name="PC siap pakai" image={paket[0]?.image} />
           )}
-          {chips.map((shelf) => {
-            const active = shelf.slug === activeEtalaseSlug;
-            return (
-              <li key={shelf.id}>
-                <Link
-                  href={shelfHref(shelf.slug)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`${CHIP} ${chipTone(active)}`}
-                >
-                  {shelf.name}
-                  <span className="kss-num opacity-70">{shelf.count}</span>
-                </Link>
-              </li>
-            );
-          })}
+          {chips.map((shelf) => (
+            <ShelfTile
+              key={shelf.id}
+              href={shelfHref(shelf.slug)}
+              name={shelf.name}
+              count={shelf.count}
+              image={covers[shelf.id]}
+              active={shelf.slug === activeEtalaseSlug}
+            />
+          ))}
         </ul>
-        <details className="group mt-1">
+        <details className="group mt-1 max-sm:hidden">
           <summary className="inline-flex h-11 cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-ink underline decoration-line underline-offset-4 [&::-webkit-details-marker]:hidden">
             Semua etalase ({etalase.length})
             <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" />
@@ -238,27 +256,55 @@ export function TokoCatalog({
       </nav>
 
       <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-3">
-        {!activeShelf && paket.length > 0 ? (
-          <div role="group" aria-label="Jenis barang" className="flex gap-2">
-            {JENIS_OPTIONS.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={filters.jenis === option.value}
-                onClick={() => update({ jenis: option.value })}
-                className={`${CHIP} ${chipTone(filters.jenis === option.value)}`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span />
-        )}
+        {jenisButtons ? <div className="max-sm:hidden">{jenisButtons}</div> : <span />}
         <p aria-live="polite" className="kss-num text-meta text-zinc-500">
           {holdResults ? '' : countLabel}
         </p>
       </div>
+
+      <Sheet open={sheet} onClose={() => setSheet(false)} title="Filter">
+        {sheet && (
+          <div className="space-y-5">
+            {jenisButtons}
+            <fieldset>
+              <legend className="kss-field-label">Urutkan</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {SORT_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={filters.sort === option.value}
+                    onClick={() => update({ sort: option.value })}
+                    className={`${CHIP} ${chipTone(filters.sort === option.value)}`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <p className="kss-field-label">Semua etalase ({etalase.length})</p>
+              <ul className="mt-1 max-h-[32svh] overflow-y-auto">
+                {etalase.map((shelf) => (
+                  <li key={shelf.id}>
+                    <Link
+                      href={shelfHref(shelf.slug)}
+                      onClick={() => setSheet(false)}
+                      className="flex min-h-11 items-center justify-between gap-2 text-body-sm text-ink"
+                    >
+                      <span className="min-w-0">{shelf.name}</span>
+                      <span className="kss-num text-meta text-zinc-500">{shelf.count}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button type="button" onClick={() => setSheet(false)} className="kss-btn-dark h-12 w-full">
+              Lihat hasil
+            </button>
+          </div>
+        )}
+      </Sheet>
 
       {holdResults ? (
         <div className="mt-4 rounded-lg border border-dashed border-line bg-white p-8 text-center">
@@ -301,8 +347,9 @@ export function TokoCatalog({
                   Semua paket
                 </Link>
               </div>
-              <Grid items={paket} highlightKey={highlightKey} lcpFirst />
-              {banner}
+              <Grid items={paket} highlightKey={highlightKey} lcpFirst wide />
+              {banner && <div className="lg:hidden">{banner}</div>}
+              {banner && <div className="-order-1 hidden lg:block [&>div]:mt-0 [&>div]:mb-2 [&>div]:max-w-3xl">{banner}</div>}
               <h2 className="mt-8 text-title text-ink">Produk toko</h2>
             </>
           )}
@@ -341,9 +388,57 @@ export function TokoCatalog({
   );
 }
 
-function Grid({ items, highlightKey, lcpFirst = false }: { items: CatalogItem[]; highlightKey?: string; lcpFirst?: boolean }) {
+function ShelfTile({
+  href,
+  name,
+  count,
+  image,
+  active = false,
+}: {
+  href: string;
+  name: string;
+  count?: number;
+  image?: string;
+  active?: boolean;
+}) {
   return (
-    <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <li className="min-w-0 shrink-0">
+      <Link
+        href={href}
+        aria-current={active ? 'page' : undefined}
+        className={`kss-focusable kss-zoom flex h-11 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full border pr-4 text-[13px] font-semibold sm:h-full sm:flex-col sm:items-stretch sm:gap-0 sm:whitespace-normal sm:rounded-md sm:pr-0 ${chipTone(active)} ${image ? 'pl-1.5 sm:pl-0' : 'pl-4 sm:pl-0'}`}
+      >
+        <span
+          className={`relative block shrink-0 overflow-hidden rounded-sm bg-white sm:aspect-square sm:h-auto sm:w-full sm:rounded-none ${image ? 'h-8 w-8' : 'max-sm:hidden sm:bg-paper-deep'}`}
+        >
+          <span data-zoom className="absolute inset-0 block">
+            {image && <MediaImage src={image} alt="" sizes="(min-width:640px) 140px, 32px" className="object-contain" />}
+            {!image && <LayoutGrid aria-hidden className="absolute inset-0 m-auto h-4 w-4 text-ink" />}
+          </span>
+        </span>
+        <span className="flex items-baseline gap-1.5 sm:flex-col sm:gap-0.5 sm:p-2 sm:text-meta sm:leading-tight">
+          {name}
+          {count !== undefined && <span className="kss-num font-normal opacity-70">{count}</span>}
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+function Grid({
+  items,
+  highlightKey,
+  lcpFirst = false,
+  wide = false,
+}: {
+  items: CatalogItem[];
+  highlightKey?: string;
+  lcpFirst?: boolean;
+  /** Kelompok paket: enam sejajar di layar lebar. */
+  wide?: boolean;
+}) {
+  return (
+    <ul className={`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 ${wide ? 'xl:grid-cols-6' : 'lg:grid-cols-4 lg:gap-4'}`}>
       {items.map((item, index) => (
         <li key={item.key} className="min-w-0">
           <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" lcp={lcpFirst && index === 0} />

@@ -4,13 +4,14 @@ import { ExternalLink } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import { Morph } from '@/components/ui/Morph';
+import { PcbLines } from '@/components/ui/PcbLines';
 import { AddToCartButton } from '@/components/toko/AddToCartButton';
 import { RatingLine } from '@/components/toko/ProductCard';
 import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
 const CARD =
-  'kss-depth-in kss-lift flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white transition-shadow hover:shadow-float';
+  'kss-depth-in kss-zoom flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-line bg-white hover:shadow-float';
 const NAME = 'mt-2 line-clamp-2 min-h-10 text-body-sm font-medium leading-5 text-ink group-hover:underline';
 
 /** `highlight` memberi bingkai orange; pakai untuk satu kartu saja agar tetap menonjol. */
@@ -58,17 +59,20 @@ function PaketCard({
       <Link transitionTypes={NAV_FORWARD} href={item.href} className="kss-focusable group flex h-full flex-col">
         {/* Foto unit asli hanya 240px, jadi tidak dibentangkan memenuhi kartu. */}
         <span
-          className={`relative flex items-center justify-center bg-block-steel ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}
+          className={`relative flex items-center justify-center overflow-hidden bg-block-ink ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}
         >
-          {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
-          <Morph name={`paket-${item.href.split('/').pop()}`}>
-            <span
-              className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[88%] max-h-[250px]' : 'w-[min(66%,160px)]'}`}
-            >
-              <MediaImage src={item.image} alt="" sizes={wide ? '200px' : '160px'} fallbackLabel="Foto menyusul" lcp={lcp} />
-            </span>
-          </Morph>
-          <span className="kss-tag kss-tag-ink absolute left-2 top-2">PC siap pakai</span>
+          <PcbLines className="inset-0 h-full w-full text-white/15" />
+          <span data-zoom className="absolute inset-0 flex items-center justify-center">
+            {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
+            <Morph name={`paket-${item.href.split('/').pop()}`}>
+              <span
+                className={`relative block aspect-[4/5] overflow-hidden rounded-sm ${wide ? 'h-[90%] max-h-[290px]' : 'w-[min(70%,170px)]'}`}
+              >
+                <MediaImage src={item.image} alt="" sizes={wide ? '240px' : '170px'} fallbackLabel="Foto menyusul" lcp={lcp} />
+              </span>
+            </Morph>
+          </span>
+          <span className="kss-tag kss-tag-on-dark absolute left-2 top-2">PC siap pakai</span>
         </span>
         <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'}`}>
           <Name className={wide ? 'text-title text-ink group-hover:underline' : `font-sans ${NAME}`}>{item.name}</Name>
@@ -93,15 +97,21 @@ function ProdukCard({ item, lcp, Name }: { item: CatalogProdukItem; lcp: boolean
   return (
     <article className={CARD}>
       <Link transitionTypes={NAV_FORWARD} href={item.href} className="kss-focusable group block">
-        <span className={`relative block aspect-square bg-white ${soldOut ? 'opacity-60' : ''}`}>
-          <MediaImage
-            src={item.image}
-            alt=""
-            sizes="(min-width:1280px) 200px, (min-width:768px) 25vw, 50vw"
-            className="object-contain"
-            lcp={lcp}
-            fallbackLabel="Foto menyusul"
-          />
+        <span className={`relative block aspect-square overflow-hidden bg-white ${soldOut ? 'opacity-60' : ''}`}>
+          <Morph name={`produk-${item.slug}`}>
+            <span className="absolute inset-0 block">
+              <span data-zoom className="absolute inset-0 block">
+                <MediaImage
+                  src={item.image}
+                  alt=""
+                  sizes="(min-width:1280px) 300px, (min-width:768px) 33vw, 50vw"
+                  className="object-contain"
+                  lcp={lcp}
+                  fallbackLabel="Foto menyusul"
+                />
+              </span>
+            </span>
+          </Morph>
           {soldOut && <span className="kss-tag kss-tag-warn absolute left-2 top-2">Stok habis</span>}
         </span>
         <div className="px-3">
@@ -110,7 +120,7 @@ function ProdukCard({ item, lcp, Name }: { item: CatalogProdukItem; lcp: boolean
       </Link>
       <div className="flex flex-1 flex-col px-3 pb-3">
         <div className="mt-auto pt-2">
-          <Price value={item.priceIdr} className="text-base text-ink" />
+          <Price value={item.priceIdr} className="text-lg text-ink" />
           <RatingLine rating={item.rating} soldLabel={item.soldLabel} />
         </div>
         <div className="mt-2 flex justify-end gap-1.5">

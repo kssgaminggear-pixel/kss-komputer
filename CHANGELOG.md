@@ -36,6 +36,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Beranda dan Toko membaca konten yang diterbitkan; tanpa perubahan dari admin tampilannya sama seperti sebelumnya. Jadwal slide dan banner diperiksa tiap jam.
 - Nilai awal hero dan banner kini satu sumber.
 
+### Changed (Paket, detail paket, Toko, dan produk Toko V4)
+- Halaman paket dibuka gambar lebar berlabel ilustrasi, dan kartu paket memakai panggung gelap berfoto unit asli.
+- Detail paket menjadi dua kolom: galeri (foto bisa diperbesar, tab "Isi paket 3D") dan panel total harga lengket, dengan tab Spesifikasi, Termasuk, dan FAQ.
+- Toko menampilkan banner di atas (desktop), rak etalase berfoto produk, kisi empat kolom, dan filter berupa laci bawah di HP.
+- Halaman produk memakai foto besar yang bisa diperbesar, panel harga dan stok dengan tombol "Tambah ke keranjang", serta bilah beli di HP.
+
 ### Changed (Beranda V4 "Bengkel hangat, berani")
 - Beranda dirombak: hero dengan judul besar dan tab pil (di HP gambar di atas, teks di bawah), baris info toko, bento jasa bergambar, tiga paket PC, bab 3D gelap, empat langkah bergambar dengan pita angka, rak etalase bergambar dengan banner toko, dan penutup gelap. Hero video otomatis dan Bedah PC dipertahankan.
 - Judul bab bernomor, motif jalur PCB, dan gerak masuk halus yang mati saat pengunjung mengurangi gerak.

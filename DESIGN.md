@@ -81,7 +81,7 @@ Paragraf `max-w-[52ch]`–`[60ch]`, judul `text-balance`.
 - Chip filter: `kss-chip`; aktif = ink (`kss-chip-active`), bukan orange.
 - Form: `kss-input`, `kss-field-label`.
 - Angka harga lewat komponen `Price`.
-- V4 (`src/components/ui/`): `BentoGrid` (`kss-bento`), `MediaCard` (`stack` atau `cover`), `ChapterHeader`, `StatStrip` (`kss-stat-strip`), `StickyBuyBar`, `Dialog`, `Sheet`, `Toast`, `StatusPill`, `EmptyState`, `PcbLines`.
+- V4 (`src/components/ui/`): `BentoGrid` (`kss-bento`), `MediaCard` (`stack` atau `cover`), `ChapterHeader`, `StatStrip` (`kss-stat-strip`), `StickyBuyBar`, `Dialog`, `Sheet`, `Toast`, `StatusPill`, `EmptyState`, `PcbLines`, `Gallery` (foto utama + strip tab), `Lightbox`.
 - `kss-rail`: rak geser selebar layar di HP, kisi mulai 640px.
 - Susunan Beranda: hero, info toko, 01 Jasa (clay), 02 Paket (paper), 03 Bedah PC (ink), 04 Proses (butter), 05 Toko (steel), 06 FAQ, penutup (ink). Hero di bawah 1024px: gambar di atas, teks di paper.
 

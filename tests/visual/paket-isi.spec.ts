@@ -4,6 +4,7 @@ const PATH = '/paket-rakitan/kss-paket-bronze';
 // Halaman sebelumnya bisa tetap ada (tersembunyi) di DOM.
 const isi = (page: Page) => page.locator('[data-isi-paket]:visible');
 const stage = (page: Page) => isi(page).locator('[data-bedah-stage]');
+const openModel = (page: Page) => page.getByRole('tab', { name: 'Isi paket 3D' }).click();
 
 test('isi paket: memilih bagian menyorot model, tanpa harga', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -11,6 +12,7 @@ test('isi paket: memilih bagian menyorot model, tanpa harga', async ({ page }) =
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto(PATH, { waitUntil: 'networkidle' });
+  await openModel(page);
   await stage(page).scrollIntoViewIfNeeded();
   await expect(stage(page)).toHaveAttribute('data-state', '3d', { timeout: 20_000 });
   await expect(page.locator('[data-bedah-stage] canvas:visible')).toHaveCount(1);
@@ -29,6 +31,7 @@ test('isi paket: memilih bagian menyorot model, tanpa harga', async ({ page }) =
 test('isi paket: gerak dikurangi memakai gambar cadangan', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(PATH, { waitUntil: 'networkidle' });
+  await openModel(page);
   await stage(page).scrollIntoViewIfNeeded();
   const poster = stage(page).locator('img');
   await expect.poll(() => poster.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);

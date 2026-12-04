@@ -1,19 +1,28 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import Link from 'next/link';
-import { MediaImage } from '@/components/ui/MediaImage';
-import { Check, ChevronRight, Clock, ExternalLink, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Box, Check, ChevronRight, Clock, ExternalLink, MessageCircle, ShieldCheck, Wrench } from 'lucide-react';
 import { generateWhatsAppOrderUrl } from '@/lib/format';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import type { PackageSpecCategory } from '@/lib/store-packages';
 import { getPackageImage } from '@/lib/package-images';
+import { STORE_FAQS } from '@/lib/faq';
 import { PaymentInfo } from '@/components/payment/PaymentInfo';
 import { Price } from '@/components/ui/Price';
-import { Morph } from '@/components/ui/Morph';
-import { MobileActionBar } from '@/components/ui/MobileActionBar';
+import { Gallery } from '@/components/ui/Gallery';
+import { StickyBuyBar } from '@/components/ui/StickyBuyBar';
 import { PaketIsi3d } from '@/components/three/PaketIsi3d';
 import { NAV_BACK } from '@/lib/motion';
+
+/** Hanya pertanyaan yang berlaku untuk paket: garansi komponen dan pengiriman. */
+const PACKAGE_FAQS = [STORE_FAQS[1], STORE_FAQS[4]];
+
+const INCLUDED = [
+  { icon: Wrench, title: 'Perakitan dan instalasi', text: 'Sudah masuk dalam total harga paket.' },
+  { icon: ShieldCheck, title: 'Garansi distributor', text: 'Sesuai ketentuan tiap komponen.' },
+  { icon: Clock, title: 'Jadwal selesai', text: 'Dikonfirmasi lewat WhatsApp.' },
+];
 
 export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }) {
   // Bagian yang sedang disorot pada model 3D.
@@ -38,128 +47,202 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }
 
   return (
     <>
-      <section className="mx-2 mt-2 rounded-lg bg-block-steel md:mx-3 md:mt-3 md:rounded-xl">
-        <div className="kss-container py-6 lg:py-10">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm text-zinc-600">
-            <Link transitionTypes={NAV_BACK} href="/" className="hover:text-ink">Beranda</Link>
-            <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-            <Link transitionTypes={NAV_BACK} href="/toko" className="hover:text-ink">Toko</Link>
-            <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-            <Link transitionTypes={NAV_BACK} href="/paket-rakitan" className="hover:text-ink">Paket PC siap pakai</Link>
-            <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-            <span aria-current="page" className="font-semibold text-ink">{pkg.name}</span>
-          </nav>
-
-          <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
-            {/* Foto tidak diperbesar melebihi ukuran aslinya (240x300) agar tidak buram. */}
-            <div data-paket-foto className="flex justify-center rounded-lg border border-ink/10 bg-white/40 py-5 lg:col-span-4 lg:py-8">
-              <Morph name={`paket-${pkg.slug}`}>
-                <div className="relative aspect-[4/5] w-[min(68%,240px)] overflow-hidden rounded-md">
-                  <MediaImage
-                    src={image}
-                    alt={image ? `Foto unit ${pkg.name}` : `Foto unit ${pkg.name} belum tersedia`}
-                    fallbackLabel="Foto belum tersedia"
-                    lcp
-                    sizes="240px"
-                    className="object-cover"
-                  />
-                </div>
-              </Morph>
-            </div>
-            <div className="lg:col-span-8">
-              <div className="flex flex-wrap gap-2">
-                {[pkg.platform, 'PC rakitan'].map((value) => (
-                  <span key={value} className="kss-tag kss-tag-neutral bg-white">{value}</span>
-                ))}
-              </div>
-              <h1 className="mt-3 text-[clamp(1.875rem,4vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink">
-                {pkg.name}
-              </h1>
-              <p className="mt-3 max-w-[60ch] text-body text-ink">{pkg.description}</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {pkg.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-body-sm text-ink">
-                    <Check aria-hidden className="h-4 w-4 shrink-0" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 lg:hidden">
-                <span className="kss-label block text-zinc-600">Total harga paket</span>
-                <Price value={pkg.totalBundlePrice} className="text-2xl text-ink" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="kss-container grid grid-cols-1 gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:py-12">
-        <div className="space-y-8">
-          <PaketIsi3d parts={pkg.specs} active={focusCategory} onSelect={setFocusCategory} />
-
-          <section aria-labelledby="spesifikasi-paket" data-spec-list>
-            <h2 id="spesifikasi-paket" className="font-display text-2xl font-bold text-ink">Spesifikasi paket</h2>
-            <p className="mt-1 text-body-sm text-zinc-600">
-              Mengikuti listing Tokopedia. Stok dan pilihan tambahan RAM atau penyimpanan ditanyakan lewat WhatsApp.
-            </p>
-            <dl className="mt-4 divide-y divide-line rounded-lg border border-line bg-white">
-              {pkg.specs.map((spec) => (
-                <div key={spec.category} className="grid gap-1 px-4 py-3 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-4">
-                  <dt className="text-body-sm text-zinc-600">{spec.label}</dt>
-                  <dd className="text-body-sm font-semibold text-ink">{spec.name}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        </div>
-
-        <aside id={orderId} data-order-card className="scroll-mt-24 space-y-4 rounded-lg border border-line bg-white p-5 lg:sticky lg:top-24">
-          <div>
-            <span className="kss-label block text-zinc-600">Total harga paket siap pakai</span>
-            <Price value={pkg.totalBundlePrice} className="text-3xl text-ink" />
-            <p className="mt-1 text-body-sm text-ink">Sudah termasuk perakitan dan instalasi</p>
-          </div>
-
-          <div className="space-y-2">
-            <button type="button" onClick={handleWhatsAppCheckout} className="kss-btn-dark h-12 w-full text-sm">
-              <MessageCircle aria-hidden className="h-4 w-4" />
-              Pesan paket ini via WhatsApp
-            </button>
-            <a href={pkg.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia h-12 w-full text-sm">
-              Beli di Tokopedia
-              <ExternalLink aria-hidden className="h-4 w-4" />
-            </a>
-            <PaymentInfo />
-          </div>
-
-          <ul className="space-y-2 border-t border-line pt-3 text-body-sm text-zinc-600">
-            <li className="flex items-start gap-2">
-              <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-              Garansi distributor sesuai ketentuan tiap komponen
-            </li>
-            <li className="flex items-start gap-2">
-              <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-              Jadwal selesai dikonfirmasi lewat WhatsApp
-            </li>
-          </ul>
-        </aside>
+      <div className="kss-container pt-4">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm text-zinc-600">
+          <Link transitionTypes={NAV_BACK} href="/" className="hover:text-ink">Beranda</Link>
+          <ChevronRight aria-hidden className="h-3.5 w-3.5" />
+          <Link transitionTypes={NAV_BACK} href="/toko" className="hover:text-ink">Toko</Link>
+          <ChevronRight aria-hidden className="h-3.5 w-3.5" />
+          <Link transitionTypes={NAV_BACK} href="/paket-rakitan" className="hover:text-ink">Paket PC siap pakai</Link>
+          <ChevronRight aria-hidden className="h-3.5 w-3.5" />
+          <span aria-current="page" className="font-semibold text-ink">{pkg.name}</span>
+        </nav>
       </div>
 
-      <MobileActionBar hideNear={orderId}>
-        <div className="min-w-0">
-          <span className="block text-meta text-zinc-600">Total paket</span>
-          <Price value={pkg.totalBundlePrice} className="text-lg text-ink" />
+      {/* HP: galeri, nama, rincian, lalu kartu pesan. Desktop: panel kanan lengket. */}
+      <div className="kss-container grid grid-cols-1 gap-6 pb-10 pt-4 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+        <div className="order-1 min-w-0 max-lg:-mx-4 max-lg:px-2 sm:max-lg:mx-0 sm:max-lg:px-0 lg:col-start-1 lg:row-start-1">
+          <Gallery
+            variant="unit"
+            morphName={`paket-${pkg.slug}`}
+            images={[{ src: image, alt: image ? `Foto unit ${pkg.name}` : `Foto unit ${pkg.name} belum tersedia` }]}
+            extra={{
+              label: 'Isi paket 3D',
+              icon: <Box aria-hidden className="h-4 w-4" />,
+              content: <PaketIsi3d parts={pkg.specs} active={focusCategory} onSelect={setFocusCategory} />,
+            }}
+          />
         </div>
-        <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={handleWhatsAppCheckout} className="kss-btn-dark h-11 px-4">
-            <MessageCircle aria-hidden className="h-4 w-4" />
-            Pesan
-          </button>
-          <a href={pkg.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia h-11 px-4">
-            Tokopedia
-          </a>
+
+        <aside className="contents lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4 lg:self-start">
+          <div className="order-2 min-w-0">
+            <p className="kss-eyebrow">PC rakitan siap pakai</p>
+            <h1 className="mt-2 text-h1-page text-balance text-ink">
+              {/* Tiap kata utuh agar "i9-14900K" tidak patah di tanda hubung. */}
+              {pkg.name.split(' ').map((word, index) => (
+                <React.Fragment key={index}>
+                  {index > 0 && ' '}
+                  <span className="whitespace-nowrap">{word}</span>
+                </React.Fragment>
+              ))}
+            </h1>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {[pkg.platform, ...pkg.highlights].map((value) => (
+                <li key={value} className="flex items-center gap-1.5 rounded-full bg-paper-deep px-3 py-1.5 text-body-sm text-ink">
+                  <Check aria-hidden className="h-3.5 w-3.5 shrink-0" />
+                  {value}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 max-w-[60ch] text-body text-ink-soft">{pkg.description}</p>
+          </div>
+
+          <div id={orderId} data-order-card className="kss-card-float order-4 scroll-mt-24 border border-line p-5">
+            <span className="kss-label block text-zinc-600">Total harga paket siap pakai</span>
+            <Price value={pkg.totalBundlePrice} className="text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-ink" />
+            <p className="text-body-sm text-ink">Sudah termasuk perakitan dan instalasi</p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              <button type="button" onClick={handleWhatsAppCheckout} className="kss-btn-dark h-12 w-full text-sm">
+                <MessageCircle aria-hidden className="h-4 w-4" />
+                Pesan via WhatsApp
+              </button>
+              <a href={pkg.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia h-12 w-full text-sm">
+                Beli di Tokopedia
+                <ExternalLink aria-hidden className="h-4 w-4" />
+              </a>
+            </div>
+            <div className="mt-3">
+              <PaymentInfo />
+            </div>
+          </div>
+        </aside>
+
+        <div className="order-3 min-w-0 lg:col-start-1 lg:row-start-2">
+          <DetailTabs
+            tabs={[
+              {
+                label: 'Spesifikasi',
+                content: (
+                  <section aria-label="Spesifikasi paket" data-spec-list>
+                    <p className="text-body-sm text-zinc-600">
+                      Mengikuti listing Tokopedia. Stok dan pilihan tambahan RAM atau penyimpanan ditanyakan lewat WhatsApp.
+                    </p>
+                    <dl className="mt-3 divide-y divide-line rounded-lg border border-line bg-white">
+                      {pkg.specs.map((spec) => (
+                        <div key={spec.category} className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-4">
+                          <dt className="text-body-sm text-zinc-600">{spec.label}</dt>
+                          <dd className="text-body-sm font-semibold text-ink">{spec.name}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                ),
+              },
+              {
+                label: 'Termasuk',
+                content: (
+                  <ul className="grid gap-3 sm:grid-cols-3">
+                    {INCLUDED.map(({ icon: Icon, title, text }) => (
+                      <li key={title} className="rounded-md border border-line bg-white p-4">
+                        <Icon aria-hidden className="h-4 w-4 text-ink" />
+                        <p className="mt-3 text-title text-ink">{title}</p>
+                        <p className="mt-1 text-body-sm text-ink-soft">{text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+              {
+                label: 'FAQ',
+                content: (
+                  <div className="divide-y divide-line rounded-lg border border-line bg-white">
+                    {PACKAGE_FAQS.map((faq) => (
+                      <details key={faq.q} className="px-4">
+                        <summary className="min-h-12 cursor-pointer py-3 text-body-sm font-semibold text-ink">{faq.q}</summary>
+                        <p className="pb-3 text-body-sm text-ink-soft">{faq.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                ),
+              },
+            ]}
+          />
         </div>
-      </MobileActionBar>
+      </div>
+
+      <StickyBuyBar
+        hideNear={orderId}
+        summary={
+          <>
+            <span className="block text-meta text-zinc-600">Total paket</span>
+            <Price value={pkg.totalBundlePrice} className="text-lg text-ink" />
+          </>
+        }
+        action={
+          <>
+            <button type="button" onClick={handleWhatsAppCheckout} className="kss-btn-dark h-11 px-4">
+              <MessageCircle aria-hidden className="h-4 w-4" />
+              Pesan
+            </button>
+            <a href={pkg.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia h-11 px-4">
+              Tokopedia
+            </a>
+          </>
+        }
+      />
     </>
+  );
+}
+
+/** Tab rincian; semua panel ada di HTML, yang tidak dipilih disembunyikan. */
+function DetailTabs({ tabs }: { tabs: Array<{ label: string; content: React.ReactNode }> }) {
+  const [selected, setSelected] = useState(0);
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const id = useId();
+
+  const move = (event: React.KeyboardEvent) => {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (selected + step + tabs.length) % tabs.length;
+    setSelected(next);
+    buttons.current[next]?.focus();
+  };
+
+  return (
+    <div>
+      <div role="tablist" aria-label="Rincian paket" onKeyDown={move} className="flex gap-2">
+        {tabs.map((tab, index) => (
+          <button
+            key={tab.label}
+            ref={(element) => {
+              buttons.current[index] = element;
+            }}
+            id={`${id}-tab-${index}`}
+            type="button"
+            role="tab"
+            aria-selected={index === selected}
+            aria-controls={`${id}-panel-${index}`}
+            tabIndex={index === selected ? 0 : -1}
+            onClick={() => setSelected(index)}
+            className={`kss-chip h-11 px-4 ${index === selected ? 'kss-chip-active' : ''}`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((tab, index) => (
+        <div
+          key={tab.label}
+          id={`${id}-panel-${index}`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${index}`}
+          hidden={index !== selected}
+          className="mt-4"
+        >
+          {tab.content}
+        </div>
+      ))}
+    </div>
   );
 }
