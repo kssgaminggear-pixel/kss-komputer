@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Fixed (halaman Toko lebih cepat tampil)
+- Foto pertama di halaman Toko kini dimuat dengan prioritas, tidak ditunda, sehingga konten utama muncul lebih cepat di HP.
+
 ### Added (video hero rakit dan rawat)
 - Ketiga slide hero beranda kini bervideo: slide rakit PC dan perawatan mendapat video ilustrasi 8 detik (HP dan desktop) beserta gambar barunya; slide yang tampil lagi memutar videonya dari awal. Gambar rakit baru juga tampil di halaman Tentang Kami.
 
