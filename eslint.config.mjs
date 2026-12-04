@@ -22,6 +22,10 @@ const serverOnlyPaths = [
 
 const serverOnlyPatterns = [
   {
+    group: ["@/lib/data", "@/lib/data/**", "@/lib/dal/**", "@/lib/payments/**"],
+    message: "Lapisan data dan DAL hanya untuk server.",
+  },
+  {
     group: ["**/mock-data", "**/server-catalog", "**/server-pricing"],
     message: PRICE_LEAK_MESSAGE,
   },

@@ -1,7 +1,10 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { ADMIN_COOKIE } from '@/lib/admin-auth';
+import { SESSION_COOKIES, sessionCookie } from '@/lib/auth/session';
+import { getRepos } from '@/lib/data';
+import { getStorageStatus } from '@/lib/data/mode';
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   const response = NextResponse.json({ ok: true });
   response.cookies.set({
     name: ADMIN_COOKIE,
@@ -12,6 +15,13 @@ export async function POST() {
     path: '/',
     maxAge: 0,
   });
+
+  if (getStorageStatus().mode !== 'off') {
+    const token = request.cookies.get(SESSION_COOKIES.admin)?.value;
+    if (token) await (await getRepos()).sessions.revoke(token);
+    response.cookies.set(sessionCookie('admin', '', 0));
+  }
+
   response.headers.set('Cache-Control', 'no-store');
   return response;
 }

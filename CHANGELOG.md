@@ -37,6 +37,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Docs/Infra (rencana platform lengkap)
 - Rencana membangun admin CMS (banner, hero, teks, media), akun pelanggan, checkout dengan pembayaran, invoice otomatis, admin operasional, dan perombakan visual V4 disusun di `docs/PLATFORM_PLAN.md` sebagai 14 work package berurutan; ROADMAP mendapat bagian "Prioritas aktif".
 
+### Added (WP B1: lapisan data, mode penyimpanan, akun admin)
+- Lapisan data baru (Drizzle + Postgres/PGlite) dengan empat mode: `postgres` (ada `DATABASE_URL`), `demo` (preview dengan `STORAGE_MODE=demo`), `local` (dev dan tes, data di `.data/`), dan `off` (produksi tanpa env baru). Mode `off` berperilaku seperti sebelumnya, termasuk login admin lama.
+- Di luar mode `off`, admin masuk dengan akun per orang (email + sandi, sesi yang bisa dicabut); pemilik pertama diklaim dengan `ADMIN_PASSWORD` atau dibuat lewat `npm run admin:create`. Halaman harga dan penawaran hanya untuk peran owner/staff.
+- Skrip `db:generate`, `db:migrate`, `db:seed` (ditolak di produksi), `db:reset`, `admin:create`; `prebuild` menjalankan migrasi hanya bila `DATABASE_URL` ada. Env baru (semua opsional): `DATABASE_URL`, `STORAGE_MODE`, `DATA_ENCRYPTION_KEY`.
+- `/api/health` melaporkan mode penyimpanan. Skema lama `prisma/` (tidak pernah terpasang) dihapus.
 ### Docs/Infra (audit roadmap)
 - ROADMAP dicocokkan ulang dengan kode: ringkasan status untuk pemilik, centang yang keliru dikoreksi, dan semua rancangan yang belum tuntas (admin, database, akun pelanggan, legal, analitik, 3D, aplikasi HP) masuk sebagai item berlabel prioritas.
 

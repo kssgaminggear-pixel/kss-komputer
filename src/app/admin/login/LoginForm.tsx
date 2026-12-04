@@ -5,15 +5,36 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { AlertTriangle, KeyRound, Loader2, LockKeyhole } from 'lucide-react';
 
+/** `shared` = sandi bersama (mode off), `claim` = buat pemilik pertama, `setup` = belum bisa diklaim. */
+export type LoginVariant = 'shared' | 'account' | 'claim' | 'setup';
+
+const INPUT =
+  'w-full rounded-sm border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-orange-600 focus:outline-none disabled:opacity-50';
+
+function Field({ label, ...props }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="block">
+      <span className="mb-1 block font-mono text-micro font-bold uppercase tracking-wider text-zinc-500">{label}</span>
+      <input required className={INPUT} {...props} />
+    </label>
+  );
+}
+
 export function LoginForm({
   nextPath,
+  variant,
   configured,
 }: {
   nextPath: string;
+  variant: LoginVariant;
   configured: boolean;
 }) {
   const router = useRouter();
   const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [setupPassword, setSetupPassword] = useState('');
+  const claim = variant === 'claim';
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -26,7 +47,13 @@ export function LoginForm({
       const response = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify(
+          variant === 'shared'
+            ? { password }
+            : claim
+              ? { action: 'claim', name, email, password, setupPassword }
+              : { email, password }
+        ),
       });
       const data = (await response.json().catch(() => ({}))) as { message?: string };
 
@@ -64,7 +91,7 @@ export function LoginForm({
         </div>
 
         <h1 className="text-lg font-bold tracking-tight text-zinc-900">
-          Masuk untuk kelola harga
+          {claim || variant === 'setup' ? 'Klaim akun pemilik' : 'Masuk untuk kelola harga'}
         </h1>
         <p className="mt-1 text-meta leading-relaxed text-zinc-500">
           Area ini memuat harga modal dan markup toko. Sesi berlaku 12 jam.
@@ -80,17 +107,54 @@ export function LoginForm({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+        {variant === 'setup' && (
+          <p className="mt-4 rounded-sm border border-amber-300 bg-amber-50 p-3 text-meta leading-relaxed text-amber-800">
+            Belum ada akun admin. Set <code className="font-mono">ADMIN_PASSWORD</code> untuk mengklaim akun pemilik di
+            sini, atau di komputer lokal hentikan server lalu jalankan{' '}
+            <code className="font-mono">npm run admin:create</code>.
+          </p>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-5 space-y-3" hidden={variant === 'setup'}>
+          {claim && (
+            <>
+              <Field
+                label="Password admin lama"
+                type="password"
+                autoComplete="off"
+                value={setupPassword}
+                onChange={(event) => setSetupPassword(event.target.value)}
+                disabled={loading}
+              />
+              <Field
+                label="Nama"
+                autoComplete="name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                disabled={loading}
+              />
+            </>
+          )}
+          {variant !== 'shared' && (
+            <Field
+              label="Email"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={loading}
+            />
+          )}
           <label className="block">
             <span className="mb-1 block font-mono text-micro font-bold uppercase tracking-wider text-zinc-500">
-              Password
+              {claim ? 'Sandi baru (minimal 10 karakter)' : variant === 'shared' ? 'Password' : 'Sandi'}
             </span>
             <div className="relative">
               <LockKeyhole className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
               <input
                 type="password"
                 name="password"
-                autoComplete="current-password"
+                autoComplete={claim ? 'new-password' : 'current-password'}
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
@@ -113,7 +177,7 @@ export function LoginForm({
             className="kss-btn-primary h-10 w-full disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
-            <span>{loading ? 'Memeriksa…' : 'Masuk'}</span>
+            <span>{loading ? 'Memeriksa…' : claim ? 'Buat akun pemilik' : 'Masuk'}</span>
           </button>
         </form>
 

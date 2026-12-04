@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 async function GuardedPricing() {
-  await requireAdmin();
+  await requireAdmin(['owner', 'staff']);
   return <AdminPricingClient parts={MOCK_HARDWARE_PARTS} />;
 }
 

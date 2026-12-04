@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 async function GuardedQuotes() {
-  await requireAdmin();
+  await requireAdmin(['owner', 'staff']);
   return <AdminQuotesClient parts={MOCK_HARDWARE_PARTS} seedQuoteData={MOCK_CONSULTATION_QUOTES} />;
 }
 
