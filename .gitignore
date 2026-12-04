@@ -46,3 +46,7 @@ next-env.d.ts
 # audit visual
 /test-results/
 /playwright-report/
+
+# keluaran alat lokal
+.playwright-mcp/
+.claude/worktrees/
