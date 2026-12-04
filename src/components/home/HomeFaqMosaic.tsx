@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Plus } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
-import { SERVICE_FAQS } from '@/lib/faq';
+import { ChapterHeader } from '@/components/ui/ChapterHeader';
+import type { FaqItem } from '@/lib/content/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
 const TILES = [
@@ -13,8 +14,8 @@ const TILES = [
 ];
 
 /** Kisi papan catur: kartu tanya jawab berselang-seling dengan ubin ilustrasi (ubin hanya di layar lebar). */
-export function HomeFaqMosaic() {
-  const cells = SERVICE_FAQS.slice(0, 4).flatMap((faq, index) => {
+export function HomeFaqMosaic({ faqs }: { faqs: FaqItem[] }) {
+  const cells = faqs.slice(0, 4).flatMap((faq, index) => {
     const question = <Question key={faq.q} question={faq.q} answer={faq.a} />;
     const tile = <Tile key={TILES[index]} slot={TILES[index]} />;
     // Baris kedua (indeks 2 dan 3) dimulai dengan gambar.
@@ -22,17 +23,20 @@ export function HomeFaqMosaic() {
   });
 
   return (
-    <section aria-labelledby="judul-faq" className="mt-3 bg-paper-deep py-8 sm:py-12 lg:py-20">
+    <section aria-labelledby="judul-faq" className="py-6 lg:py-24">
       <div className="kss-container">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="judul-faq" className="text-h2 text-ink">
-            Pertanyaan yang sering muncul
-          </h2>
-          <Link transitionTypes={NAV_FORWARD} href="/jasa#faq" className="kss-btn-outline">
-            Semua pertanyaan
-            <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
-        </div>
+        <ChapterHeader
+          number="06"
+          label="FAQ"
+          id="judul-faq"
+          title="Pertanyaan yang sering muncul"
+          action={
+            <Link transitionTypes={NAV_FORWARD} href="/jasa#faq" className="kss-btn-outline h-11 px-5">
+              Semua pertanyaan
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
+          }
+        />
         <div className="mt-6 grid items-start gap-3 lg:grid-cols-4">{cells}</div>
       </div>
     </section>
@@ -41,7 +45,7 @@ export function HomeFaqMosaic() {
 
 function Question({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group h-full rounded-lg bg-white open:h-auto lg:min-h-full">
+    <details className="group h-full rounded-lg border border-line bg-white open:h-auto lg:min-h-full">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg p-4 sm:p-5 [&::-webkit-details-marker]:hidden lg:min-h-48 lg:flex-col lg:justify-between">
         <span className="font-display text-base font-bold leading-snug text-ink sm:text-lg lg:text-xl">{question}</span>
         <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-white">

@@ -2,114 +2,117 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
-import type { CatalogItem, CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
-import type { PublicEtalase } from '@/lib/marketplace/types';
+import { ChapterHeader } from '@/components/ui/ChapterHeader';
+import { MediaImage } from '@/components/ui/MediaImage';
+import type { CatalogProdukItem } from '@/lib/catalog/types';
+import type { PromoBanner } from '@/lib/content/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
-/** Jumlah yang tampil di HP; sisanya disembunyikan di bawah 768px. */
-const MOBILE_PAKET = 2;
-const MOBILE_PRODUK = 6;
-const CHIP =
-  'inline-flex h-11 shrink-0 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink hover:border-ink';
+export interface HomeShelf {
+  id: string;
+  slug: string;
+  name: string;
+  count: number;
+  image?: string;
+}
 
 export interface HomeShopProps {
-  paket: CatalogPaketItem[];
   produk: CatalogProdukItem[];
-  shelves: PublicEtalase[];
+  shelves: HomeShelf[];
+  banners: PromoBanner[];
   totalProducts: number;
 }
 
-/** Toko gabungan bergaya marketplace. Tanpa state klien: pencarian adalah form GET ke /toko. */
-export function HomeShop({ paket, produk, shelves, totalProducts }: HomeShopProps) {
-  return (
-    <section id="toko-kss" aria-labelledby="judul-toko" className="scroll-mt-20 py-8 sm:py-12 lg:py-20">
-      <div className="kss-container">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <h2 id="judul-toko" className="text-h2 text-ink">
-            Toko KSS
-          </h2>
-          <form action="/toko" role="search" className="flex w-full gap-2 lg:max-w-xl">
-            <label className="relative flex-1">
-              <span className="sr-only">Cari produk di Toko</span>
-              <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-              <input
-                type="search"
-                name="q"
-                placeholder="Cari di Toko"
-                className="h-12 w-full rounded-full border border-line bg-white pl-11 pr-4 text-base text-ink placeholder:text-zinc-500 sm:text-sm"
-              />
-            </label>
-            <button type="submit" className="kss-btn-dark h-12 px-5">
-              Cari
-            </button>
-          </form>
-        </div>
+/** Nama etalase Tokopedia berhuruf besar semua; dirapikan hanya untuk tampilan. */
+const shelfName = (name: string) =>
+  name
+    .toLocaleLowerCase('id-ID')
+    .replace(/(^|\s)\p{L}/gu, (letter) => letter.toLocaleUpperCase('id-ID'))
+    .replace(/\b(Pc|Ssd|Ram|Vga|Psu|Hdd)\b/g, (word) => word.toUpperCase())
+    .replace(' - ', ' ');
 
-        <nav aria-label="Kategori toko" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-          <Link transitionTypes={NAV_FORWARD} href="/paket-rakitan" className={CHIP}>
-            PC siap pakai
+/** Toko tanpa state klien: pencarian adalah form GET ke /toko. */
+export function HomeShop({ produk, shelves, banners, totalProducts }: HomeShopProps) {
+  const banner = banners.find((item) => item.placement !== 'toko');
+  return (
+    <section id="toko-kss" aria-labelledby="judul-toko" className="kss-block-steel kss-wave-top mt-3.5 scroll-mt-20 py-6 md:mt-6 lg:py-20">
+      <div className="kss-container">
+        <ChapterHeader
+          number="05"
+          label="Toko"
+          id="judul-toko"
+          title="Komponen dan aksesoris"
+          action={
+            <form action="/toko" role="search" className="flex w-full gap-2 md:w-[26rem]">
+              <label className="relative flex-1">
+                <span className="sr-only">Cari produk di Toko</span>
+                <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Cari di Toko"
+                  className="h-12 w-full rounded-full border border-line bg-white pl-11 pr-4 text-base text-ink placeholder:text-zinc-500 sm:text-sm"
+                />
+              </label>
+              <button type="submit" className="kss-btn-dark h-12 px-5">
+                Cari
+              </button>
+            </form>
+          }
+        />
+
+        {banner && (
+          <Link
+            transitionTypes={NAV_FORWARD}
+            href={banner.href}
+            className="kss-focusable kss-reveal relative mt-6 block aspect-[2/1] overflow-hidden rounded-lg lg:mt-10"
+          >
+            <MediaImage src={banner.media.desktop} alt={banner.media.alt} sizes="(min-width: 1280px) 1216px, 100vw" />
           </Link>
-          {shelves.map((shelf) => (
-            <Link transitionTypes={NAV_FORWARD} key={shelf.id} href={`/toko/etalase/${shelf.slug}`} className={CHIP}>
-              {shelf.name}
-            </Link>
-          ))}
+        )}
+
+        <nav aria-label="Kategori toko" className="mt-4">
+          <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+            {shelves.map((shelf) => (
+              <li key={shelf.id} className="w-32 shrink-0 sm:w-auto">
+                <Link
+                  transitionTypes={NAV_FORWARD}
+                  href={`/toko/etalase/${shelf.slug}`}
+                  className="kss-focusable kss-zoom group block h-full overflow-hidden rounded-md bg-white"
+                >
+                  <span className="relative block aspect-square overflow-hidden">
+                    <span data-zoom className="absolute inset-0">
+                      <MediaImage src={shelf.image} alt="" sizes="(min-width: 1024px) 200px, 128px" className="object-contain" />
+                    </span>
+                  </span>
+                  <span className="block border-t border-line px-3 py-2">
+                    <span className="line-clamp-2 text-body-sm font-semibold leading-tight text-ink group-hover:underline">
+                      {shelfName(shelf.name)}
+                    </span>
+                    <span className="kss-num mt-0.5 block text-meta text-zinc-500">{shelf.count} produk</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <Group title="PC siap pakai" note="harga total satu paket" href="/paket-rakitan" action="Semua paket">
-          <Grid items={paket} mobileLimit={MOBILE_PAKET} />
-        </Group>
-        <Group title="Produk terlaris" note="dari katalog toko" href="/toko" action="Semua produk">
-          <Grid items={produk} mobileLimit={MOBILE_PRODUK} />
-        </Group>
+        <h3 className="mt-8 text-h3 text-ink lg:mt-12">Produk terlaris</h3>
+        <ul className="kss-rail mt-3 *:w-[58%] sm:grid-cols-4 sm:gap-4 sm:*:w-auto">
+          {produk.map((item) => (
+            <li key={item.key}>
+              <CatalogCard item={item} />
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-8 flex justify-center">
-          <Link transitionTypes={NAV_FORWARD} href="/toko" className="kss-btn-outline h-12 px-6 text-sm">
+          <Link transitionTypes={NAV_FORWARD} href="/toko" className="kss-btn-dark h-12 px-6 text-sm">
             Lihat {totalProducts.toLocaleString('id-ID')} produk di Toko
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
         </div>
       </div>
     </section>
-  );
-}
-
-function Group({
-  title,
-  note,
-  href,
-  action,
-  children,
-}: {
-  title: string;
-  note: string;
-  href: string;
-  action: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="mt-8">
-      <div className="flex items-end justify-between gap-3">
-        <h3 className="text-title text-ink">
-          {title} <span className="font-normal text-zinc-500">· {note}</span>
-        </h3>
-        <Link transitionTypes={NAV_FORWARD} href={href} className="kss-link shrink-0 text-body-sm">
-          {action}
-        </Link>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function Grid({ items, mobileLimit }: { items: CatalogItem[]; mobileLimit: number }) {
-  return (
-    <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">
-      {items.map((item, index) => (
-        <li key={item.key} className={index >= mobileLimit ? 'max-md:hidden' : ''}>
-          <CatalogCard item={item} highlight={index === 0 && item.kind === 'paket' && item.featured} />
-        </li>
-      ))}
-    </ul>
   );
 }

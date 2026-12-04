@@ -5,20 +5,10 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { AmbientVideo } from '@/components/ui/AmbientVideo';
-import { getSlot } from '@/lib/media/slots';
+import type { HeroSlide } from '@/lib/content/types';
+import type { HeroFact } from '@/lib/content/static';
 import { Price } from '@/components/ui/Price';
 import { NAV_FORWARD, allowsVideoData } from '@/lib/motion';
-
-export interface HeroSlide {
-  slug: string;
-  tab: string;
-  slot: string;
-  title: string;
-  summary: string;
-  duration: string;
-  priceFrom?: number;
-  chatUrl: string;
-}
 
 // Sedikit di bawah panjang klip terpendek (7,9 dtk) agar tidak terlihat mengulang sebelum berganti.
 const SLIDE_MS = 7900;
@@ -42,7 +32,7 @@ const useReducedMotion = () =>
 /** Benar bila perangkat dan jaringan sanggup memutar video; di server dianggap tidak. */
 const useVideoData = () => useSyncExternalStore(subscribeMotion, allowsVideoData, () => false);
 
-export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+export function HeroCarousel({ slides, facts = {} }: { slides: HeroSlide[]; facts?: Record<string, HeroFact> }) {
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
   // Gambar slide lain baru dipasang setelah browser senggang agar tidak bersaing dengan LCP.
@@ -78,7 +68,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   // Pengunjung biasa: video langsung berjalan dan slide berganti sendiri tanpa tombol jeda.
   // Gerak dikurangi: tetap diam; video hanya berjalan atas permintaan lewat tombol di bawah.
   const autoplay = !reducedMotion && total > 1;
-  const offerVideo = reducedMotion && videoData && !videoFailed && Boolean(getSlot(slides[index]?.slot)?.video);
+  const offerVideo = reducedMotion && videoData && !videoFailed && Boolean(slides[index]?.media.video);
 
   /** Pilihan manual hanya memindahkan slide; hitungan waktu dan video berlanjut dari slide itu. */
   const choose = (next: number) => {
@@ -107,7 +97,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Layanan unggulan"
-      className="relative mx-2 mt-2 h-[max(500px,calc(100svh-136px))] touch-pan-y overflow-hidden rounded-lg bg-block-ink md:mx-3 md:mt-3 md:h-[clamp(600px,calc(100svh-120px),820px)] md:rounded-xl"
+      // HP dan tablet: gambar di atas, teks di paper. Desktop: gambar penuh dengan teks di kiri bawah.
+      className="relative mx-2 mt-2 touch-pan-y overflow-hidden [--hm:min(112vw,52svh)] md:mx-3 md:mt-3 md:[--hm:min(62vw,44svh)] lg:h-[clamp(600px,78vh,760px)] lg:rounded-xl lg:bg-block-ink"
       onPointerDown={(event) => {
         swipeStart.current = event.pointerType === 'mouse' ? null : event.clientX;
       }}
@@ -119,103 +110,121 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       }}
     >
       {/* Judul halaman tetap sama saat slide berganti. Ruang kanan disisakan untuk label "Ilustrasi". */}
-      <div className="kss-container pointer-events-none absolute inset-x-0 top-3 z-10 md:top-7">
-        <h1 className="inline-block max-w-[calc(100%-6rem)] rounded-md bg-ink/80 px-3 py-1.5 font-sans text-body-sm font-semibold text-white">
+      <div className="kss-container pointer-events-none absolute inset-x-0 top-3 z-10 lg:top-7">
+        <h1 className="inline-block max-w-[calc(100%-6rem)] rounded-md bg-ink/80 px-3 py-1.5 font-sans text-meta font-semibold sm:text-body-sm text-white">
           Servis, rakit &amp; upgrade PC di Mangga Dua
         </h1>
       </div>
 
-      {slides.map((slide, i) => {
-        const active = i === index;
-        const media = getSlot(slide.slot);
-        return (
-          <div
-            key={slide.slug}
-            id={`hero-slide-${i}`}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} dari ${total}: ${slide.tab}`}
-            inert={!active}
-            className={`absolute inset-0 transition-opacity duration-500 ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-          >
-            {/* Di tablet tegak gambar hanya mengisi bagian atas agar tidak tertimpa teks. */}
-            <div data-hero-media className="absolute inset-0 md:max-lg:portrait:bottom-[38%]">
-              {(i === 0 || allImages) && (
-                <SlotImage
-                  slot={slide.slot}
-                  sizes="(min-width: 1440px) 1416px, 100vw"
-                  lcp={i === 0}
-                  labelClassName="right-4 top-4 md:right-6 md:top-6"
-                />
-              )}
-              {media?.video && (i === 0 || allImages) && (
-                <AmbientVideo
-                  video={media.video}
-                  focus={media.focus}
-                  active={active && (reducedMotion ? videoOn : true)}
-                  shown={active}
-                  requested={reducedMotion && videoAsked}
-                  onFail={onVideoFail}
-                />
-              )}
-            </div>
-            {/* Scrim fungsional agar teks di atas foto tetap terbaca. */}
+      <div className="grid lg:block lg:h-full">
+        {slides.map((slide, i) => {
+          const active = i === index;
+          const media = slide.media;
+          const fact = facts[slide.id];
+          return (
             <div
-              aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(0deg,rgb(20_20_20/0.94)_0%,rgb(20_20_20/0.82)_38%,rgb(20_20_20/0)_68%)] md:landscape:bg-[linear-gradient(90deg,rgb(20_20_20/0.9)_0%,rgb(20_20_20/0.72)_36%,rgb(20_20_20/0)_68%)] lg:bg-[linear-gradient(90deg,rgb(20_20_20/0.9)_0%,rgb(20_20_20/0.72)_36%,rgb(20_20_20/0)_68%)]"
-            />
-            <div className="kss-container relative flex h-full flex-col justify-end pb-24 md:landscape:justify-center md:landscape:pb-20 lg:justify-center lg:pb-20">
-              <div className="max-w-[36rem]" {...hold}>
-                <h2
-                  data-hero-text
-                  className="mt-3 max-w-[13ch] font-display text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-balance text-white"
-                >
-                  {slide.title}
-                </h2>
-                <p data-hero-text className="mt-4 hidden max-w-[48ch] text-body text-zinc-200 md:block">
-                  {slide.summary}
-                </p>
-                <p data-hero-text className="mt-4 flex flex-wrap items-baseline gap-x-2 text-body-sm text-zinc-200">
-                  <span>{slide.duration}</span>
-                  <span aria-hidden>·</span>
-                  {slide.priceFrom ? (
-                    <span className="flex items-baseline gap-1.5">
-                      Mulai <Price value={slide.priceFrom} className="text-[17px] text-white" />
-                    </span>
-                  ) : (
-                    <span>Tanya harga lewat WhatsApp</span>
+              key={slide.id}
+              id={`hero-slide-${i}`}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} dari ${total}: ${slide.tab}`}
+              inert={!active}
+              className={`flex min-w-0 flex-col transition-opacity duration-500 [grid-area:1/1] lg:absolute lg:inset-0 ${
+                active ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <div
+                data-hero-media
+                className="relative h-[var(--hm)] shrink-0 overflow-hidden rounded-lg bg-block-ink lg:absolute lg:inset-0 lg:h-auto lg:rounded-none"
+              >
+                {(i === 0 || allImages) && (
+                  <SlotImage
+                    media={media}
+                    sizes="(min-width: 1440px) 1416px, 100vw"
+                    lcp={i === 0}
+                    labelClassName="right-3 top-4 lg:right-6 lg:top-7"
+                  />
+                )}
+                {media.video && (i === 0 || allImages) && (
+                  <AmbientVideo
+                    video={media.video}
+                    focus={media.focus}
+                    active={active && (reducedMotion ? videoOn : true)}
+                    shown={active}
+                    requested={reducedMotion && videoAsked}
+                    onFail={onVideoFail}
+                  />
+                )}
+              </div>
+              {/* Scrim fungsional agar teks di atas foto tetap terbaca. */}
+              <div
+                aria-hidden
+                className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(20_20_20/0.94)_0%,rgb(20_20_20/0.76)_40%,rgb(20_20_20/0)_70%)] lg:block"
+              />
+              <div className="kss-container relative flex flex-1 flex-col pb-1 pt-4 lg:h-full lg:justify-end lg:pb-28 lg:pt-0">
+                <div className="lg:max-w-[46rem]" {...hold}>
+                  {slide.eyebrow && (
+                    <p data-hero-text className="text-meta font-semibold text-orange-800 lg:text-body lg:text-orange-300">
+                      {slide.eyebrow}
+                    </p>
                   )}
-                </p>
-                <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-                  <Link transitionTypes={NAV_FORWARD} href={`/jasa/${slide.slug}`} className="kss-btn-primary h-12 px-6 text-sm">
-                    Lihat layanan
-                    <ArrowRight aria-hidden className="h-4 w-4" />
-                  </Link>
-                  <a
-                    href={slide.chatUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="kss-btn-outline-dark hidden h-12 border-white/50 px-6 text-sm text-white sm:inline-flex"
+                  <h2
+                    data-hero-text
+                    className="mt-1.5 max-w-[13ch] font-display text-[clamp(2.125rem,9.4vw,3.5rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-balance text-ink lg:mt-3 lg:text-display lg:text-white"
                   >
-                    <MessageCircle aria-hidden className="h-4 w-4" />
-                    Chat teknisi
-                  </a>
+                    {slide.title}
+                  </h2>
+                  {slide.body && (
+                    <p data-hero-text className="mt-4 hidden max-w-[48ch] text-body text-ink-soft md:block lg:text-zinc-200">
+                      {slide.body}
+                    </p>
+                  )}
+                  {fact && (
+                    <p data-hero-text className="mt-3 flex flex-wrap items-baseline gap-x-2 text-body-sm text-ink-soft lg:text-zinc-200">
+                      <span>{fact.duration}</span>
+                      <span aria-hidden>·</span>
+                      {fact.priceFrom ? (
+                        <span className="flex items-baseline gap-1.5">
+                          Mulai <Price value={fact.priceFrom} className="text-[17px] text-ink lg:text-white" />
+                        </span>
+                      ) : (
+                        <span>Tanya harga lewat WhatsApp</span>
+                      )}
+                    </p>
+                  )}
+                  <div className="mt-4 flex gap-2 lg:mt-7">
+                    <Link transitionTypes={NAV_FORWARD} href={slide.primary.href} className="kss-btn-primary h-12 flex-1 px-4 text-sm sm:flex-none sm:px-7">
+                      {slide.primary.label}
+                      <ArrowRight aria-hidden className="h-4 w-4" />
+                    </Link>
+                    {slide.secondary && (
+                      <a
+                        href={slide.secondary.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="kss-btn-wa h-12 flex-1 px-4 text-sm sm:flex-none sm:px-7 lg:bg-white lg:text-ink lg:hover:bg-zinc-200"
+                      >
+                        <MessageCircle aria-hidden className="h-4 w-4" />
+                        {slide.secondary.label}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
 
-      {/* Dirapatkan ke kiri agar tidak tertutup tombol CS di kanan bawah; di HP tombol panah disembunyikan. */}
+      {/* HP: titik di tepi bawah gambar (geser untuk berpindah). Desktop: pil bertulisan dengan bilah kemajuan. */}
       {total > 1 && (
-        <div className="kss-container pointer-events-none absolute inset-x-0 bottom-3 flex flex-row-reverse items-end justify-end gap-3 md:bottom-6 md:flex-row md:justify-start md:gap-4">
-          <div className="pointer-events-auto grid w-[7.5rem] grid-cols-3 gap-2 md:w-[min(36rem,52vw)] md:gap-3">
+        <div className="kss-container pointer-events-none absolute inset-x-0 top-[calc(var(--hm)-3.5rem)] flex items-center justify-between gap-3 lg:bottom-7 lg:top-auto lg:justify-start">
+          <div className="pointer-events-auto flex items-center rounded-full bg-ink/75 px-2 lg:gap-2 lg:bg-transparent lg:px-0">
             {slides.map((slide, i) => {
               const active = i === index;
               return (
                 <button
-                  key={slide.slug}
+                  key={slide.id}
                   ref={(node) => {
                     tabs.current[i] = node;
                   }}
@@ -225,16 +234,22 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   aria-label={slide.tab}
                   onClick={() => choose(i)}
                   onKeyDown={onTabKey}
-                  className="flex min-h-11 flex-col justify-end gap-2 text-left"
+                  className={`relative flex h-11 items-center justify-center overflow-hidden rounded-full px-1.5 text-body-sm font-semibold transition-colors lg:border lg:px-5 ${
+                    active
+                      ? 'lg:border-white lg:bg-white lg:text-ink'
+                      : 'lg:border-white/45 lg:bg-ink/70 lg:text-white lg:hover:border-white'
+                  }`}
                 >
-                  <span className={`hidden text-body-sm font-semibold md:block ${active ? 'text-white' : 'text-zinc-300'}`}>
-                    {slide.tab}
-                  </span>
-                  <span className="block h-0.5 overflow-hidden bg-white/30">
+                  <span className="hidden lg:inline">{slide.tab}</span>
+                  <span
+                    className={`block h-1.5 overflow-hidden rounded-full lg:absolute lg:inset-x-5 lg:bottom-1.5 lg:h-0.5 lg:w-auto ${
+                      active ? 'w-9 bg-white/35 lg:bg-ink/15' : 'w-5 bg-white/45 lg:hidden'
+                    }`}
+                  >
                     {active && (
                       <span
                         data-hero-progress
-                        className="block h-full origin-left bg-white"
+                        className="block h-full origin-left bg-white lg:bg-orange-600"
                         style={
                           autoplay
                             ? {
@@ -252,7 +267,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             })}
           </div>
           <div className="pointer-events-auto flex shrink-0 gap-2">
-            <button type="button" onClick={() => choose(index - 1)} aria-label="Slide sebelumnya" className={`${CONTROL} hidden md:inline-flex`}>
+            <button type="button" onClick={() => choose(index - 1)} aria-label="Slide sebelumnya" className={`${CONTROL} hidden lg:inline-flex`}>
               <ChevronLeft aria-hidden className="h-4 w-4" />
             </button>
             {offerVideo && (
@@ -268,7 +283,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 {videoOn ? 'Jeda video' : 'Putar video'}
               </button>
             )}
-            <button type="button" onClick={() => choose(index + 1)} aria-label="Slide berikutnya" className={`${CONTROL} hidden md:inline-flex`}>
+            <button type="button" onClick={() => choose(index + 1)} aria-label="Slide berikutnya" className={`${CONTROL} hidden lg:inline-flex`}>
               <ChevronRight aria-hidden className="h-4 w-4" />
             </button>
           </div>

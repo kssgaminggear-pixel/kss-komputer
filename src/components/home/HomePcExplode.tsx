@@ -3,6 +3,8 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { ChapterHeader } from '@/components/ui/ChapterHeader';
+import { PcbLines } from '@/components/ui/PcbLines';
 import { PcStage } from '@/components/three/PcStage';
 import { Price } from '@/components/ui/Price';
 import type { SceneMode } from '@/components/three/PcExplodeScene';
@@ -34,15 +36,20 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
   return (
     <section
       aria-labelledby="judul-bedah"
-      className="mx-2 mb-4 mt-3 rounded-lg bg-block-ink py-10 text-zinc-100 md:mx-3 md:mb-6 md:rounded-xl max-sm:py-7 lg:py-16"
+      className="relative overflow-hidden bg-block-ink py-6 text-zinc-100 md:mx-3 md:rounded-xl lg:py-20"
     >
       {/* Urutan HP: judul dan tab, model, lalu teks tab. Di desktop model berada di kolom kanan. */}
-      <div className="kss-container grid gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
+      <PcbLines className="-right-8 -top-4 w-[36rem] text-white opacity-[0.12]" />
+      <div className="kss-container relative grid gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
         <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
-          <h2 id="judul-bedah" className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-white">
-            Bedah PC
-          </h2>
-          <p className="mt-2 text-body text-zinc-300">Lihat bagian yang kami kerjakan di tiap layanan.</p>
+          <ChapterHeader
+            number="03"
+            label="Bedah PC"
+            id="judul-bedah"
+            title="Lihat isi PC Anda"
+            sub="Lihat bagian yang kami kerjakan di tiap layanan."
+            tone="dark"
+          />
 
           <div role="tablist" aria-label="Layanan pada model PC" className="mt-6 flex flex-wrap gap-2">
             {tabs.map((tab, i) => (

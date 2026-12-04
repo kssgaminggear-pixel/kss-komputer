@@ -26,6 +26,17 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (Beranda V4 "Bengkel hangat, berani")
+- Beranda dirombak: hero dengan judul besar dan tab pil (di HP gambar di atas, teks di bawah), baris info toko, bento jasa bergambar, tiga paket PC, bab 3D gelap, empat langkah bergambar dengan pita angka, rak etalase bergambar dengan banner toko, dan penutup gelap. Hero video otomatis dan Bedah PC dipertahankan.
+- Judul bab bernomor, motif jalur PCB, dan gerak masuk halus yang mati saat pengunjung mengurangi gerak.
+- Paket PC pindah dari bagian Toko ke bab sendiri; rak jasa geser diganti bento dengan tautan ke semua layanan.
+
+### Added (komponen dasar V4)
+- Komponen bersama untuk bento, kartu bergambar, kepala bab, pita angka, bar beli HP, dialog, laci bawah, pemberitahuan, label status, dan keadaan kosong.
+
+### Docs/Infra (rencana platform lengkap)
+- Rencana membangun admin CMS (banner, hero, teks, media), akun pelanggan, checkout dengan pembayaran, invoice otomatis, admin operasional, dan perombakan visual V4 disusun di `docs/PLATFORM_PLAN.md` sebagai 14 work package berurutan; ROADMAP mendapat bagian "Prioritas aktif".
+
 ### Docs/Infra (audit roadmap)
 - ROADMAP dicocokkan ulang dengan kode: ringkasan status untuk pemilik, centang yang keliru dikoreksi, dan semua rancangan yang belum tuntas (admin, database, akun pelanggan, legal, analitik, 3D, aplikasi HP) masuk sebagai item berlabel prioritas.
 

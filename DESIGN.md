@@ -1,8 +1,8 @@
-# DESIGN.md — KSS Komputer (V3 "Bengkel hangat")
+# DESIGN.md — KSS Komputer (V4 "Bengkel hangat, berani")
 
 > Dibaca hanya saat mengubah UI. Sumber kebenaran kode: `src/app/globals.css`.
 > Pola komponen: `UI_FIGCRAFT_SKILL.md` (bila bertentangan, dokumen ini yang berlaku).
-> V3 menggantikan v2 atas persetujuan pemilik (2026-11-28).
+> V3 menggantikan v2 atas persetujuan pemilik (2026-11-28). V4 (2026-12-04) mempertegas V3; semua aturan V3 tetap berlaku.
 
 ## 1. Arah visual
 
@@ -15,6 +15,14 @@ Ramah untuk orang awam yang datang membawa PC rusak, tetapi tetap terasa toko ko
 4. **Satu aksi orange per layar.**
 5. **Ikon fungsional:** garis monokrom 14–16px tanpa kotak/lingkaran latar berwarna, `aria-hidden` bila teks sudah menjelaskan.
 6. **Gerak 150–450ms** dan selalu patuh `prefers-reduced-motion`. Hero beranda berputar dan memutar video otomatis tanpa tombol jeda (keputusan pemilik 2026-12-03; berbeda dari WCAG 2.2.2). Penyeimbangnya: berhenti saat kursor atau fokus di atas teks, titik slide dan panah untuk berpindah, dan pengunjung dengan gerak dikurangi tidak mendapat putar otomatis (hanya gambar diam dan tombol "Putar video").
+
+**Tambahan V4:**
+
+- **Skala besar:** hero memakai `text-display`, tiap bab dibuka `ChapterHeader` (nomor mono "01 / Jasa" + judul `text-chapter`).
+- **Bento dan kartu bergambar:** media 4:3 atau 1:1; teks di atas gambar hanya dengan scrim fungsional.
+- **Bab gelap** untuk 3D dan penutup, dengan motif jalur PCB (`PcbLines`, SVG 1px, opasitas rendah).
+- **Gerak:** `kss-reveal` (naik 12px saat digulir) dan `kss-zoom` (kartu naik 2px, foto 1,03). Mati pada gerak dikurangi.
+- **Pita angka** (`StatStrip`): hanya angka nyata dari data, tanpa klaim pelanggan atau penghargaan.
 
 Diganti dari v2: radius maks 6px, hero/footer wajib `zinc-950`, label mono uppercase, larangan bayangan.
 
@@ -51,7 +59,9 @@ Skala di `@theme` globals.css, minimum 11px:
 | `text-h3` | 20px / 600 | judul blok |
 | `text-h2` | 26→36px / 700 | judul section |
 | `text-h1-page` | 30→44px / 800 | judul halaman |
-| `text-h1` | 34→56px / 800 | hero |
+| `text-h1` | 34→56px / 800 | hero halaman dalam |
+| `text-chapter` | 36→72px / 800, tracking -0.035em | judul bab (V4) |
+| `text-display` | 44→88px / 800, tracking -0.035em | hero Beranda dan penutup (V4) |
 
 Headline sentence case, tracking negatif. Angka: `font-mono tabular-nums tracking-tight`, harga lewat komponen `Price` ("Rp" lebih kecil).
 Paragraf `max-w-[52ch]`–`[60ch]`, judul `text-balance`.
@@ -71,6 +81,9 @@ Paragraf `max-w-[52ch]`–`[60ch]`, judul `text-balance`.
 - Chip filter: `kss-chip`; aktif = ink (`kss-chip-active`), bukan orange.
 - Form: `kss-input`, `kss-field-label`.
 - Angka harga lewat komponen `Price`.
+- V4 (`src/components/ui/`): `BentoGrid` (`kss-bento`), `MediaCard` (`stack` atau `cover`), `ChapterHeader`, `StatStrip` (`kss-stat-strip`), `StickyBuyBar`, `Dialog`, `Sheet`, `Toast`, `StatusPill`, `EmptyState`, `PcbLines`.
+- `kss-rail`: rak geser selebar layar di HP, kisi mulai 640px.
+- Susunan Beranda: hero, info toko, 01 Jasa (clay), 02 Paket (paper), 03 Bedah PC (ink), 04 Proses (butter), 05 Toko (steel), 06 FAQ, penutup (ink). Hero di bawah 1024px: gambar di atas, teks di paper.
 
 **Peta ikon (lucide-react):** Paket `PcCase` · Jasa `Wrench` · Komponen `Cpu`/`Layers` · Aksesoris `Headphones` · Konsultasi `MessageSquareText` · WhatsApp `MessageCircle` · Pesanan `ClipboardList` · Tentang `Building2` · Link keluar `ArrowUpRight`/`ExternalLink`. **Jangan pakai `Sparkles`.**
 

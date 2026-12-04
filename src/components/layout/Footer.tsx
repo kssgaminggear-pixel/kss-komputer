@@ -44,7 +44,7 @@ export function Footer() {
   return (
     <footer className="kss-chapter-dark kss-wave-top mt-3.5 md:mt-6">
       {/* CTA band */}
-      <div className="border-b border-zinc-800">
+      <div data-footer-cta className="border-b border-zinc-800">
         <div className="kss-container flex flex-col gap-5 py-8 sm:gap-6 sm:py-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
           <div className="max-w-xl">
             <p className="kss-eyebrow text-orange-400">
