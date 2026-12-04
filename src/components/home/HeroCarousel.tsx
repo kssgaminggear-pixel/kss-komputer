@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { AmbientVideo } from '@/components/ui/AmbientVideo';
-import type { HeroSlide } from '@/lib/content/types';
-import type { HeroFact } from '@/lib/content/static';
+import type { HeroFact, HeroSlide } from '@/lib/content/types';
 import { Price } from '@/components/ui/Price';
 import { NAV_FORWARD, allowsVideoData } from '@/lib/motion';
 

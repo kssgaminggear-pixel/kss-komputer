@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react';
-import { cacheLife } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 import { ExternalLink } from 'lucide-react';
-import bannersJson from '../../../data/marketplace/banners.json';
 import { TOKOPEDIA_STORE_URL } from '@/lib/constants';
 import {
   getMarketplaceEtalase,
@@ -10,29 +9,38 @@ import {
 } from '@/lib/marketplace/server';
 import { getPaketItems } from '@/lib/catalog/server';
 import { CATALOG_PAGE_SIZE } from '@/lib/catalog/search';
-import { PromoBanner, type PromoBannerItem } from './PromoBanner';
+import { getContent } from '@/lib/content/get';
+import { isLive, todayWib } from '@/lib/content/schedule';
+import { PromoBanner } from './PromoBanner';
 import { TokoCatalog, TokoCatalogFromUrl } from './TokoCatalog';
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
 
-/** Bagian yang bergantung pada tanggal hari ini: banner aktif dan umur data. */
+/** Bagian yang bergantung pada tanggal hari ini: banner aktif dan umur data. Satu cache untuk keduanya. */
 async function getTimeBound(lastSuccessAt: string) {
   'use cache';
+  cacheTag('content:promo.banners');
   cacheLife('hours');
-  const now = Date.now();
-  const today = new Date(now + 7 * 36e5).toISOString().slice(0, 10); // tanggal WIB
-  const banners = (bannersJson as (PromoBannerItem & { activeFrom?: string; activeUntil?: string })[]).filter(
-    (banner) => (!banner.activeFrom || banner.activeFrom <= today) && (!banner.activeUntil || banner.activeUntil >= today)
+  const today = todayWib();
+  const banners = (await getContent('promo.banners')).filter(
+    (banner) => banner.placement !== 'home' && isLive(banner, today)
   );
-  return { banners, stale: now - Date.parse(lastSuccessAt) > 72 * 36e5 };
+  return { banners, stale: Date.now() - Date.parse(lastSuccessAt) > 72 * 36e5 };
 }
 
 export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: string }) {
   const products = getMarketplaceProducts();
   const etalase = getMarketplaceEtalase();
   const meta = getMarketplaceMeta();
-  const { banners, stale } = await getTimeBound(meta.lastSuccessAt);
+  const { banners: live, stale } = await getTimeBound(meta.lastSuccessAt);
+  const banners = live.map((banner) => ({
+    id: banner.id,
+    image: banner.media.desktop,
+    alt: banner.media.alt,
+    href: banner.href,
+    illustration: banner.media.kind === 'illustration',
+  }));
   const activeShelf = etalase.find((shelf) => shelf.slug === activeEtalaseSlug);
   // Hanya halaman pertama yang ikut di HTML; daftar lengkap diunduh katalog saat dibutuhkan.
   const scoped = activeShelf ? products.filter((product) => product.etalaseIds.includes(activeShelf.id)) : products;

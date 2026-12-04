@@ -31,7 +31,15 @@ export interface ContentRevision {
   createdAt: Date;
 }
 
+export interface ContentState {
+  hasDraft: boolean;
+  draftVersion: number;
+  publishedVersion: number;
+  publishedAt: Date | null;
+}
+
 export interface ContentRepository {
+  state(key: ContentKey): Promise<ContentState>;
   get<K extends ContentKey>(key: K, opts?: { draft?: boolean }): Promise<ContentMap[K]>;
   saveDraft<K extends ContentKey>(key: K, value: ContentMap[K], actor: Actor): Promise<{ version: number }>;
   publish(key: ContentKey, actor: Actor): Promise<{ version: number }>;

@@ -54,6 +54,8 @@ const banner = z.object({
   endsAt: date.optional(),
 });
 
+const uniqueIds = (rows: { id: string }[]) => new Set(rows.map((row) => row.id)).size === rows.length;
+
 const faq = z.array(z.object({ q: text(160), a: text(800) })).max(30);
 
 const copyShape = Object.fromEntries(COPY_KEYS.map((key) => [key, text(200)])) as Record<
@@ -62,8 +64,12 @@ const copyShape = Object.fromEntries(COPY_KEYS.map((key) => [key, text(200)])) a
 >;
 
 export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = {
-  'home.hero': z.array(heroSlide).min(1).max(5),
-  'promo.banners': z.array(banner).max(8),
+  'home.hero': z
+    .array(heroSlide)
+    .min(1, 'Minimal 1 slide')
+    .max(5, 'Maksimal 5 slide')
+    .refine(uniqueIds, 'Slide ganda'),
+  'promo.banners': z.array(banner).max(8, 'Maksimal 8 banner').refine(uniqueIds, 'Banner ganda'),
   'site.announcement': z
     .object({ enabled: z.boolean(), text: z.string().max(140), href: href.optional() })
     .refine((value) => !value.enabled || value.text.trim().length > 0, 'Isi teks pengumuman'),

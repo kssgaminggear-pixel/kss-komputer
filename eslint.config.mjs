@@ -84,6 +84,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // Worktree agen lain.
+    ".claude/**",
     "next-env.d.ts",
     // Profil Chrome dan hasil scraper (lokal, tidak di-commit).
     "tools/**/.profile/**",

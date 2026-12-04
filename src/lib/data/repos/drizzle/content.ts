@@ -59,6 +59,16 @@ export function contentRepository(db: Db): ContentRepository {
       return stored ? (stored.v as ContentMap[K]) : getStaticContent(key);
     },
 
+    async state(key) {
+      const [row] = await db.select().from(contentEntries).where(eq(contentEntries.key, key));
+      return {
+        hasDraft: Boolean(row?.draft),
+        draftVersion: row?.draftVersion ?? 0,
+        publishedVersion: row?.publishedVersion ?? 0,
+        publishedAt: row?.publishedAt ?? null,
+      };
+    },
+
     async saveDraft(key, value, actor) {
       const draft = { v: validate(key, value) };
       return db.transaction(async (tx) => {

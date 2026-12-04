@@ -20,6 +20,7 @@ export function createStaticRepos(): Repos {
   return {
     content: {
       get: async (key) => getStaticContent(key),
+      state: async () => ({ hasDraft: false, draftVersion: 0, publishedVersion: 0, publishedAt: null }),
       revisions: async () => [],
       saveDraft: disabled,
       publish: disabled,
