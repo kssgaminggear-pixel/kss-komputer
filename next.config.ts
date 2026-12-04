@@ -11,6 +11,11 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // PGlite (dev, tes, preview demo) dimuat lewat require Node; deploy produksi tidak membawanya.
+  serverExternalPackages: ['@electric-sql/pglite'],
+  outputFileTracingIncludes: { '/**': ['./drizzle/**/*'] },
+  outputFileTracingExcludes:
+    process.env.VERCEL_ENV === 'production' ? { '/**': ['./node_modules/@electric-sql/**/*'] } : {},
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },

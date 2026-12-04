@@ -50,3 +50,6 @@ next-env.d.ts
 # keluaran alat lokal
 .playwright-mcp/
 .claude/worktrees/
+
+# database lokal, unggahan, dan outbox
+/.data

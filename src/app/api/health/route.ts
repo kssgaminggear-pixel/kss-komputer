@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 import { getCsHealth } from '@/lib/cs-health';
+import { getStorageStatus } from '@/lib/data/mode';
 
 /**
  * Health check untuk uptime monitoring. Status mengikuti kesehatan situs;
@@ -18,6 +19,7 @@ export async function GET() {
   const cs = await getCsHealth();
 
   const ok = catalogOk && pricingOk;
+  const storage = getStorageStatus();
 
   return NextResponse.json(
     {
@@ -29,6 +31,7 @@ export async function GET() {
         pricing: pricingOk ? 'ok' : 'fail',
         cs: cs.ok ? 'ok' : !cs.configured ? 'not_configured' : cs.reachable ? 'not_answering' : 'unreachable',
       },
+      storage: { mode: storage.mode, writable: storage.writable },
       counts: {
         packages: prebuilts.length,
         services: services.length,

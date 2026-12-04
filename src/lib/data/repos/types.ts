@@ -1,0 +1,460 @@
+/** Kontrak repositori (docs/PLATFORM_PLAN.md §1.2). Izin diperiksa di DAL, bukan di sini. */
+import type { BankAccount, ContentKey, ContentMap, InvoiceSettings } from '@/lib/content/types';
+import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
+import type { ServicePackage } from '@/lib/types';
+
+export interface Actor {
+  kind: 'admin' | 'customer' | 'system';
+  id: string;
+}
+
+export interface PageQuery {
+  page?: number;
+  pageSize?: number;
+}
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+// Konten
+
+export interface ContentRevision {
+  id: string;
+  key: ContentKey;
+  version: number;
+  value: unknown;
+  actorId: string;
+  createdAt: Date;
+}
+
+export interface ContentRepository {
+  get<K extends ContentKey>(key: K, opts?: { draft?: boolean }): Promise<ContentMap[K]>;
+  saveDraft<K extends ContentKey>(key: K, value: ContentMap[K], actor: Actor): Promise<{ version: number }>;
+  publish(key: ContentKey, actor: Actor): Promise<{ version: number }>;
+  discardDraft(key: ContentKey, actor: Actor): Promise<void>;
+  revisions(key: ContentKey, limit?: number): Promise<ContentRevision[]>;
+  rollback(key: ContentKey, revisionId: string, actor: Actor): Promise<void>;
+}
+
+// Media
+
+export interface NewMedia {
+  storage: 'local' | 'blob';
+  key: string;
+  url: string;
+  mime: string;
+  bytes: number;
+  width?: number;
+  height?: number;
+  alt: string;
+  kind: 'photo' | 'illustration';
+  source: 'owner' | 'ai' | 'tokopedia';
+  variants?: Record<string, string>;
+}
+
+export interface MediaAsset extends NewMedia {
+  id: string;
+  createdBy: string;
+  createdAt: Date;
+}
+
+export type MediaPatch = Partial<Pick<NewMedia, 'alt' | 'kind' | 'source'>>;
+export type MediaQuery = PageQuery & { kind?: NewMedia['kind']; source?: NewMedia['source'] };
+
+export interface MediaRepository {
+  create(input: NewMedia, actor: Actor): Promise<MediaAsset>;
+  list(q: MediaQuery): Promise<Page<MediaAsset>>;
+  update(id: string, patch: MediaPatch, actor: Actor): Promise<MediaAsset>;
+  remove(id: string, actor: Actor): Promise<void>;
+}
+
+// Jasa dan paket
+
+export type PublicService = ServicePackage & { isSample?: boolean };
+
+export interface ServiceBody {
+  category?: ServicePackage['category'];
+  includes?: string[];
+  excludes?: string[];
+  popular?: boolean;
+  imageUrl?: string;
+}
+
+export interface AdminService {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  body: ServiceBody;
+  duration: string;
+  /** null = "tanya harga". */
+  priceFromIdr: number | null;
+  badge: string | null;
+  features: string[];
+  mediaId: string | null;
+  sort: number;
+  active: boolean;
+  isSample: boolean;
+}
+
+export type ServiceInput = Omit<AdminService, 'id' | 'isSample'>;
+
+export interface ServiceRepository {
+  listPublic(): Promise<PublicService[]>;
+  getPublic(slug: string): Promise<PublicService | null>;
+  listAdmin(): Promise<AdminService[]>;
+  upsert(input: ServiceInput, actor: Actor): Promise<AdminService>;
+  reorder(ids: string[], actor: Actor): Promise<void>;
+}
+
+export type PublicPackage = PublicPrebuiltPCDTO;
+
+export interface PackageOverlayInput {
+  slug: string;
+  title?: string | null;
+  description?: string | null;
+  highlights?: string[] | null;
+  coverMediaId?: string | null;
+  gallery?: string[] | null;
+  featured?: boolean | null;
+  hidden?: boolean;
+  sort?: number | null;
+  priceOverrideIdr?: number | null;
+}
+
+export interface PackageRepository {
+  listPublic(): Promise<PublicPackage[]>;
+  getPublic(slug: string): Promise<PublicPackage | null>;
+  upsertOverlay(input: PackageOverlayInput, actor: Actor): Promise<void>;
+}
+
+// Pengguna dan sesi
+
+export type AdminRole = 'owner' | 'staff' | 'technician' | 'viewer';
+export type UserKind = 'admin' | 'customer';
+
+export interface User {
+  id: string;
+  kind: UserKind;
+  name: string;
+  email: string | null;
+  phoneWa: string | null;
+  role: AdminRole | null;
+  status: 'active' | 'disabled';
+  createdAt: Date;
+}
+
+/** Hanya untuk verifikasi masuk; jangan diteruskan keluar server. */
+export type UserWithSecret = User & { passwordHash: string | null };
+
+export interface NewUser {
+  name: string;
+  email?: string | null;
+  phoneWa?: string | null;
+  passwordHash: string;
+}
+
+export interface UserRepository {
+  createCustomer(input: NewUser): Promise<User>;
+  createAdmin(input: NewUser & { email: string; role: AdminRole }, actor: Actor): Promise<User>;
+  /** Membuat pemilik pertama; `null` bila sudah ada admin (aman dari klaim bersamaan). */
+  claimOwner(input: NewUser & { email: string }): Promise<User | null>;
+  countAdmins(): Promise<number>;
+  getById(id: string): Promise<User | null>;
+  findForLogin(kind: UserKind, identifier: string): Promise<UserWithSecret | null>;
+  setPasswordHash(id: string, passwordHash: string): Promise<void>;
+  setStatus(id: string, status: User['status'], actor: Actor): Promise<void>;
+  softDelete(id: string, actor: Actor): Promise<void>;
+  createPasswordReset(userId: string, ttlSeconds: number, createdBy?: string): Promise<{ token: string; expiresAt: Date }>;
+  /** Sekali pakai; mengganti sandi dan mencabut semua sesi. */
+  consumePasswordReset(token: string, passwordHash: string): Promise<boolean>;
+}
+
+export interface SessionMeta {
+  ipHash?: string;
+  ua?: string;
+}
+
+export interface SessionUser {
+  id: string;
+  kind: UserKind;
+  name: string;
+  email: string | null;
+  role: AdminRole | null;
+}
+
+export interface SessionRepository {
+  create(userId: string, kind: UserKind, meta: SessionMeta): Promise<{ token: string; expiresAt: Date }>;
+  resolve(token: string, kind: UserKind): Promise<SessionUser | null>;
+  revoke(token: string): Promise<void>;
+  revokeAllForUser(userId: string): Promise<void>;
+}
+
+// Pesanan, pembayaran, invoice
+
+export type OrderStatus =
+  | 'awaiting_shipping_quote'
+  | 'awaiting_payment'
+  | 'payment_review'
+  | 'paid'
+  | 'processing'
+  | 'ready_for_pickup'
+  | 'shipped'
+  | 'completed'
+  | 'cancelled'
+  | 'expired'
+  | 'refunded';
+
+export type LineKind = 'produk' | 'paket' | 'jasa' | 'lain';
+
+export interface OrderLine {
+  kind: LineKind;
+  refId?: string | null;
+  name: string;
+  image?: string | null;
+  unitPriceIdr: number;
+  qty: number;
+}
+
+/** Harga baris sudah dihitung ulang di server oleh pemanggil; jangan teruskan angka dari klien. */
+export interface CheckoutInput {
+  customerId: string | null;
+  fulfillment: 'pickup' | 'delivery';
+  address?: Record<string, string> | null;
+  lines: OrderLine[];
+  notes?: string | null;
+  source?: 'web' | 'whatsapp' | 'tokopedia' | 'quote';
+}
+
+export interface OrderSummary {
+  code: string;
+  customerId: string | null;
+  status: OrderStatus;
+  fulfillment: 'pickup' | 'delivery';
+  totalIdr: number;
+  isSample: boolean;
+  createdAt: Date;
+}
+
+export interface Order extends OrderSummary {
+  id: string;
+  address: Record<string, string> | null;
+  subtotalIdr: number;
+  shippingIdr: number | null;
+  notes: string | null;
+  source: 'web' | 'whatsapp' | 'tokopedia' | 'quote';
+  items: (OrderLine & { lineTotalIdr: number })[];
+  events: { from: OrderStatus | null; to: OrderStatus; actorId: string; note: string | null; createdAt: Date }[];
+}
+
+export type OrderQuery = PageQuery & { status?: OrderStatus };
+
+export interface OrderRepository {
+  createFromCheckout(input: CheckoutInput, actor: Actor): Promise<Order>;
+  getByCode(code: string): Promise<Order | null>;
+  listForCustomer(customerId: string): Promise<OrderSummary[]>;
+  listAdmin(q: OrderQuery): Promise<Page<OrderSummary>>;
+  transition(code: string, to: OrderStatus, actor: Actor, note?: string): Promise<Order>;
+  setShippingFee(code: string, feeIdr: number, actor: Actor): Promise<Order>;
+}
+
+export type PaymentStatus = 'pending' | 'review' | 'paid' | 'failed' | 'expired' | 'refunded';
+
+export interface NewPayment {
+  orderId: string;
+  provider: 'simulator' | 'manual' | 'midtrans' | 'xendit';
+  providerRef?: string | null;
+  amountIdr: number;
+  redirectUrl?: string | null;
+  proofMediaId?: string | null;
+  expiresAt?: Date | null;
+}
+
+export interface Payment extends NewPayment {
+  id: string;
+  status: PaymentStatus;
+  paidAt: Date | null;
+}
+
+export interface PaymentEvent {
+  provider: NewPayment['provider'];
+  providerEventId: string;
+  paymentId?: string | null;
+  /** Sudah disaring pemanggil: tanpa data kartu atau kunci. */
+  payload: Record<string, unknown>;
+}
+
+export interface PaymentRepository {
+  create(input: NewPayment): Promise<Payment>;
+  recordEvent(evt: PaymentEvent): Promise<{ duplicate: boolean }>;
+  markStatus(id: string, status: PaymentStatus, actor: Actor): Promise<Payment>;
+  listPendingReview(): Promise<Payment[]>;
+}
+
+export interface InvoiceSnapshot {
+  seller: InvoiceSettings;
+  bank: BankAccount | null;
+  buyer: { name: string; address: Record<string, string> | null };
+  lines: { name: string; qty: number; unitPriceIdr: number; lineTotalIdr: number }[];
+  subtotalIdr: number;
+  shippingIdr: number | null;
+  totalIdr: number;
+  orderCode: string;
+}
+
+export interface InvoiceSummary {
+  number: string;
+  status: 'issued' | 'paid' | 'void';
+  issuedAt: Date;
+  dueAt: Date;
+  totalIdr: number;
+}
+
+export interface Invoice extends InvoiceSummary {
+  snapshot: InvoiceSnapshot;
+  voidReason: string | null;
+}
+
+export type InvoiceQuery = PageQuery & { status?: Invoice['status'] };
+
+export interface InvoiceRepository {
+  issueForOrder(orderCode: string, actor: Actor): Promise<Invoice>;
+  getByNumber(no: string): Promise<Invoice | null>;
+  getByPublicToken(token: string): Promise<Invoice | null>;
+  listAdmin(q: InvoiceQuery): Promise<Page<InvoiceSummary>>;
+  void(no: string, reason: string, actor: Actor): Promise<void>;
+  /** Token baru menggantikan yang lama; hanya hash yang disimpan. */
+  createPublicLink(no: string, actor: Actor): Promise<{ token: string }>;
+  revokePublicLink(no: string, actor: Actor): Promise<void>;
+}
+
+// Servis dan penawaran
+
+export type TicketStage = string;
+
+export interface TicketInput {
+  customerId?: string | null;
+  customerName: string;
+  phoneWa: string;
+  device: string;
+  complaint: string;
+  estimateIdr?: number | null;
+}
+
+export interface TicketSummary {
+  code: string;
+  customerName: string;
+  phoneWaLast4: string;
+  device: string;
+  stage: TicketStage;
+  createdAt: Date;
+}
+
+export interface ServiceTicket extends TicketSummary {
+  complaint: string;
+  estimateIdr: number | null;
+  events: { stage: TicketStage; notePublic: string | null; noteInternal: string | null; createdAt: Date }[];
+}
+
+export interface PublicTicketStatus {
+  code: string;
+  maskedName: string;
+  stage: TicketStage;
+  estimateIdr: number | null;
+  events: { stage: TicketStage; note: string | null; createdAt: Date }[];
+}
+
+export type TicketQuery = PageQuery & { stage?: TicketStage };
+
+export interface TicketRepository {
+  create(input: TicketInput, actor: Actor): Promise<ServiceTicket>;
+  lookupPublic(code: string, waLast4: string): Promise<PublicTicketStatus | null>;
+  listAdmin(q: TicketQuery): Promise<Page<TicketSummary>>;
+  advance(code: string, stage: TicketStage, actor: Actor, note?: string): Promise<ServiceTicket>;
+}
+
+export interface QuoteItem {
+  kind: LineKind;
+  refId?: string | null;
+  name: string;
+  qty: number;
+  priceIdr: number;
+  /** Daftar komponen rakitan custom, sengaja tanpa harga satuan. */
+  components?: string[];
+}
+
+export interface QuoteInput {
+  customerId?: string | null;
+  customerName: string;
+  phoneWa?: string | null;
+  items: QuoteItem[];
+  validUntil: Date;
+}
+
+export interface QuoteSummary {
+  code: string;
+  customerName: string;
+  totalIdr: number;
+  status: 'open' | 'accepted' | 'cancelled';
+  validUntil: Date;
+  viewedAt: Date | null;
+}
+
+export type Quote = QuoteSummary & { items: QuoteItem[] };
+export type PublicQuote = Omit<Quote, 'viewedAt'>;
+export type QuoteQuery = PageQuery & { status?: Quote['status'] };
+
+export interface QuoteRepository {
+  create(input: QuoteInput, actor: Actor): Promise<Quote>;
+  getPublic(code: string): Promise<PublicQuote | null>;
+  markViewed(code: string): Promise<void>;
+  accept(code: string, actor: Actor): Promise<Order>;
+  listAdmin(q: QuoteQuery): Promise<Page<QuoteSummary>>;
+}
+
+// Audit dan batas percobaan
+
+export interface AuditEntry {
+  actorId: string;
+  action: string;
+  entity: string;
+  entityId: string;
+  before?: unknown;
+  after?: unknown;
+}
+
+export interface AuditRecord extends AuditEntry {
+  id: string;
+  createdAt: Date;
+}
+
+export type AuditQuery = PageQuery & { entity?: string; actorId?: string };
+
+export interface AuditRepository {
+  log(entry: AuditEntry): Promise<void>;
+  list(q: AuditQuery): Promise<Page<AuditRecord>>;
+}
+
+export interface RateLimitRepository {
+  hit(bucket: string, key: string, windowSec: number, max: number): Promise<{ allowed: boolean; retryAfterSec: number }>;
+}
+
+export interface Repos {
+  content: ContentRepository;
+  media: MediaRepository;
+  services: ServiceRepository;
+  packages: PackageRepository;
+  users: UserRepository;
+  sessions: SessionRepository;
+  orders: OrderRepository;
+  payments: PaymentRepository;
+  invoices: InvoiceRepository;
+  tickets: TicketRepository;
+  quotes: QuoteRepository;
+  audit: AuditRepository;
+  rateLimit: RateLimitRepository;
+}

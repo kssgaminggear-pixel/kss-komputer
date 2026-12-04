@@ -1,0 +1,102 @@
+/** Validasi zod yang sama untuk klien (pesan inline) dan server. */
+import { z } from 'zod';
+import { COPY_KEYS, HOME_SECTION_IDS, type ContentKey, type ContentMap } from './types';
+
+const text = (max: number) => z.string().trim().min(1, 'Wajib diisi').max(max, `Maksimal ${max} karakter`);
+const id = text(60);
+/** Hanya tautan internal, https, wa, mail, atau tel; `javascript:` dan `//host` ditolak. */
+const href = z
+  .string()
+  .max(500)
+  .regex(/^(\/(?![/\\])|https:\/\/|mailto:|tel:)/, 'Tautan harus diawali "/" atau "https://"');
+const asset = z
+  .string()
+  .max(500)
+  .regex(/^(\/(?![/\\])|https:\/\/)/, 'Alamat berkas tidak sah');
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}(T[\d:.+Z-]+)?$/, 'Format tanggal tidak sah');
+
+const clip = z.object({ mp4: asset, webm: asset.optional() });
+
+export const mediaRefSchema = z.object({
+  desktop: asset,
+  mobile: asset.optional(),
+  alt: text(200),
+  kind: z.enum(['photo', 'illustration']),
+  focus: z.object({ desktop: z.string().max(30).optional(), mobile: z.string().max(30).optional() }).optional(),
+  video: z.object({ mobile: clip.optional(), desktop: clip.optional(), source: z.enum(['ai', 'owner']) }).optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  mediaId: z.string().max(60).optional(),
+});
+
+const cta = z.object({ label: text(40), href });
+
+const heroSlide = z.object({
+  id,
+  tab: text(40),
+  eyebrow: z.string().max(60).optional(),
+  title: text(60),
+  body: z.string().max(140, 'Maksimal 140 karakter').optional(),
+  primary: cta,
+  secondary: cta.optional(),
+  media: mediaRefSchema,
+  startsAt: date.optional(),
+  endsAt: date.optional(),
+});
+
+const banner = z.object({
+  id,
+  title: text(60),
+  href,
+  media: mediaRefSchema,
+  placement: z.enum(['home', 'toko', 'both']),
+  startsAt: date.optional(),
+  endsAt: date.optional(),
+});
+
+const faq = z.array(z.object({ q: text(160), a: text(800) })).max(30);
+
+const copyShape = Object.fromEntries(COPY_KEYS.map((key) => [key, text(200)])) as Record<
+  (typeof COPY_KEYS)[number],
+  z.ZodString
+>;
+
+export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = {
+  'home.hero': z.array(heroSlide).min(1).max(5),
+  'promo.banners': z.array(banner).max(8),
+  'site.announcement': z
+    .object({ enabled: z.boolean(), text: z.string().max(140), href: href.optional() })
+    .refine((value) => !value.enabled || value.text.trim().length > 0, 'Isi teks pengumuman'),
+  'site.contact': z.object({
+    whatsapp: z.string().regex(/^62\d{8,13}$/, 'Nomor WhatsApp diawali 62'),
+    address: text(200),
+    area: text(120),
+    hours: text(120),
+    mapsUrl: href.optional(),
+    tokopediaUrl: href,
+    email: z.string().email().optional(),
+  }),
+  'site.faq': z.object({ service: faq, store: faq, checkout: faq }),
+  'home.layout': z.object({
+    sections: z
+      .array(z.object({ id: z.enum(HOME_SECTION_IDS), visible: z.boolean() }))
+      .refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length, 'Seksi ganda'),
+  }),
+  'site.copy': z.object(copyShape),
+  'payment.bank': z
+    .object({
+      bank: text(60),
+      number: z.string().regex(/^[\d\- ]{5,30}$/, 'Nomor rekening tidak sah'),
+      holder: text(80),
+      note: z.string().max(200).optional(),
+    })
+    .nullable(),
+  'invoice.settings': z.object({
+    sellerName: text(80),
+    sellerAddress: text(200),
+    npwp: z.string().max(30).optional(),
+    isPkp: z.boolean(),
+    footerNote: z.string().max(300),
+    dueDays: z.number().int().min(0).max(60),
+  }),
+};

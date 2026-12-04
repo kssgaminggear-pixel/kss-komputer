@@ -1,0 +1,165 @@
+/** Jasa dan paket: berkas repo tetap dasarnya, baris database menimpa per slug. */
+import { eq } from 'drizzle-orm';
+import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
+import type { ServicePackage } from '@/lib/types';
+import type { Db } from '../../db';
+import { ConflictError } from '../../errors';
+import { packageOverlays, services } from '../../schema';
+import { hidesSampleData } from '../../storage-status';
+import type { AdminService, PackageRepository, PublicPackage, PublicService, ServiceBody, ServiceRepository } from '../types';
+import { newId, writeAudit } from './shared';
+
+type ServiceRow = typeof services.$inferSelect;
+
+const fromStatic = (service: ServicePackage, index: number): AdminService => ({
+  id: service.id,
+  slug: service.slug,
+  title: service.title,
+  summary: service.description,
+  body: {
+    category: service.category,
+    includes: service.includes,
+    excludes: service.excludes,
+    popular: service.popular,
+    imageUrl: service.imageUrl,
+  },
+  duration: service.duration,
+  priceFromIdr: service.price ?? null,
+  badge: service.badge ?? null,
+  features: service.features,
+  mediaId: null,
+  sort: index,
+  active: service.isActive,
+  isSample: false,
+});
+
+const fromRow = (row: ServiceRow): AdminService => ({ ...row, body: (row.body ?? {}) as ServiceBody });
+
+function toPublicService(row: AdminService, base?: ServicePackage): PublicService {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    description: row.summary,
+    category: row.body.category ?? base?.category ?? 'troubleshoot',
+    price: row.priceFromIdr ?? undefined,
+    // Rentang harga bawaan hanya berlaku selama harga awalnya tidak diubah.
+    priceMax: base && base.price === (row.priceFromIdr ?? undefined) ? base.priceMax : undefined,
+    duration: row.duration,
+    features: row.features,
+    includes: row.body.includes,
+    excludes: row.body.excludes,
+    popular: row.body.popular,
+    imageUrl: row.body.imageUrl,
+    badge: row.badge ?? undefined,
+    isActive: row.active,
+    ...(row.isSample ? { isSample: true } : {}),
+  };
+}
+
+export function serviceRepository(db: Db): ServiceRepository {
+  const merged = async (): Promise<AdminService[]> => {
+    const bySlug = new Map(getPublicServices().map((item, index) => [item.slug, fromStatic(item, index)]));
+    for (const row of await db.select().from(services)) bySlug.set(row.slug, fromRow(row));
+    return [...bySlug.values()].sort((a, b) => a.sort - b.sort);
+  };
+
+  const listPublic = async () => {
+    const base = new Map(getPublicServices().map((item) => [item.slug, item]));
+    const hideSamples = hidesSampleData();
+    return (await merged())
+      .filter((row) => row.active && !(hideSamples && row.isSample))
+      .map((row) => toPublicService(row, base.get(row.slug)));
+  };
+
+  return {
+    listPublic,
+    getPublic: async (slug) => (await listPublic()).find((item) => item.slug === slug) ?? null,
+    listAdmin: merged,
+
+    async upsert(input, actor) {
+      if (input.priceFromIdr !== null && !(Number.isInteger(input.priceFromIdr) && input.priceFromIdr > 0)) {
+        throw new ConflictError('Harga harus bilangan bulat rupiah, atau kosong.');
+      }
+      const before = (await merged()).find((row) => row.slug === input.slug);
+      const row: AdminService = { ...input, id: before?.id ?? newId(), isSample: false };
+      await db.transaction(async (tx) => {
+        await tx.insert(services).values(row).onConflictDoUpdate({ target: services.slug, set: { ...input, isSample: false } });
+        await writeAudit(tx, {
+          actorId: actor.id,
+          action: 'service.upsert',
+          entity: 'service',
+          entityId: row.slug,
+          before,
+          after: row,
+        });
+      });
+      return row;
+    },
+
+    async reorder(ids, actor) {
+      const all = await merged();
+      await db.transaction(async (tx) => {
+        for (const [sort, id] of ids.entries()) {
+          const row = all.find((item) => item.id === id);
+          if (!row) throw new ConflictError('Daftar urutan berisi jasa yang tidak dikenal.');
+          await tx
+            .insert(services)
+            .values({ ...row, sort })
+            .onConflictDoUpdate({ target: services.slug, set: { sort } });
+        }
+        await writeAudit(tx, { actorId: actor.id, action: 'service.reorder', entity: 'service', entityId: '*', after: ids });
+      });
+    },
+  };
+}
+
+export function packageRepository(db: Db): PackageRepository {
+  const listPublic = async (): Promise<PublicPackage[]> => {
+    const overlays = new Map((await db.select().from(packageOverlays)).map((row) => [row.slug, row]));
+    return getPublicPrebuilts()
+      .map((pkg, index) => {
+        const overlay = overlays.get(pkg.slug);
+        const item: PublicPackage = !overlay
+          ? pkg
+          : {
+              ...pkg,
+              name: overlay.title ?? pkg.name,
+              description: overlay.description ?? pkg.description,
+              highlights: overlay.highlights ?? pkg.highlights,
+              featured: overlay.featured ?? pkg.featured,
+              totalBundlePrice: overlay.priceOverrideIdr ?? pkg.totalBundlePrice,
+            };
+        return { item, hidden: overlay?.hidden ?? false, sort: overlay?.sort ?? index };
+      })
+      .filter((entry) => !entry.hidden)
+      .sort((a, b) => a.sort - b.sort)
+      .map((entry) => entry.item);
+  };
+
+  return {
+    listPublic,
+    getPublic: async (slug) => (await listPublic()).find((item) => item.slug === slug) ?? null,
+
+    async upsertOverlay(input, actor) {
+      if (!getPublicPrebuilts().some((pkg) => pkg.slug === input.slug)) throw new ConflictError('Paket tidak dikenal.');
+      const price = input.priceOverrideIdr;
+      if (price != null && !(Number.isInteger(price) && price > 0)) {
+        throw new ConflictError('Harga harus bilangan bulat rupiah, atau kosong.');
+      }
+      await db.transaction(async (tx) => {
+        const [before] = await tx.select().from(packageOverlays).where(eq(packageOverlays.slug, input.slug));
+        const set = { ...input, updatedBy: actor.id };
+        await tx.insert(packageOverlays).values(set).onConflictDoUpdate({ target: packageOverlays.slug, set });
+        await writeAudit(tx, {
+          actorId: actor.id,
+          action: 'package.overlay',
+          entity: 'package',
+          entityId: input.slug,
+          before,
+          after: input,
+        });
+      });
+    },
+  };
+}

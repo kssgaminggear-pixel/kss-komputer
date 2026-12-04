@@ -62,7 +62,7 @@ Dicocokkan dengan isi `src/`, `scripts/`, `tests/`, dan workflow, bukan klaim do
 | Login admin | Ada: `/admin/login`, satu kata sandi bersama, sesi 12 jam | Akun per orang, 2FA, peran, log audit (butuh database, P2) |
 | Dashboard admin | Ada: `/admin` ringkasan (sinkron Toko, kesehatan CS, jumlah isi) + 2 alat | Alat Harga paket dan Penawaran hanya tersimpan di browser dan memakai harga part contoh; belum ada modul pesanan, servis, pelanggan, konten, sinkron (H1, P5) |
 | Login pelanggan / akun | Tidak ada (sengaja; pesan lewat WhatsApp/Tokopedia) | Opsional setelah backend (P6) |
-| Database | Tidak ada; `prisma/schema.prisma` hanya rancangan, tidak terpasang | Vendor belum dipilih (K-8) |
+| Database | Lapisan data siap (Drizzle, WP B1); produksi masih mode `off` tanpa database | Vendor belum dipilih (K-8) |
 | Pesanan, penawaran, servis | Lewat WhatsApp; `/cek-pesanan` masih contoh; `/penawaran` dialihkan ke `/konsultasi` | P3, P5 setelah database |
 | Pembayaran | Lewat admin WhatsApp atau Tokopedia | Rekening dan payment gateway ditunda pemilik (P3.2, P4) |
 | Legal | Belum ada halaman Privasi/Syarat/Garansi/Cara pesan; draf menunggu pemilik | L1–L3 |
@@ -493,8 +493,15 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
   aksi sensitif, serta penguatan proses masuk. `[C]`
 - [ ] P2.8 Backup harian otomatis + ekspor berkala + uji pulihkan tiap 3 bulan, terdokumentasi. `[C]`
 - [ ] P2.9 Lingkungan staging dan preview terlindungi yang memakai database staging. `[C]`
-- [ ] P2.10 Skema dari `prisma/schema.prisma` ditinjau ulang (rancangan lama, belum terpasang)
+- [ ] P2.10 (skema sudah diganti Drizzle di WP B1; data part contoh belum dipindah) Skema dari `prisma/schema.prisma` ditinjau ulang (rancangan lama, belum terpasang)
   atau diganti sesuai vendor terpilih; data part contoh dihapus dari repo setelah pindah. `[B]`
+
+**WP B1 (docs/PLATFORM_PLAN.md §9), fondasi kode tanpa akun luar:**
+
+- [x] Skema Drizzle, migrasi, repositori, dan mode `postgres`/`demo`/`local`/`off`.
+- [x] Akun admin per orang + sesi server di luar mode `off` (2FA dan halaman tim menyusul di WP D3).
+- [x] Skema `prisma/` lama dihapus.
+- [ ] Aktivasi di produksi: database dari pemilik, `db:migrate`, klaim akun pemilik (WP E).
 
 **Quality Gate:** QG-W · QG-B · data internal tidak lagi ada di repo · uji pulihkan backup
 lulus · login admin tanpa 2FA ditolak.
