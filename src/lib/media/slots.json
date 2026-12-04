@@ -1,11 +1,16 @@
 {
   "home.hero.rakit": {
-    "desktop": "/images/ilustrasi/ilu-home-hero-d-v1.webp",
-    "mobile": "/images/ilustrasi/ilu-home-hero-m-v1.webp",
+    "desktop": "/images/ilustrasi/ilu-home-hero-rakit-d-v2.webp",
+    "mobile": "/images/ilustrasi/ilu-home-hero-rakit-m-v2.webp",
     "alt": "Ilustrasi PC rakitan terbuka di meja kerja",
     "kind": "illustration",
-    "focus": { "desktop": "60% 50%", "mobile": "50% 20%" },
-    "maxCssWidth": 760
+    "focus": { "desktop": "72% 50%", "mobile": "50% 20%" },
+    "maxCssWidth": 1416,
+    "video": {
+      "mobile": { "mp4": "/videos/ilu-hero-rakit-m-v1.mp4" },
+      "desktop": { "mp4": "/videos/ilu-hero-rakit-d-v1.mp4" },
+      "source": "ai"
+    }
   },
   "home.hero.servis": {
     "desktop": "/images/ilustrasi/ilu-home-hero-servis-d-v4.webp",
@@ -21,11 +26,17 @@
     }
   },
   "home.hero.rawat": {
-    "desktop": "/images/ilustrasi/ilu-jasa-cleaning-v1.webp",
-    "alt": "Ilustrasi pembersihan pendingin prosesor dan pasta termal",
+    "desktop": "/images/ilustrasi/ilu-home-hero-rawat-d-v2.webp",
+    "mobile": "/images/ilustrasi/ilu-home-hero-rawat-m-v2.webp",
+    "alt": "Ilustrasi pendingin prosesor dibersihkan dari debu",
     "kind": "illustration",
-    "focus": { "desktop": "75% 50%" },
-    "maxCssWidth": 760
+    "focus": { "desktop": "75% 50%", "mobile": "50% 20%" },
+    "maxCssWidth": 1416,
+    "video": {
+      "mobile": { "mp4": "/videos/ilu-hero-rawat-m-v1.mp4" },
+      "desktop": { "mp4": "/videos/ilu-hero-rawat-d-v1.mp4" },
+      "source": "ai"
+    }
   },
   "home.konsultasi": {
     "desktop": "/images/ilustrasi/ilu-konsultasi-v1.webp",

@@ -14,6 +14,8 @@ export interface AmbientVideoProps {
   focus?: MediaSlot['focus'];
   /** Salah bila slide tidak tampil atau pengunjung menekan jeda. */
   active: boolean;
+  /** Salah bila slide tersembunyi; klip lalu diputar ulang dari awal saat tampil lagi. */
+  shown?: boolean;
   /** Pengunjung menekan "Putar video", jadi pengaturan kurangi gerak tidak lagi menahan video. */
   requested?: boolean;
   onFail?: () => void;
@@ -25,7 +27,7 @@ export interface AmbientVideoProps {
  * saat hemat data, perangkat lemah, atau jaringan lambat. Saat gerak dikurangi, elemen hanya
  * dibuat bila pengunjung memintanya.
  */
-export function AmbientVideo({ video, focus, active, requested = false, onFail }: AmbientVideoProps) {
+export function AmbientVideo({ video, focus, active, shown = true, requested = false, onFail }: AmbientVideoProps) {
   const [screen, setScreen] = useState<Screen | null>(null);
   const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
@@ -101,6 +103,15 @@ export function AmbientVideo({ video, focus, active, requested = false, onFail }
     });
     return () => element.pause();
   }, [shouldPlay, mounted?.mp4]);
+
+  // Ditunda sampai pudar slide selesai (500 ms) agar tidak terlihat meloncat.
+  useEffect(() => {
+    if (shown) return;
+    const timer = setTimeout(() => {
+      if (player.current) player.current.currentTime = 0;
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [shown]);
 
   return (
     <span ref={box} aria-hidden className="pointer-events-none absolute inset-0 block">

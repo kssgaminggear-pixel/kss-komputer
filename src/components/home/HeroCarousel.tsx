@@ -20,7 +20,8 @@ export interface HeroSlide {
   chatUrl: string;
 }
 
-const SLIDE_MS = 7000;
+// Sedikit di bawah panjang klip terpendek (7,9 dtk) agar tidak terlihat mengulang sebelum berganti.
+const SLIDE_MS = 7900;
 const SWIPE_PX = 40;
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
@@ -152,6 +153,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   video={media.video}
                   focus={media.focus}
                   active={active && (reducedMotion ? videoOn : true)}
+                  shown={active}
                   requested={reducedMotion && videoAsked}
                   onFail={onVideoFail}
                 />
