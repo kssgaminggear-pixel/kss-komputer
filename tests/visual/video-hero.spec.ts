@@ -99,6 +99,23 @@ test('video hero: berjalan sendiri tanpa tombol dan berhenti saat slide berganti
   await expect.poll(async () => (await state(page)).paused).toBe(true);
 });
 
+test('video hero: tiap slide punya klip sendiri dan mulai dari awal saat tampil lagi', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await fakeDevice(page);
+  await page.goto('/', { waitUntil: 'load' });
+  await expect.poll(async () => (await state(page)).time, { timeout: 15_000 }).toBeGreaterThan(1);
+
+  for (const [index, name] of [[1, 'rakit'], [2, 'rawat']] as const) {
+    await carousel(page).locator(`button[aria-controls="hero-slide-${index}"]`).click();
+    const clip = carousel(page).locator(`#hero-slide-${index} video`);
+    await expect.poll(() => clip.evaluate((el: HTMLVideoElement) => el.currentTime), { timeout: 15_000 }).toBeGreaterThan(0.2);
+    expect(await clip.evaluate((el: HTMLVideoElement) => el.currentSrc)).toContain(`ilu-hero-${name}-m-v1.mp4`);
+  }
+  // Slide pertama sudah tersembunyi lebih dari 500 ms, jadi posisinya kembali ke awal.
+  await expect.poll(async () => (await state(page)).time).toBe(0);
+});
+
 for (const scenario of [
   { name: 'gerak dikurangi', motion: 'reduce' as const, hints: {}, size: PHONE },
   { name: 'hemat data', motion: 'no-preference' as const, hints: { saveData: true }, size: PHONE },
@@ -144,7 +161,10 @@ for (const size of [PHONE, { width: 1440, height: 900 }]) {
     // Pindah slide menghentikan video; kembali ke slide awal tidak memutarnya sendiri.
     await carousel(page).locator('button[aria-controls="hero-slide-1"]').click();
     await expect.poll(async () => (await state(page)).paused).toBe(true);
-    await expect(play).toHaveCount(0);
+    // Slide berikutnya juga bervideo: tombol tetap ditawarkan, tetapi klipnya tidak berjalan sendiri.
+    await expect(play).toBeVisible();
+    await expect(carousel(page).locator('#hero-slide-1 video[autoplay]')).toHaveCount(0);
+    expect(await page.locator('video').evaluateAll((list) => list.every((el) => (el as HTMLVideoElement).paused))).toBe(true);
     await carousel(page).locator('button[aria-controls="hero-slide-0"]').click();
     await expect(play).toBeVisible();
     expect((await state(page)).paused).toBe(true);

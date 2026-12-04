@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (video hero rakit dan rawat)
+- Ketiga slide hero beranda kini bervideo: slide rakit PC dan perawatan mendapat video ilustrasi 8 detik (HP dan desktop) beserta gambar barunya; slide yang tampil lagi memutar videonya dari awal. Gambar rakit baru juga tampil di halaman Tentang Kami.
+
 ### Changed (hero otomatis tanpa tombol)
 - Hero beranda kini memutar video langsung dan berganti slide sesuai waktu, tanpa tombol jeda/putar untuk pengunjung biasa. Memilih slide sendiri hanya memindahkan slide (sebelumnya menghentikan putar otomatis dan video). Pengunjung dengan gerak dikurangi tetap mendapat gambar diam dan tombol "Putar video". Keputusan pemilik; DESIGN.md dicatat.
 
