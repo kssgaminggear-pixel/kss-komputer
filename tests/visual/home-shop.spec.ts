@@ -2,19 +2,16 @@ import { expect, test, type Page } from '@playwright/test';
 
 const shop = (page: Page) => page.locator('#toko-kss');
 
-test('toko Beranda: 18 kartu di layar lebar, 8 di HP, gambar termuat', async ({ page }) => {
+test('toko Beranda: delapan produk terlaris, tanpa paket, gambar termuat', async ({ page }) => {
   for (const viewport of [
-    { width: 1440, height: 900, cards: 18, paket: 6 },
-    { width: 390, height: 844, cards: 8, paket: 2 },
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(shop(page).locator('article:visible')).toHaveCount(viewport.cards);
-    await expect(shop(page).locator('article:visible a[href^="/paket-rakitan/"]')).toHaveCount(viewport.paket);
-
-    // Paket tidak masuk keranjang eceran.
-    const paketCards = shop(page).locator('article', { has: page.locator('a[href^="/paket-rakitan/"]') });
-    await expect(paketCards.getByRole('button')).toHaveCount(0);
+    // Paket punya bab sendiri (diperiksa di home-v4.spec.ts); di HP produk berupa rak geser.
+    await expect(shop(page).locator('article')).toHaveCount(8);
+    await expect(shop(page).locator('a[href^="/paket-rakitan/"]')).toHaveCount(0);
 
     for (const image of await shop(page).locator('img:visible').all()) {
       await image.scrollIntoViewIfNeeded();

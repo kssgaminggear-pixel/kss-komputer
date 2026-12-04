@@ -27,8 +27,8 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 
 **Gelombang:** A1 ∥ B1 → B2 ∥ A2 → B3 ∥ A3 ∥ C1 → C2 ∥ D3 → C3 ∥ D1 ∥ D2 → C4 → E.
 
-- [ ] WP A1 `[A]` Visual V4 "Bengkel hangat, berani": token tampilan, komponen dasar (bento,
-  kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1
+- [x] WP A1 `[A]` Visual V4 "Bengkel hangat, berani": token tampilan, komponen dasar (bento,
+  kartu media, judul bab, laci HP), beranda baru; DESIGN.md diperbarui. ∥ B1 (di cabang `feat/visual-v4-a1`, belum tayang; pita pengumuman menyusul di WP B2)
 - [ ] WP B1 `[A]` Lapisan data: mode penyimpanan (postgres/local/demo/off), skema Drizzle,
   repositori + adaptor statis, akun admin per orang dengan sandi scrypt dan sesi server. ∥ A1
 - [ ] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media

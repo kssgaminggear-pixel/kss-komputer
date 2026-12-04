@@ -29,7 +29,9 @@ test('daftar paket: filter dan urutan tetap bekerja', async ({ page }) => {
   const cards = page.locator('main article:visible');
   const prices = async () => (await cards.locator('.kss-price').allInnerTexts()).map(rupiah);
 
-  await page.getByLabel('Budget').selectOption('under-7m');
+  // Filter budget berupa chip (urutan: semua, <7, 7-12, 12-20, >20 juta).
+  const budget = page.getByRole('list', { name: 'Budget' }).getByRole('button');
+  await budget.nth(1).click();
   await expect(cards).toHaveCount(1);
   await page.getByRole('button', { name: 'Reset filter' }).first().click();
   await expect(cards).toHaveCount(6);
@@ -38,7 +40,7 @@ test('daftar paket: filter dan urutan tetap bekerja', async ({ page }) => {
   const ascending = await prices();
   expect(ascending).toEqual([...ascending].sort((a, b) => a - b));
 
-  await page.getByLabel('Budget').selectOption('above-20m');
+  await budget.nth(4).click();
   await expect.poll(async () => (await prices()).every((price) => price > 20_000_000)).toBe(true);
 });
 

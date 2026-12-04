@@ -76,6 +76,16 @@
   --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 800;
 
+  /* ---- V4: skala tampilan untuk hero dan judul bab ---- */
+  --text-display: clamp(2.75rem, min(6.4vw, 11svh), 5.5rem);   /* 44→88px */
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 800;
+  --text-chapter: clamp(2.25rem, 1rem + 4.4vw, 4.5rem);        /* 36→72px */
+  --text-chapter--line-height: 0.98;
+  --text-chapter--letter-spacing: -0.035em;
+  --text-chapter--font-weight: 800;
+
   /* ---- Radius V3: tag 6, input 8, kartu 14, panel 20, blok besar 28; tombol & chip pil ---- */
   --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
@@ -203,6 +213,28 @@ body {
   .kss-lift:hover { translate: 0 -3px; }
 }
 
+/* V4: isi naik sedikit saat masuk layar. Tanpa dukungan atau gerak dikurangi, langsung tampil. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="lite"]) .kss-reveal {
+      animation: kss-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes kss-reveal { from { opacity: 0.4; translate: 0 12px; } }
+/* V4: kartu bergambar terangkat 2px dan fotonya mendekat. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kss-zoom { transition: translate 150ms var(--ease-snap), box-shadow 150ms var(--ease-snap); }
+  .kss-zoom [data-zoom] { transition: scale 450ms var(--ease-snap); }
+  .kss-zoom:hover { translate: 0 -2px; }
+  .kss-zoom:hover [data-zoom] { scale: 1.03; }
+}
+
+/* Beranda punya penutup sendiri, jadi ajakan di kaki halaman tidak diulang. */
+body[data-home-closing] [data-footer-cta] { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -248,6 +280,15 @@ body {
   @media (min-width: 48rem) {
     .kss-wave-top::before { height: 24px; }
   }
+
+  /* ---------- V4: bento, rak geser HP, pita angka ---------- */
+  .kss-bento { @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4; }
+  /* HP: rak geser selebar layar; mulai 640px kembali menjadi kisi. */
+  /* `relative`: teks sr-only (absolute) di dalam kartu ikut terpotong rak, tidak melebarkan halaman. */
+  .kss-rail { @apply relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:py-0; }
+  .kss-rail > * { @apply w-[80%] shrink-0 snap-start sm:w-auto; }
+  .kss-stat-strip { @apply grid grid-cols-2 gap-px bg-ink/15 lg:grid-cols-4; }
+  .kss-stat-strip > * { @apply bg-block-butter; }
 
   .kss-card-float { @apply rounded-lg bg-white shadow-float; }
   .kss-ring-selected { outline: 3px solid var(--color-accent-mark); outline-offset: -3px; }

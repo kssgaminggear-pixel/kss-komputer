@@ -6,7 +6,9 @@ import { MediaImage } from '@/components/ui/MediaImage';
 import { getSlot, type MediaSlot } from '@/lib/media/slots';
 
 export interface SlotImageProps {
-  slot: string;
+  slot?: string;
+  /** Media dari kontrak konten; dipakai bila tidak lewat id slot. */
+  media?: MediaSlot;
   /** Wajib: tanpa `sizes`, browser menganggap gambar selebar layar. */
   sizes: string;
   /** Hanya untuk satu gambar LCP per halaman. */
@@ -19,8 +21,8 @@ export interface SlotImageProps {
  * Gambar yang bisa diganti lewat src/lib/media/slots.json. Mengisi induknya
  * (induk wajib `relative` dan berasio tetap). Ilustrasi selalu diberi label.
  */
-export function SlotImage({ slot: id, sizes, lcp = false, labelClassName = 'left-2 top-2' }: SlotImageProps) {
-  const slot = getSlot(id);
+export function SlotImage({ slot: id, media, sizes, lcp = false, labelClassName = 'left-2 top-2' }: SlotImageProps) {
+  const slot = media ?? (id ? getSlot(id) : undefined);
   return (
     <>
       {slot?.mobile ? (
