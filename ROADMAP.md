@@ -10,12 +10,37 @@
 > Total paket mengikuti data sinkron Tokopedia.
 >
 > Dokumen terkait: `CLAUDE.md` (aturan kerja), `AGENTS.md` (aturan bisnis),
-> `DESIGN.md` + `src/app/globals.css` (visual v2), `docs/ASSET_PLAN.md` (aset gambar),
-> `CHANGELOG.md` (riwayat perubahan).
+> `DESIGN.md` + `src/app/globals.css` (visual V3 "Bengkel hangat"; aturan v2 di bagian C
+> sudah digantikan C0), `docs/ASSET_PLAN.md` (aset gambar), `CHANGELOG.md` (riwayat perubahan).
 
 **Status per 2026-11-28:** fondasi web, katalog paket, jasa, Toko (1.169 produk, 671
 tampil) dan sinkron harian sudah live. Fokus berikutnya: **Pilar V — redesign web
 visual-first** (MVP Go-Live), lalu fondasi backend dan aplikasi HP.
+
+## Ringkasan status untuk pemilik (audit kode 2026-12-04)
+
+Dicocokkan dengan isi `src/`, `scripts/`, `tests/`, dan workflow, bukan klaim dokumen lama.
+
+| Area | Keadaan sekarang | Yang belum |
+|---|---|---|
+| Situs publik (Beranda, Paket, Toko, Jasa, Konsultasi, Tentang kami) | Live dengan gaya V3, hero video, 3D "Bedah PC", transisi 3D, PWA | Foto asli 6 unit dan gerai, galeri/zoom foto, sampul etalase, harga jasa (ditunda pemilik) |
+| Login admin | Ada: `/admin/login`, satu kata sandi bersama, sesi 12 jam | Akun per orang, 2FA, peran, log audit (butuh database, P2) |
+| Dashboard admin | Ada: `/admin` ringkasan (sinkron Toko, kesehatan CS, jumlah isi) + 2 alat | Alat Harga paket dan Penawaran hanya tersimpan di browser dan memakai harga part contoh; belum ada modul pesanan, servis, pelanggan, konten, sinkron (H1, P5) |
+| Login pelanggan / akun | Tidak ada (sengaja; pesan lewat WhatsApp/Tokopedia) | Opsional setelah backend (P6) |
+| Database | Tidak ada; `prisma/schema.prisma` hanya rancangan, tidak terpasang | Vendor belum dipilih (K-8) |
+| Pesanan, penawaran, servis | Lewat WhatsApp; `/cek-pesanan` masih contoh; `/penawaran` dialihkan ke `/konsultasi` | P3, P5 setelah database |
+| Pembayaran | Lewat admin WhatsApp atau Tokopedia | Rekening dan payment gateway ditunda pemilik (P3.2, P4) |
+| Legal | Belum ada halaman Privasi/Syarat/Garansi/Cara pesan; draf menunggu pemilik | L1–L3 |
+| SEO | JSON-LD, sitemap bergambar, canonical `www.kssgo.com`, redirect domain lama | Search Console (pemilik), Google Business Profile, lookbook |
+| Analitik | Belum ada sama sekali | H3 (izin pemilik; cek biaya) |
+| Aplikasi HP | PWA bisa dipasang; aplikasi native belum dimulai | Uji di HP asli; M1–M3 setelah backend |
+
+**Label prioritas di bagian H:** `[A]` bisa dikerjakan sekarang tanpa pemilik ·
+`[B]` menunggu keputusan/data pemilik · `[C]` butuh biaya atau akun baru.
+
+**Urutan kerja yang disarankan:** H0 (kebersihan, CI) → H1 (admin tanpa database) →
+L1–L3 (legal, setelah pemilik membaca draf) → 3D-1 dan H2 (uji lintas browser) →
+keputusan K-8 → P2 → P5 (servis + `/cek-pesanan` sungguhan lebih dulu) → P3 → M1–M3.
 
 ---
 
@@ -110,14 +135,16 @@ Detail per commit: `CHANGELOG.md`.
 
 - [x] 6.1 `/jasa`, `/jasa/[slug]`, form booking WhatsApp.
 - [x] 6.2 `/admin/pricing` dan `/admin/quotes` (perubahan tersimpan lokal di browser
-  admin; penyimpanan server menyusul di P2).
+  admin; penyimpanan server menyusul di P2). Catatan audit 2026-12-04: keduanya masih
+  memakai harga part contoh, bukan data Tokopedia; lihat H1.3–H1.4.
 
 ### FASE 7 — SEO, test, price guard, auth admin, CS ✅
 
 - [x] 7.1 JSON-LD (Organization/ComputerStore, WebSite, Product total paket, Service,
   Breadcrumb, FAQPage), sitemap, robots, canonical, Open Graph.
 - [x] 7.2 Vitest + CI: kini 77 test di 11 berkas (pricing, kompatibilitas, sanitizer,
-  CS guard, SSE, auth admin, marketplace, sinkron, proxy CS).
+  CS guard, SSE, auth admin, marketplace, sinkron, proxy CS). Per 2026-12-04: ±106 test
+  di 16 berkas. Uji Playwright `tests/visual` (29 spec) belum dijalankan di CI (H0.3).
 - [x] 7.3 `scripts/check-price-leak.mjs` (diperketat di PR #6).
 - [x] 7.4 Area admin terkunci sesi bertanda tangan (`src/proxy.ts`).
 - [x] 7.5 CS agent 24 jam dengan streaming SSE dan sanitasi harga.
@@ -155,9 +182,10 @@ Detail per commit: `CHANGELOG.md`.
 
 - [x] 12.1 Toko memakai harga normal (tanpa harga coret Tokopedia).
 - [x] 12.2 Pembayaran diarahkan ke WhatsApp + transfer manual (`PaymentInfo`).
+  Digantikan 12.4: petunjuk transfer sudah dihapus.
 - [x] 12.4 Pemesanan hanya lewat WhatsApp admin atau Tokopedia; petunjuk transfer dihapus.
 - [x] 12.3 Pengerasan proxy CS dan pembersihan detail infrastruktur dari dokumentasi.
-- [x] 12.4 Detail paket hanya menampilkan total harga PC.
+- [x] 12.5 Detail paket hanya menampilkan total harga PC (sebelumnya bernomor ganda 12.4).
 
 ---
 
@@ -198,7 +226,7 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] Perbaikan pasca-tinjauan: domain resmi untuk mesin pencari, pencarian jasa, keranjang, warna tombol.
 - [x] Rapikan klaim sesuai konfirmasi pemilik, seragamkan alamat, tandai Cek pesanan sebagai contoh.
 - [x] Aksesibilitas dasar, judul dan pratinjau tautan, sentence case di halaman dalam.
-- [ ] Halaman Privasi, Syarat, Garansi, dan Cara bayar (draf perlu dibaca pemilik).
+- [ ] Halaman Privasi, Syarat, Garansi, dan Cara bayar (draf perlu dibaca pemilik). Dirinci di L1–L3.
 - [x] Jasa dan detail jasa bergaya V3, 3D dipakai ulang, bar aksi di HP.
 - [x] Detail paket dan Tentang kami bergaya V3.
 - [x] Jawaban pemilik diterapkan: Same-Day hanya servis ringan; label pembayaran footer diganti keterangan WhatsApp.
@@ -233,11 +261,13 @@ belum selesai mengikuti rancangan ini. Aturan harga dan kejujuran gambar tetap b
 - [x] V5-12 Hero otomatis tanpa tombol jeda dengan video di ketiga slide (rakit dan rawat dari Google Flow, 2026-12-04).
 - [x] Paket rakitan mengikuti listing Tokopedia (harga ikut sinkron; spek disalin manual).
 - [x] Enam PC siap pakai berfoto (Gold dan Platinum diganti karena belum ada fotonya).
-- [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu).
-- [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan).
-- [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik).
-- [ ] V3-7 Gambar ilustrasi V3 dari Google Flow.
-- [ ] V3-8 Foto asli (6 unit paket diutamakan).
+- [ ] Harga jasa asli dari pemilik (angka contoh dihapus lebih dulu). `[B]` Ditunda pemilik
+  2026-12-04 ("harga nanti"); sementara "Tanya harga lewat WhatsApp".
+- [ ] Tampilkan email resmi setelah aktif (email contoh sudah disembunyikan). `[B]`
+- [ ] Daftarkan www.kssgo.com di Google Search Console dan kirim sitemap (oleh pemilik). `[B]`
+- [ ] V3-7 Gambar ilustrasi V3 dari Google Flow. Sebagian: 6 gambar jasa (V4-3) dan video
+  hero rakit/rawat (V5-12) sudah; sisa: gambar cutout kartu jasa (V3-2). `[B]` (kredit Flow perlu izin)
+- [ ] V3-8 Foto asli (6 unit paket diutamakan). `[B]` Foto unit sekarang potongan foto listing Tokopedia.
 
 ## C. PRIORITAS MVP VISUAL / GO-LIVE — Pilar V "Visual-first & image-dominant"
 
@@ -342,8 +372,9 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 
 **Delegasi:** Sonnet · Haiku (pemetaan sampul etalase).
 
-- [ ] V4.1 Kartu produk: foto ≥ 65 % tinggi kartu; tombol Tokopedia tetap hijau, keranjang
-  jadi ikon ber-`aria-label`.
+- [x] V4.1 Kartu produk: foto ≥ 65 % tinggi kartu; tombol Tokopedia tetap hijau, keranjang
+  jadi ikon ber-`aria-label`. (Dikoreksi audit 2026-12-04: sudah ada di `CatalogCard`
+  sejak V4-6; rasio 65 % belum diukur ulang.)
 - [ ] V4.2 Sampul visual 33 etalase dari foto produk terlaris (C-03) di `/toko` dan
   header `/toko/etalase/[slug]`.
 - [ ] V4.3 `/toko/[slug]`: frame foto besar + zoom pada foto yang ada; galeri menunggu S3.
@@ -357,9 +388,11 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 
 **Delegasi:** Sonnet · Opus (review copy ringkas).
 
-- [ ] V5.1 `/jasa`: kartu layanan bergambar 4:3 (D-01) + harga jasa via `Price`.
+- [ ] V5.1 `/jasa`: kartu layanan bergambar 4:3 (D-01) + harga jasa via `Price`. Kartu
+  bergambar sudah (V4-3); tinggal harga jasa yang ditunda pemilik.
 - [ ] V5.2 `/jasa/[slug]`: galeri proses sebelum/sesudah (D-02); fitur jadi baris ikon.
-- [ ] V5.3 `/tentang-kami`: foto bengkel (E-01) dan peta; FAQ di accordion.
+- [ ] V5.3 `/tentang-kami`: foto bengkel (E-01) dan peta; FAQ di accordion. Peta sudah
+  tertanam; tinggal foto bengkel asli (V3-8).
 - [x] V5.4 `/konsultasi`: langkah kebutuhan memakai kartu foto pilihan (F-01).
 - [x] V5.5 Kelas `dark:` gaya lama dibersihkan (lihat V3.4).
 
@@ -383,7 +416,9 @@ diblokir (uji fallback). Ambang ketajaman §0.2.4 dipindah ke Quality Gate V1+.
 - [x] V7.2 Lighthouse mobile (2026-12-03, build lokal, 5 halaman): performa 0,93–1,00, a11y 1,00, CLS ≤ 0,009. Diukur dengan `npm run perf:lighthouse`.
 - [ ] V7.3 `DESIGN.md` & `UI_FIGCRAFT_SKILL.md` diperbarui dengan pola visual-first
   (bento, galeri, lightbox, MediaFrame).
-- [ ] V7.4 `SITE_URL` ke domain utama agar canonical/OG memakai domain publik.
+- [x] V7.4 `SITE_URL` ke domain utama agar canonical/OG memakai domain publik.
+  (Dikoreksi audit 2026-12-04: `SITE_URL` = `https://www.kssgo.com` dan alamat Vercel lama
+  dialihkan permanen.)
 
 **Quality Gate:** QG-W · QG-V semua route · QG-A · QG-B.
 
@@ -397,12 +432,13 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 
 **Delegasi:** Opus (rencana) · Sonnet.
 
-- [ ] P1.1 (header, area admin, dan izin CI selesai; tinggal pembaruan dependensi otomatis) Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
+- [ ] P1.1 `[A]` (header, area admin, dan izin CI selesai; tinggal pembaruan dependensi otomatis, lihat H0.1) Pengerasan keamanan umum (header HTTP, defense-in-depth area admin, izin CI
   minimal, pembaruan dependensi otomatis).
 - [x] P1.2 Pisahkan kesehatan situs dari kesehatan CS agar uptime tidak alarm palsu.
 - [x] P1.3 `import 'server-only'` di modul server; hapus/aktifkan `server-pricing.ts`.
 - [x] P1.4 Rumus total paket menghormati `quantity` dan override + test.
 - [ ] P1.5 Halaman `/cara-bayar` (setelah rekening ditetapkan) dan kebijakan privasi awal.
+  Dipecah ke L1–L3 (2026-12-04): halaman "Cara pesan" tidak perlu menunggu rekening.
 
 **Quality Gate:** QG-W · QG-B · test baru untuk P1.4.
 
@@ -416,8 +452,17 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
   server.
 - [ ] P2.4 API berversi `/api/v1` dengan skema validasi bersama (lihat M1).
 - [ ] P2.5 Media storage (object storage) untuk galeri & foto besar (lihat S2).
+- [ ] P2.6 Peran admin (RBAC): Pemilik, Admin toko, Teknisi (tanpa harga modal), Pemantau
+  (baca saja); daftar orang dan perannya dari pemilik (K-13). `[B]`
+- [ ] P2.7 Sesi admin di server yang bisa dicabut, batas waktu diam, konfirmasi ulang untuk
+  aksi sensitif, serta penguatan proses masuk. `[C]`
+- [ ] P2.8 Backup harian otomatis + ekspor berkala + uji pulihkan tiap 3 bulan, terdokumentasi. `[C]`
+- [ ] P2.9 Lingkungan staging dan preview terlindungi yang memakai database staging. `[C]`
+- [ ] P2.10 Skema dari `prisma/schema.prisma` ditinjau ulang (rancangan lama, belum terpasang)
+  atau diganti sesuai vendor terpilih; data part contoh dihapus dari repo setelah pindah. `[B]`
 
-**Quality Gate:** QG-W · QG-B · data internal tidak lagi ada di repo.
+**Quality Gate:** QG-W · QG-B · data internal tidak lagi ada di repo · uji pulihkan backup
+lulus · login admin tanpa 2FA ditolak.
 
 ### P3 — Pesanan & pembayaran manual terstruktur
 
@@ -437,6 +482,43 @@ Keamanan ditulis sebagai tujuan umum; rincian teknis disimpan di luar repo publi
 - [ ] P4.1 Integrasi sandbox dari pesanan server.
 - [ ] P4.2 Webhook terverifikasi, idempoten, rekonsiliasi harian.
 - [ ] P4.3 Go-live produksi + pemantauan.
+
+### P5 — Modul admin operasional (setelah P2)
+
+**Tujuan:** pemilik dan tim mengelola servis, pesanan, penawaran, dan konten dari satu
+dashboard tanpa GitHub atau spreadsheet. `[B]` vendor database (K-8) · `[C]` paket database.
+**Delegasi:** Opus (alur status, skema, layar) · Sonnet (implementasi) · Haiku (data uji).
+
+- [ ] P5.1 Tiket servis + tahapan (diterima, dicek, dikerjakan, uji, siap diambil) dan
+  `/cek-pesanan` sungguhan: cari satu tiket dengan kode + 4 digit akhir nomor WA, tanpa data
+  pribadi terbuka. Modul pertama karena fokus bisnis jasa.
+- [ ] P5.2 Pesanan (dari WhatsApp/Tokopedia dicatat admin): daftar, detail, perubahan status,
+  catatan internal, cetak nota.
+- [ ] P5.3 Penawaran tersimpan di server: kode acak, kedaluwarsa, status
+  dikirim/dilihat/disetujui; menggantikan `/admin/quotes` lokal.
+- [ ] P5.4 Katalog paket di database: komponen, total jual, riwayat perubahan harga;
+  menggantikan `/admin/pricing` lokal (lanjutan P2.3).
+- [ ] P5.5 Pelanggan: data minimal (nama, WA), riwayat, ekspor dan hapus atas permintaan
+  (UU PDP).
+- [ ] P5.6 Konten: banner promo, FAQ, jam buka, harga jasa (saat pemilik siap), tanpa deploy.
+- [ ] P5.7 Toko-sinkron di admin: hasil run, produk ditandai, sembunyikan produk.
+- [ ] P5.8 CS: ringkasan topik anonim dan tombol matikan bot.
+- [ ] P5.9 Garansi digital per pesanan + cek garansi publik dengan kode.
+- [ ] P5.10 Log audit dapat dilihat pemilik (siapa, apa, kapan, sebelum/sesudah).
+
+**Quality Gate:** QG-W · QG-B · E2E Playwright login admin + 2FA + satu alur tiket ·
+tidak ada enumerasi kode di `/cek-pesanan` · QG-A pada layar admin.
+
+### P6 — Akun pelanggan (opsional, setelah P5)
+
+> Saat ini tidak ada login pelanggan, dan itu disengaja: pesanan lewat WhatsApp/Tokopedia.
+> Dibuat hanya bila pemilik melihat kebutuhan nyata (K-14).
+
+- [ ] P6.1 Login tanpa kata sandi (kode OTP lewat WA atau email). `[B]` `[C]` (biaya OTP)
+- [ ] P6.2 Riwayat pesanan, status servis, dan kartu garansi milik pelanggan.
+- [ ] P6.3 Hapus akun dan unduh data sendiri (wajib juga untuk aplikasi di store).
+
+**Quality Gate:** QG-W · QG-A · E2E login OTP · kebijakan privasi diperbarui.
 
 ---
 
@@ -459,6 +541,15 @@ repo (web tetap di root agar sinkron harian & Vercel tidak berubah)
 | Media | `ImageAsset { src, width, height, alt, blurDataURL, kind }` | Web: `next/image`; app: `expo-image` dengan placeholder yang sama; base URL dari env |
 | Auth | Admin: cookie sesi (web saja). Pelanggan (bila perlu): token akses pendek + refresh, disimpan aman di perangkat | Tanpa kunci statis di bundle app |
 | Desain | Token warna/tipografi/radius dari `globals.css` diekspor ke `packages/contracts/tokens` | Sama-sama v2 |
+
+> Audit 2026-12-04: belum ada `packages/` maupun `apps/mobile`. Jembatan sementara = PWA
+> (V4-PWA, sudah tayang). M1–M3 dimulai setelah P2; akun Play Store dan Apple berbayar `[C]`.
+
+- [ ] M0.1 `[B]` Uji pasang PWA di Android dan iPhone asli (Tambahkan ke layar utama, halaman
+  offline, video dan 3D).
+- [ ] M0.2 `[A]` Ikon dan layar pembuka PWA dicek di Lighthouse/Playwright; tombol pasang
+  tidak mengganggu satu aksi oranye per layar.
+- [ ] M0.3 Web Push status servis (setelah P5.1, opt-in, bisa berhenti).
 
 ### M1 — Kontrak bersama
 **Delegasi:** Opus (kontrak) · Sonnet.
@@ -495,6 +586,111 @@ repo (web tetap di root agar sinkron harian & Vercel tidak berubah)
 
 ---
 
+## H. Backlog hasil audit 2026-12-04 (belum ada atau belum tuntas)
+
+Diurutkan menurut prioritas. `[A]` sekarang tanpa pemilik · `[B]` menunggu keputusan/data
+pemilik · `[C]` butuh biaya atau akun baru. Item yang sudah punya ID di bagian lain hanya dirujuk.
+
+### H0 — Kebersihan & mutu (prioritas 1)
+
+**Tujuan:** setiap PR diuji otomatis seperti di PC; tidak ada utang yang membuat regresi lolos.
+**Delegasi:** Sonnet · review Opus.
+
+- [ ] H0.1 `[A]` Pembaruan dependensi otomatis untuk npm dan GitHub Actions (menuntaskan
+  P1.1).
+- [ ] H0.2 `[A]` Selidiki selisih Lighthouse PC vs CI (CLS, transfer, kontras a11y; S5), lalu
+  jadikan langkah Lighthouse pemblokir.
+- [ ] H0.3 `[A]` Jalankan uji Playwright `tests/visual` (cuplikan inti, 390 dan 1440) di CI
+  sebagai pemblokir; screenshot hanya artefak CI.
+- [ ] H0.4 `[A]` Ukur ulang VCR semua route dan lampirkan baseline vs sekarang (V7.1).
+- [ ] H0.5 `[A]` Perbarui `DESIGN.md` dan `UI_FIGCRAFT_SKILL.md` ke pola V3 (galeri, video
+  hero, 3D, transisi; V7.3) agar agen berikutnya tidak memakai aturan v2.
+- [ ] H0.6 `[B]` Rapikan data part contoh yang dipakai alat admin; pindahkan ke database di
+  P2.10.
+
+**Quality Gate:** QG-W · CI merah bila Playwright atau Lighthouse gagal.
+
+### H1 — Dashboard admin tanpa database (prioritas 2)
+
+**Tujuan:** `/admin` benar-benar berguna sekarang, memakai data yang sudah ada di repo
+(sinkron Toko, media, katalog), tanpa menyimpan data pelanggan.
+**Delegasi:** Opus (layar & navigasi) · Sonnet (implementasi).
+
+- [ ] H1.1 `[A]` Kerangka admin bersama: navigasi (Ringkasan, Sinkron Toko, Kesehatan konten,
+  Penawaran, Harga paket), pemeriksaan sesi di layout, gaya V3, nyaman di HP.
+- [ ] H1.2 `[A]` Halaman Sinkron Toko (baca saja): waktu run terakhir, jumlah produk
+  tampil/tersembunyi, banner kedaluwarsa, produk yang ditandai.
+- [ ] H1.3 `[A]` Halaman Kesehatan konten: paket tanpa foto asli, produk tanpa deskripsi,
+  slot media kosong, jasa tanpa harga; tautan ke halaman publiknya.
+- [ ] H1.4 `[A]` Penawaran memakai harga nyata: total paket dari sinkron Tokopedia, produk Toko
+  harga eceran, jasa "tanya harga"; tanpa harga part contoh; cetak/PDF lewat gaya cetak.
+  Tetap tersimpan di browser sampai P5.3.
+- [ ] H1.5 `[B]` Nasib `/admin/pricing` (kalkulator margin dengan harga part contoh):
+  pensiunkan sekarang atau biarkan sampai P5.4 (K-17).
+
+**Quality Gate:** QG-W · QG-B · Playwright: tanpa sesi semua halaman admin dialihkan ke login;
+`check:price` tidak menemukan harga part di halaman publik.
+
+### L — Legal & kepercayaan (prioritas 3)
+
+**Delegasi:** Opus (copy dari draf) · Sonnet (halaman, footer, sitemap).
+
+- [ ] L1 `[B]` Halaman "Cara pesan & anti-penipuan": pesan hanya lewat nomor WA resmi dan
+  toko Tokopedia resmi; tanpa nomor rekening sampai K-10. Butuh pemilik membaca teks.
+- [ ] L2 `[B]` Kebijakan privasi versi awal (data yang dikumpulkan lewat WA, chat CS, dan
+  formulir; pihak ketiga; kontak), sesuai UU PDP. Butuh jawaban bagian kosong di draf.
+- [ ] L3 `[B]` Syarat layanan serta Garansi & retur (hanya garansi yang dikonfirmasi pemilik);
+  bagian yang belum dijawab tidak tayang.
+- [ ] L4 `[A]` Setelah L1–L3 disetujui: tautan di footer, keranjang, form booking; masuk
+  sitemap; uji klaim Playwright.
+- [ ] L5 `[B]` Identitas usaha (nama usaha, NIB bila ada) untuk PMSE; cek kewajiban PSE.
+
+**Quality Gate:** QG-W · QG-V · teks sama dengan versi yang disetujui pemilik.
+
+### H2 — 3D, video, dan uji lintas perangkat (prioritas 4)
+
+**Delegasi:** Sonnet · review Opus (rancangan di luar repo: 3D kelas atas dan V5).
+
+- [ ] 3D-1 `[A]` Uji Playwright WebKit dan Firefox untuk hero video, Bedah PC, Isi paket,
+  transisi 3D, menu engsel, kedalaman gulir (catatan "Safari/Firefox belum diuji" di C0).
+- [ ] 3D-2 `[B]` Uji di HP asli Android dan iPhone (M0.1 sekaligus).
+- [ ] 3D-3 `[A]` Versi pra-render untuk HP lemah dan gulir "rakit" bertahap tanpa membajak
+  gulir (tahap 3 rancangan 3D kelas atas).
+- [ ] 3D-4 `[B]` Putar 360 derajat dari foto asli 6 unit (setelah sesi foto K-3).
+- [ ] 3D-5 `[B]` Slider sebelum/sesudah Deep Cleaning dan rapi kabel, hanya foto asli.
+- [ ] 3D-6 Tahap servis disorot di model 3D pada `/cek-pesanan` (setelah P5.1).
+- [ ] 3D-7 `[B]` `[C]` Render Blender untuk still/video hero (tahap 4, butuh izin dan waktu render).
+
+**Quality Gate:** anggaran 3D (chunk ≤ 180 KB gzip, < 100 mesh, 1 kanvas aktif, INP < 200 ms)
+· poster tampil saat WebGL tidak ada atau gerak dikurangi.
+
+### H3 — Analitik & pemantauan (prioritas 5)
+
+- [ ] H3.1 `[B]` `[C]` Statistik kunjungan dan kecepatan lapangan tanpa cookie (mis. analitik
+  bawaan hosting); cek biaya paket hosting dulu (K-15). Kalimat privasi disesuaikan (L2).
+- [ ] H3.2 `[A]` (setelah H3.1) Hitung klik tombol WhatsApp dan Tokopedia per halaman sebagai
+  ukuran konversi, tanpa data pribadi.
+- [ ] H3.3 `[C]` Pelacakan galat produksi (server dan browser) dengan data pribadi disaring.
+- [ ] H3.4 `[C]` Pemantau uptime eksternal dengan notifikasi ke pemilik (wajib bila repo
+  dijadikan privat, K-12).
+
+### H4 — SEO lanjutan (prioritas 6)
+
+- [ ] H4.1 `[B]` Search Console (item C0) lalu perbaiki galat cakupan yang muncul.
+- [ ] H4.2 `[B]` Google Business Profile dengan foto gerai asli, jam buka, tautan situs.
+- [ ] H4.3 `[A]` Uji Rich Results untuk Product, Service, FAQPage, ComputerStore; perbaiki
+  peringatan.
+- [ ] H4.4 `[B]` Lookbook `/galeri` (V6) setelah ada foto hasil rakitan berizin (K-4).
+
+### H5 — CS dan operasional (prioritas 7)
+
+- [ ] H5.1 `[B]` `[C]` CS AI tidak bergantung PC toko (layanan cloud dengan batas belanja,
+  9router cadangan) (K-16).
+- [ ] H5.2 `[B]` Pengerasan perantara CS sesuai rencana keamanan di luar repo (izin pemilik).
+- [ ] H5.3 `[B]` SOP verifikasi pembayaran dan penanganan penipuan (dokumen internal, bukan repo).
+
+---
+
 ## G. Keputusan pemilik
 
 | # | Keputusan | Rekomendasi |
@@ -510,15 +706,27 @@ repo (web tetap di root agar sinkron harian & Vercel tidak berubah)
 | K-9 | Aplikasi HP: langsung Expo atau PWA sebagai jembatan | Expo setelah M1 (API v1) siap; PWA opsional bila butuh cepat |
 | K-10 | Nomor rekening transfer resmi | Rekening atas nama usaha, hanya dicantumkan di `/cara-bayar` |
 | K-11 | Ilustrasi AI untuk latar/kategori | Boleh sebagai cadangan, diberi label `ilu-`; prioritas foto sendiri |
+| K-12 | Repo GitHub tetap publik atau privat | Pertimbangkan privat sebelum data operasional masuk; pindahkan uptime ke layanan eksternal lebih dulu |
+| K-13 | Siapa saja admin dan perannya | Daftar nama + peran sebelum P2.6; tidak ada akun bersama |
+| K-14 | Perlu akun pelanggan? | Belum; tunggu P5 berjalan dan ada pelanggan berulang |
+| K-15 | Analitik tanpa cookie | Pasang bila paket hosting tidak menambah biaya |
+| K-16 | CS AI pindah ke cloud | Ya sebelum promosi, dengan batas belanja bulanan |
+| K-17 | Alat Harga paket admin (harga part contoh) | Sembunyikan sampai katalog pindah ke database (P5.4) |
+| K-18 | Bentuk usaha dan NIB | Menentukan legal (L5), payment gateway (P4), dan akun Apple organisasi |
+| K-19 | Harga jasa | Ditunda pemilik 2026-12-04; isi lewat formulir saat siap |
 
 ---
 
 ## Ringkasan progres
 
+Per 2026-12-04 (setelah audit kode).
+
 | Bagian | Item | Selesai |
 |---|---|---|
-| A. Rekam jejak (Fase 1–12) | 32 | 32 |
-| C. Pilar V (MVP visual) | 37 | 5 |
-| D. Fondasi platform | 17 | 0 |
-| E. Web + aplikasi HP | 8 | 0 |
-| F. Scale-up | 7 | 0 |
+| A. Rekam jejak (Fase 1–12) | 33 | 33 |
+| C0. Pilar V3 "Bengkel hangat" | 51 | 45 |
+| C. Pilar V (MVP visual) | 37 | 19 |
+| D. Fondasi platform (P1–P6) | 35 | 3 |
+| E. Web + aplikasi HP (M0–M3) | 11 | 0 |
+| F. Scale-up | 7 | 3 |
+| H. Backlog audit 2026-12-04 | 34 | 0 |

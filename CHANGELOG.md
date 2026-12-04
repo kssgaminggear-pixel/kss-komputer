@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Docs/Infra (audit roadmap)
+- ROADMAP dicocokkan ulang dengan kode: ringkasan status untuk pemilik, centang yang keliru dikoreksi, dan semua rancangan yang belum tuntas (admin, database, akun pelanggan, legal, analitik, 3D, aplikasi HP) masuk sebagai item berlabel prioritas.
+
 ### Fixed (halaman Toko lebih cepat tampil)
 - Foto pertama di halaman Toko kini dimuat dengan prioritas, tidak ditunda, sehingga konten utama muncul lebih cepat di HP.
 
