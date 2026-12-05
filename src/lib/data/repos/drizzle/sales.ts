@@ -1,12 +1,13 @@
 /** Pesanan, pembayaran, invoice, penawaran. Aturan status ada di tabel transisi di bawah. */
-import { and, asc, count, desc, eq, inArray, lt, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, lt, ne, sql } from 'drizzle-orm';
 import { randomInt } from 'node:crypto';
 import { hashToken, newToken } from '@/lib/auth/session';
+import { nextInvoiceNumber } from '@/lib/invoices/numbering';
+import { buildSnapshot } from '@/lib/invoices/snapshot';
 import { ORDER_TRANSITIONS } from '@/lib/orders/transitions';
 import type { Db } from '../../db';
 import { ConflictError, NotFoundError } from '../../errors';
 import {
-  counters,
   invoices,
   orderEvents,
   orderItems,
@@ -23,6 +24,7 @@ import type {
   Invoice,
   InvoiceRepository,
   InvoiceSnapshot,
+  InvoiceSummary,
   Order,
   OrderRepository,
   OrderStatus,
@@ -182,7 +184,13 @@ function toInvoice(row: InvoiceRow): Invoice {
     totalIdr: snapshot.totalIdr,
     snapshot,
     voidReason: row.voidReason,
+    hasPublicLink: row.publicTokenHash !== null,
   };
+}
+
+function toInvoiceSummary(row: InvoiceRow): InvoiceSummary {
+  const { number, status, issuedAt, dueAt, totalIdr, snapshot } = toInvoice(row);
+  return { number, status, issuedAt, dueAt, totalIdr, orderCode: snapshot.orderCode, buyerName: snapshot.buyer.name };
 }
 
 /** Idempoten: satu pesanan satu invoice. Nomor berurutan per bulan (WIB), tidak dipakai ulang. */
@@ -202,30 +210,8 @@ async function issueInvoice(db: Db, orderCode: string, actor: Actor): Promise<In
   const [buyer] = order.customerId ? await db.select().from(users).where(eq(users.id, order.customerId)) : [];
 
   const issuedAt = new Date();
-  const [year, month] = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Jakarta',
-    year: 'numeric',
-    month: '2-digit',
-  })
-    .format(issuedAt)
-    .split('-');
-  const [counter] = await db
-    .insert(counters)
-    .values({ name: `invoice:${year}-${month}`, value: 1 })
-    .onConflictDoUpdate({ target: counters.name, set: { value: sql`${counters.value} + 1` } })
-    .returning();
-  const number = `INV/KSS/${year}/${month}/${String(counter.value).padStart(4, '0')}`;
-
-  const snapshot: InvoiceSnapshot = {
-    seller,
-    bank,
-    buyer: { name: buyer?.name ?? order.address?.recipient ?? 'Pelanggan', address: order.address },
-    lines: order.items.map(({ name, qty, unitPriceIdr, lineTotalIdr }) => ({ name, qty, unitPriceIdr, lineTotalIdr })),
-    subtotalIdr: order.subtotalIdr,
-    shippingIdr: order.shippingIdr,
-    totalIdr: order.totalIdr,
-    orderCode: order.code,
-  };
+  const number = await nextInvoiceNumber(db, issuedAt);
+  const snapshot = buildSnapshot(order, seller, bank, buyer?.name ?? null);
   const [row] = await db
     .insert(invoices)
     .values({
@@ -255,6 +241,13 @@ async function advanceOrder(db: Db, code: string, to: OrderStatus, actor: Actor,
       .update(payments)
       .set({ status: to === 'expired' ? 'expired' : 'failed' })
       .where(and(eq(payments.orderId, order.id), inArray(payments.status, OPEN_PAYMENT)));
+  }
+  // Invoice yang belum lunas ikut batal; nomornya tetap tercatat.
+  if (to === 'cancelled' || to === 'expired') {
+    await db
+      .update(invoices)
+      .set({ status: 'void', voidReason: 'Pesanan dibatalkan.' })
+      .where(and(eq(invoices.orderId, order.id), eq(invoices.status, 'issued')));
   }
   if (to === 'paid') {
     await issueInvoice(db, code, actor);
@@ -502,6 +495,14 @@ export function invoiceRepository(db: Db): InvoiceRepository {
   return {
     issueForOrder: (code, actor) => db.transaction((tx) => issueInvoice(tx, code, actor)),
     getByNumber: (no) => one(eq(invoices.number, no)),
+    async getByOrderCode(code) {
+      const [found] = await db
+        .select({ invoice: invoices })
+        .from(invoices)
+        .innerJoin(orders, eq(orders.id, invoices.orderId))
+        .where(eq(orders.code, code));
+      return found ? toInvoice(found.invoice) : null;
+    },
     getByPublicToken: (token) => one(eq(invoices.publicTokenHash, hashToken(token))),
 
     async listAdmin(q) {
@@ -516,10 +517,7 @@ export function invoiceRepository(db: Db): InvoiceRepository {
         .offset(p.offset);
       const [{ total }] = await db.select({ total: count() }).from(invoices).where(where);
       return toPage(
-        rows.map((row) => {
-          const { number, status, issuedAt, dueAt, totalIdr } = toInvoice(row);
-          return { number, status, issuedAt, dueAt, totalIdr };
-        }),
+        rows.map(toInvoiceSummary),
         total,
         p
       );
@@ -531,9 +529,9 @@ export function invoiceRepository(db: Db): InvoiceRepository {
         const [row] = await tx
           .update(invoices)
           .set({ status: 'void', voidReason: reason.trim() })
-          .where(eq(invoices.number, no))
+          .where(and(eq(invoices.number, no), ne(invoices.status, 'void')))
           .returning();
-        if (!row) throw new NotFoundError('Invoice tidak ditemukan.');
+        if (!row) throw new ConflictError('Invoice tidak ada atau sudah dibatalkan.');
         await writeAudit(tx, { actorId: actor.id, action: 'invoice.void', entity: 'invoice', entityId: no, after: { reason } });
       });
     },

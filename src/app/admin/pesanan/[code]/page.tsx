@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { ORDER_STATUS, OrderStatusPill } from '@/app/akun/_components/OrderList';
@@ -7,7 +8,10 @@ import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { LineThumb } from '@/components/cart/CartLines';
 import { Price } from '@/components/ui/Price';
+import { invoiceForAdminOrder } from '@/lib/dal/invoices';
 import { getOrderForAdmin, requireSales, salesStored } from '@/lib/dal/sales';
+import { invoiceSlug } from '@/lib/invoices/numbering';
+import { IssueInvoiceForm } from '../../invoice/InvoiceForms';
 import { NoteForm, ShippingForm, StatusForm, VerifyForm } from '../OrderForms';
 
 export const metadata: Metadata = { title: 'Detail pesanan — Admin KSS', robots: { index: false, follow: false } };
@@ -34,6 +38,7 @@ async function Detail({ params }: Props) {
   const detail = await getOrderForAdmin((await params).code);
   if (!detail) notFound();
   const { order, payments, customer, canContact, canWrite, canVerify, next } = detail;
+  const invoice = await invoiceForAdminOrder(order.code);
   const waText = `Halo ${customer.name}, pesanan ${order.code} di KSS Komputer: ${ORDER_STATUS[order.status][0]}.`;
 
   return (
@@ -117,6 +122,18 @@ async function Detail({ params }: Props) {
         {next.length > 0 && (
           <section aria-label="Ubah status" className={PANEL}>
             <StatusForm code={order.code} options={next.map((status) => [status, ORDER_STATUS[status][0]])} />
+          </section>
+        )}
+        {(invoice.number || invoice.canIssue) && (
+          <section aria-label="Invoice" className={PANEL}>
+            <h3 className="mb-2 text-body font-semibold text-ink">Invoice</h3>
+            {invoice.number ? (
+              <Link href={`/admin/invoice/${invoiceSlug(invoice.number)}`} className="kss-link kss-num text-body-sm">
+                {invoice.number}
+              </Link>
+            ) : (
+              <IssueInvoiceForm code={order.code} />
+            )}
           </section>
         )}
         <section aria-label="Pembayaran" className={PANEL}>

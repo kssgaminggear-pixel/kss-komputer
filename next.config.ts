@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
+      // Tautan invoice memuat token: jangan diindeks, disimpan, atau ikut terkirim sebagai referrer.
+      {
+        source: '/invoice/:token',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
       // Service worker harus selalu diperiksa ulang agar pembaruan cepat sampai.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }] },
     ];

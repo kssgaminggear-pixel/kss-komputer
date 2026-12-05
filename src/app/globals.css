@@ -400,6 +400,29 @@ body[data-home-closing] [data-footer-cta] { display: none; }
 
 /* Area admin punya kerangka sendiri. Next menyimpan halaman lama dalam keadaan tersembunyi
    (Activity), jadi hanya kerangka admin yang sedang tampil yang dihitung. */
-body:has([data-admin-shell]:not([style*='display: none'])) [data-site-chrome] {
+body:has([data-admin-shell]:not([style*='display: none'])) [data-site-chrome],
+body:has([data-invoice-public]:not([style*='display: none'])) [data-site-chrome] {
   display: none;
+}
+
+/* Cetak / simpan PDF invoice: hanya dokumennya, ukuran A4. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has([data-invoice]) {
+    background: #fff;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body:has([data-invoice]) :is([data-site-chrome], [data-print-hide], [data-admin-shell] > :is(aside, header, nav)) {
+    display: none !important;
+  }
+  body:has([data-invoice]) :is([data-admin-shell], [data-print-page], .kss-container) {
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  [data-invoice] { border: 0; padding: 0; }
+  [data-invoice] tr { break-inside: avoid; }
 }

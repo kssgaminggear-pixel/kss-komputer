@@ -381,11 +381,14 @@ export interface InvoiceSummary {
   issuedAt: Date;
   dueAt: Date;
   totalIdr: number;
+  orderCode: string;
+  buyerName: string;
 }
 
-export interface Invoice extends InvoiceSummary {
+export interface Invoice extends Omit<InvoiceSummary, 'orderCode' | 'buyerName'> {
   snapshot: InvoiceSnapshot;
   voidReason: string | null;
+  hasPublicLink: boolean;
 }
 
 export type InvoiceQuery = PageQuery & { status?: Invoice['status'] };
@@ -393,6 +396,7 @@ export type InvoiceQuery = PageQuery & { status?: Invoice['status'] };
 export interface InvoiceRepository {
   issueForOrder(orderCode: string, actor: Actor): Promise<Invoice>;
   getByNumber(no: string): Promise<Invoice | null>;
+  getByOrderCode(orderCode: string): Promise<Invoice | null>;
   getByPublicToken(token: string): Promise<Invoice | null>;
   listAdmin(q: InvoiceQuery): Promise<Page<InvoiceSummary>>;
   void(no: string, reason: string, actor: Actor): Promise<void>;

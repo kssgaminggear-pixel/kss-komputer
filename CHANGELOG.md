@@ -26,6 +26,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (invoice, WP C3)
+- Invoice bernomor `INV/KSS/tahun/bulan/urut` terbit otomatis saat pesanan lunas, bisa dilihat pelanggan dari halaman pesanan, lalu dicetak atau disimpan sebagai PDF ukuran A4; nominalnya total pesanan tanpa kode unik dan isinya tidak berubah setelah terbit.
+- Admin mendapat daftar invoice, tombol terbit manual, pembatalan dengan alasan, serta tautan publik yang bisa dikirim lewat WhatsApp dan dicabut kapan saja.
+- Pemilik mengisi nama dan alamat penjual, NPWP, catatan kaki, dan jatuh tempo di Pengaturan; semua kosong sampai diisi.
+
+### Security (invoice, WP C3)
+- Tautan invoice publik memakai token acak (hanya hash disimpan), tidak diindeks, tidak menampilkan nomor telepon pembeli, dan ikut dicabut saat akun pelanggan dihapus.
 ### Changed (Jasa, detail jasa, Tentang kami, Konsultasi, dan Cek pesanan V4)
 - Halaman Jasa memakai hero bergambar, bento layanan dengan dua jasa unggulan besar, tiga langkah booking bergambar, dan FAQ.
 - Detail jasa menampilkan gambar besar dan panel harga, durasi, serta garansi komponen, dengan tab Rincian, Proses, dan FAQ; di HP formulir booking kini muncul sebagai laci bawah.

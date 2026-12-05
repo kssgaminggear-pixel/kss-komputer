@@ -3,7 +3,7 @@ import { and, count, desc, eq, gt, inArray, isNull } from 'drizzle-orm';
 import { SESSION_POLICY, hashToken, newToken } from '@/lib/auth/session';
 import type { Db } from '../../db';
 import { ConflictError } from '../../errors';
-import { addresses, counters, orderItems, orders, passwordResets, quotes, serviceTickets, sessions, users } from '../../schema';
+import { addresses, counters, invoices, orderItems, orders, passwordResets, quotes, serviceTickets, sessions, users } from '../../schema';
 import type { AdminRole, NewUser, SessionRepository, User, UserKind, UserRepository } from '../types';
 import { newId, writeAudit } from './shared';
 
@@ -114,6 +114,11 @@ export function userRepository(db: Db): UserRepository {
           .where(eq(users.id, id));
         await tx.delete(sessions).where(eq(sessions.userId, id));
         await tx.delete(addresses).where(eq(addresses.userId, id));
+        // Tautan publik invoice ikut dicabut; invoicenya tetap sebagai catatan transaksi.
+        await tx
+          .update(invoices)
+          .set({ publicTokenHash: null })
+          .where(inArray(invoices.orderId, tx.select({ id: orders.id }).from(orders).where(eq(orders.customerId, id))));
         await tx.delete(passwordResets).where(eq(passwordResets.userId, id));
         await writeAudit(tx, { actorId: actor.id, action: 'user.delete', entity: 'user', entityId: id });
       });
