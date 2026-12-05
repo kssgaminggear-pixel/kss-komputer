@@ -4,7 +4,6 @@
  */
 import { staticBanners, staticHeroSlides } from '@/lib/content/static';
 import { HOME_SECTION_IDS, type ContentKey, type ContentMap } from '@/lib/content/types';
-import { STORE_ADDRESS, STORE_NAME } from '@/lib/constants';
 import { DEFAULT_CONTACT } from '@/lib/contact';
 import { SERVICE_FAQS, STORE_FAQS } from '@/lib/faq';
 
@@ -28,10 +27,11 @@ const BUILDERS: { [K in ContentKey]: () => ContentMap[K] } = {
   }),
   'payment.bank': () => null,
   'invoice.settings': () => ({
-    sellerName: STORE_NAME,
-    sellerAddress: STORE_ADDRESS,
+    // Identitas penjual diisi admin; tidak ditebak dari data situs.
+    sellerName: '',
+    sellerAddress: '',
     isPkp: false,
-    footerNote: 'Bukan faktur pajak.',
+    footerNote: '',
     dueDays: 1,
   }),
 };

@@ -14,6 +14,8 @@ import { getStorageStatus } from '@/lib/data/storage-status';
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname.startsWith('/invoice/')) return invoiceProxy(request);
+
   if (pathname === '/akun' || pathname.startsWith('/akun/')) return customerProxy(request);
 
   if (pathname === '/admin/login' || pathname === '/api/admin/login' || pathname === '/api/admin/logout') {
@@ -70,6 +72,21 @@ function customerProxy(request: NextRequest) {
   return response;
 }
 
+/**
+ * Halaman yang di-stream selalu berstatus 200, jadi tautan invoice yang tidak berlaku diberi
+ * 404 di sini. Hanya menentukan status; halaman tetap memeriksa token sendiri lewat DAL, dan
+ * database tidak dibuka dari Proxy.
+ */
+async function invoiceProxy(request: NextRequest) {
+  const token = /^\/invoice\/([A-Za-z0-9_-]{22})$/.exec(request.nextUrl.pathname)?.[1];
+  const missing = () => NextResponse.rewrite(new URL('/tautan-tidak-berlaku', request.url));
+  if (!token || getStorageStatus().mode === 'off') return missing();
+  const check = await fetch(new URL(`/api/invoice-link/${token}`, request.nextUrl.origin), { cache: 'no-store' }).catch(
+    () => null
+  );
+  return check?.status === 404 ? missing() : NextResponse.next();
+}
+
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/akun/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/akun/:path*', '/invoice/:path*'],
 };

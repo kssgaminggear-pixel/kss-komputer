@@ -45,7 +45,7 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [x] WP C2 `[A]` Keranjang terpadu (produk, paket, jasa), checkout dengan harga dihitung server,
   pesanan, pembayaran simulator (non-produksi) dan transfer manual terverifikasi admin. (teruji di
   mode lokal. Belum: `/akun/alamat`, kartu angka pesanan di dasbor admin, mode demo dan postgres)
-- [ ] WP C3 `[A]` Invoice otomatis bernomor, halaman cetak/PDF, tautan publik ber-token. ∥ D1, D2
+- [x] WP C3 `[A]` Invoice otomatis bernomor, halaman cetak/PDF, tautan publik ber-token. ∥ D1, D2
 - [ ] WP D1 `[A]` Tiket servis (kanban admin), booking tersimpan, pelanggan, `/cek-pesanan`
   sungguhan. ∥ C3, D2
 - [ ] WP D2 `[A]` Penawaran tersimpan di server, alat lokal Harga paket/Penawaran dipensiunkan. ∥ C3, D1

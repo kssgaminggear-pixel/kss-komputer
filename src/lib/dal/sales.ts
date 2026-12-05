@@ -24,7 +24,7 @@ export async function requireSales(permission: Permission = 'sales.read'): Promi
 }
 
 /** Server Action: kembalikan alasan, jangan alihkan. */
-async function act(permission: Permission, task: (actor: Actor) => Promise<void>): Promise<Result> {
+export async function act(permission: Permission, task: (actor: Actor) => Promise<void>): Promise<Result> {
   const user = await getAdmin();
   if (!user) return fail('Sesi habis. Masuk lagi.');
   if (!can(user, permission)) return fail('Peran akun Anda tidak boleh melakukan ini.');

@@ -1,11 +1,13 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, ReceiptText } from 'lucide-react';
 import { LineThumb } from '@/components/cart/CartLines';
 import { Price } from '@/components/ui/Price';
 import { getContent } from '@/lib/content/get';
 import { whatsappDisplay } from '@/lib/contact';
 import { requireCustomer } from '@/lib/dal/customer';
+import { customerInvoice } from '@/lib/dal/invoices';
 import { customerOrder, type CustomerOrder } from '@/lib/dal/orders';
 import { canCustomerCancel } from '@/lib/orders/transitions';
 import { AccountPage } from '../../_components/AccountPage';
@@ -82,6 +84,7 @@ async function Detail({ params }: Props) {
   const detail = await customerOrder(customer.id, code);
   if (!detail) notFound();
   const { order } = detail;
+  const invoice = await customerInvoice(customer.id, order.code);
   const { whatsapp } = await getContent('site.contact');
   const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Halo KSS Komputer, saya mau tanya pesanan ${order.code}.`)}`;
 
@@ -148,6 +151,12 @@ async function Detail({ params }: Props) {
 
         <aside className="space-y-3 rounded-lg border border-line bg-white p-4">
           <PaymentPanel {...detail} whatsapp={whatsapp} />
+          {invoice && (
+            <Link href={`/akun/pesanan/${order.code}/invoice`} className="kss-btn-dark h-11 w-full">
+              <ReceiptText aria-hidden className="h-4 w-4" />
+              Lihat invoice
+            </Link>
+          )}
           <a href={waUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-wa h-11 w-full">
             <MessageCircle aria-hidden className="h-4 w-4" />
             Tanya admin

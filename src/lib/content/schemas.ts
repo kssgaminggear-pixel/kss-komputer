@@ -103,11 +103,15 @@ export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = 
     })
     .nullable(),
   'invoice.settings': z.object({
-    sellerName: text(80),
-    sellerAddress: text(200),
-    npwp: z.string().max(30).optional(),
+    sellerName: z.string().trim().max(80, 'Nama penjual maksimal 80 karakter'),
+    sellerAddress: z.string().trim().max(200, 'Alamat maksimal 200 karakter'),
+    npwp: z.string().trim().max(30, 'NPWP maksimal 30 karakter').optional(),
     isPkp: z.boolean(),
-    footerNote: z.string().max(300),
-    dueDays: z.number().int().min(0).max(60),
+    footerNote: z
+      .string()
+      .trim()
+      .max(300, 'Catatan maksimal 300 karakter')
+      .refine((value) => !/faktur\s*pajak/i.test(value), 'Invoice ini tidak boleh menyebut faktur pajak.'),
+    dueDays: z.number().int('Jatuh tempo 0 sampai 60 hari').min(0, 'Jatuh tempo 0 sampai 60 hari').max(60, 'Jatuh tempo 0 sampai 60 hari'),
   }),
 };
