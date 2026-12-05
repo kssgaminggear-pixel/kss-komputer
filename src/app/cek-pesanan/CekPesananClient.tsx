@@ -2,19 +2,11 @@
 
 import React, { Suspense, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import {
-  ClipboardList,
-  Search,
-  CheckCircle2,
-  Circle,
-  Loader2,
-  PhoneCall,
-  Package,
-  Wrench,
-  CalendarClock,
-  MessageSquare,
-  AlertCircle,
-} from 'lucide-react';
+import { AlertCircle, CalendarClock, Check, Circle, MessageCircle, Package, Search, User, Wrench } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { PcbLines } from '@/components/ui/PcbLines';
+import { SlotImage } from '@/components/ui/SlotImage';
+import { StatusPill } from '@/components/ui/StatusPill';
 import { useHydrated } from '@/lib/useHydrated';
 import type { PublicBuildTracking } from '@/lib/types';
 import { TRACKING_STAGES_ORDER, TRACKING_STAGE_LABELS } from '@/lib/constants';
@@ -63,225 +55,158 @@ function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[]
 
   return (
     <div>
-      <section className="border-b border-zinc-200 bg-zinc-50/70">
-        <div className="kss-container py-8 sm:py-10">
-          <div className="kss-eyebrow mb-2">
-            <ClipboardList className="h-3.5 w-3.5" />
-            <span>Halaman contoh</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
-            Contoh cek status rakit &amp; servis PC
-          </h1>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-zinc-600 sm:text-sm">
-            Ini contoh tampilan pelacakan. Datanya bukan pesanan asli. Untuk status pengerjaan Anda,{' '}
-            <a
-              href={`https://wa.me/${contact.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kss-link"
-            >
-              tanyakan ke teknisi lewat WhatsApp
-            </a>
-            .
-          </p>
+      <section className="kss-block kss-block-butter relative mt-2 overflow-hidden md:mt-3">
+        <PcbLines className="-right-16 top-0 w-[32rem] text-ink opacity-[0.08]" />
+        <div className="kss-container relative grid gap-6 py-6 lg:grid-cols-12 lg:items-center lg:py-12">
+          <div className="lg:col-span-7">
+            <StatusPill tone="ink">Halaman contoh</StatusPill>
+            <h1 className="mt-3 text-h1-page text-balance text-ink">Contoh cek status rakit &amp; servis PC</h1>
+            <p className="mt-2 max-w-[56ch] text-body text-ink-soft">
+              Datanya bukan pesanan asli. Untuk status pengerjaan Anda,{' '}
+              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="kss-link">
+                tanyakan ke teknisi lewat WhatsApp
+              </a>
+              .
+            </p>
 
-          <form onSubmit={handleSubmit} className="mt-5 flex max-w-2xl flex-col gap-2 sm:flex-row">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
-              <input
-                type="text"
-                value={inputCode}
-                onChange={(event) => setInputCode(event.target.value)}
-                placeholder="Contoh: TRK-KSS-001"
-                aria-label="Kode resi pengerjaan"
-                className="kss-input py-2.5 pl-9 font-mono uppercase tracking-wide"
-              />
-            </div>
-            <button type="submit" className="kss-btn-primary px-5 py-2.5">
-              <ClipboardList className="h-3.5 w-3.5" />
-              <span>Cek status</span>
-            </button>
-          </form>
-          <p className="mt-2 text-meta text-zinc-500">
-            Kode contoh: TRK-KSS-001 · TRK-KSS-002 · TRK-KSS-003
-          </p>
+            <form onSubmit={handleSubmit} className="mt-5 rounded-lg bg-white p-4 sm:p-5">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="tracking-code" className="kss-field-label">
+                    Kode resi
+                  </label>
+                  <input
+                    id="tracking-code"
+                    type="text"
+                    value={inputCode}
+                    onChange={(event) => setInputCode(event.target.value)}
+                    placeholder="TRK-KSS-001"
+                    className="kss-input h-12 w-full font-mono text-base uppercase tracking-wide"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="tracking-phone" className="kss-field-label">
+                    4 digit akhir nomor WhatsApp
+                  </label>
+                  <input
+                    id="tracking-phone"
+                    type="text"
+                    disabled
+                    aria-describedby="tracking-phone-note"
+                    placeholder="Belum dipakai"
+                    className="kss-input h-12 w-full cursor-not-allowed bg-paper-deep text-base"
+                  />
+                  <p id="tracking-phone-note" className="mt-1 text-meta text-ink-soft">
+                    Aktif saat pelacakan pesanan asli tersedia.
+                  </p>
+                </div>
+              </div>
+              <button type="submit" className="kss-btn-primary mt-4 h-12 w-full px-6 text-sm sm:w-auto">
+                <Search aria-hidden className="h-4 w-4" />
+                Cek status
+              </button>
+              <p className="mt-3 text-meta text-ink-soft">
+                Kode contoh: <span className="kss-num">TRK-KSS-001 · TRK-KSS-002 · TRK-KSS-003</span>
+              </p>
+            </form>
+          </div>
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg lg:col-span-5 lg:block">
+            <SlotImage slot="jasa.service-troubleshoot-hardware" sizes="(min-width: 1024px) 500px, 1px" />
+          </div>
         </div>
       </section>
 
-      <div className="kss-container py-6">
-      {/* Hasil */}
-      {!isHydrated ? (
-        <div className="rounded-md border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500">
-          Memuat data pengerjaan...
-        </div>
-      ) : !searchedCode ? (
-        <div className="rounded-md border border-dashed border-zinc-300 bg-zinc-50 p-8 text-center">
-          <AlertCircle className="mx-auto h-6 w-6 text-zinc-500 mb-2" />
-          <p className="text-xs text-zinc-500">
-            Belum ada kode resi yang dicek. Masukkan kode resi di atas untuk melihat progres pengerjaan.
-          </p>
-        </div>
-      ) : !tracking ? (
-        <div className="rounded-md border border-red-500/20 bg-red-500/5 p-6">
-          <div className="flex items-start gap-2.5">
-            <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+      <div className="kss-container py-6 lg:py-10" aria-live="polite">
+        {!isHydrated || !searchedCode ? (
+          <EmptyState title="Belum ada kode yang dicek" description="Masukkan kode resi untuk melihat linimasa pengerjaan." />
+        ) : !tracking ? (
+          <div className="flex items-start gap-3 rounded-lg border border-red-700/25 bg-red-50 p-5">
+            <AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
             <div>
-              <div className="text-sm font-bold text-red-700">
-                Kode resi tidak ditemukan
-              </div>
-              <p className="mt-1 text-xs text-red-600/80">
-                Kode <span className="font-mono font-bold">{searchedCode}</span> tidak terdaftar. Periksa
-                kembali kode resi atau hubungi teknisi kami via WhatsApp.
+              <h2 className="text-title text-red-700">Kode resi tidak ditemukan</h2>
+              <p className="mt-1 text-body-sm text-red-700">
+                Kode <span className="font-mono font-bold">{searchedCode}</span> tidak terdaftar. Periksa kembali kode resi atau
+                hubungi teknisi kami via WhatsApp.
               </p>
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Ringkasan Order */}
-          <div className="lg:col-span-1 flex flex-col gap-4">
-            <div className="rounded-md border border-zinc-200 bg-white p-5 shadow-xs">
-              <div className="flex items-center justify-between mb-3">
-                <span className=" text-micro font-bold text-zinc-500">
-                  Kode Resi (contoh)
-                </span>
-                <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-micro font-bold text-emerald-700">
-                  {tracking.trackingCode}
-                </span>
+        ) : (
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+            <div className="rounded-lg border border-line bg-white p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="kss-label text-zinc-500">Kode Resi (contoh)</span>
+                <span className="kss-tag kss-tag-neutral font-mono">{tracking.trackingCode}</span>
               </div>
-
-              <h2 className="text-sm font-bold text-zinc-900 leading-snug">
-                {tracking.itemTitle}
-              </h2>
-
-              <div className="mt-3 flex flex-col gap-2 text-xs">
-                <div className="flex items-start gap-2">
-                  <Package className="h-3.5 w-3.5 text-zinc-500 shrink-0 mt-0.5" />
-                  <span className="text-zinc-600">
-                    {ORDER_TYPE_LABELS[tracking.orderType] ?? tracking.orderType}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Wrench className="h-3.5 w-3.5 text-zinc-500 shrink-0 mt-0.5" />
-                  <span className="text-zinc-600">{tracking.customerName}</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CalendarClock className="h-3.5 w-3.5 text-zinc-500 shrink-0 mt-0.5" />
-                  <span className="text-zinc-600">
-                    Estimasi selesai: {formatDateID(tracking.estimatedCompletion)}
-                  </span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <MessageSquare className="h-3.5 w-3.5 text-zinc-500 shrink-0 mt-0.5" />
-                  <span className="text-zinc-600">
-                    Update terakhir: {formatDateID(tracking.updatedAt)}
-                  </span>
-                </div>
-              </div>
-
+              <h2 className="mt-3 text-h3 text-ink">{tracking.itemTitle}</h2>
+              <ul className="mt-3 space-y-2 text-body-sm text-ink-soft">
+                {[
+                  { Icon: Package, text: ORDER_TYPE_LABELS[tracking.orderType] ?? tracking.orderType },
+                  { Icon: User, text: tracking.customerName },
+                  { Icon: CalendarClock, text: `Estimasi selesai: ${formatDateID(tracking.estimatedCompletion)}` },
+                  { Icon: Wrench, text: `Update terakhir: ${formatDateID(tracking.updatedAt)}` },
+                ].map(({ Icon, text }) => (
+                  <li key={text} className="flex items-start gap-2">
+                    <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
               {tracking.adminNotes && (
-                <div className="mt-4 rounded-md border border-zinc-200 bg-zinc-50 p-3">
-                  <div className=" text-micro font-bold text-zinc-500 mb-1">
-                    Catatan teknisi
-                  </div>
-                  <p className="text-xs text-zinc-600 leading-relaxed">
-                    {tracking.adminNotes}
-                  </p>
+                <div className="mt-4 rounded-md bg-paper-deep p-3">
+                  <p className="kss-label text-zinc-500">Catatan teknisi</p>
+                  <p className="mt-1 text-body-sm text-ink">{tracking.adminNotes}</p>
                 </div>
               )}
-
               <a
                 href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
                   `Halo Teknisi KSS Komputer, saya ingin menanyakan progres pengerjaan dengan kode resi *${tracking.trackingCode}* (${tracking.itemTitle}). Terima kasih!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-zinc-900 hover:bg-zinc-700 px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                className="kss-btn-wa mt-4 h-11 w-full"
               >
-                <PhoneCall className="h-3.5 w-3.5" />
-                <span>Hubungi Teknisi via WA</span>
+                <MessageCircle aria-hidden className="h-4 w-4" />
+                Hubungi teknisi via WA
               </a>
             </div>
-          </div>
 
-          {/* Stepper Pengerjaan */}
-          <div className="lg:col-span-2 rounded-md border border-zinc-200 bg-white p-5 shadow-xs">
-            <h3 className=" text-xs font-bold text-zinc-900 mb-4">
-              Progres pengerjaan
-            </h3>
+            <div className="rounded-lg border border-line bg-white p-5 lg:col-span-2">
+              <h3 className="text-h3 text-ink">Progres pengerjaan</h3>
+              <ol data-timeline className="mt-4">
+                {stages.map((stage, index) => {
+                  const entry = tracking.stageHistory.find((item) => item.stage === stage);
+                  const isDone = index < currentStageIndex;
+                  const isActive = index === currentStageIndex;
 
-            <ol className="relative">
-              {stages.map((stage, index) => {
-                const entry = tracking.stageHistory.find((item) => item.stage === stage);
-                const isDone = index < currentStageIndex;
-                const isActive = index === currentStageIndex;
-                const isPending = index > currentStageIndex;
-
-                return (
-                  <li key={stage} className="relative flex gap-3 pb-5 last:pb-0">
-                    {/* Garis penghubung */}
-                    {index < stages.length - 1 && (
+                  return (
+                    <li key={stage} aria-current={isActive ? 'step' : undefined} className="relative flex gap-3 pb-5 last:pb-0">
+                      {index < stages.length - 1 && (
+                        <span aria-hidden className={`absolute bottom-0 left-[13px] top-7 w-0.5 ${isDone ? 'bg-ink' : 'bg-line'}`} />
+                      )}
                       <span
-                        aria-hidden="true"
-                        className={`absolute left-[9px] top-5 bottom-0 w-px ${
-                          isDone ? 'bg-emerald-500/40' : 'bg-zinc-200'
+                        className={`relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${
+                          isDone ? 'border-ink bg-ink text-white' : isActive ? 'border-orange-700 text-orange-700' : 'border-line text-zinc-500'
                         }`}
-                      />
-                    )}
-
-                    {/* Ikon status */}
-                    <span className="relative z-10 flex h-[19px] w-[19px] shrink-0 items-center justify-center">
-                      {isDone ? (
-                        <CheckCircle2 className="h-[18px] w-[18px] text-emerald-700" />
-                      ) : isActive ? (
-                        <Loader2 className="h-[18px] w-[18px] animate-spin text-orange-700" />
-                      ) : (
-                        <Circle
-                          className={`h-[18px] w-[18px] ${
-                            isPending ? 'text-zinc-300' : 'text-zinc-500'
-                          }`}
-                        />
-                      )}
-                    </span>
-
-                    {/* Konten stage */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`text-xs font-bold ${
-                            isDone
-                              ? 'text-emerald-700'
-                              : isActive
-                                ? 'text-orange-700'
-                                : 'text-zinc-500'
-                          }`}
-                        >
-                          {TRACKING_STAGE_LABELS[stage] ?? stage}
-                        </span>
-                        {isActive && (
-                          <span className="rounded-md border border-orange-500/20 bg-orange-500/10 px-1.5 py-0.5 text-micro font-bold text-orange-700">
-                            Sedang dikerjakan
+                      >
+                        {isDone ? <Check aria-label="Selesai" className="h-4 w-4" /> : <Circle aria-hidden className="h-2.5 w-2.5" />}
+                      </span>
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`text-body font-semibold ${isDone || isActive ? 'text-ink' : 'text-zinc-500'}`}>
+                            {TRACKING_STAGE_LABELS[stage] ?? stage}
                           </span>
-                        )}
-                        {entry?.timestamp && (
-                          <span className="font-mono text-micro text-zinc-500">
-                            {formatDateID(entry.timestamp)}
-                          </span>
-                        )}
+                          {isActive && <StatusPill tone="accent">Sedang dikerjakan</StatusPill>}
+                          {entry?.timestamp && <span className="kss-num text-micro text-zinc-500">{formatDateID(entry.timestamp)}</span>}
+                        </div>
+                        {entry?.notes && <p className="mt-1 text-body-sm text-zinc-600">{entry.notes}</p>}
                       </div>
-                      {entry?.notes && (
-                        <p className="mt-1 text-meta text-zinc-500 leading-relaxed">
-                          {entry.notes}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
     </div>
   );
@@ -290,15 +215,11 @@ function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[]
 export default function CekPesananClient({ trackings }: { trackings: PublicBuildTracking[] }) {
   return (
     <div className="min-h-screen">
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-center text-xs text-zinc-500">
-          Memuat halaman tracking...
-        </div>
-      }
-    >
-      <TrackingStatusContent trackings={trackings} />
-    </Suspense>
+      <Suspense
+        fallback={<div className="min-h-screen px-4 py-16 text-center text-body-sm text-zinc-500">Memuat halaman pelacakan...</div>}
+      >
+        <TrackingStatusContent trackings={trackings} />
+      </Suspense>
     </div>
   );
 }

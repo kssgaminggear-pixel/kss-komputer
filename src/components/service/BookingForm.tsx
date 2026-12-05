@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import {
   CalendarClock,
   MessageCircle,
@@ -18,6 +18,8 @@ const TIME_OPTIONS = ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:
 
 export function BookingForm({ serviceTitle }: BookingFormProps) {
   const contact = useContact();
+  // Formulir bisa ada dua kali di satu halaman (panel desktop dan laci).
+  const id = useId();
   const [customerName, setCustomerName] = useState('');
   const [customerWa, setCustomerWa] = useState('');
   const [deviceType, setDeviceType] = useState<string>(SERVICE_DEVICE_TYPES[0]);
@@ -50,11 +52,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       <div>
-        <label htmlFor="booking-name" className="mb-1 block text-meta font-semibold text-ink">
+        <label htmlFor={`${id}-name`} className="mb-1 block text-meta font-semibold text-ink">
           Nama lengkap
         </label>
         <input
-          id="booking-name"
+          id={`${id}-name`}
           type="text"
           value={customerName}
           onChange={(event) => setCustomerName(event.target.value)}
@@ -64,11 +66,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       </div>
 
       <div>
-        <label htmlFor="booking-wa" className="mb-1 block text-meta font-semibold text-ink">
+        <label htmlFor={`${id}-wa`} className="mb-1 block text-meta font-semibold text-ink">
           No. WhatsApp
         </label>
         <input
-          id="booking-wa"
+          id={`${id}-wa`}
           type="tel"
           value={customerWa}
           onChange={(event) => setCustomerWa(event.target.value)}
@@ -78,11 +80,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       </div>
 
       <div>
-        <label htmlFor="booking-device" className="mb-1 block text-meta font-semibold text-ink">
+        <label htmlFor={`${id}-device`} className="mb-1 block text-meta font-semibold text-ink">
           Tipe perangkat
         </label>
         <select
-          id="booking-device"
+          id={`${id}-device`}
           value={deviceType}
           onChange={(event) => setDeviceType(event.target.value)}
           className="kss-input w-full"
@@ -96,11 +98,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       </div>
 
       <div>
-        <label htmlFor="booking-problem" className="mb-1 block text-meta font-semibold text-ink">
+        <label htmlFor={`${id}-problem`} className="mb-1 block text-meta font-semibold text-ink">
           Keluhan / kebutuhan
         </label>
         <textarea
-          id="booking-problem"
+          id={`${id}-problem`}
           rows={3}
           value={problemDescription}
           onChange={(event) => setProblemDescription(event.target.value)}
@@ -111,11 +113,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label htmlFor="booking-date" className="mb-1 block text-meta font-semibold text-ink">
+          <label htmlFor={`${id}-date`} className="mb-1 block text-meta font-semibold text-ink">
             Tanggal
           </label>
           <input
-            id="booking-date"
+            id={`${id}-date`}
             type="date"
             value={preferredDate}
             onChange={(event) => setPreferredDate(event.target.value)}
@@ -123,11 +125,11 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
           />
         </div>
         <div>
-          <label htmlFor="booking-time" className="mb-1 block text-meta font-semibold text-ink">
+          <label htmlFor={`${id}-time`} className="mb-1 block text-meta font-semibold text-ink">
             Jam
           </label>
           <select
-            id="booking-time"
+            id={`${id}-time`}
             value={preferredTime}
             onChange={(event) => setPreferredTime(event.target.value)}
             className="kss-input w-full tabular-nums"
@@ -143,7 +145,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       </div>
 
       {error && (
-        <p className="rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600">
+        <p role="alert" className="rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600">
           {error}
         </p>
       )}
@@ -166,7 +168,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
 
       <div className="flex items-center gap-1.5 text-meta text-zinc-500">
         <CalendarClock className="h-3 w-3" />
-        <span>Jam toko: Senin - Sabtu, 09:00 - 18:00 WIB</span>
+        <span>Jam toko: {contact.hours}</span>
       </div>
     </form>
   );

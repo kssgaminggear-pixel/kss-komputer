@@ -182,24 +182,29 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
 
   return (
     <div>
-      <header className="kss-block kss-block-clay">
-        <div className="kss-container max-w-4xl py-5 sm:py-8">
-          <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
-            <Link transitionTypes={NAV_BACK} href="/" className="kss-link">
-              Beranda
-            </Link>
-            <span aria-hidden className="px-2">›</span>
-            <span aria-current="page">Konsultasi budget</span>
-          </nav>
-          <h1 className="mt-3 text-h1-page text-balance text-ink">Konsultasi rakit &amp; servis sesuai budget</h1>
-          <p className="mt-2 max-w-[56ch] text-body text-pretty text-ink-soft">
-            Jawab 4 pertanyaan singkat. Kami tampilkan rekomendasi terdekat dan siapkan pesan WhatsApp berisi
-            kebutuhan Anda.
-          </p>
+      <header className="kss-block kss-block-clay mt-2 md:mt-3">
+        <div className="kss-container grid max-w-5xl gap-6 py-5 sm:py-8 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-7">
+            <nav aria-label="Breadcrumb" className="text-body-sm text-ink-soft">
+              <Link transitionTypes={NAV_BACK} href="/" className="kss-link">
+                Beranda
+              </Link>
+              <span aria-hidden className="px-2">›</span>
+              <span aria-current="page">Konsultasi budget</span>
+            </nav>
+            <h1 className="mt-3 text-h1-page text-balance text-ink">Konsultasi rakit &amp; servis sesuai budget</h1>
+            <p className="mt-2 max-w-[48ch] text-body text-pretty text-ink-soft">
+              Jawab 4 pertanyaan singkat, lalu kirim kebutuhan Anda lewat WhatsApp.
+            </p>
+          </div>
+          {/* Di HP disembunyikan agar pertanyaan pertama langsung terlihat. */}
+          <div className="relative hidden aspect-[16/10] overflow-hidden rounded-lg md:col-span-5 md:block">
+            <SlotImage slot="home.konsultasi" sizes="(min-width: 768px) 400px, 1px" />
+          </div>
         </div>
       </header>
 
-      <div className="kss-container max-w-4xl py-5 sm:py-8">
+      <div className="kss-container max-w-5xl py-5 sm:py-8">
         {/* Progress */}
         <div ref={progressRef} className="mb-4 scroll-mt-24">
           <p className="mb-2 text-meta font-semibold text-ink-soft" aria-live="polite">

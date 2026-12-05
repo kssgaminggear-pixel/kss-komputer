@@ -26,6 +26,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (Jasa, detail jasa, Tentang kami, Konsultasi, dan Cek pesanan V4)
+- Halaman Jasa memakai hero bergambar, bento layanan dengan dua jasa unggulan besar, tiga langkah booking bergambar, dan FAQ.
+- Detail jasa menampilkan gambar besar dan panel harga, durasi, serta garansi komponen, dengan tab Rincian, Proses, dan FAQ; di HP formulir booking kini muncul sebagai laci bawah.
+- Tentang kami dipimpin gambar, pita angka, dan kartu standar kerja berilustrasi.
+- Konsultasi mendapat kepala halaman bergambar; pertanyaan, rekomendasi, dan pesan WhatsApp tidak berubah.
+- Cek pesanan (masih data contoh) memakai formulir besar dan linimasa tahap; kolom 4 digit nomor WhatsApp ditampilkan tetapi belum aktif.
+
 ### Added (WP C1: akun pelanggan)
 - Pelanggan bisa daftar (nomor WhatsApp, email opsional), masuk, keluar, melihat riwayat pesanan, mengunduh datanya, dan menghapus akun. Aktif di mode `local` dan `demo`; tanpa penyimpanan halaman `/akun` menampilkan "Akun segera hadir" dan tombol akun disembunyikan.
 - Lupa sandi: tautan sekali pakai lewat email bila `RESEND_API_KEY` dan `EMAIL_FROM` diisi; tanpa itu pelanggan diarahkan ke admin, yang membuat tautan atur sandi di `/admin/pelanggan`.
