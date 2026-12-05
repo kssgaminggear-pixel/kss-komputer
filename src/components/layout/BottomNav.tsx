@@ -15,12 +15,13 @@ import {
   MessageSquareText,
   Building2,
   ChevronRight,
+  User,
 } from 'lucide-react';
 import { selectCartCount, useRetailCartStore } from '@/store/useRetailCartStore';
 import { useHydrated } from '@/lib/useHydrated';
 import { NAV_FORWARD, NAV_TAB } from '@/lib/motion';
 
-export function BottomNav() {
+export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
   const pathname = usePathname();
   const isHydrated = useHydrated();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -53,6 +54,7 @@ export function BottomNav() {
   ];
 
   const moreItems = [
+    ...(showAccount ? [{ href: '/akun', label: 'Akun saya', icon: User }] : []),
     { href: '/paket-rakitan', label: 'Paket PC siap pakai', icon: PcCase },
     { href: '/cek-pesanan', label: 'Cek pesanan', icon: ClipboardList },
     { href: '/tentang-kami', label: 'Tentang kami', icon: Building2 },

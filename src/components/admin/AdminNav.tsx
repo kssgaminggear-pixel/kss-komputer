@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Calculator, FileText, GalleryHorizontal, Image as ImageIcon, LayoutDashboard, Megaphone, PanelTop, Tags } from 'lucide-react';
+import { Calculator, FileText, GalleryHorizontal, Image as ImageIcon, LayoutDashboard, Megaphone, PanelTop, Tags, Users } from 'lucide-react';
 
 export interface AdminNavItem {
   href: string;
@@ -32,6 +32,7 @@ export const ADMIN_GROUPS: { title: string; items: AdminNavItem[] }[] = [
   {
     title: 'Alat',
     items: [
+      { href: '/admin/pelanggan', label: 'Pelanggan', icon: Users },
       { href: '/admin/pricing', label: 'Harga paket', icon: Calculator },
       { href: '/admin/quotes', label: 'Penawaran', icon: FileText },
     ],

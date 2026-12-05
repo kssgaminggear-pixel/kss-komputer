@@ -166,6 +166,25 @@ export interface NewUser {
   passwordHash: string;
 }
 
+/** Salinan data pribadi satu pelanggan (UU PDP). Tanpa catatan internal, id aktor, atau harga satuan. */
+export interface CustomerExport {
+  profile: { name: string; email: string | null; phoneWa: string | null; createdAt: Date };
+  addresses: { label: string; recipient: string; phoneWa: string; line: string; city: string; postalCode: string }[];
+  sessions: { lastSeenAt: Date; expiresAt: Date; userAgent: string | null }[];
+  orders: {
+    code: string;
+    status: OrderStatus;
+    fulfillment: 'pickup' | 'delivery';
+    address: unknown;
+    notes: string | null;
+    totalIdr: number;
+    createdAt: Date;
+    items: { name: string; qty: number }[];
+  }[];
+  serviceTickets: { code: string; device: string; complaint: string; stage: string; createdAt: Date }[];
+  quotes: { code: string; totalIdr: number; status: string; createdAt: Date; items: { name: string; qty: number }[] }[];
+}
+
 export interface UserRepository {
   createCustomer(input: NewUser): Promise<User>;
   createAdmin(input: NewUser & { email: string; role: AdminRole }, actor: Actor): Promise<User>;
@@ -177,6 +196,8 @@ export interface UserRepository {
   setPasswordHash(id: string, passwordHash: string): Promise<void>;
   setStatus(id: string, status: User['status'], actor: Actor): Promise<void>;
   softDelete(id: string, actor: Actor): Promise<void>;
+  /** `null` bila akun pelanggan tidak ada atau sudah dihapus. */
+  exportCustomer(id: string): Promise<CustomerExport | null>;
   createPasswordReset(userId: string, ttlSeconds: number, createdBy?: string): Promise<{ token: string; expiresAt: Date }>;
   /** Sekali pakai; mengganti sandi dan mencabut semua sesi. */
   consumePasswordReset(token: string, passwordHash: string): Promise<boolean>;

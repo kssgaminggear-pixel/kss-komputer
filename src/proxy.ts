@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ADMIN_COOKIE, isAdminConfigured, verifySession } from '@/lib/admin-auth';
-import { SESSION_COOKIES } from '@/lib/auth/session';
+import { accountsEnabled, isPublicAccountPath } from '@/lib/auth/accounts-enabled';
+import { SESSION_COOKIES, SESSION_POLICY, sessionCookie } from '@/lib/auth/session';
 import { getStorageStatus } from '@/lib/data/storage-status';
 
 /**
@@ -12,6 +13,8 @@ import { getStorageStatus } from '@/lib/data/storage-status';
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === '/akun' || pathname.startsWith('/akun/')) return customerProxy(request);
 
   if (pathname === '/admin/login' || pathname === '/api/admin/login' || pathname === '/api/admin/logout') {
     return NextResponse.next();
@@ -43,6 +46,30 @@ export async function proxy(request: NextRequest) {
   return NextResponse.redirect(loginUrl);
 }
 
+/**
+ * Saringan kasar akun pelanggan: hanya memeriksa cookie ada. Keputusan akses tetap di
+ * `src/lib/dal/customer.ts`. Saat akun belum aktif, halaman sendiri yang menjelaskannya.
+ */
+function customerProxy(request: NextRequest) {
+  if (!accountsEnabled()) return NextResponse.next();
+  const { pathname } = request.nextUrl;
+  const token = request.cookies.get(SESSION_COOKIES.customer)?.value;
+
+  if (!token) {
+    if (isPublicAccountPath(pathname) || request.method !== 'GET') return NextResponse.next();
+    const loginUrl = new URL('/akun/masuk', request.url);
+    if (pathname !== '/akun') loginUrl.searchParams.set('next', pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  const response = NextResponse.next();
+  // Sesi pelanggan bergulir: umur cookie diperpanjang. Hanya GET agar tidak menimpa Server Action keluar/hapus.
+  if (request.method === 'GET') {
+    response.cookies.set(sessionCookie('customer', token, SESSION_POLICY.customer.ttlSeconds));
+  }
+  return response;
+}
+
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/akun/:path*'],
 };

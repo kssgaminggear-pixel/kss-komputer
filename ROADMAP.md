@@ -39,8 +39,9 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [x] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
 - [ ] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
 - [ ] WP A3 `[A]` Redesign Jasa, detail jasa, Tentang kami, Konsultasi, Cek pesanan (UI). ∥ B3, C1
-- [ ] WP C1 `[A]` Akun pelanggan: daftar, masuk, lupa sandi (email opsional / tautan dari admin),
-  riwayat, hapus dan ekspor data. ∥ B3, A3
+- [x] WP C1 `[A]` Akun pelanggan: daftar, masuk, lupa sandi (email opsional / tautan dari admin),
+  riwayat, hapus dan ekspor data. ∥ B3, A3 (teruji di mode lokal. Belum: `/akun/servis` (WP D1),
+  `/akun/alamat` (WP C2), kirim email Resend sungguhan, mode demo dan postgres, teks legal L1–L3)
 - [ ] WP C2 `[A]` Keranjang terpadu (produk, paket, jasa), checkout dengan harga dihitung server,
   pesanan, pembayaran simulator (non-produksi) dan transfer manual terverifikasi admin. ∥ D3
 - [ ] WP C3 `[A]` Invoice otomatis bernomor, halaman cetak/PDF, tautan publik ber-token. ∥ D1, D2

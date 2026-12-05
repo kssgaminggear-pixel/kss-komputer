@@ -26,6 +26,14 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (WP C1: akun pelanggan)
+- Pelanggan bisa daftar (nomor WhatsApp, email opsional), masuk, keluar, melihat riwayat pesanan, mengunduh datanya, dan menghapus akun. Aktif di mode `local` dan `demo`; tanpa penyimpanan halaman `/akun` menampilkan "Akun segera hadir" dan tombol akun disembunyikan.
+- Lupa sandi: tautan sekali pakai lewat email bila `RESEND_API_KEY` dan `EMAIL_FROM` diisi; tanpa itu pelanggan diarahkan ke admin, yang membuat tautan atur sandi di `/admin/pelanggan`.
+- Di mode `postgres` akun baru terbuka bila `CUSTOMER_ACCOUNTS=on`, setelah Syarat dan Kebijakan Privasi terbit. Halaman Syarat masih penampung tanpa isi hukum.
+
+### Security (WP C1)
+- Akses akun diputuskan di server pada setiap halaman dan aksi, pesanan hanya terbaca pemiliknya, percobaan dibatasi, dan mengganti sandi mencabut semua sesi serta tautan lain.
+
 ### Added (WP B2: admin konten)
 - Admin baru yang nyaman di HP: menu samping di desktop, tab bawah di HP, dan dasbor dengan kartu bergambar.
 - Pemilik bisa mengubah slide hero (gambar, gambar HP, judul, teks, tombol, urutan, jadwal), banner promo Beranda dan Toko, serta pita pengumuman: simpan draf, pratinjau di situs, terbitkan, dan kembalikan versi lama.
