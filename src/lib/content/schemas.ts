@@ -58,10 +58,13 @@ const uniqueIds = (rows: { id: string }[]) => new Set(rows.map((row) => row.id))
 
 const faq = z.array(z.object({ q: text(160), a: text(800) })).max(30);
 
-const copyShape = Object.fromEntries(COPY_KEYS.map((key) => [key, text(200)])) as Record<
-  (typeof COPY_KEYS)[number],
-  z.ZodString
->;
+const copyShape = Object.fromEntries(
+  COPY_KEYS.map((key) => [
+    key,
+    // Subjudul boleh kosong (tidak ditampilkan).
+    key.endsWith('.sub') ? z.string().trim().max(160, 'Maksimal 160 karakter') : text(60),
+  ])
+) as Record<(typeof COPY_KEYS)[number], z.ZodString>;
 
 export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = {
   'home.hero': z
@@ -80,13 +83,15 @@ export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = 
     hours: text(120),
     mapsUrl: href.optional(),
     tokopediaUrl: href,
-    email: z.string().email().optional(),
+    email: z.string().email('Email tidak sah').optional(),
   }),
   'site.faq': z.object({ service: faq, store: faq, checkout: faq }),
   'home.layout': z.object({
     sections: z
       .array(z.object({ id: z.enum(HOME_SECTION_IDS), visible: z.boolean() }))
-      .refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length, 'Seksi ganda'),
+      .refine((rows) => new Set(rows.map((row) => row.id)).size === rows.length, 'Seksi ganda')
+      // Hero memuat judul halaman (H1), jadi selalu paling atas dan tampil.
+      .refine((rows) => rows[0]?.id === 'hero' && rows[0].visible, 'Hero harus tetap paling atas dan tampil'),
   }),
   'site.copy': z.object(copyShape),
   'payment.bank': z

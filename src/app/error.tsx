@@ -2,7 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { AlertTriangle, RefreshCw, MessageCircle } from 'lucide-react';
-import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
+import { useContact } from '@/components/layout/SiteData';
 
 export default function Error({
   error,
@@ -11,6 +11,7 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const contact = useContact();
   useEffect(() => {
     // Biarkan terlihat di console produksi untuk korelasi dengan log server.
     console.error('[kss] render error', error);
@@ -43,7 +44,7 @@ export default function Error({
           <span>Coba lagi</span>
         </button>
         <a
-          href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+          href={`https://wa.me/${contact.whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-zinc-300 bg-white px-4 text-xs font-bold text-zinc-800 transition-colors hover:bg-zinc-100"

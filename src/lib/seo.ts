@@ -1,5 +1,6 @@
-import { SITE_URL, STORE_NAME, TOKOPEDIA_URL, STORE_STREET } from './constants';
-import { DEFAULT_WHATSAPP_PHONE } from './format';
+import { SITE_URL, STORE_NAME } from './constants';
+import { DEFAULT_CONTACT, streetOf } from './contact';
+import type { SiteContact } from './content/types';
 import { getPackageImage } from './package-images';
 import type { PublicPrebuiltPCDTO } from './sanitizer';
 import type { ServicePackage } from './types';
@@ -27,7 +28,7 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
-export function organizationSchema() {
+export function organizationSchema(contact: SiteContact = DEFAULT_CONTACT) {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ComputerStore'],
@@ -38,21 +39,27 @@ export function organizationSchema() {
     image: absoluteUrl('/images/tokopedia/banner-pc-store.webp'),
     description:
       'Custom PC system integrator dan pusat layanan jasa komputer di Mangga Dua, Jakarta. Paket PC rakitan siap pakai, upgrade terukur, dan jasa servis.',
-    telephone: `+${DEFAULT_WHATSAPP_PHONE}`,
+    telephone: `+${contact.whatsapp}`,
+    ...(contact.email ? { email: contact.email } : {}),
     address: {
       '@type': 'PostalAddress',
-      streetAddress: STORE_STREET,
+      streetAddress: streetOf(contact),
       addressLocality: 'Jakarta',
       addressRegion: 'DKI Jakarta',
       addressCountry: 'ID',
     },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-    sameAs: [TOKOPEDIA_URL],
+    // Jam terstruktur hanya benar selama jam bawaan belum diubah.
+    ...(contact.hours === DEFAULT_CONTACT.hours
+      ? {
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '09:00',
+            closes: '18:00',
+          },
+        }
+      : {}),
+    sameAs: [contact.tokopediaUrl],
   };
 }
 
@@ -69,7 +76,7 @@ export function websiteSchema() {
 }
 
 export function productSchema(pkg: PublicPrebuiltPCDTO) {
-  const image = getPackageImage(pkg.slug);
+  const image = pkg.gallery?.[0] ?? getPackageImage(pkg.slug);
 
   return {
     '@context': 'https://schema.org',

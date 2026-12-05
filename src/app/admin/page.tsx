@@ -10,7 +10,7 @@ import { getStorageStatus } from '@/lib/data/mode';
 import { getCsHealth } from '@/lib/cs-health';
 import { getMarketplaceEtalase, getMarketplaceMeta, getMarketplaceProducts } from '@/lib/marketplace/server';
 import { can, requireAdmin } from '@/lib/dal/admin';
-import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
+import { listPackages, listServices } from '@/lib/catalog/live';
 
 export const metadata: Metadata = {
   title: 'Dasbor Admin — KSS Komputer',
@@ -83,9 +83,10 @@ async function Overview() {
   const sync = currentSyncStatus(meta.lastSuccessAt);
   const cs = csStatus(await getCsHealth());
   const storage = getStorageStatus();
+  const [paket, jasa] = await Promise.all([listPackages(), listServices()]);
   const counts = [
-    ['Paket rakitan', getPublicPrebuilts().length],
-    ['Layanan jasa', getPublicServices().length],
+    ['Paket rakitan', paket.length],
+    ['Layanan jasa', jasa.length],
     ['Produk Toko', getMarketplaceProducts().length],
     ['Etalase', getMarketplaceEtalase().length],
   ] as const;

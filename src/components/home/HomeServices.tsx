@@ -13,7 +13,19 @@ import { NAV_FORWARD } from '@/lib/motion';
 export type HomeService = Pick<ServicePackage, 'slug' | 'title' | 'duration' | 'price' | 'badge'>;
 
 /** Bento: satu jasa unggulan besar dan empat kartu kecil. */
-export function HomeServices({ services, total }: { services: HomeService[]; total: number }) {
+export function HomeServices({
+  services,
+  total,
+  number,
+  title,
+  sub,
+}: {
+  services: HomeService[];
+  total: number;
+  number: string;
+  title: string;
+  sub: string;
+}) {
   const [lead, ...rest] = services.slice(0, 5);
   if (!lead) return null;
 
@@ -43,10 +55,11 @@ export function HomeServices({ services, total }: { services: HomeService[]; tot
       <PcbLines className="-right-10 top-0 w-[34rem] text-ink opacity-[0.08]" />
       <div className="kss-container relative">
         <ChapterHeader
-          number="01"
+          number={number}
           label="Jasa"
           id="judul-jasa"
-          title="Dikerjakan di meja teknisi"
+          title={title}
+          sub={sub || undefined}
           action={
             <Link transitionTypes={NAV_FORWARD} href="/jasa" className="kss-btn-dark h-11 px-5">
               Semua layanan · {total}

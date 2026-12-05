@@ -1,6 +1,7 @@
 /** Mode `off`: baca dari berkas repo seperti sekarang; semua tulis dan transaksi ditolak. */
 import { getPublicPrebuiltBySlug, getPublicPrebuilts, getPublicServiceBySlug, getPublicServices } from '@/lib/server-catalog';
 import { StorageDisabledError } from '../../errors';
+import { serviceFromStatic } from '../shared-catalog';
 import type { Repos } from '../types';
 import { getStaticContent } from './content';
 
@@ -30,11 +31,14 @@ export function createStaticRepos(): Repos {
     services: {
       listPublic: async () => getPublicServices(),
       getPublic: async (slug) => getPublicServiceBySlug(slug) ?? null,
-      listAdmin: disabled,
+      // Baca saja, agar admin mode `off` tetap bisa melihat isinya.
+      listAdmin: async () => getPublicServices().map(serviceFromStatic),
       upsert: disabled,
       reorder: disabled,
     },
     packages: {
+      listAdmin: async () => getPublicPrebuilts().map((base) => ({ base, overlay: null })),
+      reorder: disabled,
       listPublic: async () => getPublicPrebuilts(),
       getPublic: async (slug) => getPublicPrebuiltBySlug(slug) ?? null,
       upsertOverlay: disabled,

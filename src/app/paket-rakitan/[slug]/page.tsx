@@ -2,7 +2,9 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PaketDetailContent from './PaketDetailClient';
-import { getPublicPrebuiltBySlug, getPublicPrebuilts } from '@/lib/server-catalog';
+import { getPublicPrebuilts } from '@/lib/server-catalog';
+import { findPackage } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema, productSchema } from '@/lib/seo';
 import { getPackageImage } from '@/lib/package-images';
@@ -20,13 +22,13 @@ export async function generateMetadata({
   params,
 }: PaketDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const pkg = getPublicPrebuiltBySlug(slug);
+  const pkg = await findPackage(slug);
 
   if (!pkg) {
     return { title: 'Paket PC Tidak Ditemukan — KSS Komputer' };
   }
 
-  const image = getPackageImage(pkg.slug);
+  const image = pkg.gallery?.[0] ?? getPackageImage(pkg.slug);
 
   return {
     title: `${pkg.name} — Paket PC Rakitan KSS Komputer`,
@@ -55,11 +57,14 @@ export const instant = false;
 
 export default async function PaketDetailPage({ params }: PaketDetailPageProps) {
   const { slug } = await params;
-  const pkg = getPublicPrebuiltBySlug(slug);
+  const pkg = await findPackage(slug);
 
   if (!pkg) {
     notFound();
   }
+  const { store } = await getContent('site.faq');
+  // Hanya pertanyaan yang berlaku untuk paket: urutan ke-2 (garansi) dan ke-5 (pengiriman).
+  const faqs = [store[1], store[4]].filter(Boolean);
 
   return (
     <PageShell>
@@ -74,7 +79,7 @@ export default async function PaketDetailPage({ params }: PaketDetailPageProps) 
             ]),
           ]}
         />
-        <PaketDetailContent pkg={pkg} />
+        <PaketDetailContent pkg={pkg} faqs={faqs} />
       </>
     </PageShell>
   );

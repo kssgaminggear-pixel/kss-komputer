@@ -4,11 +4,12 @@ import { ArrowRight, ClipboardList, MessageCircle } from 'lucide-react';
 import { HomeClosingMark } from '@/components/home/HomeClosingMark';
 import { PcbLines } from '@/components/ui/PcbLines';
 import { SlotImage } from '@/components/ui/SlotImage';
-import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
+import { waUrl } from '@/lib/contact';
+import type { SiteContact } from '@/lib/content/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
 /** Penutup Beranda di bab gelap. */
-export function HomeClosing() {
+export function HomeClosing({ title, sub, contact }: { title: string; sub: string; contact: SiteContact }) {
   return (
     <section
       id="konsultasi-budget"
@@ -20,14 +21,12 @@ export function HomeClosing() {
       <div className="kss-container relative grid items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h2 id="judul-konsultasi" className="max-w-[12ch] text-display text-balance text-white">
-            Belum yakin spesifikasinya?
+            {title}
           </h2>
-          <p className="mt-4 max-w-[44ch] text-body text-zinc-300">
-            Ceritakan kebutuhan dan budget Anda. Rakitan ditawarkan dengan satu harga total.
-          </p>
+          {sub && <p className="mt-4 max-w-[44ch] text-body text-zinc-300">{sub}</p>}
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:mt-8">
             <a
-              href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+              href={waUrl(contact)}
               target="_blank"
               rel="noopener noreferrer"
               className="kss-btn-inverse h-12 px-6 text-sm"

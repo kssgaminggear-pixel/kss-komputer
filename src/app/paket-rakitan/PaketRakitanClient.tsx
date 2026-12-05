@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { RotateCcw, MessageCircle } from 'lucide-react';
 import { generateCustomBuildWAMessage } from '@/lib/format';
+import { useContact } from '@/components/layout/SiteData';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import { SlotImage } from '@/components/ui/SlotImage';
 import type { CatalogPaketItem } from '@/lib/catalog/types';
@@ -24,13 +25,15 @@ const CHIP =
   'inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors';
 
 export interface PaketRakitanClientProps {
+  title: string;
   packages: Array<{
     card: Omit<CatalogPaketItem, 'priceIdr'>;
     totalBundlePrice: number;
   }>;
 }
 
-export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) {
+export default function PaketRakitanPage({ packages, title }: PaketRakitanClientProps) {
+  const contact = useContact();
   const [selectedBudget, setSelectedBudget] = useState<BudgetFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
@@ -81,7 +84,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
             <span aria-hidden className="px-2">›</span>
             <span aria-current="page">Paket PC siap pakai</span>
           </nav>
-          <h1 className="mt-3 max-w-[12ch] text-chapter text-balance text-white">PC rakitan siap pakai</h1>
+          <h1 className="mt-3 max-w-[12ch] text-chapter text-balance text-white">{title}</h1>
           <p className="mt-3 max-w-[40ch] text-body text-pretty text-zinc-300">
             Satu harga total, sesuai listing Tokopedia KSS. Termasuk perakitan dan instalasi.
           </p>
@@ -89,7 +92,7 @@ export default function PaketRakitanPage({ packages }: PaketRakitanClientProps) 
             <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-primary h-11">
               Konsultasi budget
             </Link>
-            <a href={generateCustomBuildWAMessage()} target="_blank" rel="noopener noreferrer" className="kss-btn-outline-dark h-11">
+            <a href={generateCustomBuildWAMessage(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="kss-btn-outline-dark h-11">
               <MessageCircle aria-hidden className="h-4 w-4" />
               Rakit custom via WA
             </a>

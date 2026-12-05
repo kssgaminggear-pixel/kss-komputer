@@ -9,7 +9,9 @@ import { RetailCartDrawer } from '@/components/cart/RetailCartDrawer';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
 import { getMarketplaceEtalase } from '@/lib/marketplace/server';
-import { getPublicServices } from '@/lib/server-catalog';
+import { listServices } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
+import { SiteDataProvider } from '@/components/layout/SiteData';
 import { SITE_URL } from '@/lib/constants';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { MotionPolicy } from '@/components/layout/MotionPolicy';
@@ -87,14 +89,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const serviceEntries = getPublicServices()
-    .filter((service) => service.isActive)
-    .map((service) => ({ slug: service.slug, name: service.title }));
+  const [services, contact] = await Promise.all([listServices(), getContent('site.contact')]);
+  const serviceEntries = services.map((service) => ({ slug: service.slug, name: service.title }));
+  const serviceImages = Object.fromEntries(
+    services.flatMap((service) => (service.image ? [[service.slug, service.image]] : []))
+  );
   const serviceLinks = [
     ...serviceEntries.map((service) => ({ href: `/jasa/${service.slug}`, label: service.name })),
     { href: '/jasa', label: 'Semua layanan' },
@@ -116,13 +120,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-zinc-900 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <SiteDataProvider contact={contact} serviceImages={serviceImages}>
         <a
           href="#konten"
           className="sr-only rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60]"
         >
           Lewati ke konten
         </a>
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <JsonLd data={[organizationSchema(contact), websiteSchema()]} />
         <Suspense fallback={null}>
           <PreviewBar />
         </Suspense>
@@ -155,6 +160,7 @@ export default function RootLayout({
         <RetailCartDrawer />
         <ServiceWorkerRegister />
         <MotionPolicy />
+        </SiteDataProvider>
       </body>
     </html>
   );

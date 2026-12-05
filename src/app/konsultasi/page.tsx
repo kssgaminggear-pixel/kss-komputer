@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import KonsultasiClient from './KonsultasiClient';
-import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
+import { listPackages, listServices } from '@/lib/catalog/live';
 import { toPaketItem } from '@/lib/catalog/server';
 import { PageShell } from '@/components/ui/PageShell';
 
@@ -13,15 +13,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function KonsultasiPage() {
+export default async function KonsultasiPage() {
   // Rekomendasi hanya butuh data kartu, kategori, dan total paket.
-  const prebuilts = getPublicPrebuilts().map((pkg) => {
+  const [packages, services] = await Promise.all([listPackages(), listServices()]);
+  const prebuilts = packages.map((pkg) => {
     const { priceIdr, ...card } = toPaketItem(pkg);
     return { card, totalBundlePrice: priceIdr };
   });
   return (
     <PageShell>
-      <KonsultasiClient prebuilts={prebuilts} services={getPublicServices()} />
+      <KonsultasiClient prebuilts={prebuilts} services={services} />
     </PageShell>
   );
 }

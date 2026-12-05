@@ -10,11 +10,11 @@ const STEPS = [
   { title: 'Ambil / kirim', detail: 'Cek akhir, lalu diserahkan ke Anda.', slot: 'jasa.rakit-pc-cable-management-premium' },
 ];
 
-export function HomeProcess({ stats }: { stats: Stat[] }) {
+export function HomeProcess({ stats, number, title }: { stats: Stat[]; number: string; title: string }) {
   return (
     <section aria-labelledby="alur-kerja" className="kss-block-butter kss-wave-top mt-3.5 py-6 md:mt-6 lg:py-20">
       <div className="kss-container">
-        <ChapterHeader number="04" label="Proses" id="alur-kerja" title="Dari cek sampai serah terima" />
+        <ChapterHeader number={number} label="Proses" id="alur-kerja" title={title} />
         {/* Di HP berupa rak geser; bisa difokus agar dapat digeser lewat keyboard. */}
         <ol tabIndex={0} aria-label="Langkah pengerjaan" className="kss-focusable kss-rail mt-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4">
           {STEPS.map((step, index) => (

@@ -2,8 +2,8 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { DEFAULT_WHATSAPP_PHONE, DEFAULT_WHATSAPP_DISPLAY } from '@/lib/format';
-import { STORE_ADDRESS, STORE_OPERATIONAL_HOURS } from '@/lib/constants';
+import { waUrl, whatsappDisplay } from '@/lib/contact';
+import { getContent } from '@/lib/content/get';
 
 const DISTRIBUTORS = [
   { name: 'PT Astrindo Senayasa', brands: 'ASUS, Intel, ASRock' },
@@ -23,22 +23,33 @@ const FOOTER_LINKS = [
   { href: '/tentang-kami', label: 'Tentang KSS Komputer' },
 ];
 
-export function Footer() {
+export async function Footer() {
   const currentYear = 2026;
+  const store = await getContent('site.contact');
 
   const contact: Array<[string, React.ReactNode]> = [
-    ['Alamat', STORE_ADDRESS],
-    ['Jam', STORE_OPERATIONAL_HOURS],
+    ['Alamat', store.address],
+    ['Jam', store.hours],
     [
       'WhatsApp',
       <a
         key="wa"
-        href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+        href={waUrl(store)}
         className="kss-num transition-colors hover:text-white"
       >
-        {DEFAULT_WHATSAPP_DISPLAY}
+        {whatsappDisplay(store.whatsapp)}
       </a>,
     ],
+    ...(store.email
+      ? ([
+          [
+            'Email',
+            <a key="email" href={`mailto:${store.email}`} className="break-all transition-colors hover:text-white">
+              {store.email}
+            </a>,
+          ],
+        ] as Array<[string, React.ReactNode]>)
+      : []),
   ];
 
   return (
@@ -64,7 +75,7 @@ export function Footer() {
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
             <a
-              href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+              href={waUrl(store)}
               target="_blank"
               rel="noopener noreferrer"
               className="kss-btn-inverse h-11 px-4 text-sm sm:px-5"

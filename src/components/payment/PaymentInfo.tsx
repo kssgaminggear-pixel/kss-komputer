@@ -1,8 +1,12 @@
+'use client';
+
 import React from 'react';
-import { DEFAULT_WHATSAPP_DISPLAY } from '@/lib/format';
+import { whatsappDisplay } from '@/lib/contact';
+import { useContact } from '@/components/layout/SiteData';
 
 /** Cara memesan, ditampilkan di dekat tombol pemesanan. */
 export function PaymentInfo() {
+  const contact = useContact();
   return (
     <div data-cara-pesan className="rounded-md border border-zinc-200 bg-white p-3 text-meta text-zinc-600">
       <p className="font-semibold text-zinc-900">Cara pesan: WhatsApp admin atau Tokopedia</p>
@@ -11,7 +15,7 @@ export function PaymentInfo() {
         <li>Tokopedia: pesan dan bayar mengikuti proses di Tokopedia.</li>
       </ul>
       <p className="mt-2">
-        WhatsApp resmi toko: <span className="kss-num select-all">{DEFAULT_WHATSAPP_DISPLAY}</span>. Abaikan permintaan pembayaran
+        WhatsApp resmi toko: <span className="kss-num select-all">{whatsappDisplay(contact.whatsapp)}</span>. Abaikan permintaan pembayaran
         dari nomor lain.
       </p>
     </div>

@@ -14,7 +14,7 @@ const TILES = [
 ];
 
 /** Kisi papan catur: kartu tanya jawab berselang-seling dengan ubin ilustrasi (ubin hanya di layar lebar). */
-export function HomeFaqMosaic({ faqs }: { faqs: FaqItem[] }) {
+export function HomeFaqMosaic({ faqs, number }: { faqs: FaqItem[]; number: string }) {
   const cells = faqs.slice(0, 4).flatMap((faq, index) => {
     const question = <Question key={faq.q} question={faq.q} answer={faq.a} />;
     const tile = <Tile key={TILES[index]} slot={TILES[index]} />;
@@ -22,11 +22,13 @@ export function HomeFaqMosaic({ faqs }: { faqs: FaqItem[] }) {
     return index < 2 ? [question, tile] : [tile, question];
   });
 
+  if (cells.length === 0) return null;
+
   return (
     <section aria-labelledby="judul-faq" className="py-6 lg:py-24">
       <div className="kss-container">
         <ChapterHeader
-          number="06"
+          number={number}
           label="FAQ"
           id="judul-faq"
           title="Pertanyaan yang sering muncul"

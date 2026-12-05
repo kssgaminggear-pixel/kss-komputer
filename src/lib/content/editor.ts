@@ -2,7 +2,15 @@
 import type { ContentKey, ContentMap } from './types';
 
 /** Kunci yang sudah punya editor. */
-export const EDITABLE_KEYS = ['home.hero', 'promo.banners', 'site.announcement'] as const;
+export const EDITABLE_KEYS = [
+  'home.hero',
+  'promo.banners',
+  'site.announcement',
+  'site.contact',
+  'site.faq',
+  'home.layout',
+  'site.copy',
+] as const;
 export type EditableKey = (typeof EDITABLE_KEYS)[number];
 
 export const isEditableKey = (key: unknown): key is EditableKey => (EDITABLE_KEYS as readonly unknown[]).includes(key);

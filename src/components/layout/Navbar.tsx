@@ -21,11 +21,8 @@ import {
   MapPin,
 } from 'lucide-react';
 import { selectCartCount, useRetailCartStore } from '@/store/useRetailCartStore';
-import {
-  TOKOPEDIA_OFFICIAL_STORE_URL,
-  DEFAULT_WHATSAPP_PHONE,
-  DEFAULT_WHATSAPP_DISPLAY,
-} from '@/lib/format';
+import { DEFAULT_CONTACT, waUrl, whatsappDisplay } from '@/lib/contact';
+import { useContact } from '@/components/layout/SiteData';
 import dynamic from 'next/dynamic';
 import { useHydrated } from '@/lib/useHydrated';
 import { NavDropdown, type NavDropdownLink } from '@/components/layout/NavDropdown';
@@ -45,6 +42,7 @@ export interface NavbarProps {
 
 export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
   const pathname = usePathname();
+  const contact = useContact();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchUsed, setSearchUsed] = useState(false);
   // Setelah pernah dibuka, modal dibiarkan terpasang agar indeksnya tidak dimuat ulang.
@@ -103,14 +101,14 @@ export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
           <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5 text-zinc-200">
               <MapPin aria-hidden className="h-3 w-3 text-orange-500" />
-              Mangga Dua Orion Dusit, Jakarta
+              {contact.area}
             </span>
-            <span className="hidden lg:inline">Sen–Sab · 09.00–18.00 WIB</span>
+            <span className="hidden lg:inline">{contact.hours === DEFAULT_CONTACT.hours ? 'Sen–Sab · 09.00–18.00 WIB' : contact.hours}</span>
           </div>
           <div className="flex items-center gap-5">
             <span className="hidden md:inline">Garansi distributor</span>
             <a
-              href={TOKOPEDIA_OFFICIAL_STORE_URL}
+              href={contact.tokopediaUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-zinc-200 transition-colors hover:text-white"
@@ -120,12 +118,12 @@ export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
               <ArrowUpRight aria-hidden className="h-3 w-3" />
             </a>
             <a
-              href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+              href={waUrl(contact)}
               target="_blank"
               rel="noopener noreferrer"
               className="tabular-nums text-zinc-200 transition-colors hover:text-white"
             >
-              WA {DEFAULT_WHATSAPP_DISPLAY}
+              WA {whatsappDisplay(contact.whatsapp)}
             </a>
           </div>
         </div>
@@ -266,7 +264,7 @@ export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
                 Konsultasi
               </Link>
               <a
-                href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`}
+                href={waUrl(contact)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="kss-btn-wa"

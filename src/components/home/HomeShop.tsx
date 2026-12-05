@@ -21,6 +21,7 @@ export interface HomeShopProps {
   shelves: HomeShelf[];
   banners: PromoBanner[];
   totalProducts: number;
+  number: string;
 }
 
 /** Nama etalase Tokopedia berhuruf besar semua; dirapikan hanya untuk tampilan. */
@@ -32,12 +33,12 @@ const shelfName = (name: string) =>
     .replace(' - ', ' ');
 
 /** Toko tanpa state klien: pencarian adalah form GET ke /toko. */
-export function HomeShop({ produk, shelves, banners, totalProducts }: HomeShopProps) {
+export function HomeShop({ produk, shelves, banners, totalProducts, number }: HomeShopProps) {
   return (
     <section id="toko-kss" aria-labelledby="judul-toko" className="kss-block-steel kss-wave-top mt-3.5 scroll-mt-20 py-6 md:mt-6 lg:py-20">
       <div className="kss-container">
         <ChapterHeader
-          number="05"
+          number={number}
           label="Toko"
           id="judul-toko"
           title="Komponen dan aksesoris"

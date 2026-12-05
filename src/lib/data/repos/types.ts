@@ -1,5 +1,5 @@
 /** Kontrak repositori (docs/PLATFORM_PLAN.md §1.2). Izin diperiksa di DAL, bukan di sini. */
-import type { BankAccount, ContentKey, ContentMap, InvoiceSettings } from '@/lib/content/types';
+import type { BankAccount, ContentKey, ContentMap, InvoiceSettings, MediaRef } from '@/lib/content/types';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import type { ServicePackage } from '@/lib/types';
 
@@ -90,6 +90,7 @@ export interface ServiceBody {
   excludes?: string[];
   popular?: boolean;
   imageUrl?: string;
+  image?: MediaRef;
 }
 
 export interface AdminService {
@@ -134,7 +135,16 @@ export interface PackageOverlayInput {
   priceOverrideIdr?: number | null;
 }
 
+export interface AdminPackage {
+  /** Isi asli dari sinkron dan berkas, sebelum ditimpa. */
+  base: PublicPackage;
+  overlay: PackageOverlayInput | null;
+}
+
 export interface PackageRepository {
+  /** Semua paket termasuk yang disembunyikan, urut seperti tampil. */
+  listAdmin(): Promise<AdminPackage[]>;
+  reorder(slugs: string[], actor: Actor): Promise<void>;
   listPublic(): Promise<PublicPackage[]>;
   getPublic(slug: string): Promise<PublicPackage | null>;
   upsertOverlay(input: PackageOverlayInput, actor: Actor): Promise<void>;
