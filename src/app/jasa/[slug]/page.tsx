@@ -3,7 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, X } from 'lucide-react';
+import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { getPublicServiceSlugs } from '@/lib/server-catalog';
 import { findService, listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
@@ -14,9 +14,15 @@ import { getSlot } from '@/lib/media/slots';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { PcStage } from '@/components/three/PcStage';
 import type { SceneMode } from '@/components/three/PcExplodeScene';
-import { MobileActionBar } from '@/components/ui/MobileActionBar';
+import { StickyBuyBar } from '@/components/ui/StickyBuyBar';
+import { MediaCard } from '@/components/ui/MediaCard';
+import { PcbLines } from '@/components/ui/PcbLines';
+import { BookingSheetButton } from '@/components/service/BookingSheetButton';
+import { FaqList } from '@/components/service/FaqList';
+import { ServiceTabs } from '@/components/service/ServiceTabs';
+import { STORE_WARRANTY_TEXT } from '@/lib/constants';
 import { PageShell } from '@/components/ui/PageShell';
-import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
+import { NAV_BACK } from '@/lib/motion';
 
 interface JasaDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -88,7 +94,10 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   }
 
   const allServices = await listServices();
-  const { whatsapp } = await getContent('site.contact');
+  const [{ whatsapp }, { service: faqs }] = await Promise.all([
+    getContent('site.contact'),
+    getContent('site.faq'),
+  ]);
   const relatedServices = [
     ...allServices.filter((item) => item.category === service.category && item.slug !== service.slug),
     ...allServices.filter((item) => item.category !== service.category && item.popular),
@@ -120,8 +129,8 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
           ]}
         />
 
-        <section className="mx-2 mt-2 rounded-lg bg-block-clay md:mx-3 md:mt-3 md:rounded-xl">
-          <div className="kss-container py-6 lg:py-10">
+        <section className="kss-block kss-block-clay mt-2 md:mt-3">
+          <div className="kss-container py-5 lg:py-10">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm text-zinc-600">
               <Link transitionTypes={NAV_BACK} href="/" className="hover:text-ink">
                 Beranda
@@ -136,106 +145,139 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
               </span>
             </nav>
 
-            <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="order-2 lg:order-1 lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2">
-                  {service.badge && <span className="kss-tag kss-tag-neutral bg-white">{service.badge}</span>}
-                  <span className="kss-label flex items-center gap-1.5 text-ink">
-                    <Clock aria-hidden className="h-4 w-4" />
-                    {service.duration}
-                  </span>
-                </div>
-                <h1 className="mt-3 text-[clamp(1.875rem,4vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink">
-                  {service.title}
-                </h1>
-                <p className="mt-3 max-w-[56ch] text-body text-ink">{service.description}</p>
-                <div className="mt-5">
-                  <span className="kss-label block text-zinc-600">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
-                  <ServicePrice price={service.price} priceMax={service.priceMax} className="text-2xl text-ink" />
-                </div>
-                <div className="mt-5 hidden gap-2 md:flex">
+            <div className="mt-4 grid gap-4 lg:grid-cols-12 lg:items-center lg:gap-6">
+              <div className="overflow-hidden rounded-lg lg:col-span-7">
+                <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 720px, 100vw" lcp morph />
+              </div>
+              <div className="rounded-lg bg-paper p-5 lg:col-span-5 lg:p-7">
+                {service.badge && <span className="kss-tag kss-tag-neutral">{service.badge}</span>}
+                <h1 className="mt-2 text-h1-page text-balance text-ink">{service.title}</h1>
+                <p className="mt-3 max-w-[56ch] text-body text-ink-soft">{service.description}</p>
+                <dl className="mt-4 divide-y divide-line border-y border-line">
+                  <div className="py-3">
+                    <dt className="kss-label text-zinc-500">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</dt>
+                    <dd className="mt-1">
+                      <ServicePrice price={service.price} priceMax={service.priceMax} className="text-3xl text-ink" />
+                    </dd>
+                  </div>
+                  <div className="flex items-start gap-2.5 py-3 text-body-sm">
+                    <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                    <dt className="w-24 shrink-0 text-zinc-500">Durasi</dt>
+                    <dd className="font-semibold text-ink">{service.duration}</dd>
+                  </div>
+                  <div className="flex items-start gap-2.5 py-3 text-body-sm">
+                    <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                    <dt className="w-24 shrink-0 text-zinc-500">Komponen</dt>
+                    <dd className="font-semibold text-ink">{STORE_WARRANTY_TEXT}</dd>
+                  </div>
+                </dl>
+                <div className="mt-5 hidden flex-wrap gap-2 md:flex">
+                  <BookingSheetButton serviceTitle={service.title} className="kss-btn-primary h-12 px-6 text-sm lg:hidden" />
+                  <a href={`#${formId}`} className="kss-btn-primary hidden h-12 px-6 text-sm lg:inline-flex">
+                    <CalendarClock aria-hidden className="h-4 w-4" />
+                    Booking
+                  </a>
                   <a href={askUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-dark h-12 px-6 text-sm">
                     <MessageCircle aria-hidden className="h-4 w-4" />
                     Tanya teknisi
                   </a>
-                  <a href={`#${formId}`} className="kss-btn-primary h-12 px-6 text-sm lg:hidden">
-                    <CalendarClock aria-hidden className="h-4 w-4" />
-                    Booking
-                  </a>
                 </div>
-              </div>
-              <div className="order-1 overflow-hidden rounded-lg lg:order-2 lg:col-span-5">
-                <ServiceMedia slug={service.slug} sizes="(min-width: 1024px) 520px, 100vw" lcp morph />
               </div>
             </div>
           </div>
         </section>
 
         <div className="kss-container grid grid-cols-1 gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:py-12">
-          <div className="space-y-8">
-            <section aria-labelledby="cakupan">
-              <h2 id="cakupan" className="font-display text-2xl font-bold text-ink">
-                Cakupan pekerjaan
-              </h2>
-              <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {service.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 rounded-md border border-line bg-white p-3 text-body-sm text-ink">
-                    <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-3 space-y-2">
-                {[
-                  { title: 'Yang termasuk', items: service.includes || service.features, Icon: Check },
-                  { title: 'Yang tidak termasuk', items: excludes, Icon: X },
-                ].map(({ title, items, Icon }) => (
-                  <details key={title} className="group rounded-md border border-line bg-white px-4">
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                      {title}
-                      <ChevronRight aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90" />
-                    </summary>
-                    <ul className="space-y-1.5 pb-4">
-                      {items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-body-sm text-zinc-600">
-                          <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ))}
-              </div>
-            </section>
+          <div className="min-w-0 space-y-8">
+            <ServiceTabs
+              key={service.slug}
+              tabs={[
+                {
+                  label: 'Rincian',
+                  content: (
+                    <>
+                      <h2 className="sr-only">Rincian pekerjaan</h2>
+                      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5 rounded-md border border-line bg-white p-3 text-body-sm text-ink">
+                            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-3 space-y-2">
+                        {[
+                          { title: 'Yang termasuk', items: service.includes || service.features, Icon: Check },
+                          { title: 'Yang tidak termasuk', items: excludes, Icon: X },
+                        ].map(({ title, items, Icon }) => (
+                          <details key={title} className="group rounded-md border border-line bg-white px-4">
+                            <summary className="kss-focusable flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-body font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                              {title}
+                              <ChevronRight aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90" />
+                            </summary>
+                            <ul className="space-y-1.5 pb-4">
+                              {items.map((item) => (
+                                <li key={item} className="flex items-start gap-2 text-body-sm text-zinc-600">
+                                  <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        ))}
+                      </div>
+                    </>
+                  ),
+                },
+                {
+                  label: 'Proses',
+                  content: (
+                    <>
+                      <h2 className="sr-only">Alur pengerjaan</h2>
+                      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {WORK_STEPS.map((step, index) => (
+                          <li key={step} className="rounded-md bg-block-butter p-4">
+                            <span aria-hidden className="kss-num block text-[2.5rem] font-semibold leading-none text-orange-800">
+                              {index + 1}
+                            </span>
+                            <span className="mt-2 block text-body-sm text-ink">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  ),
+                },
+                ...(faqs.length > 0
+                  ? [
+                      {
+                        label: 'FAQ',
+                        content: (
+                          <>
+                            <h2 className="sr-only">Pertanyaan yang sering diajukan</h2>
+                            <FaqList items={faqs} />
+                          </>
+                        ),
+                      },
+                    ]
+                  : []),
+              ]}
+            />
 
             {model && (
-              <section aria-labelledby="bagian-dikerjakan" className="rounded-lg bg-block-ink p-4 text-zinc-100 sm:p-6">
-                <h2 id="bagian-dikerjakan" className="font-display text-2xl font-bold text-white">
+              <section aria-labelledby="bagian-dikerjakan" className="relative overflow-hidden rounded-lg bg-block-ink p-4 text-zinc-100 sm:p-6">
+                <PcbLines className="-right-16 top-0 w-[28rem] text-white opacity-10" />
+                <h2 id="bagian-dikerjakan" className="relative font-display text-2xl font-bold text-white">
                   Bagian yang dikerjakan
                 </h2>
-                <p className="mt-1 text-body-sm text-zinc-300">{model.note}</p>
-                <div className="mx-auto mt-3 max-w-2xl">
+                <p className="relative mt-1 text-body-sm text-zinc-300">{model.note}</p>
+                <div className="relative mx-auto mt-3 max-w-2xl">
                   <PcStage mode={model.mode} label={service.title} sizes="(min-width: 1024px) 672px, 100vw" />
                 </div>
               </section>
             )}
-
-            <section aria-labelledby="alur">
-              <h2 id="alur" className="font-display text-2xl font-bold text-ink">
-                Alur pengerjaan
-              </h2>
-              <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {WORK_STEPS.map((step, index) => (
-                  <li key={step} className="flex items-start gap-3 rounded-md bg-block-butter p-4">
-                    <span className="kss-num text-body-sm font-semibold text-orange-800">0{index + 1}</span>
-                    <span className="text-body-sm text-ink">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
             <div id={formId} data-booking-form className="scroll-mt-24 rounded-lg border border-line bg-white p-5">
               <h2 className="font-display text-xl font-bold text-ink">Booking jadwal</h2>
               <p className="mb-4 mt-1 text-body-sm text-zinc-600">Isi form singkat, lalu pesan WhatsApp terbuka otomatis.</p>
@@ -245,49 +287,50 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
         </div>
 
         {relatedServices.length > 0 && (
-          <section aria-labelledby="terkait" className="kss-container pb-10 lg:pb-14">
-            <h2 id="terkait" className="font-display text-2xl font-bold text-ink">
-              Layanan terkait
-            </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {relatedServices.map((related) => (
-                <li key={related.slug} className="overflow-hidden rounded-md border border-line bg-white">
-                  <Link transitionTypes={NAV_FORWARD} href={`/jasa/${related.slug}`} className="flex h-full flex-col">
-                    <ServiceMedia slug={related.slug} sizes="(min-width: 640px) 33vw, 100vw" morph />
-                    <span className="flex flex-1 flex-col p-4">
-                      <span className="kss-label text-zinc-500">{related.duration}</span>
-                      <span className="mt-1 font-display text-lg font-bold leading-snug text-ink">{related.title}</span>
-                      <span className="mt-auto block pt-3">
-                        <ServicePrice price={related.price} className="text-lg text-ink" />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <section aria-labelledby="terkait" className="kss-block kss-block-steel py-8 lg:py-12">
+            <div className="kss-container">
+              <h2 id="terkait" className="text-h2 text-ink">
+                Layanan terkait
+              </h2>
+              <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {relatedServices.map((related) => (
+                  <li key={related.slug}>
+                    <MediaCard
+                      href={`/jasa/${related.slug}`}
+                      title={related.title}
+                      meta={related.duration}
+                      media={<ServiceMedia slug={related.slug} sizes="(min-width: 640px) 33vw, 100vw" />}
+                      price={<ServicePrice price={related.price} className="text-lg text-ink" />}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         )}
 
-        <MobileActionBar hideNear={formId}>
-          <div className="min-w-0">
-            <span className="block text-meta text-zinc-600">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</span>
-            <ServicePrice price={service.price} className="text-lg text-ink" />
-          </div>
-          <div className="flex shrink-0 gap-2">
-            <a
-              href={askUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Tanya teknisi lewat WhatsApp"
-              className="kss-btn-dark h-11 w-11 px-0"
-            >
-              <MessageCircle aria-hidden className="h-4 w-4" />
-            </a>
-            <a href={`#${formId}`} className="kss-btn-primary h-11 px-5 text-sm">
-              Booking
-            </a>
-          </div>
-        </MobileActionBar>
+        <StickyBuyBar
+          summary={
+            <>
+              <span className="block text-meta text-zinc-600">{service.price ? 'Biaya jasa mulai' : service.duration}</span>
+              <ServicePrice price={service.price} className="text-lg text-ink" askClassName="text-meta font-semibold text-ink" />
+            </>
+          }
+          action={
+            <>
+              <a
+                href={askUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tanya teknisi lewat WhatsApp"
+                className="kss-btn-dark h-11 w-11 px-0"
+              >
+                <MessageCircle aria-hidden className="h-4 w-4" />
+              </a>
+              <BookingSheetButton serviceTitle={service.title} className="kss-btn-primary h-11 px-5 text-sm" />
+            </>
+          }
+        />
       </>
     </PageShell>
   );
