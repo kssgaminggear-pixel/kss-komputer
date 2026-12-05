@@ -15,6 +15,7 @@ import { ConflictError, StorageDisabledError } from '@/lib/data/errors';
 import { normalizePhone } from '@/lib/data/repos/drizzle/accounts';
 import type { CustomerExport, Order, OrderSummary, SessionUser, User } from '@/lib/data/repos/types';
 import { emailChannel, sendEmail } from '@/lib/email';
+import { PAYMENT_WINDOW_MS } from '@/lib/orders/transitions';
 import { can, getAdmin } from './admin';
 
 export type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
@@ -194,7 +195,9 @@ export async function getMyProfile(next = '/akun'): Promise<User> {
 
 export async function listMyOrders(next = '/akun/pesanan'): Promise<OrderSummary[]> {
   const session = await requireCustomer(next);
-  return (await repos()).orders.listForCustomer(session.id);
+  const { orders } = await repos();
+  await orders.expireOverdue(new Date(Date.now() - PAYMENT_WINDOW_MS));
+  return orders.listForCustomer(session.id);
 }
 
 /** `null` juga untuk pesanan orang lain, sehingga tidak bisa dibedakan dari kode yang tidak ada. */

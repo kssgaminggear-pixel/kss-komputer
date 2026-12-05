@@ -6,7 +6,7 @@ import { Price } from '@/components/ui/Price';
 import { StatusPill, type StatusTone } from '@/components/ui/StatusPill';
 import type { OrderStatus, OrderSummary } from '@/lib/data/repos/types';
 
-const STATUS: Record<OrderStatus, [string, StatusTone]> = {
+export const ORDER_STATUS: Record<OrderStatus, [string, StatusTone]> = {
   awaiting_shipping_quote: ['Menunggu ongkir', 'warn'],
   awaiting_payment: ['Menunggu pembayaran', 'warn'],
   payment_review: ['Pembayaran diperiksa', 'warn'],
@@ -24,7 +24,7 @@ export const orderDate = (date: Date) =>
   new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' }).format(date);
 
 export function OrderStatusPill({ status }: { status: OrderStatus }) {
-  const [label, tone] = STATUS[status];
+  const [label, tone] = ORDER_STATUS[status];
   return <StatusPill tone={tone}>{label}</StatusPill>;
 }
 

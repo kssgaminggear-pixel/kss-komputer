@@ -1,9 +1,22 @@
 /** Pesanan, pembayaran, invoice, penawaran. Aturan status ada di tabel transisi di bawah. */
-import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, lt, sql } from 'drizzle-orm';
+import { randomInt } from 'node:crypto';
 import { hashToken, newToken } from '@/lib/auth/session';
+import { ORDER_TRANSITIONS } from '@/lib/orders/transitions';
 import type { Db } from '../../db';
 import { ConflictError, NotFoundError } from '../../errors';
-import { counters, invoices, orderEvents, orderItems, orders, paymentEvents, payments, quotes, users } from '../../schema';
+import {
+  counters,
+  invoices,
+  orderEvents,
+  orderItems,
+  orders,
+  paymentEvents,
+  paymentProofs,
+  payments,
+  quotes,
+  users,
+} from '../../schema';
 import type {
   Actor,
   CheckoutInput,
@@ -24,19 +37,7 @@ import type {
 import { contentRepository } from './content';
 import { encryptField, newCode, newId, paging, toPage, writeAudit } from './shared';
 
-export const ORDER_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-  awaiting_shipping_quote: ['awaiting_payment', 'cancelled'],
-  awaiting_payment: ['payment_review', 'paid', 'cancelled', 'expired'],
-  payment_review: ['paid', 'awaiting_payment', 'cancelled'],
-  paid: ['processing', 'refunded'],
-  processing: ['ready_for_pickup', 'shipped', 'refunded'],
-  ready_for_pickup: ['completed', 'refunded'],
-  shipped: ['completed', 'refunded'],
-  completed: ['refunded'],
-  cancelled: [],
-  expired: [],
-  refunded: [],
-};
+export { ORDER_TRANSITIONS };
 
 const PAYMENT_TRANSITIONS: Record<PaymentStatus, PaymentStatus[]> = {
   pending: ['review', 'paid', 'failed', 'expired'],
@@ -46,6 +47,8 @@ const PAYMENT_TRANSITIONS: Record<PaymentStatus, PaymentStatus[]> = {
   expired: [],
   refunded: [],
 };
+
+const OPEN_PAYMENT: PaymentStatus[] = ['pending', 'review'];
 
 function money(value: number, label: string): number {
   if (!Number.isInteger(value) || value < 0 || value > 2_000_000_000) {
@@ -239,6 +242,27 @@ async function issueInvoice(db: Db, orderCode: string, actor: Actor): Promise<In
   return toInvoice(row);
 }
 
+/** Ubah status lewat tabel transisi. Lunas langsung menerbitkan invoice (titik sambung WP C3). */
+async function advanceOrder(db: Db, code: string, to: OrderStatus, actor: Actor, note?: string): Promise<Order> {
+  const order = await requireOrder(db, code);
+  if (!ORDER_TRANSITIONS[order.status].includes(to)) {
+    throw new ConflictError(`Status ${order.status} tidak bisa menjadi ${to}.`);
+  }
+  await moveOrder(db, order, to, actor, note);
+  // Pesanan yang batal tidak boleh menyisakan pembayaran terbuka.
+  if (to === 'cancelled' || to === 'expired') {
+    await db
+      .update(payments)
+      .set({ status: to === 'expired' ? 'expired' : 'failed' })
+      .where(and(eq(payments.orderId, order.id), inArray(payments.status, OPEN_PAYMENT)));
+  }
+  if (to === 'paid') {
+    await issueInvoice(db, code, actor);
+    await db.update(invoices).set({ status: 'paid' }).where(and(eq(invoices.orderId, order.id), eq(invoices.status, 'issued')));
+  }
+  return requireOrder(db, code);
+}
+
 export function orderRepository(db: Db): OrderRepository {
   const summaries = (rows: OrderRow[]) => rows.map(toSummary);
   return {
@@ -265,19 +289,7 @@ export function orderRepository(db: Db): OrderRepository {
       return toPage(summaries(rows), total, p);
     },
 
-    transition: (code, to, actor, note) =>
-      db.transaction(async (tx) => {
-        const order = await requireOrder(tx, code);
-        if (!ORDER_TRANSITIONS[order.status].includes(to)) {
-          throw new ConflictError(`Status ${order.status} tidak bisa menjadi ${to}.`);
-        }
-        await moveOrder(tx, order, to, actor, note);
-        if (to === 'paid') {
-          await issueInvoice(tx, code, actor);
-          await tx.update(invoices).set({ status: 'paid' }).where(and(eq(invoices.orderId, order.id), eq(invoices.status, 'issued')));
-        }
-        return requireOrder(tx, code);
-      }),
+    transition: (code, to, actor, note) => db.transaction((tx) => advanceOrder(tx, code, to, actor, note)),
 
     setShippingFee: (code, feeIdr, actor) =>
       db.transaction(async (tx) => {
@@ -290,12 +302,68 @@ export function orderRepository(db: Db): OrderRepository {
         await moveOrder(tx, order, 'awaiting_payment', actor, 'Ongkir ditetapkan');
         return requireOrder(tx, code);
       }),
+
+    async addNote(code, note, actor) {
+      const order = await requireOrder(db, code);
+      await db
+        .insert(orderEvents)
+        .values({ id: newId(), orderId: order.id, from: order.status, to: order.status, actorId: actor.id, note });
+    },
+
+    async expireOverdue(before) {
+      const rows = await db
+        .select({ code: orders.code })
+        .from(orders)
+        .where(and(eq(orders.status, 'awaiting_payment'), lt(orders.updatedAt, before)));
+      let expired = 0;
+      for (const { code } of rows) {
+        try {
+          await db.transaction((tx) => advanceOrder(tx, code, 'expired', { kind: 'system', id: 'system' }));
+          expired += 1;
+        } catch (error) {
+          // Sudah berubah oleh proses lain; biarkan.
+          if (!(error instanceof ConflictError)) throw error;
+        }
+      }
+      return expired;
+    },
   };
 }
 
 type PaymentRow = typeof payments.$inferSelect;
 
 const toPayment = (row: PaymentRow): Payment => row;
+
+async function movePayment(db: Db, id: string, status: PaymentStatus, actor: Actor, note?: string): Promise<Payment> {
+  const [before] = await db.select().from(payments).where(eq(payments.id, id)).for('update');
+  if (!before) throw new NotFoundError('Pembayaran tidak ditemukan.');
+  if (!PAYMENT_TRANSITIONS[before.status].includes(status)) {
+    throw new ConflictError(`Status pembayaran ${before.status} tidak bisa menjadi ${status}.`);
+  }
+  const [row] = await db
+    .update(payments)
+    .set({ status, ...(note ? { note } : {}), ...(status === 'paid' ? { paidAt: new Date() } : {}) })
+    .where(eq(payments.id, id))
+    .returning();
+  await writeAudit(db, {
+    actorId: actor.id,
+    action: 'payment.status',
+    entity: 'payment',
+    entityId: id,
+    before: { status: before.status },
+    after: { status },
+  });
+  return toPayment(row);
+}
+
+async function paymentWithOrder(db: Db, id: string) {
+  const [found] = await db
+    .select({ payment: payments, orderCode: orders.code })
+    .from(payments)
+    .innerJoin(orders, eq(orders.id, payments.orderId))
+    .where(eq(payments.id, id));
+  return found ? { ...toPayment(found.payment), orderCode: found.orderCode } : null;
+}
 
 export function paymentRepository(db: Db): PaymentRepository {
   return {
@@ -317,31 +385,98 @@ export function paymentRepository(db: Db): PaymentRepository {
       return { duplicate: !row };
     },
 
-    markStatus: (id, status, actor) =>
+    markStatus: (id, status, actor) => db.transaction((tx) => movePayment(tx, id, status, actor)),
+
+    async listPendingReview() {
+      return (await db.select().from(payments).where(eq(payments.status, 'review')).orderBy(asc(payments.createdAt))).map(toPayment);
+    },
+
+    get: (id) => paymentWithOrder(db, id),
+
+    async listForOrder(orderCode) {
+      const rows = await db
+        .select({ payment: payments, proofId: payments.proofMediaId })
+        .from(payments)
+        .innerJoin(orders, eq(orders.id, payments.orderId))
+        .where(eq(orders.code, orderCode))
+        .orderBy(desc(payments.createdAt));
+      return rows.map(({ payment, proofId }) => ({ ...toPayment(payment), hasProof: Boolean(proofId) }));
+    },
+
+    start: (input, actor) =>
       db.transaction(async (tx) => {
-        const [before] = await tx.select().from(payments).where(eq(payments.id, id)).for('update');
-        if (!before) throw new NotFoundError('Pembayaran tidak ditemukan.');
-        if (!PAYMENT_TRANSITIONS[before.status].includes(status)) {
-          throw new ConflictError(`Status pembayaran ${before.status} tidak bisa menjadi ${status}.`);
+        const [order] = await tx.select().from(orders).where(eq(orders.code, input.orderCode)).for('update');
+        if (!order) throw new NotFoundError('Pesanan tidak ditemukan.');
+        if (order.status !== 'awaiting_payment') throw new ConflictError('Pesanan ini tidak sedang menunggu pembayaran.');
+        await tx
+          .update(payments)
+          .set({ status: 'failed' })
+          .where(and(eq(payments.orderId, order.id), eq(payments.status, 'pending')));
+
+        let amount = order.totalIdr;
+        if (input.uniqueAmount) {
+          // Dua pesanan bernominal sama tidak boleh mendapat kode yang sama pada saat bersamaan.
+          await tx.execute(sql`select pg_advisory_xact_lock(727001)`);
+          const open = await tx.select({ amount: payments.amountIdr }).from(payments).where(inArray(payments.status, OPEN_PAYMENT));
+          const taken = new Set(open.map((row) => row.amount));
+          const start = randomInt(999);
+          const code = Array.from({ length: 999 }, (_, index) => ((start + index) % 999) + 1).find(
+            (candidate) => !taken.has(order.totalIdr + candidate)
+          );
+          if (!code) throw new ConflictError('Kode unik sedang habis. Coba lagi nanti.');
+          amount += code;
         }
         const [row] = await tx
-          .update(payments)
-          .set({ status, ...(status === 'paid' ? { paidAt: new Date() } : {}) })
-          .where(eq(payments.id, id))
+          .insert(payments)
+          .values({
+            id: newId(),
+            orderId: order.id,
+            provider: input.provider,
+            providerRef: input.providerRef ?? null,
+            amountIdr: money(amount, 'Nominal'),
+            status: 'pending',
+            expiresAt: input.expiresAt,
+          })
           .returning();
-        await writeAudit(tx, {
-          actorId: actor.id,
-          action: 'payment.status',
-          entity: 'payment',
-          entityId: id,
-          before: { status: before.status },
-          after: { status },
-        });
+        await writeAudit(tx, { actorId: actor.id, action: 'payment.start', entity: 'payment', entityId: row.id });
         return toPayment(row);
       }),
 
-    async listPendingReview() {
-      return (await db.select().from(payments).where(eq(payments.status, 'review'))).map(toPayment);
+    attachProof: (paymentId, proof, actor) =>
+      db.transaction(async (tx) => {
+        const found = await paymentWithOrder(tx, paymentId);
+        if (!found) throw new NotFoundError('Pembayaran tidak ditemukan.');
+        if (found.provider !== 'manual' || found.status !== 'pending') {
+          throw new ConflictError('Bukti tidak bisa diunggah untuk pembayaran ini.');
+        }
+        await advanceOrder(tx, found.orderCode, 'payment_review', actor);
+        const proofId = newId();
+        await tx
+          .insert(paymentProofs)
+          .values({ id: proofId, paymentId, mime: proof.mime, data: Buffer.from(proof.data).toString('base64') });
+        await tx.update(payments).set({ proofMediaId: proofId }).where(eq(payments.id, paymentId));
+        return movePayment(tx, paymentId, 'review', actor);
+      }),
+
+    settle: (paymentId, outcome, actor, note) =>
+      db.transaction(async (tx) => {
+        const found = await paymentWithOrder(tx, paymentId);
+        if (!found) throw new NotFoundError('Pembayaran tidak ditemukan.');
+        const payment = await movePayment(tx, paymentId, outcome, actor, note);
+        const order = await requireOrder(tx, found.orderCode);
+        if (outcome === 'paid') await advanceOrder(tx, order.code, 'paid', actor);
+        // Bukti ditolak: pesanan kembali menunggu pembayaran.
+        else if (order.status === 'payment_review') await advanceOrder(tx, order.code, 'awaiting_payment', actor, note);
+        return payment;
+      }),
+
+    async getProof(paymentId) {
+      const [row] = await db
+        .select()
+        .from(paymentProofs)
+        .innerJoin(payments, eq(payments.proofMediaId, paymentProofs.id))
+        .where(eq(payments.id, paymentId));
+      return row ? { mime: row.payment_proofs.mime, data: new Uint8Array(Buffer.from(row.payment_proofs.data, 'base64')) } : null;
     },
   };
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import PaketDetailContent from './PaketDetailClient';
+import { accountsEnabled } from '@/lib/auth/accounts-enabled';
 import { getPublicPrebuilts } from '@/lib/server-catalog';
 import { findPackage } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
@@ -79,7 +80,7 @@ export default async function PaketDetailPage({ params }: PaketDetailPageProps) 
             ]),
           ]}
         />
-        <PaketDetailContent pkg={pkg} faqs={faqs} />
+        <PaketDetailContent pkg={pkg} faqs={faqs} checkout={accountsEnabled()} />
       </>
     </PageShell>
   );

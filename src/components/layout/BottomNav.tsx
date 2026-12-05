@@ -17,7 +17,7 @@ import {
   ChevronRight,
   User,
 } from 'lucide-react';
-import { selectCartCount, useRetailCartStore } from '@/store/useRetailCartStore';
+import { selectCartCount, useCartStore } from '@/store/useCartStore';
 import { useHydrated } from '@/lib/useHydrated';
 import { NAV_FORWARD, NAV_TAB } from '@/lib/motion';
 
@@ -26,8 +26,8 @@ export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
   const isHydrated = useHydrated();
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
-  const retailCartCount = useRetailCartStore(selectCartCount);
-  const openRetailCart = useRetailCartStore((state) => state.openCart);
+  const retailCartCount = useCartStore(selectCartCount);
+  const openRetailCart = useCartStore((state) => state.openCart);
 
   // Tutup panel "Lainnya" saat berpindah halaman
   const [prevPathname, setPrevPathname] = useState(pathname);

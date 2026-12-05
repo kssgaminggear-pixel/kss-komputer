@@ -20,7 +20,7 @@ import {
   Building2,
   MapPin,
 } from 'lucide-react';
-import { selectCartCount, useRetailCartStore } from '@/store/useRetailCartStore';
+import { selectCartCount, useCartStore } from '@/store/useCartStore';
 import { DEFAULT_CONTACT, waUrl, whatsappDisplay } from '@/lib/contact';
 import { useContact } from '@/components/layout/SiteData';
 import dynamic from 'next/dynamic';
@@ -67,8 +67,8 @@ export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
     setIsMobileMenuOpen(false);
   }
 
-  const retailCartCount = useRetailCartStore(selectCartCount);
-  const openRetailCart = useRetailCartStore((state) => state.openCart);
+  const retailCartCount = useCartStore(selectCartCount);
+  const openRetailCart = useCartStore((state) => state.openCart);
 
   // Keyboard shortcut Ctrl+K / Cmd+K
   useEffect(() => {

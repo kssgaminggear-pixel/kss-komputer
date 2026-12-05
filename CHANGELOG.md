@@ -33,6 +33,16 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Konsultasi mendapat kepala halaman bergambar; pertanyaan, rekomendasi, dan pesan WhatsApp tidak berubah.
 - Cek pesanan (masih data contoh) memakai formulir besar dan linimasa tahap; kolom 4 digit nomor WhatsApp ditampilkan tetapi belum aktif.
 
+### Added (WP C2: keranjang, checkout, pesanan)
+- Satu keranjang untuk produk Toko, paket (satu baris total paket), dan jasa yang harganya sudah diisi; isi keranjang lama dipindahkan otomatis. Jasa tanpa harga tetap lewat booking atau WhatsApp.
+- Checkout di situs (ambil di toko atau dikirim) dengan harga dihitung ulang di server; pesanan kirim menunggu ongkir dari admin; batas bayar 24 jam.
+- Pembayaran transfer bank dengan nominal berkode unik dan unggah bukti; simulator untuk uji coba, tidak pernah aktif di produksi.
+- Admin: daftar dan detail pesanan, ongkir, ubah status, catatan internal, antrean bukti transfer, serta pengisian rekening oleh pemilik. Transfer bank baru ditawarkan setelah rekening diisi.
+- Tanpa penyimpanan (produksi saat ini) pemesanan tetap lewat WhatsApp dan Tokopedia seperti sebelumnya.
+
+### Security (WP C2)
+- Pesanan dan bukti bayar hanya terbaca pemiliknya dan admin yang berhak; bukti disimpan di luar pustaka media publik dan dikodekan ulang tanpa metadata.
+
 ### Added (WP C1: akun pelanggan)
 - Pelanggan bisa daftar (nomor WhatsApp, email opsional), masuk, keluar, melihat riwayat pesanan, mengunduh datanya, dan menghapus akun. Aktif di mode `local` dan `demo`; tanpa penyimpanan halaman `/akun` menampilkan "Akun segera hadir" dan tombol akun disembunyikan.
 - Lupa sandi: tautan sekali pakai lewat email bila `RESEND_API_KEY` dan `EMAIL_FROM` diisi; tanpa itu pelanggan diarahkan ke admin, yang membuat tautan atur sandi di `/admin/pelanggan`.

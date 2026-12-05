@@ -22,12 +22,12 @@ export function Visual() {
 }
 
 /** Mode `off` atau akun belum dibuka: jalur WhatsApp dan Tokopedia tetap jalan. */
-function ComingSoon() {
+function ComingSoon({ title }: { title: string }) {
   return (
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:items-center">
       <Visual />
       <div>
-        <h1 className="font-display text-h2 font-extrabold tracking-tight text-ink">Akun segera hadir</h1>
+        <h1 className="font-display text-h2 font-extrabold tracking-tight text-ink">{title}</h1>
         <p className="mt-2 text-body-sm text-ink-soft">Sementara ini pesan lewat WhatsApp atau Tokopedia.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer" className="kss-btn-wa">
@@ -45,7 +45,7 @@ function ComingSoon() {
 }
 
 /** Anak hanya dijalankan bila akun aktif, di dalam Suspense karena membaca permintaan. */
-export function AccountPage({ children }: { children: React.ReactNode }) {
+export function AccountPage({ children, offTitle = 'Akun segera hadir' }: { children: React.ReactNode; offTitle?: string }) {
   return (
     <PageShell>
       <div className="kss-container py-6 lg:py-10">
@@ -54,7 +54,7 @@ export function AccountPage({ children }: { children: React.ReactNode }) {
             {children}
           </Suspense>
         ) : (
-          <ComingSoon />
+          <ComingSoon title={offTitle} />
         )}
       </div>
     </PageShell>

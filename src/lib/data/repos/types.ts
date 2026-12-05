@@ -299,6 +299,10 @@ export interface OrderRepository {
   listAdmin(q: OrderQuery): Promise<Page<OrderSummary>>;
   transition(code: string, to: OrderStatus, actor: Actor, note?: string): Promise<Order>;
   setShippingFee(code: string, feeIdr: number, actor: Actor): Promise<Order>;
+  /** Catatan internal admin di linimasa; status tidak berubah. */
+  addNote(code: string, note: string, actor: Actor): Promise<void>;
+  /** Pesanan `awaiting_payment` yang tidak berubah sejak `before` menjadi `expired`. */
+  expireOverdue(before: Date): Promise<number>;
 }
 
 export type PaymentStatus = 'pending' | 'review' | 'paid' | 'failed' | 'expired' | 'refunded';
@@ -317,6 +321,22 @@ export interface Payment extends NewPayment {
   id: string;
   status: PaymentStatus;
   paidAt: Date | null;
+  note: string | null;
+  createdAt: Date;
+}
+
+export interface StartPayment {
+  orderCode: string;
+  provider: NewPayment['provider'];
+  providerRef?: string | null;
+  /** Nominal = total pesanan + 1..999 yang belum dipakai pembayaran terbuka lain. */
+  uniqueAmount?: boolean;
+  expiresAt: Date;
+}
+
+export interface PaymentProof {
+  mime: string;
+  data: Uint8Array;
 }
 
 export interface PaymentEvent {
@@ -332,6 +352,16 @@ export interface PaymentRepository {
   recordEvent(evt: PaymentEvent): Promise<{ duplicate: boolean }>;
   markStatus(id: string, status: PaymentStatus, actor: Actor): Promise<Payment>;
   listPendingReview(): Promise<Payment[]>;
+  get(id: string): Promise<(Payment & { orderCode: string }) | null>;
+  /** Terbaru di depan. */
+  listForOrder(orderCode: string): Promise<(Payment & { hasProof: boolean })[]>;
+  /** Pembayaran baru untuk pesanan yang menunggu pembayaran; yang masih terbuka digugurkan. */
+  start(input: StartPayment, actor: Actor): Promise<Payment>;
+  /** Simpan bukti dan pindahkan pembayaran serta pesanan ke pemeriksaan, sekaligus. */
+  attachProof(paymentId: string, proof: PaymentProof, actor: Actor): Promise<Payment>;
+  /** Hasil akhir pembayaran dan dampaknya pada pesanan dalam satu transaksi. */
+  settle(paymentId: string, outcome: 'paid' | 'failed' | 'expired', actor: Actor, note?: string): Promise<Payment>;
+  getProof(paymentId: string): Promise<PaymentProof | null>;
 }
 
 export interface InvoiceSnapshot {

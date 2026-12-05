@@ -8,6 +8,7 @@ import { getPublicServiceSlugs } from '@/lib/server-catalog';
 import { findService, listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
 import { BookingForm } from '@/components/service/BookingForm';
+import { ServiceCartButton } from '@/components/cart/ServiceCartButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo';
 import { getSlot } from '@/lib/media/slots';
@@ -158,6 +159,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
                     <dt className="kss-label text-zinc-500">{service.price ? 'Biaya jasa mulai' : 'Biaya jasa'}</dt>
                     <dd className="mt-1">
                       <ServicePrice price={service.price} priceMax={service.priceMax} className="text-3xl text-ink" />
+                      <ServiceCartButton service={service} className="mt-3 h-11 px-5" />
                     </dd>
                   </div>
                   <div className="flex items-start gap-2.5 py-3 text-body-sm">
