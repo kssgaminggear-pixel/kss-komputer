@@ -157,7 +157,7 @@ export default async function RootLayout({
             <BottomNav showAccount={showAccount} />
           </Suspense>
         </div>
-        <RetailCartDrawer />
+        <RetailCartDrawer checkout={showAccount} />
         <ServiceWorkerRegister />
         <MotionPolicy />
         </SiteDataProvider>

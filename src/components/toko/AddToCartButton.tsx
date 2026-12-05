@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
-import { useRetailCartStore, type RetailCartInput } from '@/store/useRetailCartStore';
+import { useCartStore, type CartInput } from '@/store/useCartStore';
 
 export function AddToCartButton({
   product,
@@ -12,7 +12,7 @@ export function AddToCartButton({
   primary = false,
   label = 'Keranjang',
 }: {
-  product: RetailCartInput;
+  product: CartInput;
   disabled?: boolean;
   className?: string;
   /** Tombol bulat 44px; teksnya tetap dibacakan pembaca layar. */
@@ -21,7 +21,7 @@ export function AddToCartButton({
   primary?: boolean;
   label?: string;
 }) {
-  const addItem = useRetailCartStore((state) => state.addItem);
+  const addItem = useCartStore((state) => state.addItem);
   const [added, setAdded] = useState(false);
 
   return (

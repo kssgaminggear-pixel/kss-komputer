@@ -145,6 +145,7 @@ function ProdukCard({ item, lcp, Name }: { item: CatalogProdukItem; lcp: boolean
               name: item.name,
               unitPrice: item.priceIdr,
               tokopediaUrl: item.tokopediaUrl ?? '',
+              image: item.image,
             }}
           />
         </div>

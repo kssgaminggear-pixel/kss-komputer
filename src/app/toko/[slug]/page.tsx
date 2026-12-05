@@ -66,6 +66,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     name: product.name,
     unitPrice: product.priceIdr,
     tokopediaUrl: product.tokopediaUrl,
+    image: product.image,
   };
 
   const tokopediaButton = (className: string) => (

@@ -70,6 +70,7 @@ export function ProductCard({ product }: { product: PublicMarketplaceProduct }) 
             name: product.name,
             unitPrice: product.priceIdr,
             tokopediaUrl: product.tokopediaUrl,
+            image: product.image,
           }}
         />
       </div>

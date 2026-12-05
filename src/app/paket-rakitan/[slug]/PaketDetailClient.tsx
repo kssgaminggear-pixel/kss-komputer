@@ -14,6 +14,7 @@ import { Price } from '@/components/ui/Price';
 import { Gallery } from '@/components/ui/Gallery';
 import { StickyBuyBar } from '@/components/ui/StickyBuyBar';
 import { PaketIsi3d } from '@/components/three/PaketIsi3d';
+import { AddToCartButton } from '@/components/toko/AddToCartButton';
 import { NAV_BACK } from '@/lib/motion';
 
 const INCLUDED = [
@@ -22,7 +23,15 @@ const INCLUDED = [
   { icon: Clock, title: 'Jadwal selesai', text: 'Dikonfirmasi lewat WhatsApp.' },
 ];
 
-export default function PaketDetailContent({ pkg, faqs }: { pkg: PublicPrebuiltPCDTO; faqs: FaqItem[] }) {
+export default function PaketDetailContent({
+  pkg,
+  faqs,
+  checkout = false,
+}: {
+  pkg: PublicPrebuiltPCDTO;
+  faqs: FaqItem[];
+  checkout?: boolean;
+}) {
   const contact = useContact();
   // Bagian yang sedang disorot pada model 3D.
   const [focusCategory, setFocusCategory] = useState<PackageSpecCategory | null>(null);
@@ -113,9 +122,26 @@ export default function PaketDetailContent({ pkg, faqs }: { pkg: PublicPrebuiltP
                 <ExternalLink aria-hidden className="h-4 w-4" />
               </a>
             </div>
-            <div className="mt-3">
-              <PaymentInfo />
-            </div>
+            {checkout ? (
+              // Satu baris "total paket"; rincian harga komponen tidak pernah ada.
+              <AddToCartButton
+                label="Tambah ke keranjang"
+                className="mt-2 h-12 w-full"
+                product={{
+                  kind: 'paket',
+                  id: pkg.slug,
+                  slug: pkg.slug,
+                  name: pkg.name,
+                  unitPrice: pkg.totalBundlePrice,
+                  image,
+                  tokopediaUrl: pkg.tokopediaUrl,
+                }}
+              />
+            ) : (
+              <div className="mt-3">
+                <PaymentInfo />
+              </div>
+            )}
           </div>
         </aside>
 

@@ -220,9 +220,24 @@ export const payments = pgTable(
     proofMediaId: text('proof_media_id'),
     expiresAt: time('expires_at'),
     paidAt: time('paid_at'),
+    /** Alasan penolakan atau kegagalan yang boleh dibaca pelanggan. */
+    note: text('note'),
+    createdAt: createdAt(),
   },
   (t) => [index('payments_order').on(t.orderId)]
 );
+
+/** Bukti transfer disimpan di database, bukan di pustaka media: hanya pemilik pesanan dan admin yang boleh membacanya. */
+export const paymentProofs = pgTable('payment_proofs', {
+  id: text('id').primaryKey(),
+  paymentId: text('payment_id')
+    .notNull()
+    .references(() => payments.id, { onDelete: 'cascade' }),
+  mime: text('mime').notNull(),
+  /** Isi berkas dalam base64. */
+  data: text('data').notNull(),
+  createdAt: createdAt(),
+});
 
 export const paymentEvents = pgTable(
   'payment_events',
