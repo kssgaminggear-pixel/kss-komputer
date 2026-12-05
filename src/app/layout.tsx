@@ -15,6 +15,8 @@ import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { MotionPolicy } from '@/components/layout/MotionPolicy';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { PreviewBar } from '@/components/layout/PreviewBar';
+import { AccountSlot } from '@/app/akun/_components/AccountSlot';
+import { accountsEnabled } from '@/lib/auth/accounts-enabled';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -98,6 +100,7 @@ export default function RootLayout({
     { href: '/jasa', label: 'Semua layanan' },
     { href: '/konsultasi', label: 'Konsultasi' },
   ];
+  const showAccount = accountsEnabled();
   const shopLinks = [
     { href: '/paket-rakitan', label: 'Paket PC siap pakai' },
     ...[...getMarketplaceEtalase()]
@@ -129,14 +132,24 @@ export default function RootLayout({
         {/* Tinggi sama dengan navbar asli (tes: tests/visual/navbar-tinggi.spec.ts) agar konten tidak terdorong saat navbar tiba. */}
         <div data-site-chrome className="contents">
           <Suspense fallback={<div aria-hidden className="h-[57px] sm:h-[89px] md:h-[97px]" />}>
-            <Navbar serviceLinks={serviceLinks} shopLinks={shopLinks} />
+            <Navbar
+              serviceLinks={serviceLinks}
+              shopLinks={shopLinks}
+              accountSlot={
+                showAccount ? (
+                  <Suspense fallback={<span aria-hidden className="hidden h-9 w-9 md:block" />}>
+                    <AccountSlot />
+                  </Suspense>
+                ) : null
+              }
+            />
           </Suspense>
         </div>
         <main id="konten" tabIndex={-1} className="flex-1 w-full focus:outline-none">{children}</main>
         <div data-site-chrome className="contents">
           <Footer />
           <Suspense fallback={null}>
-            <BottomNav />
+            <BottomNav showAccount={showAccount} />
           </Suspense>
         </div>
         <RetailCartDrawer />

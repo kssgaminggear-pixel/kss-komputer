@@ -1,9 +1,9 @@
 /** Pengguna dan sesi. Token hanya disimpan sebagai hash. */
-import { and, count, eq, gt, isNull } from 'drizzle-orm';
+import { and, count, desc, eq, gt, inArray, isNull } from 'drizzle-orm';
 import { SESSION_POLICY, hashToken, newToken } from '@/lib/auth/session';
 import type { Db } from '../../db';
 import { ConflictError } from '../../errors';
-import { addresses, counters, passwordResets, sessions, users } from '../../schema';
+import { addresses, counters, orderItems, orders, passwordResets, quotes, serviceTickets, sessions, users } from '../../schema';
 import type { AdminRole, NewUser, SessionRepository, User, UserKind, UserRepository } from '../types';
 import { newId, writeAudit } from './shared';
 
@@ -119,6 +119,60 @@ export function userRepository(db: Db): UserRepository {
       });
     },
 
+    async exportCustomer(id) {
+      const [user] = await db
+        .select()
+        .from(users)
+        .where(and(eq(users.id, id), eq(users.kind, 'customer'), isNull(users.deletedAt)));
+      if (!user) return null;
+      const [addressRows, sessionRows, orderRows, ticketRows, quoteRows] = await Promise.all([
+        db.select().from(addresses).where(eq(addresses.userId, id)),
+        db.select().from(sessions).where(eq(sessions.userId, id)),
+        db.select().from(orders).where(eq(orders.customerId, id)).orderBy(desc(orders.createdAt)),
+        db.select().from(serviceTickets).where(eq(serviceTickets.customerId, id)).orderBy(desc(serviceTickets.createdAt)),
+        db.select().from(quotes).where(eq(quotes.customerId, id)).orderBy(desc(quotes.createdAt)),
+      ]);
+      const items = orderRows.length
+        ? await db.select().from(orderItems).where(inArray(orderItems.orderId, orderRows.map((row) => row.id)))
+        : [];
+      return {
+        profile: { name: user.name, email: user.email, phoneWa: user.phoneWa, createdAt: user.createdAt },
+        addresses: addressRows.map(({ label, recipient, phoneWa, line, city, postalCode }) => ({
+          label,
+          recipient,
+          phoneWa,
+          line,
+          city,
+          postalCode,
+        })),
+        sessions: sessionRows.map((row) => ({ lastSeenAt: row.lastSeenAt, expiresAt: row.expiresAt, userAgent: row.ua })),
+        orders: orderRows.map((row) => ({
+          code: row.code,
+          status: row.status,
+          fulfillment: row.fulfillment,
+          address: row.address,
+          notes: row.notes,
+          totalIdr: row.totalIdr,
+          createdAt: row.createdAt,
+          items: items.filter((item) => item.orderId === row.id).map(({ name, qty }) => ({ name, qty })),
+        })),
+        serviceTickets: ticketRows.map(({ code, device, complaint, stage, createdAt }) => ({
+          code,
+          device,
+          complaint,
+          stage,
+          createdAt,
+        })),
+        quotes: quoteRows.map((row) => ({
+          code: row.code,
+          totalIdr: row.totalIdr,
+          status: row.status,
+          createdAt: row.createdAt,
+          items: (row.items as { name: string; qty: number }[]).map(({ name, qty }) => ({ name, qty })),
+        })),
+      };
+    },
+
     async createPasswordReset(userId, ttlSeconds, createdBy) {
       const token = newToken();
       const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
@@ -142,6 +196,8 @@ export function userRepository(db: Db): UserRepository {
         if (!used) return false;
         await tx.update(users).set({ passwordHash }).where(eq(users.id, used.userId));
         await tx.delete(sessions).where(eq(sessions.userId, used.userId));
+        // Tautan lain yang masih beredar ikut mati.
+        await tx.delete(passwordResets).where(eq(passwordResets.userId, used.userId));
         return true;
       });
     },

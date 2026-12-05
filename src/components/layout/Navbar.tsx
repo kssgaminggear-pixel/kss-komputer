@@ -39,9 +39,11 @@ const CommandSearchModal = dynamic(() => import('@/components/layout/CommandSear
 export interface NavbarProps {
   serviceLinks: NavDropdownLink[];
   shopLinks: NavDropdownLink[];
+  /** Tombol akun dari server; kosong selama akun belum aktif. */
+  accountSlot?: React.ReactNode;
 }
 
-export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
+export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
   const pathname = usePathname();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchUsed, setSearchUsed] = useState(false);
@@ -201,6 +203,8 @@ export function Navbar({ serviceLinks, shopLinks }: NavbarProps) {
                 <span className="max-[359px]:hidden lg:hidden xl:inline">CS 24 Jam</span>
               </button>
             )}
+
+            {accountSlot}
 
             <button
               type="button"
