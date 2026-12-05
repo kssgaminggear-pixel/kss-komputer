@@ -178,6 +178,8 @@ export interface ServicePackage {
   popular?: boolean;
   badge?: string;                 // contoh: 'Paling Dicari', 'Best Value'
   imageUrl?: string;
+  /** Gambar pengganti dari admin; kosong = ilustrasi bawaan. */
+  image?: import('./content/types').MediaRef;
   isActive: boolean;
 }
 

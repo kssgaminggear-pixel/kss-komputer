@@ -12,7 +12,7 @@ const TABS: Array<{ mode: SceneMode; tab: string; slug: string }> = [
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? text;
 
 /** Teks tiap tab berasal dari data layanan; slug yang tidak ada dilewati. */
-export function HomeBedahPc({ services }: { services: ServicePackage[] }) {
+export function HomeBedahPc({ services, number }: { services: ServicePackage[]; number: string }) {
   const tabs: ExplodeTab[] = TABS.flatMap((config) => {
     const service = services.find((item) => item.slug === config.slug && item.isActive);
     if (!service) return [];
@@ -26,5 +26,5 @@ export function HomeBedahPc({ services }: { services: ServicePackage[] }) {
     ];
   });
 
-  return tabs.length ? <HomePcExplode tabs={tabs} /> : null;
+  return tabs.length ? <HomePcExplode tabs={tabs} number={number} /> : null;
 }

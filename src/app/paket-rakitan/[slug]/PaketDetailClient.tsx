@@ -7,7 +7,8 @@ import { generateWhatsAppOrderUrl } from '@/lib/format';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import type { PackageSpecCategory } from '@/lib/store-packages';
 import { getPackageImage } from '@/lib/package-images';
-import { STORE_FAQS } from '@/lib/faq';
+import type { FaqItem } from '@/lib/content/types';
+import { useContact } from '@/components/layout/SiteData';
 import { PaymentInfo } from '@/components/payment/PaymentInfo';
 import { Price } from '@/components/ui/Price';
 import { Gallery } from '@/components/ui/Gallery';
@@ -15,21 +16,19 @@ import { StickyBuyBar } from '@/components/ui/StickyBuyBar';
 import { PaketIsi3d } from '@/components/three/PaketIsi3d';
 import { NAV_BACK } from '@/lib/motion';
 
-/** Hanya pertanyaan yang berlaku untuk paket: garansi komponen dan pengiriman. */
-const PACKAGE_FAQS = [STORE_FAQS[1], STORE_FAQS[4]];
-
 const INCLUDED = [
   { icon: Wrench, title: 'Perakitan dan instalasi', text: 'Sudah masuk dalam total harga paket.' },
   { icon: ShieldCheck, title: 'Garansi distributor', text: 'Sesuai ketentuan tiap komponen.' },
   { icon: Clock, title: 'Jadwal selesai', text: 'Dikonfirmasi lewat WhatsApp.' },
 ];
 
-export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }) {
+export default function PaketDetailContent({ pkg, faqs }: { pkg: PublicPrebuiltPCDTO; faqs: FaqItem[] }) {
+  const contact = useContact();
   // Bagian yang sedang disorot pada model 3D.
   const [focusCategory, setFocusCategory] = useState<PackageSpecCategory | null>(null);
 
   const handleWhatsAppCheckout = () => {
-    const url = generateWhatsAppOrderUrl(undefined, {
+    const url = generateWhatsAppOrderUrl(contact.whatsapp, {
       buildName: pkg.name,
       items: pkg.specs.map((spec) => ({
         category: spec.category === 'input' || spec.category === 'wireless' ? spec.label : spec.category,
@@ -41,7 +40,7 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const image = getPackageImage(pkg.slug);
+  const image = pkg.gallery?.[0] ?? getPackageImage(pkg.slug);
   // Unik per paket: Next menyimpan halaman sebelumnya secara tersembunyi di DOM.
   const orderId = `pesan-${pkg.slug}`;
 
@@ -65,7 +64,10 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }
           <Gallery
             variant="unit"
             morphName={`paket-${pkg.slug}`}
-            images={[{ src: image, alt: image ? `Foto unit ${pkg.name}` : `Foto unit ${pkg.name} belum tersedia` }]}
+            images={[
+              { src: image, alt: image ? `Foto unit ${pkg.name}` : `Foto unit ${pkg.name} belum tersedia` },
+              ...(pkg.gallery?.slice(1) ?? []).map((src, index) => ({ src, alt: `Foto ${index + 2} ${pkg.name}` })),
+            ]}
             extra={{
               label: 'Isi paket 3D',
               icon: <Box aria-hidden className="h-4 w-4" />,
@@ -152,11 +154,11 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }
                   </ul>
                 ),
               },
-              {
+              ...(faqs.length ? [{
                 label: 'FAQ',
                 content: (
                   <div className="divide-y divide-line rounded-lg border border-line bg-white">
-                    {PACKAGE_FAQS.map((faq) => (
+                    {faqs.map((faq) => (
                       <details key={faq.q} className="px-4">
                         <summary className="min-h-12 cursor-pointer py-3 text-body-sm font-semibold text-ink">{faq.q}</summary>
                         <p className="pb-3 text-body-sm text-ink-soft">{faq.a}</p>
@@ -164,7 +166,7 @@ export default function PaketDetailContent({ pkg }: { pkg: PublicPrebuiltPCDTO }
                     ))}
                   </div>
                 ),
-              },
+              }] : []),
             ]}
           />
         </div>

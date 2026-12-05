@@ -3,7 +3,7 @@
  * domain (paket dan produk Toko). Setiap field dipilih satu per satu, tanpa spread,
  * agar rincian komponen paket tidak pernah ikut terkirim.
  */
-import { getPublicPrebuilts } from '@/lib/server-catalog';
+import { listPackages } from '@/lib/catalog/live';
 import { getTopSellers } from '@/lib/marketplace/server';
 import { getPackageImage } from '@/lib/package-images';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
@@ -19,7 +19,7 @@ export function toPaketItem(pkg: PublicPrebuiltPCDTO): CatalogPaketItem {
     slug: pkg.slug,
     href: `/paket-rakitan/${pkg.slug}`,
     name: pkg.name,
-    image: getPackageImage(pkg.slug),
+    image: pkg.gallery?.[0] ?? getPackageImage(pkg.slug),
     priceIdr: pkg.totalBundlePrice,
     tokopediaUrl: pkg.tokopediaUrl,
     priceLabel: 'Total paket',
@@ -29,16 +29,18 @@ export function toPaketItem(pkg: PublicPrebuiltPCDTO): CatalogPaketItem {
 }
 
 /** Semua paket, unggulan di depan. */
-export function getPaketItems(): CatalogPaketItem[] {
-  return getPublicPrebuilts()
+export async function getPaketItems(): Promise<CatalogPaketItem[]> {
+  return (await listPackages())
     .map(toPaketItem)
     .sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 
 /** Isi bagian Toko di Beranda: paket dan produk terlaris. */
-export function getHomeCatalog(productLimit = 12): { paket: CatalogPaketItem[]; produk: CatalogProdukItem[] } {
+export async function getHomeCatalog(
+  productLimit = 12
+): Promise<{ paket: CatalogPaketItem[]; produk: CatalogProdukItem[] }> {
   return {
-    paket: getPaketItems().slice(0, 6),
+    paket: (await getPaketItems()).slice(0, 6),
     produk: getTopSellers(productLimit).map(toProdukItem),
   };
 }

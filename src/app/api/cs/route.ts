@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
+import { listPackages, listServices } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
+import { DEFAULT_CONTACT } from '@/lib/contact';
 import {
   formatIDR,
-  DEFAULT_WHATSAPP_PHONE,
-  TOKOPEDIA_OFFICIAL_STORE_URL,
 } from '@/lib/format';
 import {
   createStreamGuard,
@@ -47,15 +47,17 @@ function isRateLimited(ip: string): boolean {
   return bucket.count > RATE_LIMIT;
 }
 
-function collectAllowedAmounts(): Set<string> {
-  return getAllowedAmounts({
-    packages: getPublicPrebuilts(),
-    services: getPublicServices(),
-  });
+async function collectAllowedAmounts(): Promise<Set<string>> {
+  const [packages, services] = await Promise.all([listPackages(), listServices()]);
+  return getAllowedAmounts({ packages, services });
 }
 
-function buildSystemPrompt(): string {
-  const packages = getPublicPrebuilts()
+async function buildSystemPrompt(): Promise<string> {
+  const [paket, jasa, contact] = await Promise.all([listPackages(), listServices(), getContent('site.contact')]);
+  const location =
+    contact.address === DEFAULT_CONTACT.address ? 'Mangga Dua Orion Dusit Lt 1 No 8, Jakarta' : contact.address;
+  const hours = contact.hours === DEFAULT_CONTACT.hours ? 'Senin-Sabtu 09.00-18.00 WIB' : contact.hours;
+  const packages = paket
     .map(
       (pkg) =>
         `- ${pkg.name} | ${pkg.highlights.join(', ')} | TOTAL ${formatIDR(
@@ -64,7 +66,7 @@ function buildSystemPrompt(): string {
     )
     .join('\n');
 
-  const services = getPublicServices()
+  const services = jasa
     .map(
       (service) => `- ${service.title} | ${service.duration} | /jasa/${service.slug}`
     )
@@ -91,10 +93,10 @@ LAYANAN JASA (harga ditanyakan lewat WhatsApp):
 ${services}
 
 KONTAK & INFO:
-- WhatsApp: https://wa.me/${DEFAULT_WHATSAPP_PHONE}
-- Toko Tokopedia: ${TOKOPEDIA_OFFICIAL_STORE_URL}
-- Lokasi: Mangga Dua Orion Dusit Lt 1 No 8, Jakarta
-- Jam toko: Senin-Sabtu 09.00-18.00 WIB (CS AI aktif 24 jam)
+- WhatsApp: https://wa.me/${contact.whatsapp}
+- Toko Tokopedia: ${contact.tokopediaUrl}
+- Lokasi: ${location}
+- Jam toko: ${hours} (CS AI aktif 24 jam)
 - Halaman: /paket-rakitan, /jasa, /konsultasi, /cek-pesanan, /toko
 
 Jika pengguna baru, tanyakan budget dan kebutuhan utamanya sebelum memberi rekomendasi.
@@ -127,7 +129,7 @@ async function createStreamingResponse(
   messages: { role: 'user' | 'assistant'; content: string }[]
 ): Promise<Response> {
   const { baseUrl, apiKey, model } = getUpstream();
-  const guard = createStreamGuard(collectAllowedAmounts());
+  const guard = createStreamGuard(await collectAllowedAmounts());
   const encoder = new TextEncoder();
   const abortController = new AbortController();
   const timer = setTimeout(() => abortController.abort(), MODEL_TIMEOUT_MS);
@@ -152,7 +154,7 @@ async function createStreamingResponse(
         temperature: 0.3,
         max_tokens: 420,
         stream: true,
-        messages: [{ role: 'system', content: buildSystemPrompt() }, ...messages],
+        messages: [{ role: 'system', content: await buildSystemPrompt() }, ...messages],
       }),
       signal: abortController.signal,
       cache: 'no-store',
@@ -331,7 +333,7 @@ export async function POST(request: Request) {
         temperature: 0.3,
         max_tokens: 420,
         stream: false,
-        messages: [{ role: 'system', content: buildSystemPrompt() }, ...messages],
+        messages: [{ role: 'system', content: await buildSystemPrompt() }, ...messages],
       }),
       signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
       cache: 'no-store',
@@ -357,7 +359,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { text: reply } = sanitizeReply(rawReply, collectAllowedAmounts());
+    const { text: reply } = sanitizeReply(rawReply, await collectAllowedAmounts());
 
     return NextResponse.json({
       reply,

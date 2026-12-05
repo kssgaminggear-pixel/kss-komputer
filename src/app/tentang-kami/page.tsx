@@ -2,19 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowUpRight, MapPin, MessageCircle, Plus } from 'lucide-react';
-import {
-  STORE_ADDRESS,
-  STORE_AREA,
-  STORE_OPERATIONAL_HOURS,
-  STORE_WARRANTY_TEXT,
-  ADMIN_WHATSAPP,
-} from '@/lib/constants';
+import { STORE_WARRANTY_TEXT } from '@/lib/constants';
+import { mapsSearchUrl, waUrl as contactWaUrl } from '@/lib/contact';
+import { getContent } from '@/lib/content/get';
 import { generateCustomBuildWAMessage } from '@/lib/format';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { faqSchema } from '@/lib/seo';
-import { STORE_FAQS } from '@/lib/faq';
-import { getPublicServices } from '@/lib/server-catalog';
+import { listServices } from '@/lib/catalog/live';
 import { PageShell } from '@/components/ui/PageShell';
 import { NAV_FORWARD } from '@/lib/motion';
 
@@ -66,19 +61,24 @@ const STANDARDS = [
 
 const SECTION_TITLE = 'font-display text-2xl font-bold text-ink lg:text-3xl';
 
-export default function TentangKamiPage() {
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE_ADDRESS)}`;
-  const waUrl = `https://wa.me/${ADMIN_WHATSAPP}`;
+export default async function TentangKamiPage() {
+  const [contact, { store: faqs }, services] = await Promise.all([
+    getContent('site.contact'),
+    getContent('site.faq'),
+    listServices(),
+  ]);
+  const mapsUrl = mapsSearchUrl(contact);
+  const waUrl = contactWaUrl(contact);
   const stats = [
     { value: '24 jam', label: 'Stress test rakitan' },
     { value: '24 jam', label: 'CS online' },
-    { value: String(getPublicServices().length), label: 'Layanan jasa' },
+    { value: String(services.length), label: 'Layanan jasa' },
   ];
 
   return (
     <PageShell>
       <>
-        <JsonLd data={faqSchema(STORE_FAQS)} />
+        {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
         <section className="mx-2 mt-2 rounded-lg bg-block-butter md:mx-3 md:mt-3 md:rounded-xl">
           <div className="kss-container grid gap-6 py-8 lg:grid-cols-12 lg:items-center lg:py-12">
@@ -92,7 +92,7 @@ export default function TentangKamiPage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <a
-                  href={generateCustomBuildWAMessage()}
+                  href={generateCustomBuildWAMessage(contact.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="kss-btn-dark h-12 px-6 text-sm"
@@ -161,8 +161,8 @@ export default function TentangKamiPage() {
         <section aria-labelledby="lokasi" className="kss-container grid grid-cols-1 gap-4 py-10 lg:grid-cols-12 lg:py-14">
           <div className="overflow-hidden rounded-lg border border-line lg:col-span-8">
             <iframe
-              title={`Lokasi KSS Komputer di ${STORE_AREA}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(STORE_ADDRESS)}&output=embed`}
+              title={`Lokasi KSS Komputer di ${contact.area}`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-80 w-full border-0 lg:h-full"
@@ -174,8 +174,8 @@ export default function TentangKamiPage() {
             </h2>
             <dl className="mt-4 divide-y divide-line border-y border-line text-body-sm">
               {[
-                ['Alamat', STORE_ADDRESS],
-                ['Jam', STORE_OPERATIONAL_HOURS],
+                ['Alamat', contact.address],
+                ['Jam', contact.hours],
                 ['Garansi', STORE_WARRANTY_TEXT],
               ].map(([key, value]) => (
                 <div key={key} className="grid grid-cols-[72px_1fr] gap-3 py-3">
@@ -201,7 +201,7 @@ export default function TentangKamiPage() {
             Pertanyaan umum
           </h2>
           <div className="mt-5 space-y-2">
-            {STORE_FAQS.map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.q} className="group rounded-md border border-line bg-white px-4">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {faq.q}

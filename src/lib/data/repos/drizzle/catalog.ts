@@ -6,32 +6,20 @@ import type { Db } from '../../db';
 import { ConflictError } from '../../errors';
 import { packageOverlays, services } from '../../schema';
 import { hidesSampleData } from '../../storage-status';
-import type { AdminService, PackageRepository, PublicPackage, PublicService, ServiceBody, ServiceRepository } from '../types';
+import { serviceFromStatic as fromStatic } from '../shared-catalog';
+import type {
+  AdminPackage,
+  AdminService,
+  PackageOverlayInput,
+  PackageRepository,
+  PublicPackage,
+  PublicService,
+  ServiceBody,
+  ServiceRepository,
+} from '../types';
 import { newId, writeAudit } from './shared';
 
 type ServiceRow = typeof services.$inferSelect;
-
-const fromStatic = (service: ServicePackage, index: number): AdminService => ({
-  id: service.id,
-  slug: service.slug,
-  title: service.title,
-  summary: service.description,
-  body: {
-    category: service.category,
-    includes: service.includes,
-    excludes: service.excludes,
-    popular: service.popular,
-    imageUrl: service.imageUrl,
-  },
-  duration: service.duration,
-  priceFromIdr: service.price ?? null,
-  badge: service.badge ?? null,
-  features: service.features,
-  mediaId: null,
-  sort: index,
-  active: service.isActive,
-  isSample: false,
-});
 
 const fromRow = (row: ServiceRow): AdminService => ({ ...row, body: (row.body ?? {}) as ServiceBody });
 
@@ -51,6 +39,7 @@ function toPublicService(row: AdminService, base?: ServicePackage): PublicServic
     excludes: row.body.excludes,
     popular: row.body.popular,
     imageUrl: row.body.imageUrl,
+    ...(row.body.image ? { image: row.body.image } : {}),
     badge: row.badge ?? undefined,
     isActive: row.active,
     ...(row.isSample ? { isSample: true } : {}),
@@ -115,11 +104,12 @@ export function serviceRepository(db: Db): ServiceRepository {
 }
 
 export function packageRepository(db: Db): PackageRepository {
-  const listPublic = async (): Promise<PublicPackage[]> => {
+  const merged = async () => {
     const overlays = new Map((await db.select().from(packageOverlays)).map((row) => [row.slug, row]));
     return getPublicPrebuilts()
       .map((pkg, index) => {
         const overlay = overlays.get(pkg.slug);
+        const gallery = (overlay?.gallery ?? null) as string[] | null;
         const item: PublicPackage = !overlay
           ? pkg
           : {
@@ -129,17 +119,39 @@ export function packageRepository(db: Db): PackageRepository {
               highlights: overlay.highlights ?? pkg.highlights,
               featured: overlay.featured ?? pkg.featured,
               totalBundlePrice: overlay.priceOverrideIdr ?? pkg.totalBundlePrice,
+              ...(gallery?.length ? { gallery } : {}),
             };
-        return { item, hidden: overlay?.hidden ?? false, sort: overlay?.sort ?? index };
+        const input: PackageOverlayInput | null = overlay ? { ...overlay, gallery } : null;
+        return { base: pkg, overlay: input, item, hidden: overlay?.hidden ?? false, sort: overlay?.sort ?? index };
       })
-      .filter((entry) => !entry.hidden)
-      .sort((a, b) => a.sort - b.sort)
-      .map((entry) => entry.item);
+      .sort((a, b) => a.sort - b.sort);
   };
 
+  const listPublic = async (): Promise<PublicPackage[]> =>
+    (await merged()).filter((entry) => !entry.hidden).map((entry) => entry.item);
+
+  const listAdmin = async (): Promise<AdminPackage[]> =>
+    (await merged()).map(({ base, overlay }) => ({ base, overlay }));
+
   return {
+    listAdmin,
     listPublic,
     getPublic: async (slug) => (await listPublic()).find((item) => item.slug === slug) ?? null,
+
+    async reorder(slugs, actor) {
+      const known = new Set(getPublicPrebuilts().map((pkg) => pkg.slug));
+      if (!slugs.every((slug) => known.has(slug))) throw new ConflictError('Daftar urutan berisi paket yang tidak dikenal.');
+      await db.transaction(async (tx) => {
+        for (const [sort, slug] of slugs.entries()) {
+          const set = { sort, updatedBy: actor.id };
+          await tx
+            .insert(packageOverlays)
+            .values({ slug, ...set })
+            .onConflictDoUpdate({ target: packageOverlays.slug, set });
+        }
+        await writeAudit(tx, { actorId: actor.id, action: 'package.reorder', entity: 'package', entityId: '*', after: slugs });
+      });
+    },
 
     async upsertOverlay(input, actor) {
       if (!getPublicPrebuilts().some((pkg) => pkg.slug === input.slug)) throw new ConflictError('Paket tidak dikenal.');

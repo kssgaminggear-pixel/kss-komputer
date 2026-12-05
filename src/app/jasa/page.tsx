@@ -3,13 +3,13 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight, Check, ChevronDown, MessageCircle, Plus } from 'lucide-react';
-import { getPublicServices } from '@/lib/server-catalog';
-import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
+import { listServices } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
+import { waUrl } from '@/lib/contact';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { faqSchema } from '@/lib/seo';
-import { SERVICE_FAQS } from '@/lib/faq';
 import { PageShell } from '@/components/ui/PageShell';
 import { NAV_FORWARD } from '@/lib/motion';
 
@@ -35,21 +35,25 @@ const STANDARDS = [
   },
 ];
 
-const waLink = (message: string) => `https://wa.me/${DEFAULT_WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-
-export default function JasaLayananPage() {
-  const services = getPublicServices();
+export default async function JasaLayananPage() {
+  const [services, faq, contact, copy] = await Promise.all([
+    listServices(),
+    getContent('site.faq'),
+    getContent('site.contact'),
+    getContent('site.copy'),
+  ]);
+  const waLink = (message: string) => waUrl(contact, message);
 
   return (
     <PageShell>
       <>
-        <JsonLd data={faqSchema(SERVICE_FAQS)} />
+        {faq.service.length > 0 && <JsonLd data={faqSchema(faq.service)} />}
 
         <section className="mx-2 mt-2 overflow-hidden rounded-lg bg-block-clay md:mx-3 md:mt-3 md:rounded-xl">
           <div className="kss-container grid gap-6 py-8 lg:grid-cols-12 lg:items-center lg:py-12">
             <div className="lg:col-span-6">
               <h1 className="text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                Rakit, servis & rawat PC
+                {copy['jasa.title']}
               </h1>
               <p className="mt-3 max-w-[44ch] text-body text-ink">
                 Dikerjakan teknisi KSS, diuji stabilitasnya sebelum diserahkan.
@@ -171,7 +175,7 @@ export default function JasaLayananPage() {
             Pertanyaan yang sering diajukan
           </h2>
           <div className="mt-5 space-y-2">
-            {SERVICE_FAQS.map((faq) => (
+            {faq.service.map((faq) => (
               <details key={faq.q} className="group rounded-md border border-line bg-white px-4">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {faq.q}
@@ -183,7 +187,7 @@ export default function JasaLayananPage() {
           </div>
           <p className="mt-4 text-body-sm text-zinc-600">
             Butuh layanan lain?{' '}
-            <a href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer" className="kss-link">
+            <a href={waUrl(contact)} target="_blank" rel="noopener noreferrer" className="kss-link">
               Hubungi teknisi lewat WhatsApp
             </a>
             .

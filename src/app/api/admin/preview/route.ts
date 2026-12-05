@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { can, getAdmin } from '@/lib/dal/admin';
 
 /** Tujuan tertutup supaya rute ini tidak bisa dipakai mengalihkan ke situs lain. */
-const TARGETS = ['/', '/toko'];
+const TARGETS = ['/', '/toko', '/jasa', '/paket-rakitan', '/tentang-kami'];
 
 export async function GET(request: Request) {
   const user = await getAdmin();

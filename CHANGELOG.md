@@ -34,6 +34,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Security (WP C1)
 - Akses akun diputuskan di server pada setiap halaman dan aksi, pesanan hanya terbaca pemiliknya, percobaan dibatasi, dan mengganti sandi mencabut semua sesi serta tautan lain.
 
+### Added (WP B3: CMS lengkap)
+- Pemilik bisa mengubah kontak, FAQ, judul bagian, dan susunan Beranda (urut dan sembunyikan; hero tetap di atas) dari admin dengan draf, pratinjau, terbitkan, dan riwayat.
+- Admin Katalog: teks, gambar, biaya jasa (kosong berarti "tanya harga"), aktif, dan urutan jasa; teks, foto asli, unggulan, sembunyi, urutan, dan harga total manual (tercatat di audit) untuk paket. Tersimpan langsung tayang.
+
+### Changed (WP B3)
+- Situs dan chat CS membaca kontak, FAQ, jasa, dan paket dari isi admin; tanpa perubahan atau tanpa penyimpanan tampilannya sama seperti sebelumnya.
+
 ### Added (WP B2: admin konten)
 - Admin baru yang nyaman di HP: menu samping di desktop, tab bawah di HP, dan dasbor dengan kartu bergambar.
 - Pemilik bisa mengubah slide hero (gambar, gambar HP, judul, teks, tombol, urutan, jadwal), banner promo Beranda dan Toko, serta pita pengumuman: simpan draf, pratinjau di situs, terbitkan, dan kembalikan versi lama.

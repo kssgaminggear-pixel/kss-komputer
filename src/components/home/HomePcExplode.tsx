@@ -19,7 +19,7 @@ export interface ExplodeTab {
   priceFrom?: number;
 }
 
-export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
+export function HomePcExplode({ tabs, number }: { tabs: ExplodeTab[]; number: string }) {
   const [index, setIndex] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const active = tabs[index];
@@ -43,7 +43,7 @@ export function HomePcExplode({ tabs }: { tabs: ExplodeTab[] }) {
       <div className="kss-container relative grid gap-4 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0">
         <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end">
           <ChapterHeader
-            number="03"
+            number={number}
             label="Bedah PC"
             id="judul-bedah"
             title="Lihat isi PC Anda"

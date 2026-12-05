@@ -24,6 +24,8 @@ export interface PublicPrebuiltPCDTO {
   totalBundlePrice: number;
   tokopediaUrl: string;
   featured?: boolean;
+  /** Foto pilihan admin (yang pertama jadi sampul); kosong = foto bawaan. */
+  gallery?: string[];
 }
 
 /**

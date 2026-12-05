@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { useHydrated } from '@/lib/useHydrated';
 import type { PublicBuildTracking } from '@/lib/types';
-import { TRACKING_STAGES_ORDER, TRACKING_STAGE_LABELS, TECHNICIAN_WHATSAPP } from '@/lib/constants';
+import { TRACKING_STAGES_ORDER, TRACKING_STAGE_LABELS } from '@/lib/constants';
+import { useContact } from '@/components/layout/SiteData';
 import { formatDateID } from '@/lib/utils';
 
 const ORDER_TYPE_LABELS: Record<string, string> = {
@@ -29,6 +30,7 @@ const ORDER_TYPE_LABELS: Record<string, string> = {
 };
 
 function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[] }) {
+  const contact = useContact();
   const router = useRouter();
   const searchParams = useSearchParams();
   const isHydrated = useHydrated();
@@ -73,7 +75,7 @@ function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[]
           <p className="mt-2 max-w-2xl text-xs leading-relaxed text-zinc-600 sm:text-sm">
             Ini contoh tampilan pelacakan. Datanya bukan pesanan asli. Untuk status pengerjaan Anda,{' '}
             <a
-              href={`https://wa.me/${TECHNICIAN_WHATSAPP}`}
+              href={`https://wa.me/${contact.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="kss-link"
@@ -189,7 +191,7 @@ function TrackingStatusContent({ trackings }: { trackings: PublicBuildTracking[]
               )}
 
               <a
-                href={`https://wa.me/${TECHNICIAN_WHATSAPP}?text=${encodeURIComponent(
+                href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
                   `Halo Teknisi KSS Komputer, saya ingin menanyakan progres pengerjaan dengan kode resi *${tracking.trackingCode}* (${tracking.itemTitle}). Terima kasih!`
                 )}`}
                 target="_blank"

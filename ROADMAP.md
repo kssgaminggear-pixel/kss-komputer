@@ -37,7 +37,7 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [ ] Selidiki: di `next start` lokal, kunjungan kedua kadang menahan prefetch ~30 dtk (`/toko`, juga
   `/` dan `/paket-rakitan`; terjadi pula di `main` sebelum B2). Periksa di produksi sebelum penyimpanan aktif.
 - [x] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2
-- [ ] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
+- [x] WP B3 `[A]` CMS lengkap: teks, kontak, FAQ, susunan beranda, jasa + harga jasa, paket. ∥ A3, C1
 - [ ] WP A3 `[A]` Redesign Jasa, detail jasa, Tentang kami, Konsultasi, Cek pesanan (UI). ∥ B3, C1
 - [x] WP C1 `[A]` Akun pelanggan: daftar, masuk, lupa sandi (email opsional / tautan dari admin),
   riwayat, hapus dan ekspor data. ∥ B3, A3 (teruji di mode lokal. Belum: `/akun/servis` (WP D1),

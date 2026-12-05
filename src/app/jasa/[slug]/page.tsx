@@ -4,12 +4,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, X } from 'lucide-react';
-import {
-  getPublicServiceBySlug,
-  getPublicServiceSlugs,
-  getPublicServices,
-} from '@/lib/server-catalog';
-import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
+import { getPublicServiceSlugs } from '@/lib/server-catalog';
+import { findService, listServices } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
 import { BookingForm } from '@/components/service/BookingForm';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema, serviceSchema } from '@/lib/seo';
@@ -31,7 +28,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: JasaDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getPublicServiceBySlug(slug);
+  const service = await findService(slug);
 
   if (!service) {
     return { title: 'Layanan Tidak Ditemukan — KSS Komputer' };
@@ -84,13 +81,14 @@ export const instant = false;
 
 export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   const { slug } = await params;
-  const service = getPublicServiceBySlug(slug);
+  const service = await findService(slug);
 
   if (!service) {
     notFound();
   }
 
-  const allServices = getPublicServices();
+  const allServices = await listServices();
+  const { whatsapp } = await getContent('site.contact');
   const relatedServices = [
     ...allServices.filter((item) => item.category === service.category && item.slug !== service.slug),
     ...allServices.filter((item) => item.category !== service.category && item.popular),
@@ -103,7 +101,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   const model = MODEL_BY_SLUG[service.slug];
   // Unik per jasa: Next menyimpan halaman sebelumnya secara tersembunyi di DOM.
   const formId = `booking-${service.slug}`;
-  const askUrl = `https://wa.me/${DEFAULT_WHATSAPP_PHONE}?text=${encodeURIComponent(
+  const askUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
     `Halo KSS Komputer, saya ingin tanya layanan: *${service.title}*`
   )}`;
   const excludes = service.excludes?.length ? service.excludes : ['Biaya komponen pengganti (dihitung terpisah)'];

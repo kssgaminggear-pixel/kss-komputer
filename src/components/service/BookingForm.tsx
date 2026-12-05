@@ -7,7 +7,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { generateServiceBookingWAMessage } from '@/lib/format';
-import { SERVICE_DEVICE_TYPES, TECHNICIAN_WHATSAPP } from '@/lib/constants';
+import { SERVICE_DEVICE_TYPES } from '@/lib/constants';
+import { useContact } from '@/components/layout/SiteData';
 
 export interface BookingFormProps {
   serviceTitle: string;
@@ -16,6 +17,7 @@ export interface BookingFormProps {
 const TIME_OPTIONS = ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 
 export function BookingForm({ serviceTitle }: BookingFormProps) {
+  const contact = useContact();
   const [customerName, setCustomerName] = useState('');
   const [customerWa, setCustomerWa] = useState('');
   const [deviceType, setDeviceType] = useState<string>(SERVICE_DEVICE_TYPES[0]);
@@ -33,7 +35,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
     }
 
     setError(null);
-    const url = generateServiceBookingWAMessage(TECHNICIAN_WHATSAPP, {
+    const url = generateServiceBookingWAMessage(contact.whatsapp, {
       serviceTitle,
       customerName: customerName.trim(),
       deviceType,

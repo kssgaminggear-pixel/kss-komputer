@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getHomeCatalog } from '@/lib/catalog/server';
 import { filterCatalog, searchText, sortCatalog } from '@/lib/catalog/search';
 import type { CatalogItem } from '@/lib/catalog/types';
@@ -9,9 +9,11 @@ const PAKET_KEYS = [
   'featured', 'href', 'image', 'key', 'kind', 'name', 'priceIdr', 'priceLabel', 'slug', 'specs', 'tokopediaUrl',
 ];
 
-describe('katalog gabungan', () => {
-  const catalog = getHomeCatalog();
+// Mode `off`: dibaca langsung dari berkas, tanpa cache Next.
+vi.stubEnv('NODE_ENV', 'production');
+const catalog = await getHomeCatalog();
 
+describe('katalog gabungan', () => {
   it('berisi 6 paket dan 12 produk, unggulan di depan', () => {
     expect(catalog.paket).toHaveLength(6);
     expect(catalog.produk).toHaveLength(12);

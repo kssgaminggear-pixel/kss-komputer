@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, MessageCircle, RotateCcw } from 'lucide-r
 import type { CatalogPaketItem } from '@/lib/catalog/types';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
+import { useContact } from '@/components/layout/SiteData';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { Price } from '@/components/ui/Price';
 import type { ServicePackage } from '@/lib/types';
@@ -14,7 +15,6 @@ import {
   formatIDR,
   generateConsultationWAMessage,
   generateServiceBookingWAMessage,
-  DEFAULT_WHATSAPP_PHONE,
 } from '@/lib/format';
 import { SERVICE_DEVICE_TYPES } from '@/lib/constants';
 import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
@@ -78,6 +78,7 @@ const chip = (active: boolean) => `kss-chip h-11 px-4 ${active ? 'kss-chip-activ
 const FIELD_LABEL = 'kss-field-label';
 
 export default function KonsultasiClient({ prebuilts, services }: KonsultasiClientProps) {
+  const contact = useContact();
   const [step, setStep] = useState(1);
   const [goal, setGoal] = useState<Goal>('rakit');
   const [budget, setBudget] = useState(10_000_000);
@@ -130,7 +131,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
 
   const buildWaUrl = () => {
     if (goal === 'servis') {
-      return generateServiceBookingWAMessage(DEFAULT_WHATSAPP_PHONE, {
+      return generateServiceBookingWAMessage(contact.whatsapp, {
         serviceTitle: 'Konsultasi Servis',
         customerName: customerName.trim() || 'Calon Konsumen',
         deviceType,
@@ -138,7 +139,7 @@ export default function KonsultasiClient({ prebuilts, services }: KonsultasiClie
       });
     }
 
-    return generateConsultationWAMessage(DEFAULT_WHATSAPP_PHONE, {
+    return generateConsultationWAMessage(contact.whatsapp, {
       customerName: customerName.trim() || undefined,
       budget,
       usageNeed: needsLabel,

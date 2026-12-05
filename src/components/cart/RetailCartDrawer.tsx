@@ -11,11 +11,13 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { useRetailCartStore } from '@/store/useRetailCartStore';
-import { formatIDR, TOKOPEDIA_OFFICIAL_STORE_URL } from '@/lib/format';
+import { formatIDR } from '@/lib/format';
+import { useContact } from '@/components/layout/SiteData';
 import { useHydrated } from '@/lib/useHydrated';
 import { PaymentInfo } from '@/components/payment/PaymentInfo';
 
 export function RetailCartDrawer() {
+  const contact = useContact();
   const isHydrated = useHydrated();
   const isOpen = useRetailCartStore((state) => state.isOpen);
   const items = useRetailCartStore((state) => state.items);
@@ -83,7 +85,7 @@ export function RetailCartDrawer() {
 
   const handleCheckoutWA = () => {
     if (items.length === 0) return;
-    const url = generateWhatsAppCheckoutUrl(undefined, customerName.trim() || undefined, notes.trim() || undefined);
+    const url = generateWhatsAppCheckoutUrl(contact.whatsapp, customerName.trim() || undefined, notes.trim() || undefined);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -236,7 +238,7 @@ export function RetailCartDrawer() {
 
               <div className="flex gap-2">
                 <a
-                  href={TOKOPEDIA_OFFICIAL_STORE_URL}
+                  href={contact.tokopediaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 py-2 text-meta font-semibold text-zinc-700 hover:bg-zinc-100"

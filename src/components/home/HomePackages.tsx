@@ -10,15 +10,25 @@ import type { CatalogPaketItem } from '@/lib/catalog/types';
 import { NAV_FORWARD } from '@/lib/motion';
 
 /** Tiga paket: termurah, unggulan, dan tertinggi. Hanya harga total yang tampil. */
-export function HomePackages({ paket, total }: { paket: CatalogPaketItem[]; total: number }) {
+export function HomePackages({
+  paket,
+  total,
+  number,
+  title,
+}: {
+  paket: CatalogPaketItem[];
+  total: number;
+  number: string;
+  title: string;
+}) {
   return (
     <section aria-labelledby="judul-paket" className="py-6 lg:py-24">
       <div className="kss-container">
         <ChapterHeader
-          number="02"
+          number={number}
           label="Paket PC"
           id="judul-paket"
-          title="Sudah dirakit, tinggal pilih"
+          title={title}
           action={
             <Link transitionTypes={NAV_FORWARD} href="/paket-rakitan" className="kss-btn-outline h-11 px-5">
               Semua paket · {total}

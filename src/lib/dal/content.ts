@@ -34,7 +34,7 @@ export async function authorizeContentWrite(): Promise<
   return { ok: true, actor: { kind: 'admin', id: user.id } };
 }
 
-function readOnlyReason(user: AdminUser): string | undefined {
+export function readOnlyReason(user: AdminUser): string | undefined {
   if (!getStorageStatus().writable) return OFF_REASON;
   return can(user, 'content.write') ? undefined : ROLE_REASON;
 }

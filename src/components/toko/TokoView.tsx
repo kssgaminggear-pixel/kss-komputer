@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
 import { ExternalLink } from 'lucide-react';
-import { TOKOPEDIA_STORE_URL } from '@/lib/constants';
 import {
   getMarketplaceEtalase,
   getMarketplaceMeta,
@@ -34,6 +33,7 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
   const etalase = getMarketplaceEtalase();
   const meta = getMarketplaceMeta();
   const { banners: live, stale } = await getTimeBound(meta.lastSuccessAt);
+  const [contact, copy, paket] = await Promise.all([getContent('site.contact'), getContent('site.copy'), getPaketItems()]);
   const banners = live.map((banner) => ({
     id: banner.id,
     image: banner.media.desktop,
@@ -47,7 +47,7 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
   const catalog = {
     products: scoped.slice(0, CATALOG_PAGE_SIZE),
     productCount: scoped.length,
-    paket: activeEtalaseSlug ? [] : getPaketItems(),
+    paket: activeEtalaseSlug ? [] : paket,
     etalase,
     activeEtalaseSlug,
     banner:
@@ -70,7 +70,7 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
           <div className="min-w-0">
             <p className="kss-eyebrow max-sm:hidden">Toko KSS di Tokopedia</p>
             <h1 className="text-h1-page text-balance text-ink sm:mt-2">
-              {activeShelf ? activeShelf.name : 'Toko KSS Komputer'}
+              {activeShelf ? activeShelf.name : copy['toko.title']}
             </h1>
             <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1 sm:mt-4 sm:gap-x-8 sm:gap-y-2">
               {stats.map((stat) => (
@@ -81,7 +81,7 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
               ))}
             </dl>
           </div>
-          <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-outline w-fit shrink-0 max-sm:hidden">
+          <a href={contact.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-outline w-fit shrink-0 max-sm:hidden">
             Kunjungi toko di Tokopedia
             <ExternalLink aria-hidden className="h-3.5 w-3.5" />
           </a>
@@ -97,7 +97,7 @@ export async function TokoView({ activeEtalaseSlug }: { activeEtalaseSlug?: stri
         <Suspense fallback={<TokoCatalog {...catalog} />}>
           <TokoCatalogFromUrl {...catalog} />
         </Suspense>
-        <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-outline h-11 w-full sm:hidden">
+        <a href={contact.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-outline h-11 w-full sm:hidden">
           Kunjungi toko di Tokopedia
           <ExternalLink aria-hidden className="h-3.5 w-3.5" />
         </a>
