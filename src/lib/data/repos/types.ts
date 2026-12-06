@@ -206,6 +206,8 @@ export interface UserRepository {
   setPasswordHash(id: string, passwordHash: string): Promise<void>;
   setStatus(id: string, status: User['status'], actor: Actor): Promise<void>;
   softDelete(id: string, actor: Actor): Promise<void>;
+  /** Pelanggan aktif, terbaru dulu; `q` mencocokkan nama (potongan, tanpa membedakan huruf besar/kecil). */
+  listCustomers(q: PageQuery & { q?: string }): Promise<Page<User>>;
   /** `null` bila akun pelanggan tidak ada atau sudah dihapus. */
   exportCustomer(id: string): Promise<CustomerExport | null>;
   createPasswordReset(userId: string, ttlSeconds: number, createdBy?: string): Promise<{ token: string; expiresAt: Date }>;
@@ -433,21 +435,42 @@ export interface ServiceTicket extends TicketSummary {
   events: { stage: TicketStage; notePublic: string | null; noteInternal: string | null; createdAt: Date }[];
 }
 
+/** Yang boleh dibaca pelanggan: tanpa nomor, tanpa catatan internal. */
 export interface PublicTicketStatus {
   code: string;
   maskedName: string;
+  device: string;
   stage: TicketStage;
   estimateIdr: number | null;
   events: { stage: TicketStage; note: string | null; createdAt: Date }[];
+}
+
+export interface CustomerTicket extends PublicTicketStatus {
+  complaint: string;
+  createdAt: Date;
+}
+
+export interface TicketNote {
+  /** Terlihat pelanggan. */
+  public?: string;
+  /** Hanya tim. */
+  internal?: string;
 }
 
 export type TicketQuery = PageQuery & { stage?: TicketStage };
 
 export interface TicketRepository {
   create(input: TicketInput, actor: Actor): Promise<ServiceTicket>;
+  /** Kode atau 4 digit salah memberi hasil yang sama: `null`. */
   lookupPublic(code: string, waLast4: string): Promise<PublicTicketStatus | null>;
   listAdmin(q: TicketQuery): Promise<Page<TicketSummary>>;
-  advance(code: string, stage: TicketStage, actor: Actor, note?: string): Promise<ServiceTicket>;
+  /** Untuk halaman admin; `customerId` tidak pernah dikirim ke pelanggan. */
+  get(code: string): Promise<(ServiceTicket & { customerId: string | null }) | null>;
+  /** Nomor lengkap (didekripsi). Hanya dipanggil setelah DAL memeriksa izin `customers.contact`. */
+  phoneOf(code: string): Promise<string | null>;
+  listForCustomer(customerId: string): Promise<CustomerTicket[]>;
+  advance(code: string, stage: TicketStage, actor: Actor, note?: TicketNote): Promise<ServiceTicket>;
+  addNote(code: string, note: TicketNote, actor: Actor): Promise<ServiceTicket>;
 }
 
 export interface QuoteItem {

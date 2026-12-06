@@ -1,15 +1,24 @@
 /** Tiket servis, log audit, dan batas percobaan. */
 import { and, asc, count, desc, eq, lt, sql } from 'drizzle-orm';
 import { hashToken } from '@/lib/auth/session';
-import { TRACKING_STAGES_ORDER } from '@/lib/constants';
+import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES } from '@/lib/constants';
 import type { Db } from '../../db';
 import { ConflictError, NotFoundError } from '../../errors';
 import { auditLog, rateLimits, serviceTickets, ticketEvents } from '../../schema';
-import type { AuditRepository, RateLimitRepository, ServiceTicket, TicketRepository, TicketSummary } from '../types';
+import type {
+  AuditRepository,
+  CustomerTicket,
+  RateLimitRepository,
+  ServiceTicket,
+  TicketNote,
+  TicketRepository,
+  TicketSummary,
+} from '../types';
 import { normalizePhone } from './accounts';
-import { encryptField, newCode, newId, paging, toPage, writeAudit } from './shared';
+import { decryptField, encryptField, newCode, newId, paging, toPage, writeAudit } from './shared';
 
 type TicketRow = typeof serviceTickets.$inferSelect;
+type EventRow = typeof ticketEvents.$inferSelect;
 
 const toSummary = ({ code, customerName, phoneWaLast4, device, stage, createdAt }: TicketRow): TicketSummary => ({
   code,
@@ -20,21 +29,18 @@ const toSummary = ({ code, customerName, phoneWaLast4, device, stage, createdAt 
   createdAt,
 });
 
+const toTicket = (row: TicketRow, events: EventRow[]): ServiceTicket => ({
+  ...toSummary(row),
+  complaint: row.complaint,
+  estimateIdr: row.estimateIdr,
+  events: events.map(({ stage, notePublic, noteInternal, createdAt }) => ({ stage, notePublic, noteInternal, createdAt })),
+});
+
 async function findTicket(db: Db, code: string) {
   const [row] = await db.select().from(serviceTickets).where(eq(serviceTickets.code, code));
   if (!row) return null;
-  const events = await db
-    .select()
-    .from(ticketEvents)
-    .where(eq(ticketEvents.ticketId, row.id))
-    .orderBy(asc(ticketEvents.createdAt));
-  const ticket: ServiceTicket = {
-    ...toSummary(row),
-    complaint: row.complaint,
-    estimateIdr: row.estimateIdr,
-    events: events.map(({ stage, notePublic, noteInternal, createdAt }) => ({ stage, notePublic, noteInternal, createdAt })),
-  };
-  return { row, ticket };
+  const events = await db.select().from(ticketEvents).where(eq(ticketEvents.ticketId, row.id)).orderBy(asc(ticketEvents.createdAt));
+  return { row, ticket: toTicket(row, events) };
 }
 
 /** "Budi Santoso" menjadi "Bu**". */
@@ -43,12 +49,23 @@ const maskName = (name: string) => {
   return `${first.slice(0, 2)}**`;
 };
 
+const clean = (value?: string) => value?.trim().slice(0, 500) || null;
+
+const isKnownStage = (stage: string) => stage === SERVICE_CANCELLED_STAGE || (SERVICE_STAGES as readonly string[]).includes(stage);
+const isClosed = (stage: string) => stage === SERVICE_CANCELLED_STAGE || stage === SERVICE_STAGES[SERVICE_STAGES.length - 1];
+
+const publicEvents = (events: ServiceTicket['events']) =>
+  // Catatan internal tidak pernah ikut; peristiwa tanpa catatan publik tetap tampil sebagai perubahan tahap.
+  events
+    .filter((event, index) => index === 0 || event.stage !== events[index - 1].stage || event.notePublic)
+    .map((event) => ({ stage: event.stage, note: event.notePublic, createdAt: event.createdAt }));
+
 export function ticketRepository(db: Db): TicketRepository {
   return {
     async create(input, actor) {
       const phone = normalizePhone(input.phoneWa);
       if (!phone) throw new ConflictError('Nomor WhatsApp tidak sah.');
-      const stage = TRACKING_STAGES_ORDER[0];
+      const stage = SERVICE_STAGES[0];
       const code = newCode('SRV');
       const id = newId();
       await db.transaction(async (tx) => {
@@ -77,9 +94,10 @@ export function ticketRepository(db: Db): TicketRepository {
       return {
         code: ticket.code,
         maskedName: maskName(ticket.customerName),
+        device: ticket.device,
         stage: ticket.stage,
         estimateIdr: ticket.estimateIdr,
-        events: ticket.events.map((event) => ({ stage: event.stage, note: event.notePublic, createdAt: event.createdAt })),
+        events: publicEvents(ticket.events),
       };
     },
 
@@ -97,15 +115,57 @@ export function ticketRepository(db: Db): TicketRepository {
       return toPage(rows.map(toSummary), total, p);
     },
 
-    async advance(code, stage, actor, note) {
+    async get(code) {
+      const found = await findTicket(db, code);
+      return found && { ...found.ticket, customerId: found.row.customerId };
+    },
+
+    async phoneOf(code) {
+      const [row] = await db.select({ enc: serviceTickets.phoneWaEnc }).from(serviceTickets).where(eq(serviceTickets.code, code));
+      return row?.enc ? decryptField(row.enc) : null;
+    },
+
+    async listForCustomer(customerId) {
+      const rows = await db
+        .select()
+        .from(serviceTickets)
+        .where(eq(serviceTickets.customerId, customerId))
+        .orderBy(desc(serviceTickets.createdAt));
+      const result: CustomerTicket[] = [];
+      for (const row of rows) {
+        const events = await db.select().from(ticketEvents).where(eq(ticketEvents.ticketId, row.id)).orderBy(asc(ticketEvents.createdAt));
+        const ticket = toTicket(row, events);
+        result.push({
+          code: ticket.code,
+          maskedName: maskName(ticket.customerName),
+          device: ticket.device,
+          complaint: ticket.complaint,
+          stage: ticket.stage,
+          estimateIdr: ticket.estimateIdr,
+          createdAt: ticket.createdAt,
+          events: publicEvents(ticket.events),
+        });
+      }
+      return result;
+    },
+
+    async advance(code, stage, actor, note: TicketNote = {}) {
+      if (!isKnownStage(stage)) throw new ConflictError('Tahap tidak dikenal.');
       await db.transaction(async (tx) => {
         const [row] = await tx.select().from(serviceTickets).where(eq(serviceTickets.code, code)).for('update');
         if (!row) throw new NotFoundError('Tiket tidak ditemukan.');
-        if (TRACKING_STAGES_ORDER.indexOf(stage) <= TRACKING_STAGES_ORDER.indexOf(row.stage)) {
-          throw new ConflictError('Tahap tiket hanya bisa maju.');
-        }
+        if (isClosed(row.stage)) throw new ConflictError('Tiket sudah ditutup.');
+        const forward = (SERVICE_STAGES as readonly string[]).indexOf(stage) > (SERVICE_STAGES as readonly string[]).indexOf(row.stage);
+        if (stage !== SERVICE_CANCELLED_STAGE && !forward) throw new ConflictError('Tahap tiket hanya bisa maju.');
         await tx.update(serviceTickets).set({ stage, updatedAt: new Date() }).where(eq(serviceTickets.id, row.id));
-        await tx.insert(ticketEvents).values({ id: newId(), ticketId: row.id, stage, notePublic: note, actorId: actor.id });
+        await tx.insert(ticketEvents).values({
+          id: newId(),
+          ticketId: row.id,
+          stage,
+          notePublic: clean(note.public),
+          noteInternal: clean(note.internal),
+          actorId: actor.id,
+        });
         await writeAudit(tx, {
           actorId: actor.id,
           action: 'ticket.advance',
@@ -114,6 +174,20 @@ export function ticketRepository(db: Db): TicketRepository {
           before: { stage: row.stage },
           after: { stage },
         });
+      });
+      return (await findTicket(db, code))!.ticket;
+    },
+
+    async addNote(code, note, actor) {
+      const notePublic = clean(note.public);
+      const noteInternal = clean(note.internal);
+      if (!notePublic && !noteInternal) throw new ConflictError('Catatan masih kosong.');
+      await db.transaction(async (tx) => {
+        const [row] = await tx.select().from(serviceTickets).where(eq(serviceTickets.code, code)).for('update');
+        if (!row) throw new NotFoundError('Tiket tidak ditemukan.');
+        await tx.update(serviceTickets).set({ updatedAt: new Date() }).where(eq(serviceTickets.id, row.id));
+        await tx.insert(ticketEvents).values({ id: newId(), ticketId: row.id, stage: row.stage, notePublic, noteInternal, actorId: actor.id });
+        await writeAudit(tx, { actorId: actor.id, action: 'ticket.note', entity: 'ticket', entityId: code });
       });
       return (await findTicket(db, code))!.ticket;
     },

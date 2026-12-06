@@ -51,8 +51,9 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [ ] WP B6 `[A]` Pesan dan jasa: template pesan WhatsApp terpusat (placeholder {kode}, {produk}), "tidak termasuk" dan langkah kerja jasa, blok beranda Trust/Process, pemetaan slot gambar di Media, label status pesanan dan tahap tracking.
 - [ ] WP B7 `[A]` Paket lanjutan: spesifikasi/komponen paket bisa diedit tanpa harga part (AGENTS.md 1.1).
 - [ ] WP B8 `[A]` Staf dan audit: digabung ke WP D3 (akun staf, peran owner/admin/kasir, log perubahan).
-- [ ] WP D1 `[A]` Tiket servis (kanban admin), booking tersimpan, pelanggan, `/cek-pesanan`
-  sungguhan. ∥ C3, D2
+- [x] WP D1 `[A]` Tiket servis (admin, bukan kanban seret-lepas), booking tersimpan, pelanggan, `/cek-pesanan`
+  sungguhan, `/akun/servis`. ∥ C3, D2 (teruji di mode lokal. Belum: tampilan kanban, mode demo dan
+  postgres, 2FA/peran lanjutan (WP D3), kirim WhatsApp otomatis)
 - [ ] WP D2 `[A]` Penawaran tersimpan di server, alat lokal Harga paket/Penawaran dipensiunkan. ∥ C3, D1
 - [ ] WP D3 `[A]` Tim admin, peran, 2FA TOTP, log audit. ∥ C2
 - [ ] WP C4 `[A]` Midtrans (Xendit opsional): webhook terverifikasi, idempoten, rekonsiliasi harian.

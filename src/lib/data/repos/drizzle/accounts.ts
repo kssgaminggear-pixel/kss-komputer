@@ -1,11 +1,11 @@
 /** Pengguna dan sesi. Token hanya disimpan sebagai hash. */
-import { and, count, desc, eq, gt, inArray, isNull } from 'drizzle-orm';
+import { and, count, desc, eq, gt, ilike, inArray, isNull } from 'drizzle-orm';
 import { SESSION_POLICY, hashToken, newToken } from '@/lib/auth/session';
 import type { Db } from '../../db';
 import { ConflictError } from '../../errors';
 import { addresses, counters, invoices, orderItems, orders, passwordResets, quotes, serviceTickets, sessions, users } from '../../schema';
 import type { AdminRole, NewUser, SessionRepository, User, UserKind, UserRepository } from '../types';
-import { newId, writeAudit } from './shared';
+import { newId, paging, toPage, writeAudit } from './shared';
 
 type Row = typeof users.$inferSelect;
 
@@ -120,8 +120,26 @@ export function userRepository(db: Db): UserRepository {
           .set({ publicTokenHash: null })
           .where(inArray(invoices.orderId, tx.select({ id: orders.id }).from(orders).where(eq(orders.customerId, id))));
         await tx.delete(passwordResets).where(eq(passwordResets.userId, id));
+        // Tiket servis tetap tercatat, tetapi nama dan nomor pelanggan dikosongkan sehingga tidak bisa dilacak lagi.
+        await tx
+          .update(serviceTickets)
+          .set({ customerId: null, customerName: 'Akun dihapus', phoneWaLast4: '----', phoneWaEnc: '' })
+          .where(eq(serviceTickets.customerId, id));
         await writeAudit(tx, { actorId: actor.id, action: 'user.delete', entity: 'user', entityId: id });
       });
+    },
+
+    async listCustomers({ q, page, pageSize }) {
+      const p = paging({ page, pageSize });
+      const term = q?.trim().replace(/[%_\\]/g, '\\$&');
+      const where = and(
+        eq(users.kind, 'customer'),
+        isNull(users.deletedAt),
+        term ? ilike(users.name, `%${term}%`) : undefined
+      );
+      const rows = await db.select().from(users).where(where).orderBy(desc(users.createdAt)).limit(p.pageSize).offset(p.offset);
+      const [{ total }] = await db.select({ total: count() }).from(users).where(where);
+      return toPage(rows.map(toUser), total, p);
     },
 
     async exportCustomer(id) {

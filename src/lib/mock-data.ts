@@ -3,7 +3,6 @@ import {
   ServicePackage,
   AccessoryItem,
   ConsultationQuote,
-  BuildOrderTracking,
   ServiceBooking,
 } from './types';
 
@@ -1375,66 +1374,6 @@ export const MOCK_SERVICES: ServicePackage[] = [
 ];
 
 /**
- * Contoh Pelacakan Pengerjaan Rakit / Servis (TRK-KSS-XXX)
- */
-export const MOCK_BUILD_TRACKINGS: BuildOrderTracking[] = [
-  {
-    id: 'trk-001',
-    trackingCode: 'TRK-KSS-001',
-    customerName: 'Ahmad Fauzi',
-    customerWa: '6281234567890',
-    orderType: 'rakit_custom',
-    itemTitle: 'Rakit PC Gaming Ryzen 5 7500F + RTX 4060',
-    currentStage: 'stress_testing',
-    stageHistory: [
-      { stage: 'payment_verified', timestamp: '2026-11-10T09:00:00Z', notes: 'Pembayaran via BCA confirmed' },
-      { stage: 'parts_preparation', timestamp: '2026-11-10T14:00:00Z', notes: 'Semua komponen tersedia di gudang' },
-      { stage: 'assembling', timestamp: '2026-11-11T10:00:00Z' },
-      { stage: 'cable_management', timestamp: '2026-11-11T15:00:00Z', notes: 'Custom cable routing selesai' },
-      { stage: 'stress_testing', timestamp: '2026-11-12T09:00:00Z', notes: 'OCCT 24 jam sedang berjalan' },
-    ],
-    estimatedCompletion: '2026-11-13',
-    createdAt: '2026-11-10',
-    updatedAt: '2026-11-12',
-  },
-  {
-    id: 'trk-002',
-    trackingCode: 'TRK-KSS-002',
-    customerName: 'Budi Santoso',
-    customerWa: '6281298765432',
-    orderType: 'servis',
-    itemTitle: 'Deep Cleaning + Repaste Thermal — PC Desktop',
-    currentStage: 'completed',
-    stageHistory: [
-      { stage: 'payment_verified', timestamp: '2026-11-08T10:00:00Z' },
-      { stage: 'diagnosis', timestamp: '2026-11-08T11:00:00Z', notes: 'Suhu CPU idle 85°C, thermal paste kering' },
-      { stage: 'assembling', timestamp: '2026-11-08T13:00:00Z', notes: 'Cleaning selesai, ganti thermal paste' },
-      { stage: 'qc_final', timestamp: '2026-11-08T15:00:00Z', notes: 'Suhu setelah repaste: idle 42°C, load 68°C' },
-      { stage: 'completed', timestamp: '2026-11-08T16:00:00Z', notes: 'Sudah diambil customer' },
-    ],
-    createdAt: '2026-11-08',
-    updatedAt: '2026-11-08',
-  },
-  {
-    id: 'trk-003',
-    trackingCode: 'TRK-KSS-003',
-    customerName: 'Dewi Putri',
-    customerWa: '6281355556666',
-    orderType: 'upgrade',
-    itemTitle: 'Upgrade SSD NVMe 1TB + Migrasi OS — Laptop ASUS',
-    currentStage: 'assembling',
-    stageHistory: [
-      { stage: 'payment_verified', timestamp: '2026-11-12T09:00:00Z' },
-      { stage: 'parts_preparation', timestamp: '2026-11-12T10:00:00Z', notes: 'SSD Lexar NM790 1TB ready' },
-      { stage: 'assembling', timestamp: '2026-11-12T14:00:00Z', notes: 'Proses cloning OS ke SSD baru' },
-    ],
-    estimatedCompletion: '2026-11-12',
-    createdAt: '2026-11-12',
-    updatedAt: '2026-11-12',
-  },
-];
-
-/**
  * Contoh Booking Jasa Servis (SRV-KSS-YYYYMM-XXX)
  */
 export const MOCK_SERVICE_BOOKINGS: ServiceBooking[] = [
@@ -1929,14 +1868,6 @@ export const SERVICES_BY_ID: Record<string, ServicePackage> = MOCK_SERVICES.redu
     return acc;
   },
   {} as Record<string, ServicePackage>
-);
-
-export const TRACKINGS_BY_CODE: Record<string, BuildOrderTracking> = MOCK_BUILD_TRACKINGS.reduce(
-  (acc, tracking) => {
-    acc[tracking.trackingCode] = tracking;
-    return acc;
-  },
-  {} as Record<string, BuildOrderTracking>
 );
 
 /* =========================================================================

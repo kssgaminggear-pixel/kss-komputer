@@ -1,11 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import {
-  BuildOrderTracking,
-  ServiceBooking,
-  ServiceBookingStatus,
-  TrackingStage,
-} from '../lib/types';
+import { ServiceBooking, ServiceBookingStatus } from '../lib/types';
 
 const memoryStorage = {
   getItem: () => null,
@@ -14,12 +9,7 @@ const memoryStorage = {
 };
 
 export interface ServiceState {
-  trackings: BuildOrderTracking[];
   bookings: ServiceBooking[];
-
-  // Tracking Actions
-  getTrackingByCode: (code: string) => BuildOrderTracking | undefined;
-  updateTrackingStage: (id: string, stage: TrackingStage, notes?: string) => void;
 
   // Booking Actions
   createBooking: (
@@ -33,31 +23,7 @@ export interface ServiceState {
 export const useServiceStore = create<ServiceState>()(
   persist(
     (set, get) => ({
-      trackings: [],
       bookings: [],
-
-      getTrackingByCode: (code: string) => {
-        const clean = code.trim().toUpperCase();
-        return get().trackings.find((t) => t.trackingCode.toUpperCase() === clean);
-      },
-
-      updateTrackingStage: (id: string, stage: TrackingStage, notes?: string) => {
-        set((state) => ({
-          trackings: state.trackings.map((t) =>
-            t.id === id
-              ? {
-                  ...t,
-                  currentStage: stage,
-                  stageHistory: [
-                    ...t.stageHistory,
-                    { stage, timestamp: new Date().toISOString(), notes },
-                  ],
-                  updatedAt: new Date().toISOString().split('T')[0],
-                }
-              : t
-          ),
-        }));
-      },
 
       createBooking: (input) => {
         const now = new Date();

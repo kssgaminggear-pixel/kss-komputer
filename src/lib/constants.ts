@@ -21,29 +21,20 @@ export const SITE_URL = 'https://www.kssgo.com';
 export const DEFAULT_ASSEMBLY_FEE = 150000;
 export const DEFAULT_MARKUP_PERCENT = 12;
 
-export const TRACKING_STAGE_LABELS: Record<string, string> = {
-  payment_verified: 'Pembayaran Terverifikasi',
-  parts_preparation: 'Persiapan Komponen',
-  diagnosis: 'Diagnosis & Pengecekan',
-  assembling: 'Proses Perakitan / Pengerjaan',
-  cable_management: 'Cable Management & Finishing',
-  stress_testing: 'Stress Test & QC 24 Jam',
-  qc_final: 'Quality Control Final',
-  ready_to_pickup: 'Siap Diambil / Dikirim',
-  completed: 'Selesai',
-};
+/** Tahap tiket servis, berurutan. Tahap hanya boleh maju; `cancelled` bisa dari tahap mana pun yang belum selesai. */
+export const SERVICE_STAGES = ['received', 'diagnosis', 'awaiting_approval', 'repairing', 'testing', 'ready', 'completed'] as const;
+export const SERVICE_CANCELLED_STAGE = 'cancelled';
 
-export const TRACKING_STAGES_ORDER: string[] = [
-  'payment_verified',
-  'parts_preparation',
-  'diagnosis',
-  'assembling',
-  'cable_management',
-  'stress_testing',
-  'qc_final',
-  'ready_to_pickup',
-  'completed',
-];
+export const SERVICE_STAGE_LABELS: Record<string, string> = {
+  received: 'Diterima',
+  diagnosis: 'Diagnosis',
+  awaiting_approval: 'Menunggu persetujuan',
+  repairing: 'Dikerjakan',
+  testing: 'Pengujian',
+  ready: 'Siap diambil',
+  completed: 'Selesai',
+  cancelled: 'Dibatalkan',
+};
 
 export const SERVICE_DEVICE_TYPES = ['PC Desktop', 'Laptop', 'PC Warnet/Lab'] as const;
 

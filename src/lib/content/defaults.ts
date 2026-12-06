@@ -11,7 +11,7 @@ export const DEFAULT_FOOTER: FooterContent = {
     { href: '/jasa', label: 'Layanan jasa & servis' },
     { href: '/konsultasi', label: 'Konsultasi budget' },
     { href: '/paket-rakitan', label: 'Paket PC siap pakai' },
-    { href: '/cek-pesanan', label: 'Cek status pengerjaan (contoh)' },
+    { href: '/cek-pesanan', label: 'Cek status servis' },
     { href: '/toko', label: 'Toko produk' },
     { href: '/tentang-kami', label: 'Tentang KSS Komputer' },
   ],

@@ -270,8 +270,8 @@ describe('tiket dan audit', () => {
     const stored = await handle.db.execute(sql`select phone_wa_enc from service_tickets`);
     expect(JSON.stringify(stored)).not.toContain('81299998888');
 
-    await repos.tickets.advance(ticket.code, 'diagnosis', admin, 'Dicek');
-    await expect(repos.tickets.advance(ticket.code, 'payment_verified', admin)).rejects.toThrow('maju');
+    await repos.tickets.advance(ticket.code, 'diagnosis', admin, { public: 'Dicek' });
+    await expect(repos.tickets.advance(ticket.code, 'received', admin)).rejects.toThrow('maju');
     expect((await repos.tickets.listAdmin({ stage: 'diagnosis' })).total).toBe(1);
   });
 

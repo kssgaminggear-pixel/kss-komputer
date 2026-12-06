@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID, createCipheriv } from 'node:crypto';
+import { randomBytes, randomUUID, createCipheriv, createDecipheriv } from 'node:crypto';
 import type { Db } from '../../db';
 import { StorageDisabledError } from '../../errors';
 import { auditLog } from '../../schema';
@@ -63,6 +63,19 @@ function fieldKey(): Buffer {
   // Kunci tetap hanya untuk dev dan tes; produksi tanpa kunci menolak menyimpan data pribadi.
   if (process.env.NODE_ENV !== 'production') return Buffer.alloc(32, 'kss-dev-only');
   throw new StorageDisabledError('DATA_ENCRYPTION_KEY belum diatur.');
+}
+
+/** Kebalikan `encryptField`; `null` bila kosong atau tidak sah (kunci berganti, data rusak). */
+export function decryptField(value: string): string | null {
+  const [iv, tag, body] = value.split('.').map((part) => Buffer.from(part, 'base64url'));
+  if (!iv || !tag || !body) return null;
+  try {
+    const decipher = createDecipheriv('aes-256-gcm', fieldKey(), iv);
+    decipher.setAuthTag(tag);
+    return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
+  } catch {
+    return null;
+  }
 }
 
 /** AES-256-GCM: iv.tag.sandi dalam base64url. */

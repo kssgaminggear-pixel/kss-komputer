@@ -15,7 +15,6 @@ const PAGES = [
   '/paket-rakitan',
   '/paket-rakitan/kss-paket-bronze',
   '/cek-pesanan',
-  '/cek-pesanan?code=TRK-KSS-001',
 ];
 
 for (const path of PAGES) {
@@ -37,15 +36,17 @@ for (const path of PAGES) {
   });
 }
 
-test('cek pesanan diberi tanda contoh dan tidak diindeks', async ({ page, request }) => {
+test('cek pesanan tanpa data contoh, jujur saat pelacakan belum aktif, dan tidak diindeks', async ({ page, request }) => {
   await page.goto('/cek-pesanan?code=TRK-KSS-001', { waitUntil: 'networkidle' });
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Contoh');
-  await expect(page.locator('main, body').first()).toContainText('bukan pesanan asli');
-  await expect(page.getByText('Kode Resi (contoh)')).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(/TRK-KSS|BCA confirmed|Ahmad Fauzi|Budi Santoso|Dewi Putri|contoh/i);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/cek-pesanan');
+  if (!process.env.SERVICE_E2E) {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pelacakan online belum aktif');
+    await expect(page.getByRole('link', { name: /WhatsApp/ }).first()).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+/);
+    await expect(page.getByRole('button', { name: 'Cek status' })).toHaveCount(0);
+  }
 });
-
 test('pesanan hanya lewat WhatsApp admin atau Tokopedia, tanpa tujuan transfer', async ({ page }) => {
   await page.goto('/paket-rakitan/kss-paket-bronze');
   const paket = page.locator('[data-cara-pesan]:visible');

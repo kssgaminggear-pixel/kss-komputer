@@ -5,6 +5,7 @@ import { logoutAction } from '../actions';
 const TABS = [
   { href: '/akun', label: 'Ringkasan' },
   { href: '/akun/pesanan', label: 'Pesanan' },
+  { href: '/akun/servis', label: 'Servis' },
   { href: '/akun/profil', label: 'Profil dan data' },
 ];
 
