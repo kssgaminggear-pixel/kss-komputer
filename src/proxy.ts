@@ -18,7 +18,7 @@ export async function proxy(request: NextRequest) {
 
   if (pathname === '/akun' || pathname.startsWith('/akun/')) return customerProxy(request);
 
-  if (pathname === '/admin/login' || pathname === '/api/admin/login' || pathname === '/api/admin/logout') {
+  if (pathname === '/admin/login' || pathname === '/api/admin/login' || pathname === '/api/admin/login/totp' || pathname === '/api/admin/logout' || pathname.startsWith('/admin/atur-sandi/')) {
     return NextResponse.next();
   }
 

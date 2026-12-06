@@ -128,7 +128,7 @@ describe('peran admin', () => {
   });
 
   it('izin: teknisi tidak boleh melihat kontak, viewer tidak boleh menulis', async () => {
-    const technician = { id: 't', name: 't', email: null, role: 'technician' as const };
+    const technician = { id: 't', name: 't', email: null, role: 'technician' as const, totpEnabled: false };
     const viewer = { ...technician, role: 'viewer' as const };
     expect(can(technician, 'customers.contact')).toBe(false);
     expect(can(technician, 'tickets.write')).toBe(true);

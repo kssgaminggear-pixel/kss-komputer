@@ -65,23 +65,19 @@ function fieldKey(): Buffer {
   throw new StorageDisabledError('DATA_ENCRYPTION_KEY belum diatur.');
 }
 
-/** Kebalikan `encryptField`; `null` bila kosong atau tidak sah (kunci berganti, data rusak). */
-export function decryptField(value: string): string | null {
-  const [iv, tag, body] = value.split('.').map((part) => Buffer.from(part, 'base64url'));
-  if (!iv || !tag || !body) return null;
-  try {
-    const decipher = createDecipheriv('aes-256-gcm', fieldKey(), iv);
-    decipher.setAuthTag(tag);
-    return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
-  } catch {
-    return null;
-  }
-}
-
 /** AES-256-GCM: iv.tag.sandi dalam base64url. */
 export function encryptField(value: string): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', fieldKey(), iv);
   const body = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
   return [iv, cipher.getAuthTag(), body].map((part) => part.toString('base64url')).join('.');
+}
+
+/** Kebalikan encryptField; melempar bila data diubah atau kuncinya berbeda. */
+export function decryptField(value: string): string {
+  const [iv, tag, body] = value.split('.').map((part) => Buffer.from(part, 'base64url'));
+  if (!iv || !tag || !body) throw new Error('Data terenkripsi tidak sah.');
+  const decipher = createDecipheriv('aes-256-gcm', fieldKey(), iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
 }

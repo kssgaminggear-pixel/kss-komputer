@@ -1,4 +1,4 @@
-/** TOTP RFC 6238 (SHA-1, 30 detik, 6 digit) tanpa dependensi. Dipasang di login pada WP D3. */
+/** TOTP RFC 6238 (SHA-1, 30 detik, 6 digit) tanpa dependensi. Dipakai login admin (WP D3). */
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -53,4 +53,20 @@ export function verifyTotp(secret: string, code: string, atMs = Date.now()): boo
   return [-1, 0, 1].some((step) =>
     timingSafeEqual(Buffer.from(totpCode(secret, atMs + step * STEP_SECONDS * 1000)), Buffer.from(code))
   );
+}
+
+/** Seperti `verifyTotp`, tetapi mengembalikan nomor langkah waktu yang cocok agar kode yang sama tidak bisa dipakai dua kali. */
+export function matchTotpStep(secret: string, code: string, atMs = Date.now()): number | null {
+  if (!/^\d{6}$/.test(code)) return null;
+  const base = Math.floor(atMs / 1000 / STEP_SECONDS);
+  for (const offset of [0, -1, 1]) {
+    const step = base + offset;
+    if (timingSafeEqual(Buffer.from(totpCode(secret, step * STEP_SECONDS * 1000)), Buffer.from(code))) return step;
+  }
+  return null;
+}
+
+export function otpauthUri(secret: string, account: string, issuer = 'KSS Komputer'): string {
+  const label = encodeURIComponent(`${issuer}:${account}`);
+  return `otpauth://totp/${label}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=${STEP_SECONDS}`;
 }

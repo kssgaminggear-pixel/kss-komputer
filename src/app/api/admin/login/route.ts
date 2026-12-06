@@ -95,9 +95,12 @@ async function accountLogin(request: Request, ip: string, body: Record<string, u
 
   const byIp = await rateLimit.hit('admin-login-ip', ip, window, MAX_ATTEMPTS * 2);
   const byAccount = await rateLimit.hit('admin-login-account', `${ip}|${email}`, window, MAX_ATTEMPTS);
-  if (!byIp.allowed || !byAccount.allowed) return tooMany();
+  // Kunci IP bisa diputar lewat header; batas per email menutup tebakan sandi terdistribusi.
+  const byEmail = email ? await rateLimit.hit('admin-login-email', email, window, MAX_ATTEMPTS * 3) : byIp;
+  if (!byIp.allowed || !byAccount.allowed || !byEmail.allowed) return tooMany();
 
   let userId: string;
+  let needsCode = false;
   if (body.action === 'claim') {
     const setupPassword = process.env.ADMIN_PASSWORD || '';
     if (!setupPassword || !safeEqual(field(body, 'setupPassword'), setupPassword)) {
@@ -126,14 +129,17 @@ async function accountLogin(request: Request, ip: string, body: Record<string, u
     }
     if (check.needsRehash) await users.setPasswordHash(user.id, await hashPassword(password));
     userId = user.id;
+    needsCode = user.totpEnabled;
   }
 
+  // Dengan 2FA aktif, sandi benar baru menghasilkan sesi sementara yang hanya bisa ditukar dengan kode.
   const { token } = await sessions.create(userId, 'admin', {
     ipHash: hashToken(ip),
     ua: request.headers.get('user-agent') ?? undefined,
+    pending: needsCode,
   });
-  const response = NextResponse.json({ ok: true });
-  response.cookies.set(sessionCookie('admin', token, SESSION_POLICY.admin.ttlSeconds));
+  const response = NextResponse.json({ ok: true, mfa: needsCode });
+  response.cookies.set(sessionCookie('admin', token, needsCode ? 5 * 60 : SESSION_POLICY.admin.ttlSeconds));
   response.headers.set('Cache-Control', 'no-store');
   return response;
 }

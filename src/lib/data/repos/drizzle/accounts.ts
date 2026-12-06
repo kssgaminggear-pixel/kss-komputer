@@ -1,15 +1,15 @@
 /** Pengguna dan sesi. Token hanya disimpan sebagai hash. */
-import { and, count, desc, eq, gt, ilike, inArray, isNull } from 'drizzle-orm';
+import { and, count, desc, eq, gt, ilike, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 import { SESSION_POLICY, hashToken, newToken } from '@/lib/auth/session';
 import type { Db } from '../../db';
 import { ConflictError } from '../../errors';
 import { addresses, counters, invoices, orderItems, orders, passwordResets, quotes, serviceTickets, sessions, users } from '../../schema';
-import type { AdminRole, NewUser, SessionRepository, User, UserKind, UserRepository } from '../types';
+import type { AdminMember, AdminRole, NewUser, SessionRepository, User, UserKind, UserRepository } from '../types';
 import { newId, paging, toPage, writeAudit } from './shared';
 
 type Row = typeof users.$inferSelect;
 
-const toUser = ({ id, kind, name, email, phoneWa, role, status, createdAt }: Row): User => ({
+const toUser = ({ id, kind, name, email, phoneWa, role, status, createdAt, totpEnabledAt }: Row): User => ({
   id,
   kind,
   name,
@@ -17,6 +17,7 @@ const toUser = ({ id, kind, name, email, phoneWa, role, status, createdAt }: Row
   phoneWa,
   role,
   status,
+  totpEnabled: totpEnabledAt !== null,
   createdAt,
 });
 
@@ -50,6 +51,18 @@ async function countAdmins(db: Db): Promise<number> {
   return total;
 }
 
+/** Menolak perubahan yang membuat tidak ada pemilik aktif; baris pemilik dikunci agar dua perubahan bersamaan berurutan. */
+async function assertOwnerRemains(db: Db, id: string): Promise<void> {
+  const owners = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.kind, 'admin'), eq(users.role, 'owner'), eq(users.status, 'active'), isNull(users.deletedAt)))
+    .for('update');
+  if (owners.some((owner) => owner.id === id) && owners.length <= 1) {
+    throw new ConflictError('Harus ada minimal satu pemilik aktif.');
+  }
+}
+
 export function userRepository(db: Db): UserRepository {
   return {
     createCustomer: (input) => insertUser(db, 'customer', input, null),
@@ -75,6 +88,106 @@ export function userRepository(db: Db): UserRepository {
 
     countAdmins: () => countAdmins(db),
 
+    async listAdmins() {
+      const now = new Date();
+      const rows = await db
+        .select()
+        .from(users)
+        .where(and(eq(users.kind, 'admin'), isNull(users.deletedAt)))
+        .orderBy(users.createdAt);
+      const live = await db
+        .select({ userId: sessions.userId, total: count(), lastSeenAt: sql<string>`max(${sessions.lastSeenAt})` })
+        .from(sessions)
+        .where(and(eq(sessions.kind, 'admin'), eq(sessions.mfaPending, false), gt(sessions.expiresAt, now)))
+        .groupBy(sessions.userId);
+      const byUser = new Map(live.map((row) => [row.userId, row]));
+      return rows.map(
+        (row): AdminMember => ({
+          id: row.id,
+          name: row.name,
+          email: row.email,
+          role: row.role ?? 'viewer',
+          status: row.status,
+          totpEnabled: row.totpEnabledAt !== null,
+          createdAt: row.createdAt,
+          sessionCount: byUser.get(row.id)?.total ?? 0,
+          lastSeenAt: byUser.get(row.id) ? new Date(byUser.get(row.id)!.lastSeenAt) : null,
+        })
+      );
+    },
+
+    setRole(id, role, actor) {
+      return db.transaction(async (tx) => {
+        const [before] = await tx.select().from(users).where(and(eq(users.id, id), eq(users.kind, 'admin'), isNull(users.deletedAt)));
+        if (!before) throw new ConflictError('Anggota tidak ditemukan.');
+        if (before.role === 'owner' && role !== 'owner') await assertOwnerRemains(tx, id);
+        await tx.update(users).set({ role }).where(eq(users.id, id));
+        await writeAudit(tx, { actorId: actor.id, action: 'admin.role', entity: 'user', entityId: id, before: { role: before.role }, after: { role } });
+      });
+    },
+
+    async getTotp(id) {
+      const [row] = await db.select().from(users).where(and(eq(users.id, id), isNull(users.deletedAt)));
+      if (!row) return null;
+      return {
+        secretEnc: row.totpSecretEnc,
+        enabled: row.totpEnabledAt !== null && row.totpSecretEnc !== null,
+        lastStep: row.totpLastStep,
+        backupLeft: row.backupCodes?.length ?? 0,
+      };
+    },
+
+    enableTotp(id, { secretEnc, backupHashes, step }, actor) {
+      return db.transaction(async (tx) => {
+        await tx
+          .update(users)
+          .set({ totpSecretEnc: secretEnc, totpEnabledAt: new Date(), totpLastStep: step, backupCodes: backupHashes })
+          .where(eq(users.id, id));
+        await writeAudit(tx, { actorId: actor.id, action: 'admin.totp-enable', entity: 'user', entityId: id });
+      });
+    },
+
+    clearTotp(id, actor) {
+      return db.transaction(async (tx) => {
+        await tx
+          .update(users)
+          .set({ totpSecretEnc: null, totpEnabledAt: null, totpLastStep: null, backupCodes: null })
+          .where(eq(users.id, id));
+        await tx.delete(sessions).where(eq(sessions.userId, id));
+        await writeAudit(tx, { actorId: actor.id, action: 'admin.totp-reset', entity: 'user', entityId: id });
+      });
+    },
+
+    replaceBackupCodes(id, hashes, actor) {
+      return db.transaction(async (tx) => {
+        await tx.update(users).set({ backupCodes: hashes }).where(eq(users.id, id));
+        await writeAudit(tx, { actorId: actor.id, action: 'admin.backup-codes', entity: 'user', entityId: id });
+      });
+    },
+
+    async claimTotpStep(id, step) {
+      const rows = await db
+        .update(users)
+        .set({ totpLastStep: step })
+        .where(and(eq(users.id, id), isNotNull(users.totpEnabledAt), sql`(${users.totpLastStep} is null or ${users.totpLastStep} < ${step})`))
+        .returning({ id: users.id });
+      return rows.length === 1;
+    },
+
+    useBackupCode(id, hash) {
+      return db.transaction(async (tx) => {
+        const [row] = await tx.select({ codes: users.backupCodes }).from(users).where(eq(users.id, id)).for('update');
+        const codes = row?.codes ?? [];
+        if (!codes.includes(hash)) return false;
+        await tx
+          .update(users)
+          .set({ backupCodes: codes.filter((code) => code !== hash) })
+          .where(eq(users.id, id));
+        await writeAudit(tx, { actorId: id, action: 'admin.backup-code-used', entity: 'user', entityId: id });
+        return true;
+      });
+    },
+
     async getById(id) {
       const [row] = await db.select().from(users).where(and(eq(users.id, id), isNull(users.deletedAt)));
       return row ? toUser(row) : null;
@@ -99,6 +212,7 @@ export function userRepository(db: Db): UserRepository {
 
     async setStatus(id, status, actor) {
       await db.transaction(async (tx) => {
+        if (status === 'disabled') await assertOwnerRemains(tx, id);
         await tx.update(users).set({ status }).where(eq(users.id, id));
         if (status === 'disabled') await tx.delete(sessions).where(eq(sessions.userId, id));
         await writeAudit(tx, { actorId: actor.id, action: 'user.status', entity: 'user', entityId: id, after: { status } });
@@ -203,8 +317,16 @@ export function userRepository(db: Db): UserRepository {
       return { token, expiresAt };
     },
 
-    consumePasswordReset(token, passwordHash) {
+    consumePasswordReset(token, passwordHash, kind) {
       return db.transaction(async (tx) => {
+        if (kind) {
+          const [owner] = await tx
+            .select({ kind: users.kind })
+            .from(passwordResets)
+            .innerJoin(users, eq(users.id, passwordResets.userId))
+            .where(eq(passwordResets.tokenHash, hashToken(token)));
+          if (owner?.kind !== kind) return false;
+        }
         const [used] = await tx
           .update(passwordResets)
           .set({ usedAt: new Date() })
@@ -234,8 +356,10 @@ export function sessionRepository(db: Db): SessionRepository {
     async create(userId, kind, meta) {
       const token = newToken();
       const now = Date.now();
-      const expiresAt = new Date(now + SESSION_POLICY[kind].ttlSeconds * 1000);
+      const ttl = meta.pending ? PENDING_TTL_SECONDS : SESSION_POLICY[kind].ttlSeconds;
+      const expiresAt = new Date(now + ttl * 1000);
       await db.insert(sessions).values({
+        mfaPending: meta.pending ?? false,
         id: newId(),
         tokenHash: hashToken(token),
         userId,
@@ -248,33 +372,8 @@ export function sessionRepository(db: Db): SessionRepository {
       return { token, expiresAt };
     },
 
-    async resolve(token, kind) {
-      const [found] = await db
-        .select({ session: sessions, user: users })
-        .from(sessions)
-        .innerJoin(users, eq(users.id, sessions.userId))
-        .where(and(eq(sessions.tokenHash, hashToken(token)), eq(sessions.kind, kind)));
-      if (!found) return null;
-
-      const { session, user } = found;
-      const policy = SESSION_POLICY[kind];
-      const now = Date.now();
-      const idle = policy.idleSeconds !== null && now - session.lastSeenAt.getTime() > policy.idleSeconds * 1000;
-      if (idle || session.expiresAt.getTime() <= now || user.status !== 'active' || user.deletedAt || user.kind !== kind) {
-        await db.delete(sessions).where(eq(sessions.id, session.id));
-        return null;
-      }
-      if (now - session.lastSeenAt.getTime() > TOUCH_MS) {
-        await db
-          .update(sessions)
-          .set({
-            lastSeenAt: new Date(now),
-            ...(policy.rolling ? { expiresAt: new Date(now + policy.ttlSeconds * 1000) } : {}),
-          })
-          .where(eq(sessions.id, session.id));
-      }
-      return { id: user.id, kind: user.kind, name: user.name, email: user.email, role: user.role };
-    },
+    resolve: (token, kind) => resolveSession(db, token, kind, false),
+    resolvePending: (token) => resolveSession(db, token, 'admin', true),
 
     async revoke(token) {
       await db.delete(sessions).where(eq(sessions.tokenHash, hashToken(token)));
@@ -284,4 +383,34 @@ export function sessionRepository(db: Db): SessionRepository {
       await db.delete(sessions).where(eq(sessions.userId, userId));
     },
   };
+}
+
+const PENDING_TTL_SECONDS = 5 * 60;
+
+async function resolveSession(db: Db, token: string, kind: UserKind, pending: boolean) {
+  const [found] = await db
+    .select({ session: sessions, user: users })
+    .from(sessions)
+    .innerJoin(users, eq(users.id, sessions.userId))
+    .where(and(eq(sessions.tokenHash, hashToken(token)), eq(sessions.kind, kind), eq(sessions.mfaPending, pending)));
+  if (!found) return null;
+
+  const { session, user } = found;
+  const policy = SESSION_POLICY[kind];
+  const now = Date.now();
+  const idle = policy.idleSeconds !== null && now - session.lastSeenAt.getTime() > policy.idleSeconds * 1000;
+  if (idle || session.expiresAt.getTime() <= now || user.status !== 'active' || user.deletedAt || user.kind !== kind) {
+    await db.delete(sessions).where(eq(sessions.id, session.id));
+    return null;
+  }
+  if (!pending && now - session.lastSeenAt.getTime() > TOUCH_MS) {
+    await db
+      .update(sessions)
+      .set({
+        lastSeenAt: new Date(now),
+        ...(policy.rolling ? { expiresAt: new Date(now + policy.ttlSeconds * 1000) } : {}),
+      })
+      .where(eq(sessions.id, session.id));
+  }
+  return { id: user.id, kind: user.kind, name: user.name, email: user.email, role: user.role, totpEnabled: user.totpEnabledAt !== null };
 }

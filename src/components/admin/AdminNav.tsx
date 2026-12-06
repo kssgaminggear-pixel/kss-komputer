@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ClipboardList, Landmark, Wallet, GalleryHorizontal, Hammer, Image as ImageIcon, Info, PanelBottom, ScrollText, Search, LayoutDashboard, LayoutList, Megaphone, MessageCircleQuestionMark, PanelTop, PcCase, Phone, ReceiptText, Tags, Type, Users, Wrench } from 'lucide-react';
+import { ClipboardList, Landmark, Wallet, GalleryHorizontal, Hammer, Image as ImageIcon, Info, PanelBottom, ScrollText, Search, LayoutDashboard, LayoutList, Megaphone, MessageCircleQuestionMark, PanelTop, PcCase, Phone, ReceiptText, ShieldCheck, Tags, Type, Users, Wrench } from 'lucide-react';
 
 export interface AdminNavItem {
   href: string;
@@ -58,6 +58,14 @@ export const ADMIN_GROUPS: { title: string; items: AdminNavItem[] }[] = [
     title: 'Alat',
     items: [
       { href: '/admin/pelanggan', label: 'Pelanggan', icon: Users },
+    ],
+  },
+  {
+    title: 'Tim dan keamanan',
+    items: [
+      { href: '/admin/tim', label: 'Tim', icon: Users },
+      { href: '/admin/audit', label: 'Log audit', icon: ScrollText },
+      { href: '/admin/keamanan', label: 'Keamanan akun', icon: ShieldCheck },
     ],
   },
 ];
