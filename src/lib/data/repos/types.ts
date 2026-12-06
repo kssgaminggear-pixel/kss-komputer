@@ -163,7 +163,29 @@ export interface User {
   phoneWa: string | null;
   role: AdminRole | null;
   status: 'active' | 'disabled';
+  /** Hanya bermakna untuk admin: 2FA TOTP sudah aktif. */
+  totpEnabled: boolean;
   createdAt: Date;
+}
+
+/** Baris daftar anggota tim untuk pemilik. Tanpa sandi atau rahasia TOTP. */
+export interface AdminMember {
+  id: string;
+  name: string;
+  email: string | null;
+  role: AdminRole;
+  status: 'active' | 'disabled';
+  totpEnabled: boolean;
+  createdAt: Date;
+  sessionCount: number;
+  lastSeenAt: Date | null;
+}
+
+export interface TotpState {
+  secretEnc: string | null;
+  enabled: boolean;
+  lastStep: number | null;
+  backupLeft: number;
 }
 
 /** Hanya untuk verifikasi masuk; jangan diteruskan keluar server. */
@@ -201,6 +223,19 @@ export interface UserRepository {
   /** Membuat pemilik pertama; `null` bila sudah ada admin (aman dari klaim bersamaan). */
   claimOwner(input: NewUser & { email: string }): Promise<User | null>;
   countAdmins(): Promise<number>;
+  listAdmins(): Promise<AdminMember[]>;
+  /** Menolak (ConflictError) bila pemilik aktif terakhir akan hilang. */
+  setRole(id: string, role: AdminRole, actor: Actor): Promise<void>;
+  getTotp(id: string): Promise<TotpState | null>;
+  /** Mengaktifkan atau mengganti 2FA; ackupHashes = SHA-256 kode cadangan. */
+  enableTotp(id: string, input: { secretEnc: string; backupHashes: string[]; step: number }, actor: Actor): Promise<void>;
+  /** Menghapus rahasia dan kode cadangan serta mencabut sesi. */
+  clearTotp(id: string, actor: Actor): Promise<void>;
+  replaceBackupCodes(id: string, hashes: string[], actor: Actor): Promise<void>;
+  /** Mencatat langkah waktu yang dipakai; alse bila langkah itu (atau yang lebih lama) sudah pernah dipakai. */
+  claimTotpStep(id: string, step: number): Promise<boolean>;
+  /** Sekali pakai: alse bila kode tidak ada atau sudah terpakai. */
+  useBackupCode(id: string, hash: string): Promise<boolean>;
   getById(id: string): Promise<User | null>;
   findForLogin(kind: UserKind, identifier: string): Promise<UserWithSecret | null>;
   setPasswordHash(id: string, passwordHash: string): Promise<void>;
@@ -212,12 +247,14 @@ export interface UserRepository {
   exportCustomer(id: string): Promise<CustomerExport | null>;
   createPasswordReset(userId: string, ttlSeconds: number, createdBy?: string): Promise<{ token: string; expiresAt: Date }>;
   /** Sekali pakai; mengganti sandi dan mencabut semua sesi. */
-  consumePasswordReset(token: string, passwordHash: string): Promise<boolean>;
+  consumePasswordReset(token: string, passwordHash: string, kind?: UserKind): Promise<boolean>;
 }
 
 export interface SessionMeta {
   ipHash?: string;
   ua?: string;
+  /** Sandi sudah benar, 2FA belum: sesi singkat yang hanya bisa ditukar lewat kode. */
+  pending?: boolean;
 }
 
 export interface SessionUser {
@@ -226,11 +263,16 @@ export interface SessionUser {
   name: string;
   email: string | null;
   role: AdminRole | null;
+  totpEnabled: boolean;
 }
 
 export interface SessionRepository {
   create(userId: string, kind: UserKind, meta: SessionMeta): Promise<{ token: string; expiresAt: Date }>;
+  /** Sesi sah saja; sesi yang menunggu 2FA mengembalikan 
+ull. */
   resolve(token: string, kind: UserKind): Promise<SessionUser | null>;
+  /** Sesi admin yang menunggu kode 2FA. */
+  resolvePending(token: string): Promise<SessionUser | null>;
   revoke(token: string): Promise<void>;
   revokeAllForUser(userId: string): Promise<void>;
 }
@@ -528,7 +570,7 @@ export interface AuditRecord extends AuditEntry {
   createdAt: Date;
 }
 
-export type AuditQuery = PageQuery & { entity?: string; actorId?: string };
+export type AuditQuery = PageQuery & { entity?: string; actorId?: string; action?: string };
 
 export interface AuditRepository {
   log(entry: AuditEntry): Promise<void>;

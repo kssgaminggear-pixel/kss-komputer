@@ -1,5 +1,5 @@
 /** Tiket servis, log audit, dan batas percobaan. */
-import { and, asc, count, desc, eq, lt, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, like, lt, sql } from 'drizzle-orm';
 import { hashToken } from '@/lib/auth/session';
 import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES } from '@/lib/constants';
 import type { Db } from '../../db';
@@ -122,7 +122,12 @@ export function ticketRepository(db: Db): TicketRepository {
 
     async phoneOf(code) {
       const [row] = await db.select({ enc: serviceTickets.phoneWaEnc }).from(serviceTickets).where(eq(serviceTickets.code, code));
-      return row?.enc ? decryptField(row.enc) : null;
+      if (!row?.enc) return null;
+      try {
+        return decryptField(row.enc);
+      } catch {
+        return null; // kunci berganti atau data rusak
+      }
     },
 
     async listForCustomer(customerId) {
@@ -202,7 +207,8 @@ export function auditRepository(db: Db): AuditRepository {
       const p = paging(q);
       const where = and(
         q.entity ? eq(auditLog.entity, q.entity) : undefined,
-        q.actorId ? eq(auditLog.actorId, q.actorId) : undefined
+        q.actorId ? eq(auditLog.actorId, q.actorId) : undefined,
+        q.action ? like(auditLog.action, `${q.action.replace(/[%_\\]/g, '\\$&')}%`) : undefined
       );
       const rows = await db
         .select()

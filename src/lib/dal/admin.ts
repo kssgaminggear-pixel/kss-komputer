@@ -19,6 +19,8 @@ export interface AdminUser {
   name: string;
   email: string | null;
   role: AdminRole;
+  /** 2FA TOTP aktif untuk akun ini (selalu false di mode `off`). */
+  totpEnabled: boolean;
 }
 
 export type Permission =
@@ -62,13 +64,18 @@ export function hasRole(user: AdminUser, min: AdminRole | AdminRole[]): boolean 
   return Array.isArray(min) ? min.includes(user.role) : RANK[user.role] >= RANK[min];
 }
 
-export async function getAdmin(): Promise<AdminUser | null> {
+/** 2FA wajib bagi pemilik dan staf hanya di database terkelola (`postgres`); selain itu opsional. */
+export function mfaRequired(role: AdminRole, mode = getStorageStatus().mode): boolean {
+  return mode === 'postgres' && (role === 'owner' || role === 'staff');
+}
+
+async function resolveAdmin(): Promise<AdminUser | null> {
   const store = await cookies();
 
   // Mode `off`: sandi bersama seperti sebelumnya, setara pemilik.
   if (getStorageStatus().mode === 'off') {
     const valid = await verifySession(store.get(ADMIN_COOKIE)?.value);
-    return valid ? { id: 'shared', name: 'Admin', email: null, role: 'owner' } : null;
+    return valid ? { id: 'shared', name: 'Admin', email: null, role: 'owner', totpEnabled: false } : null;
   }
 
   const token = store.get(SESSION_COOKIES.admin)?.value;
@@ -76,12 +83,33 @@ export async function getAdmin(): Promise<AdminUser | null> {
   // Sesi diperiksa per permintaan; driver database memakai waktu sekarang.
   await connection();
   const session = await (await getRepos()).sessions.resolve(token, 'admin');
-  return session?.role ? { id: session.id, name: session.name, email: session.email, role: session.role } : null;
+  return session?.role
+    ? { id: session.id, name: session.name, email: session.email, role: session.role, totpEnabled: session.totpEnabled }
+    : null;
+}
+
+/** Peran wajib 2FA yang belum mengaktifkannya hanya boleh membuka `/admin/keamanan`. */
+const needsSetup = (user: AdminUser): boolean => mfaRequired(user.role) && !user.totpEnabled;
+
+/** Sesi sah tanpa memeriksa kewajiban 2FA; hanya untuk aksi keamanan akun. */
+export const getAdminAccount = resolveAdmin;
+
+/** Admin yang boleh bertindak: sesi sah dan, bila wajib, 2FA sudah aktif. Untuk Server Action dan Route Handler. */
+export async function getAdmin(): Promise<AdminUser | null> {
+  const user = await resolveAdmin();
+  return user && !needsSetup(user) ? user : null;
+}
+
+/** Hanya untuk halaman dan aksi keamanan akun, yang harus terbuka sebelum 2FA aktif. */
+export async function requireAdminAccount(): Promise<AdminUser> {
+  const user = await resolveAdmin();
+  if (!user) redirect('/admin/login');
+  return user;
 }
 
 export async function requireAdmin(min?: AdminRole | AdminRole[]): Promise<AdminUser> {
-  const user = await getAdmin();
-  if (!user) redirect('/admin/login');
+  const user = await requireAdminAccount();
+  if (needsSetup(user)) redirect('/admin/keamanan');
   if (min && !hasRole(user, min)) redirect('/admin');
   return user;
 }

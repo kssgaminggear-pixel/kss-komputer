@@ -12,7 +12,7 @@ import { ADMIN_GROUPS, ADMIN_TABS, AdminNavList, AdminTabLink, isActive } from '
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [more, setMore] = useState(false);
-  if (pathname === '/admin/login') return <>{children}</>;
+  if (pathname === '/admin/login' || pathname.startsWith('/admin/atur-sandi/')) return <>{children}</>;
 
   const inTabs = ADMIN_TABS.some((item) => isActive(pathname, item.href));
   const brand = (

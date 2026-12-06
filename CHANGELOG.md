@@ -55,6 +55,18 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Removed (tiket servis, WP D1)
 - Data pelacakan contoh (TRK-KSS-001 sampai 003, termasuk teks "Pembayaran via BCA confirmed") dihapus dari kode dan halaman publik. Saat penyimpanan belum aktif, Cek pesanan menjelaskan bahwa pelacakan online belum aktif dan mengarahkan ke WhatsApp.
 
+### Added (tim admin, peran, dan 2FA, WP D3)
+- Halaman Tim (pemilik): undang anggota dengan peran Pemilik, Staf, Teknisi, atau Pembaca lewat tautan sandi sekali pakai (72 jam), ubah peran, nonaktifkan atau aktifkan, cabut sesi, buat tautan atur ulang sandi, dan reset 2FA anggota.
+- Verifikasi dua langkah TOTP (RFC 6238, toleransi satu langkah) dengan 8 kode cadangan sekali pakai. Wajib bagi pemilik dan staf di mode Postgres; opsional di mode lokal. Halaman Keamanan akun untuk mendaftar, membuat kode cadangan baru, mematikan 2FA, dan mencabut sesi sendiri.
+- Log audit untuk pemilik dengan filter pelaku, objek, dan awalan aksi, serta nama pelaku.
+- Migrasi 0002: kolom 2FA di pengguna dan penanda sesi menunggu kode.
+
+### Security (tim admin, WP D3)
+- Rahasia TOTP disimpan terenkripsi AES-256-GCM (DATA_ENCRYPTION_KEY; mode lokal memakai kunci dev yang ditolak di produksi), kode cadangan hanya sebagai hash, dan satu kode TOTP tidak bisa dipakai dua kali.
+- Sandi benar pada akun ber-2FA hanya menghasilkan sesi sementara 5 menit yang tidak membuka halaman admin sampai kode benar; percobaan kode dibatasi di database.
+- Batas percobaan masuk ditambah per email dan semuanya tersimpan di database, bukan memori satu instance (mode off tetap seperti sebelumnya).
+- Pemilik aktif terakhir tidak bisa dinonaktifkan atau diturunkan. Peran wajib 2FA yang belum mendaftar diarahkan ke Keamanan akun.
+
 
 ### Added (invoice, WP C3)
 - Invoice bernomor `INV/KSS/tahun/bulan/urut` terbit otomatis saat pesanan lunas, bisa dilihat pelanggan dari halaman pesanan, lalu dicetak atau disimpan sebagai PDF ukuran A4; nominalnya total pesanan tanpa kode unik dan isinya tidak berubah setelah terbit.

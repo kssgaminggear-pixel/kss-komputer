@@ -37,6 +37,8 @@ export function LoginForm({
   const claim = variant === 'claim';
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [needsCode, setNeedsCode] = useState(false);
+  const [code, setCode] = useState('');
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,21 +46,29 @@ export function LoginForm({
     setLoading(true);
 
     try {
-      const response = await fetch('/api/admin/login', {
+      const response = await fetch(needsCode ? '/api/admin/login/totp' : '/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
-          variant === 'shared'
-            ? { password }
-            : claim
-              ? { action: 'claim', name, email, password, setupPassword }
-              : { email, password }
+          needsCode
+            ? { code }
+            : variant === 'shared'
+              ? { password }
+              : claim
+                ? { action: 'claim', name, email, password, setupPassword }
+                : { email, password }
         ),
       });
-      const data = (await response.json().catch(() => ({}))) as { message?: string };
+      const data = (await response.json().catch(() => ({}))) as { message?: string; mfa?: boolean };
 
       if (!response.ok) {
         setError(data.message || 'Gagal masuk. Periksa password Anda.');
+        if (needsCode && response.status === 401 && !data.message?.includes('salah')) setNeedsCode(false);
+        return;
+      }
+      if (data.mfa) {
+        setNeedsCode(true);
+        setPassword('');
         return;
       }
 
@@ -116,7 +126,19 @@ export function LoginForm({
         )}
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-3" hidden={variant === 'setup'}>
-          {claim && (
+          {needsCode && (
+            <Field
+              label="Kode 2FA atau kode cadangan"
+              name="code"
+              inputMode="text"
+              autoComplete="one-time-code"
+              autoFocus
+              value={code}
+              onChange={(event) => setCode(event.target.value)}
+              disabled={loading}
+            />
+          )}
+          {!needsCode && claim && (
             <>
               <Field
                 label="Password admin lama"
@@ -135,7 +157,7 @@ export function LoginForm({
               />
             </>
           )}
-          {variant !== 'shared' && (
+          {variant !== 'shared' && !needsCode && (
             <Field
               label="Email"
               type="email"
@@ -145,7 +167,7 @@ export function LoginForm({
               disabled={loading}
             />
           )}
-          <label className="block">
+          <label className={`block ${needsCode ? 'hidden' : ''}`}>
             <span className="mb-1 block font-mono text-micro font-bold uppercase tracking-wider text-zinc-500">
               {claim ? 'Sandi baru (minimal 10 karakter)' : variant === 'shared' ? 'Password' : 'Sandi'}
             </span>
@@ -155,7 +177,7 @@ export function LoginForm({
                 type="password"
                 name="password"
                 autoComplete={claim ? 'new-password' : 'current-password'}
-                required
+                required={!needsCode}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 disabled={!configured || loading}
@@ -177,7 +199,7 @@ export function LoginForm({
             className="kss-btn-primary h-10 w-full disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
-            <span>{loading ? 'Memeriksa…' : claim ? 'Buat akun pemilik' : 'Masuk'}</span>
+            <span>{loading ? 'Memeriksa…' : needsCode ? 'Verifikasi' : claim ? 'Buat akun pemilik' : 'Masuk'}</span>
           </button>
         </form>
 

@@ -55,7 +55,7 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
   sungguhan, `/akun/servis`. ∥ C3, D2 (teruji di mode lokal. Belum: tampilan kanban, mode demo dan
   postgres, 2FA/peran lanjutan (WP D3), kirim WhatsApp otomatis)
 - [ ] WP D2 `[A]` Penawaran tersimpan di server, alat lokal Harga paket/Penawaran dipensiunkan. ∥ C3, D1
-- [ ] WP D3 `[A]` Tim admin, peran, 2FA TOTP, log audit. ∥ C2
+- [x] WP D3 `[A]` Tim admin, peran, 2FA TOTP, log audit. ∥ C2
 - [ ] WP C4 `[A]` Midtrans (Xendit opsional): webhook terverifikasi, idempoten, rekonsiliasi harian.
 - [ ] WP E `[C]` Aktivasi produksi: pemilik menyiapkan database, penyimpanan file, kunci gateway,
   legal L1–L3; migrasi, klaim akun pemilik, uji E2E preview, lalu aktif.

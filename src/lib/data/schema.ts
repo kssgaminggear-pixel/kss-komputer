@@ -90,6 +90,10 @@ export const users = pgTable('users', {
   passwordHash: text('password_hash'),
   role: text('role', { enum: ['owner', 'staff', 'technician', 'viewer'] }),
   totpSecretEnc: text('totp_secret_enc'),
+  /** Terisi saat 2FA aktif; kode cadangan disimpan sebagai SHA-256 dan hilang saat dipakai. */
+  totpEnabledAt: time('totp_enabled_at'),
+  totpLastStep: integer('totp_last_step'),
+  backupCodes: jsonb('backup_codes').$type<string[]>(),
   status: text('status', { enum: ['active', 'disabled'] }).notNull().default('active'),
   emailVerifiedAt: time('email_verified_at'),
   createdAt: createdAt(),
@@ -109,6 +113,8 @@ export const sessions = pgTable(
     lastSeenAt: time('last_seen_at').notNull(),
     ipHash: text('ip_hash'),
     ua: text('ua'),
+    /** Sandi benar tetapi kode 2FA belum diverifikasi; belum berlaku sebagai sesi. */
+    mfaPending: boolean('mfa_pending').notNull().default(false),
   },
   (t) => [index('sessions_user').on(t.userId)]
 );
