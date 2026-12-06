@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Docs/Infra (contoh pesanan)
+- Menambah `npm run db:seed:order`: pelanggan contoh, satu pesanan produk Toko nyata, lunas lewat simulator dan invoice otomatis, khusus database lokal.
+
 ### Added (invoice, WP C3)
 - Invoice bernomor `INV/KSS/tahun/bulan/urut` terbit otomatis saat pesanan lunas, bisa dilihat pelanggan dari halaman pesanan, lalu dicetak atau disimpan sebagai PDF ukuran A4; nominalnya total pesanan tanpa kode unik dan isinya tidak berubah setelah terbit.
 - Admin mendapat daftar invoice, tombol terbit manual, pembatalan dengan alasan, serta tautan publik yang bisa dikirim lewat WhatsApp dan dicabut kapan saja.

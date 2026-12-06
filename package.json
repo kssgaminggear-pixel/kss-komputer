@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --no-warnings scripts/db/migrate.mjs",
     "db:seed": "node --no-warnings scripts/db/seed.mjs",
+    "db:seed:order": "node --no-warnings scripts/db/seed-sample-order.mjs",
     "db:reset": "node --no-warnings scripts/db/reset.mjs",
     "admin:create": "node --no-warnings scripts/admin-create.mjs",
     "check:price": "node scripts/check-price-leak.mjs",
