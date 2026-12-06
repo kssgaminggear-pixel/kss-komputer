@@ -2,6 +2,7 @@ import { ServicePrice } from '@/components/ui/ServicePrice';
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content/seo-meta';
 import { ArrowRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
 import { listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
@@ -17,14 +18,9 @@ import { faqSchema } from '@/lib/seo';
 import { PageShell } from '@/components/ui/PageShell';
 import { NAV_FORWARD } from '@/lib/motion';
 
-export const metadata: Metadata = {
-  title: 'Jasa Rakit, Servis & Maintenance PC — KSS Komputer',
-  description:
-    'Layanan rakit PC, servis, upgrade, instalasi ulang, dan maintenance oleh teknisi KSS Komputer di Mangga Dua, Jakarta. Booking via WhatsApp.',
-  alternates: {
-    canonical: '/jasa',
-  },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('jasa', { alternates: { canonical: '/jasa' } });
+}
 
 const SELECTED_BADGE = 'Paling Dicari';
 

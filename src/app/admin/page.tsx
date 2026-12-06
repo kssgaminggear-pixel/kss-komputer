@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Calculator, FileText } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AdminHeading } from '@/components/admin/AdminPage';
 import { ContentCards } from './ContentCards';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
@@ -50,23 +50,6 @@ function Panel({ title, status, children }: { title: string; status?: Status; ch
       <div className="mt-3 text-body-sm text-zinc-700">{children}</div>
       {status && <p className="mt-2 text-body-sm text-zinc-600">{status.hint}</p>}
     </section>
-  );
-}
-
-function Tool({ href, icon, title, text }: { href: string; icon: React.ReactNode; title: string; text: string }) {
-  return (
-    <Link href={href} className="kss-card kss-card-hover group flex items-start gap-3 p-5">
-      <span aria-hidden className="mt-0.5 text-zinc-700">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-body font-semibold text-ink">
-          {title}
-          <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
-        <span className="mt-1 block text-body-sm text-zinc-600">{text}</span>
-      </span>
-    </Link>
   );
 }
 
@@ -137,21 +120,7 @@ async function Overview() {
         </Panel>
       </div>
 
-      <h2 className="mt-8 text-body font-semibold text-ink">Alat</h2>
-      <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <Tool
-          href="/admin/pricing"
-          icon={<Calculator className="h-5 w-5" />}
-          title="Harga paket"
-          text="Hitung harga jual dan margin paket. Memakai data part contoh, bukan harga Tokopedia."
-        />
-        <Tool
-          href="/admin/quotes"
-          icon={<FileText className="h-5 w-5" />}
-          title="Penawaran"
-          text="Susun penawaran untuk pelanggan. Memakai data part contoh; jangan dikirim ke pelanggan sebelum harga dicocokkan."
-        />
-      </div>
+
     </div>
   );
 }

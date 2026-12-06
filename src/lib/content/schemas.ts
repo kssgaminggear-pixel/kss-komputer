@@ -1,6 +1,6 @@
 /** Validasi zod yang sama untuk klien (pesan inline) dan server. */
 import { z } from 'zod';
-import { COPY_KEYS, HOME_SECTION_IDS, type ContentKey, type ContentMap } from './types';
+import { ABOUT_AREA_ICONS, COPY_KEYS, HOME_SECTION_IDS, SEO_PAGE_IDS, type ContentKey, type ContentMap } from './types';
 
 const text = (max: number) => z.string().trim().min(1, 'Wajib diisi').max(max, `Maksimal ${max} karakter`);
 const id = text(60);
@@ -66,6 +66,20 @@ const copyShape = Object.fromEntries(
   ])
 ) as Record<(typeof COPY_KEYS)[number], z.ZodString>;
 
+const seoEntry = z.object({
+  title: z.string().trim().max(70, 'Maksimal 70 karakter').optional(),
+  description: z.string().trim().max(200, 'Maksimal 200 karakter').optional(),
+  ogImage: asset.optional(),
+});
+
+const policy = z.object({
+  title: text(80),
+  description: z.string().trim().max(200, 'Maksimal 200 karakter'),
+  body: z.string().max(30000, 'Maksimal 30.000 karakter'),
+});
+
+const cap = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max, `Maksimal ${max} baris`);
+
 export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = {
   'home.hero': z
     .array(heroSlide)
@@ -84,6 +98,7 @@ export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = 
     mapsUrl: href.optional(),
     tokopediaUrl: href,
     email: z.string().email('Email tidak sah').optional(),
+    socials: z.array(z.object({ label: text(40), href: z.string().max(500).regex(/^https:\/\//, 'Tautan sosial harus diawali https://') })).max(6, 'Maksimal 6 akun').optional(),
   }),
   'site.faq': z.object({ service: faq, store: faq, checkout: faq }),
   'home.layout': z.object({
@@ -94,7 +109,26 @@ export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = 
       .refine((rows) => rows[0]?.id === 'hero' && rows[0].visible, 'Hero harus tetap paling atas dan tampil'),
   }),
   'site.copy': z.object(copyShape),
-  'payment.bank': z
+  'site.footer': z.object({
+    description: z.string().trim().max(200, 'Maksimal 200 karakter'),
+    links: cap(cta, 12),
+    distributors: cap(z.object({ name: text(80), brands: z.string().trim().max(120, 'Maksimal 120 karakter') }), 12),
+    warranty: z.string().trim().max(300, 'Maksimal 300 karakter'),
+    warrantyShort: z.string().trim().max(80, 'Maksimal 80 karakter'),
+    payment: z.string().trim().max(200, 'Maksimal 200 karakter'),
+  }),
+  'site.seo': z.object(Object.fromEntries(SEO_PAGE_IDS.map((key) => [key, seoEntry.optional()])) as Record<(typeof SEO_PAGE_IDS)[number], z.ZodOptional<typeof seoEntry>>),
+  'page.about': z.object({
+    hero: z.object({ title: text(90), body: z.string().trim().max(200, 'Maksimal 200 karakter'), image: mediaRefSchema.optional() }),
+    story: z.object({ title: z.string().trim().max(80, 'Maksimal 80 karakter'), body: z.string().trim().max(2000, 'Maksimal 2000 karakter') }),
+    standards: cap(z.object({ title: text(60), body: text(200), slot: z.string().max(80), image: mediaRefSchema.optional() }), 6).min(1, 'Minimal 1 standar'),
+    areas: cap(z.object({ title: text(60), text: text(120), icon: z.enum(ABOUT_AREA_ICONS) }), 8).min(1, 'Minimal 1 area'),
+    team: cap(z.object({ role: text(60), focus: text(160) }), 8).min(1, 'Minimal 1 anggota'),
+  }),
+  'page.policy.syarat': policy,
+  'page.policy.privasi': policy,
+  'page.policy.garansi': policy,
+  'page.policy.retur': policy,  'payment.bank': z
     .object({
       bank: text(60),
       number: z.string().regex(/^[\d\- ]{5,30}$/, 'Nomor rekening tidak sah'),

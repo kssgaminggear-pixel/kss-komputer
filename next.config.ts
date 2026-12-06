@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
       { source: '/simulasi', destination: '/paket-rakitan', permanent: true },
       // Halaman surat penawaran contoh sudah dihapus.
       { source: '/penawaran/:kode*', destination: '/konsultasi', permanent: false },
+      // Alat harga dan penawaran lokal (hanya tersimpan di browser) sudah dihapus dari admin.
+      { source: '/admin/pricing', destination: '/admin', permanent: false },
+      { source: '/admin/quotes', destination: '/admin', permanent: false },
       // Paket contoh dan paket tanpa foto yang sudah diganti.
       {
         source:

@@ -2,6 +2,7 @@
  * Nilai awal konten, dibangun dari berkas repo yang sekarang dipakai situs.
  * Teks seksi disalin dari komponennya; B2/B3 yang menyambungkan komponen ke sini.
  */
+import { DEFAULT_ABOUT, DEFAULT_FOOTER, defaultPolicy } from '@/lib/content/defaults';
 import { staticBanners, staticHeroSlides } from '@/lib/content/static';
 import { HOME_SECTION_IDS, type ContentKey, type ContentMap } from '@/lib/content/types';
 import { DEFAULT_CONTACT } from '@/lib/contact';
@@ -25,6 +26,13 @@ const BUILDERS: { [K in ContentKey]: () => ContentMap[K] } = {
     'jasa.title': 'Rakit, servis & rawat PC',
     'paket.title': 'PC rakitan siap pakai',
   }),
+  'site.footer': () => structuredClone(DEFAULT_FOOTER),
+  'site.seo': () => ({}),
+  'page.about': () => structuredClone(DEFAULT_ABOUT),
+  'page.policy.syarat': () => defaultPolicy('syarat'),
+  'page.policy.privasi': () => defaultPolicy('privasi'),
+  'page.policy.garansi': () => defaultPolicy('garansi'),
+  'page.policy.retur': () => defaultPolicy('retur'),
   'payment.bank': () => null,
   'invoice.settings': () => ({
     // Identitas penjual diisi admin; tidak ditebak dari data situs.

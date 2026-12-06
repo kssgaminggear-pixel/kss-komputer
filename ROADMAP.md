@@ -46,6 +46,11 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
   pesanan, pembayaran simulator (non-produksi) dan transfer manual terverifikasi admin. (teruji di
   mode lokal. Belum: `/akun/alamat`, kartu angka pesanan di dasbor admin, mode demo dan postgres)
 - [x] WP C3 `[A]` Invoice otomatis bernomor, halaman cetak/PDF, tautan publik ber-token. ∥ D1, D2
+- [x] WP B4 `[A]` Rapikan CMS: halaman akun memakai kontak CMS, footer (deskripsi, tautan, distributor, garansi, sosial) bisa diedit, alat lokal Harga paket/Penawaran dihapus dari admin. ∥ D1
+- [x] WP B5 `[A]` Halaman teks: Tentang kami (hero, cerita, standar, area, tim) ke CMS, halaman kebijakan Syarat/Privasi/Garansi/Retur kosong sampai pemilik menulis, SEO per halaman + gambar OG, jam toko JSON-LD dari kontak.
+- [ ] WP B6 `[A]` Pesan dan jasa: template pesan WhatsApp terpusat (placeholder {kode}, {produk}), "tidak termasuk" dan langkah kerja jasa, blok beranda Trust/Process, pemetaan slot gambar di Media, label status pesanan dan tahap tracking.
+- [ ] WP B7 `[A]` Paket lanjutan: spesifikasi/komponen paket bisa diedit tanpa harga part (AGENTS.md 1.1).
+- [ ] WP B8 `[A]` Staf dan audit: digabung ke WP D3 (akun staf, peran owner/admin/kasir, log perubahan).
 - [ ] WP D1 `[A]` Tiket servis (kanban admin), booking tersimpan, pelanggan, `/cek-pesanan`
   sungguhan. ∥ C3, D2
 - [ ] WP D2 `[A]` Penawaran tersimpan di server, alat lokal Harga paket/Penawaran dipensiunkan. ∥ C3, D1

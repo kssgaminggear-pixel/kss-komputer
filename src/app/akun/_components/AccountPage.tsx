@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { MessageCircle, Store } from 'lucide-react';
 import { PageShell } from '@/components/ui/PageShell';
 import { accountsEnabled } from '@/lib/auth/accounts-enabled';
-import { DEFAULT_WHATSAPP_PHONE, TOKOPEDIA_OFFICIAL_STORE_URL } from '@/lib/format';
+import { waUrl } from '@/lib/contact';
+import { getContent } from '@/lib/content/get';
 import { getPackageImage } from '@/lib/package-images';
 
 const UNITS = ['kss-paket-silver', 'kss-pc-i7-14700kf-rtx-5060-ti', 'kss-pc-i9-14900k-rtx-5070'];
@@ -22,7 +23,8 @@ export function Visual() {
 }
 
 /** Mode `off` atau akun belum dibuka: jalur WhatsApp dan Tokopedia tetap jalan. */
-function ComingSoon({ title }: { title: string }) {
+async function ComingSoon({ title }: { title: string }) {
+  const contact = await getContent('site.contact');
   return (
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:items-center">
       <Visual />
@@ -30,11 +32,11 @@ function ComingSoon({ title }: { title: string }) {
         <h1 className="font-display text-h2 font-extrabold tracking-tight text-ink">{title}</h1>
         <p className="mt-2 text-body-sm text-ink-soft">Sementara ini pesan lewat WhatsApp atau Tokopedia.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <a href={`https://wa.me/${DEFAULT_WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer" className="kss-btn-wa">
+          <a href={waUrl(contact)} target="_blank" rel="noopener noreferrer" className="kss-btn-wa">
             <MessageCircle aria-hidden className="h-4 w-4" />
             WhatsApp
           </a>
-          <a href={TOKOPEDIA_OFFICIAL_STORE_URL} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia">
+          <a href={contact.tokopediaUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-tokopedia">
             <Store aria-hidden className="h-4 w-4" />
             Tokopedia
           </a>

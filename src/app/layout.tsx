@@ -13,6 +13,7 @@ import { listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
 import { SiteDataProvider } from '@/components/layout/SiteData';
 import { SITE_URL } from '@/lib/constants';
+import { SEO_DEFAULTS } from '@/lib/seo-defaults';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { MotionPolicy } from '@/components/layout/MotionPolicy';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
@@ -45,11 +46,10 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export const metadata: Metadata = {
+const BASE_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Servis, Rakit & Upgrade PC di Mangga Dua Jakarta — KSS Komputer',
-  description:
-    'Jasa servis, rakit, cleaning, dan upgrade PC di Mangga Dua Jakarta. Paket PC siap pakai dengan satu harga total, plus toko komponen dan aksesori.',
+  title: SEO_DEFAULTS.home.title,
+  description: SEO_DEFAULTS.home.description,
   manifest: '/manifest.json',
   alternates: {
     canonical: '/',
@@ -89,6 +89,26 @@ export const metadata: Metadata = {
   },
 };
 
+/** Beranda sekaligus bawaan situs: isian "Beranda" di editor SEO menimpa judul, deskripsi, dan gambar OG. */
+export async function generateMetadata(): Promise<Metadata> {
+  const override = (await getContent('site.seo')).home;
+  if (!override) return BASE_METADATA;
+  const { title, description, ogImage } = override;
+  const share = {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+  };
+  return {
+    ...BASE_METADATA,
+    ...share,
+    openGraph: {
+      ...BASE_METADATA.openGraph,
+      ...share,
+      ...(ogImage ? { images: [{ url: ogImage, alt: title || SEO_DEFAULTS.home.title }] } : {}),
+    },
+    twitter: { ...BASE_METADATA.twitter, ...share, ...(ogImage ? { images: [ogImage] } : {}) },
+  };
+}
 export default async function RootLayout({
   children,
 }: Readonly<{

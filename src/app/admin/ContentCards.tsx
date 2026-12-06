@@ -55,9 +55,12 @@ export async function ContentCards() {
     { key: 'site.copy', href: '/admin/konten/teks', title: 'Teks', note: 'Judul bagian dan halaman' },
     { key: 'site.contact', href: '/admin/konten/kontak', title: 'Kontak', note: 'WhatsApp, alamat, jam' },
     { key: 'site.faq', href: '/admin/konten/faq', title: 'FAQ', note: 'Pertanyaan umum' },
+    { key: 'page.about', href: '/admin/konten/tentang', title: 'Tentang kami', note: 'Bagian atas, standar, area, tim' },
+    { key: 'site.footer', href: '/admin/konten/footer', title: 'Footer', note: 'Deskripsi, tautan, distributor' },
+    { key: 'site.seo', href: '/admin/konten/seo', title: 'SEO', note: 'Judul, deskripsi, gambar OG' },
   ];
   const moreDrafts = await Promise.all(more.map((item) => draft(item.key)));
-  const art = ['home.hero.rakit', 'jasa.rakit-pc-cable-management-premium', 'home.konsultasi', 'home.hero.servis'];
+  const art = ['home.hero.rakit', 'jasa.rakit-pc-cable-management-premium', 'home.konsultasi', 'home.hero.servis', 'home.hero.rakit', 'jasa.upgrade-tambah-ram', 'jasa.service-troubleshoot-hardware'];
   const drafts = await Promise.all([draft('home.hero'), draft('promo.banners'), draft('site.announcement')]);
   // Mode `off` tidak punya unggahan.
   const latest = await media.list({ pageSize: 1 }).catch(() => null);
@@ -76,6 +79,7 @@ export async function ContentCards() {
       {more.map((item, index) => (
         <Card key={item.key} href={item.href} title={item.title} note={item.note} draft={moreDrafts[index]} image={getSlot(art[index])?.desktop} />
       ))}
+      <Card href="/admin/konten/kebijakan" title="Kebijakan" note="Syarat, privasi, garansi, retur" draft={false} />
       <Card href="/admin/katalog/jasa" title="Jasa" note="Teks, gambar, biaya jasa" draft={false} image={getSlot('jasa.deep-cleaning-repaste')?.desktop} />
       <Card href="/admin/katalog/paket" title="Paket PC" note="Teks, foto, harga total" draft={false} image={getPackageImage('kss-paket-bronze')} />
       <Card

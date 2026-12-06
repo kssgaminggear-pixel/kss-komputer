@@ -52,8 +52,7 @@ diarahkan ke teknisi via WhatsApp dengan pesan yang sudah berisi komponen minat.
 
 ## Area Internal
 
-- `/admin/pricing` — markup, harga modal, assembly fee, profit paket.
-- `/admin/quotes` — quotation studio.
+- `/admin/konten/*` — hero, banner, teks, kontak, FAQ, Tentang kami, footer, kebijakan, SEO (draf/terbit).
 
 ---
 
