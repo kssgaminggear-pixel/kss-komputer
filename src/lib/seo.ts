@@ -28,7 +28,34 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+const SCHEMA_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const ID_DAYS = ['senin', 'selasa', 'rabu', 'kamis', 'jumat', "jum'at", 'sabtu', 'minggu'];
+
+const dayIndex = (name: string) => {
+  const at = ID_DAYS.indexOf(name.toLowerCase());
+  if (at < 0) return -1;
+  // "jumat" dan "jum'at" sama-sama Jumat.
+  return at > 4 ? at - 1 : at;
+};
+
+/** "Senin - Sabtu, 09:00 - 18:00 WIB" menjadi OpeningHoursSpecification; selain pola itu `undefined`. */
+export function openingHours(hours: string) {
+  const match = /^([\p{L}']+)(?:\s*-\s*([\p{L}']+))?,\s*(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/u.exec(hours.trim());
+  if (!match) return undefined;
+  const from = dayIndex(match[1]);
+  const to = match[2] ? dayIndex(match[2]) : from;
+  if (from < 0 || to < from) return undefined;
+  const clock = (h: string, m: string) => `${h.padStart(2, '0')}:${m}`;
+  return {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: SCHEMA_DAYS.slice(from, to + 1),
+    opens: clock(match[3], match[4]),
+    closes: clock(match[5], match[6]),
+  };
+}
+
 export function organizationSchema(contact: SiteContact = DEFAULT_CONTACT) {
+  const specification = openingHours(contact.hours);
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ComputerStore'],
@@ -48,18 +75,9 @@ export function organizationSchema(contact: SiteContact = DEFAULT_CONTACT) {
       addressRegion: 'DKI Jakarta',
       addressCountry: 'ID',
     },
-    // Jam terstruktur hanya benar selama jam bawaan belum diubah.
-    ...(contact.hours === DEFAULT_CONTACT.hours
-      ? {
-          openingHoursSpecification: {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '09:00',
-            closes: '18:00',
-          },
-        }
-      : {}),
-    sameAs: [contact.tokopediaUrl],
+    // Jam terstruktur dibaca dari teks jam buka; pola yang tidak dikenali tidak dibuatkan.
+    ...(specification ? { openingHoursSpecification: specification } : {}),
+    sameAs: [contact.tokopediaUrl, ...(contact.socials ?? []).map((social) => social.href)],
   };
 }
 

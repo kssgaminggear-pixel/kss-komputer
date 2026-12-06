@@ -62,7 +62,56 @@ export interface SiteContact {
   mapsUrl?: string;
   tokopediaUrl: string;
   email?: string;
+  /** Akun sosial toko; tampil di footer dan masuk `sameAs` JSON-LD. */
+  socials?: SocialLink[];
 }
+
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
+/** Footer situs. Nilai awal sama dengan teks yang dulu tertulis di komponen. */
+export interface FooterContent {
+  description: string;
+  links: Cta[];
+  distributors: { name: string; brands: string }[];
+  /** Kolom "Garansi". Isi sepenuhnya dari pemilik. */
+  warranty: string;
+  /** Teks pendek di bilah bawah. */
+  warrantyShort: string;
+  payment: string;
+}
+
+export const ABOUT_AREA_ICONS = ['wrench', 'cpu', 'gauge', 'package'] as const;
+export type AboutAreaIcon = (typeof ABOUT_AREA_ICONS)[number];
+
+/** Halaman Tentang kami. `story` kosong berarti bagian itu tidak tampil. */
+export interface AboutContent {
+  hero: { title: string; body: string; image?: MediaRef };
+  story: { title: string; body: string };
+  standards: { title: string; body: string; slot: string; image?: MediaRef }[];
+  areas: { title: string; text: string; icon: AboutAreaIcon }[];
+  team: { role: string; focus: string }[];
+}
+
+export const POLICY_SLUGS = ['syarat', 'privasi', 'garansi', 'retur'] as const;
+export type PolicySlug = (typeof POLICY_SLUGS)[number];
+export type PolicyKey = `page.policy.${PolicySlug}`;
+
+/** Isi kebijakan ditulis pemilik. `body` kosong berarti "belum terbit". */
+export interface PolicyPage {
+  title: string;
+  /** Deskripsi meta (SEO); boleh kosong. */
+  description: string;
+  body: string;
+}
+
+export const SEO_PAGE_IDS = ['home', 'paket-rakitan', 'toko', 'jasa', 'tentang-kami', 'konsultasi'] as const;
+export type SeoPageId = (typeof SEO_PAGE_IDS)[number];
+
+/** Hanya nilai yang diubah admin; kosong berarti memakai bawaan di `seo-defaults.ts`. */
+export type SeoOverrides = Partial<Record<SeoPageId, { title?: string; description?: string; ogImage?: string }>>;
 
 export interface FaqItem {
   q: string;
@@ -132,6 +181,13 @@ export interface ContentMap {
   'site.copy': Record<CopyKey, string>;
   'payment.bank': BankAccount | null;
   'invoice.settings': InvoiceSettings;
+  'site.footer': FooterContent;
+  'site.seo': SeoOverrides;
+  'page.about': AboutContent;
+  'page.policy.syarat': PolicyPage;
+  'page.policy.privasi': PolicyPage;
+  'page.policy.garansi': PolicyPage;
+  'page.policy.retur': PolicyPage;
 }
 
 export type ContentKey = keyof ContentMap;

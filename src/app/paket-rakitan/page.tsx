@@ -1,18 +1,14 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/content/seo-meta';
 import PaketRakitanClient from './PaketRakitanClient';
 import { listPackages } from '@/lib/catalog/live';
 import { toPaketItem } from '@/lib/catalog/server';
 import { getContent } from '@/lib/content/get';
 import { PageShell } from '@/components/ui/PageShell';
 
-export const metadata: Metadata = {
-  title: 'Paket PC Rakitan Siap Pakai — KSS Komputer',
-  description:
-    'Paket PC rakitan KSS Komputer dengan satu harga total, sesuai paket yang dijual di Tokopedia. Sudah termasuk perakitan dan instalasi.',
-  alternates: {
-    canonical: '/paket-rakitan',
-  },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMetadata('paket-rakitan', { alternates: { canonical: '/paket-rakitan' } });
+}
 
 export default async function PaketRakitanPage() {
   // Daftar hanya butuh data kartu dan filter; rincian komponen tidak dikirim ke browser.

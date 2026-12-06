@@ -10,6 +10,13 @@ export const EDITABLE_KEYS = [
   'site.faq',
   'home.layout',
   'site.copy',
+  'site.footer',
+  'site.seo',
+  'page.about',
+  'page.policy.syarat',
+  'page.policy.privasi',
+  'page.policy.garansi',
+  'page.policy.retur',
 ] as const;
 export type EditableKey = (typeof EDITABLE_KEYS)[number];
 

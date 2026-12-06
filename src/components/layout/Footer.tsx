@@ -4,28 +4,20 @@ import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { waUrl, whatsappDisplay } from '@/lib/contact';
 import { getContent } from '@/lib/content/get';
-
-const DISTRIBUTORS = [
-  { name: 'PT Astrindo Senayasa', brands: 'ASUS, Intel, ASRock' },
-  { name: 'PT EMD Pratama', brands: 'AMD, Sapphire' },
-  { name: 'PT Nusantara Jaya Teknologi (NJT)', brands: 'Gigabyte, Kingston' },
-  { name: 'PT WPG Indonesia', brands: 'Corsair, MSI, Lexar' },
-  { name: 'PT Synnex Metrodata', brands: 'Samsung, HP, Dell' },
-  { name: 'PT Cahaya Distribusi', brands: 'Thermalright, Tecware' },
-];
-
-const FOOTER_LINKS = [
-  { href: '/jasa', label: 'Layanan jasa & servis' },
-  { href: '/konsultasi', label: 'Konsultasi budget' },
-  { href: '/paket-rakitan', label: 'Paket PC siap pakai' },
-  { href: '/cek-pesanan', label: 'Cek status pengerjaan (contoh)' },
-  { href: '/toko', label: 'Toko produk' },
-  { href: '/tentang-kami', label: 'Tentang KSS Komputer' },
-];
+import { POLICY_SLUGS } from '@/lib/content/types';
 
 export async function Footer() {
   const currentYear = 2026;
-  const store = await getContent('site.contact');
+  const [store, footer, policies] = await Promise.all([
+    getContent('site.contact'),
+    getContent('site.footer'),
+    Promise.all(POLICY_SLUGS.map((slug) => getContent(`page.policy.${slug}` as const))),
+  ]);
+  // Tautan kebijakan hanya muncul setelah pemilik menerbitkan isinya.
+  const policyLinks = POLICY_SLUGS.flatMap((slug, index) =>
+    policies[index].body.trim() ? [{ href: `/kebijakan/${slug}`, label: policies[index].title }] : []
+  );
+  const links = [...footer.links, ...policyLinks];
 
   const contact: Array<[string, React.ReactNode]> = [
     ['Alamat', store.address],
@@ -47,6 +39,20 @@ export async function Footer() {
             <a key="email" href={`mailto:${store.email}`} className="break-all transition-colors hover:text-white">
               {store.email}
             </a>,
+          ],
+        ] as Array<[string, React.ReactNode]>)
+      : []),
+    ...((store.socials ?? []).length > 0
+      ? ([
+          [
+            'Sosial',
+            <span key="socials" className="flex flex-wrap gap-x-3 gap-y-1">
+              {(store.socials ?? []).map((social) => (
+                <a key={social.href} href={social.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                  {social.label}
+                </a>
+              ))}
+            </span>,
           ],
         ] as Array<[string, React.ReactNode]>)
       : []),
@@ -104,10 +110,7 @@ export async function Footer() {
               KSS Komputer
             </span>
           </div>
-          <p className="mt-4 max-w-[40ch] text-body-sm text-zinc-400">
-            Pusat rakit PC dan jasa komputer. Paket siap pakai, upgrade terukur, dan jasa
-            servis.
-          </p>
+          <p className="mt-4 max-w-[40ch] text-body-sm text-zinc-400">{footer.description}</p>
           <dl className="mt-6 space-y-3 text-body-sm">
             {contact.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[80px_1fr] gap-3">
@@ -121,7 +124,7 @@ export async function Footer() {
         <div className="lg:col-span-2">
           <h3 className="kss-label text-zinc-400">Navigasi</h3>
           <ul className="mt-2 grid grid-cols-2 gap-x-4 text-body-sm sm:mt-4 sm:block sm:space-y-2.5">
-            {FOOTER_LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-zinc-300 transition-colors hover:text-white max-sm:flex max-sm:min-h-11 max-sm:items-center">
                   {link.label}
@@ -134,7 +137,7 @@ export async function Footer() {
         <div className="lg:col-span-3">
           <h3 className="kss-label text-zinc-400">Distributor</h3>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 border-y border-zinc-900 sm:mt-4 sm:block sm:divide-y sm:divide-zinc-900">
-            {DISTRIBUTORS.map((d) => (
+            {footer.distributors.map((d) => (
               <li key={d.name} className="py-2 sm:py-2.5">
                 <div className="text-body-sm text-zinc-200">{d.name}</div>
                 <div className="text-micro text-zinc-400">{d.brands}</div>
@@ -145,9 +148,9 @@ export async function Footer() {
 
         <div className="lg:col-span-3">
           <h3 className="kss-label text-zinc-400">Garansi</h3>
-          <p className="mt-4 text-body-sm text-zinc-300">Garansi distributor, mengikuti ketentuan masing-masing produk.</p>
+          <p className="mt-4 text-body-sm text-zinc-300">{footer.warranty}</p>
           <h3 className="kss-label mt-5 text-zinc-400 sm:mt-8">Pembayaran</h3>
-          <p className="mt-3 text-body-sm text-zinc-300">Pembayaran dikonfirmasi lewat WhatsApp.</p>
+          <p className="mt-3 text-body-sm text-zinc-300">{footer.payment}</p>
           <span className="kss-tag kss-tag-on-dark mt-3">Tokopedia</span>
         </div>
       </div>
@@ -156,7 +159,7 @@ export async function Footer() {
       <div className="border-t border-zinc-800">
         <div className="kss-container flex flex-col gap-2 py-4 text-micro text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
           <span>© {currentYear} KSS Komputer · Jakarta</span>
-          <span>Garansi distributor</span>
+          <span>{footer.warrantyShort}</span>
         </div>
       </div>
     </footer>

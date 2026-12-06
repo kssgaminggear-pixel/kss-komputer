@@ -29,6 +29,18 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Docs/Infra (contoh pesanan)
 - Menambah `npm run db:seed:order`: pelanggan contoh, satu pesanan produk Toko nyata, lunas lewat simulator dan invoice otomatis, khusus database lokal.
 
+### Added (CMS rapi dan halaman teks, WP B4 dan B5)
+- Admin bisa mengubah footer (deskripsi, tautan, distributor, teks garansi, pembayaran), akun sosial di Kontak, halaman Tentang kami (judul, kalimat pembuka, gambar, cerita opsional, standar, area, tim), dan judul/deskripsi/gambar pratinjau tautan (OG) enam halaman utama. Semua memakai draf, pratinjau, terbit, dan riwayat; nilai awalnya sama dengan tampilan sebelumnya dan produksi mode off tampil seperti biasa.
+- Halaman kebijakan Syarat, Privasi, Garansi, dan Retur di `/kebijakan/...` yang ditulis dan diterbitkan sendiri oleh pemilik. Tidak ada teks hukum bawaan: selama isinya kosong halaman menyatakan belum terbit (tidak diindeks), dan tautan footer serta peta situs baru muncul setelah terbit.
+- Jam toko pada data terstruktur pencarian kini dibaca dari jam buka di Kontak (pola "Senin - Sabtu, 09:00 - 18:00 WIB"), dan akun sosial masuk ke `sameAs`.
+
+### Changed (CMS rapi, WP B4)
+- Halaman akun saat belum aktif dan halaman lupa sandi memakai nomor WhatsApp dan tautan Tokopedia dari Kontak, bukan nilai tetap di kode.
+- `/akun/syarat` mengarah ke halaman kebijakan begitu Syarat atau Privasi terbit.
+
+### Removed (CMS rapi, WP B4)
+- Alat Harga paket dan Penawaran di admin dihapus dari menu dan dasbor; keduanya hanya menyimpan di browser dengan data part contoh. Alamat lamanya dialihkan ke dasbor. Penggantinya adalah Penawaran tersimpan di server (WP D2).
+
 ### Added (invoice, WP C3)
 - Invoice bernomor `INV/KSS/tahun/bulan/urut` terbit otomatis saat pesanan lunas, bisa dilihat pelanggan dari halaman pesanan, lalu dicetak atau disimpan sebagai PDF ukuran A4; nominalnya total pesanan tanpa kode unik dan isinya tidak berubah setelah terbit.
 - Admin mendapat daftar invoice, tombol terbit manual, pembatalan dengan alasan, serta tautan publik yang bisa dikirim lewat WhatsApp dan dicabut kapan saja.

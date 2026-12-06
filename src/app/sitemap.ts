@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
 import { getPackageImage } from '@/lib/package-images';
 import { listPackages, listServices } from '@/lib/catalog/live';
+import { getContent } from '@/lib/content/get';
+import { POLICY_SLUGS } from '@/lib/content/types';
 import { getMarketplaceEtalase, getMarketplaceProducts, getMarketplaceMeta } from '@/lib/marketplace/server';
 
 /** Sitemap butuh alamat gambar lengkap. */
@@ -17,7 +19,11 @@ const STATIC_ROUTES = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [paket, jasa] = await Promise.all([listPackages(), listServices()]);
+  const [paket, jasa, policies] = await Promise.all([
+    listPackages(),
+    listServices(),
+    Promise.all(POLICY_SLUGS.map((slug) => getContent(`page.policy.${slug}` as const))),
+  ]);
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route}`,
     changeFrequency: route === '/' || route === '/paket-rakitan' ? 'weekly' : 'monthly',
@@ -40,6 +46,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  // Kebijakan masuk peta situs hanya setelah diterbitkan.
+  const policyPages: MetadataRoute.Sitemap = POLICY_SLUGS.flatMap((slug, index) =>
+    policies[index].body.trim() ? [{ url: `/kebijakan/${slug}`, changeFrequency: 'yearly' as const, priority: 0.3 }] : []
+  );
+
   const synced = getMarketplaceMeta().lastSuccessAt;
   const store: MetadataRoute.Sitemap = [
     ...getMarketplaceEtalase().map((shelf) => ({
@@ -57,5 +68,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [...staticEntries, ...packages, ...services, ...store];
+  return [...staticEntries, ...packages, ...services, ...policyPages, ...store];
 }
