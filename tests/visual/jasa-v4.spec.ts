@@ -6,7 +6,6 @@ const PAGES = [
   '/tentang-kami',
   '/konsultasi',
   '/cek-pesanan',
-  '/cek-pesanan?code=TRK-KSS-001',
 ];
 
 const VIEWPORTS = [
@@ -50,10 +49,13 @@ for (const path of PAGES) {
   });
 }
 
-test('cek pesanan: linimasa tampil dan kolom 4 digit belum aktif', async ({ page }) => {
+test('cek pesanan: mode off menjelaskan dengan jujur, mode lokal menyediakan kolom kode dan 4 digit', async ({ page }) => {
   await page.goto('/cek-pesanan', { waitUntil: 'networkidle' });
-  await expect(page.getByLabel('4 digit akhir nomor WhatsApp')).toBeDisabled();
-  await page.getByLabel('Kode resi').fill('trk-kss-001');
-  await page.getByRole('button', { name: 'Cek status' }).click();
-  await expect(page.locator('[data-timeline] [aria-current="step"]')).toHaveCount(1);
+  if (process.env.SERVICE_E2E) {
+    await expect(page.getByLabel('Kode servis')).toBeEnabled();
+    await expect(page.getByLabel('4 digit akhir nomor WhatsApp')).toBeEnabled();
+  } else {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pelacakan online belum aktif');
+    await expect(page.getByLabel('Kode servis')).toHaveCount(0);
+  }
 });

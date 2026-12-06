@@ -9,6 +9,7 @@ import {
 import { generateServiceBookingWAMessage } from '@/lib/format';
 import { SERVICE_DEVICE_TYPES } from '@/lib/constants';
 import { useContact } from '@/components/layout/SiteData';
+import { saveBookingAction, type BookingResult } from '@/app/jasa/booking-action';
 
 export interface BookingFormProps {
   serviceTitle: string;
@@ -27,6 +28,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [booking, setBooking] = useState<BookingResult | null>(null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -47,6 +49,24 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
     });
 
     window.open(url, '_blank', 'noopener,noreferrer');
+
+    // Salinan tersimpan di server bila penyimpanan aktif; kegagalan tidak menghalangi jalur WhatsApp.
+    setBooking(null);
+    saveBookingAction({
+      name: customerName,
+      phoneWa: customerWa,
+      device: deviceType,
+      complaint: [
+        problemDescription.trim(),
+        preferredDate && `Tanggal pilihan: ${preferredDate}`,
+        preferredTime && `Jam pilihan: ${preferredTime}`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      service: serviceTitle,
+    })
+      .then(setBooking)
+      .catch(() => setBooking(null));
   };
 
   return (
@@ -147,6 +167,12 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
       {error && (
         <p role="alert" className="rounded-md border border-red-500/20 bg-red-500/5 px-3 py-2 text-meta font-semibold text-red-600">
           {error}
+        </p>
+      )}
+
+      {booking?.saved && (
+        <p role="status" className="rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-meta font-semibold text-emerald-700">
+          Booking tersimpan. Kode servis <span className="kss-num">{booking.code}</span>. Untuk mengecek status, pakai kode ini dan 4 digit akhir nomor WhatsApp Anda di halaman Cek pesanan.
         </p>
       )}
 

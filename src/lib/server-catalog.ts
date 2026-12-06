@@ -1,12 +1,6 @@
 import 'server-only';
+import { MOCK_HARDWARE_PARTS, MOCK_SERVICES } from './mock-data';
 import {
-  MOCK_BUILD_TRACKINGS,
-  MOCK_HARDWARE_PARTS,
-  MOCK_SERVICES,
-} from './mock-data';
-import {
-  BuildOrderTracking,
-  PublicBuildTracking,
   PublicHardwarePart,
   ServicePackage,
 } from './types';
@@ -52,13 +46,4 @@ export function getPublicPrebuilts(): PublicPrebuiltPCDTO[] {
 
 export function getPublicPrebuiltBySlug(slug: string): PublicPrebuiltPCDTO | undefined {
   return getPublicPrebuilts().find((pkg) => pkg.slug === slug);
-}
-
-/** Nomor WhatsApp tidak dikirim ke browser karena halaman tidak menampilkannya. */
-export function getPublicBuildTrackings(): PublicBuildTracking[] {
-  return MOCK_BUILD_TRACKINGS.map((tracking) => {
-    const shown: Partial<BuildOrderTracking> = { ...tracking };
-    delete shown.customerWa;
-    return shown as PublicBuildTracking;
-  });
 }

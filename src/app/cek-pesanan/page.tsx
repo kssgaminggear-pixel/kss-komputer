@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import CekPesananClient from './CekPesananClient';
-import { getPublicBuildTrackings } from '@/lib/server-catalog';
 import { PageShell } from '@/components/ui/PageShell';
+import { accountsEnabled } from '@/lib/auth/accounts-enabled';
+import { ticketsEnabled } from '@/lib/dal/tickets';
 
 export const metadata: Metadata = {
-  title: 'Contoh Pelacakan Pesanan — KSS Komputer',
-  // Masih memakai data contoh; jangan diindeks sampai data asli tersedia.
+  title: 'Cek status servis — KSS Komputer',
+  // Halaman alat bantu pelanggan, bukan halaman untuk dicari di mesin pencari.
   robots: { index: false, follow: true },
-  description:
-    'Contoh tampilan pelacakan tahapan perakitan PC KSS Komputer: persiapan komponen, perakitan, stress test, QC final, hingga siap diambil.',
+  description: 'Cek status servis atau pengerjaan di KSS Komputer dengan kode servis dan 4 digit akhir nomor WhatsApp.',
   alternates: {
     canonical: '/cek-pesanan',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function CekPesananPage() {
   return (
     <PageShell>
-      <CekPesananClient trackings={getPublicBuildTrackings()} />
+      <CekPesananClient enabled={ticketsEnabled()} accounts={accountsEnabled()} />
     </PageShell>
   );
 }

@@ -41,6 +41,21 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Removed (CMS rapi, WP B4)
 - Alat Harga paket dan Penawaran di admin dihapus dari menu dan dasbor; keduanya hanya menyimpan di browser dengan data part contoh. Alamat lamanya dialihkan ke dasbor. Penggantinya adalah Penawaran tersimpan di server (WP D2).
 
+### Added (tiket servis, WP D1)
+- Tiket servis nyata: admin atau teknisi membuat tiket di meja (Admin > Servis), memajukan tahap (Diterima, Diagnosis, Menunggu persetujuan, Dikerjakan, Pengujian, Siap diambil, Selesai, atau Dibatalkan), menulis catatan untuk pelanggan dan catatan internal, lalu membuka pesan WhatsApp siap kirim berisi kode dan tahap terbaru (tidak ada pengiriman otomatis).
+- Cek pesanan kini mencari tiket asli dengan kode servis `SRV-XXXX-XXXX` dan 4 digit akhir nomor WhatsApp; hasilnya hanya nama tersamar, perangkat, estimasi biaya, tahap, dan catatan untuk pelanggan.
+- Booking di halaman detail jasa ikut tersimpan sebagai tiket (bila penyimpanan aktif) dan menampilkan kodenya; pesan WhatsApp tetap terbuka seperti sebelumnya. Booking saat masuk akun otomatis tertaut ke akun.
+- Halaman akun `/akun/servis` menampilkan tiket yang tertaut ke akun beserta linimasanya.
+- Admin > Pelanggan kini memuat daftar akun dengan pencarian nama; teknisi dan peran baca hanya melihat nama dan 4 digit akhir nomor, kontak lengkap hanya untuk pemilik dan staf.
+
+### Security (tiket servis, WP D1)
+- Kode atau 4 digit yang salah memberi galat yang sama; percobaan dibatasi 5 per kode per 15 menit dan 20 per alamat IP per 10 menit. Respons publik tidak memuat nomor, nama utuh, catatan internal, atau id akun.
+- Nomor pelanggan di tiket tersimpan terenkripsi; hanya pemilik dan staf yang bisa membukanya. Tiket tidak otomatis tertaut ke akun berdasarkan nomor (nomor akun belum diverifikasi); admin harus mencentangnya sendiri. Hapus akun mengosongkan nama dan nomor di tiketnya.
+
+### Removed (tiket servis, WP D1)
+- Data pelacakan contoh (TRK-KSS-001 sampai 003, termasuk teks "Pembayaran via BCA confirmed") dihapus dari kode dan halaman publik. Saat penyimpanan belum aktif, Cek pesanan menjelaskan bahwa pelacakan online belum aktif dan mengarahkan ke WhatsApp.
+
+
 ### Added (invoice, WP C3)
 - Invoice bernomor `INV/KSS/tahun/bulan/urut` terbit otomatis saat pesanan lunas, bisa dilihat pelanggan dari halaman pesanan, lalu dicetak atau disimpan sebagai PDF ukuran A4; nominalnya total pesanan tanpa kode unik dan isinya tidak berubah setelah terbit.
 - Admin mendapat daftar invoice, tombol terbit manual, pembatalan dengan alasan, serta tautan publik yang bisa dikirim lewat WhatsApp dan dicabut kapan saja.

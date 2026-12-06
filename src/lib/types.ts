@@ -279,49 +279,6 @@ export interface ConsultationQuote {
 }
 
 /**
- * Tipe Order untuk Pelacakan Pengerjaan
- */
-export type TrackingOrderType = 'rakit_custom' | 'rakit_paket' | 'servis' | 'cleaning' | 'upgrade';
-
-/**
- * Tahapan Pengerjaan Rakit / Servis
- */
-export type TrackingStage =
-  | 'payment_verified'
-  | 'parts_preparation'
-  | 'diagnosis'
-  | 'assembling'
-  | 'cable_management'
-  | 'stress_testing'
-  | 'qc_final'
-  | 'ready_to_pickup'
-  | 'completed';
-
-export interface TrackingStageEntry {
-  stage: TrackingStage;
-  timestamp: string;
-  notes?: string;
-}
-
-/**
- * Pelacakan Status Pengerjaan Rakit / Servis (TRK-KSS-XXX)
- */
-export interface BuildOrderTracking {
-  id: string;
-  trackingCode: string;           // TRK-KSS-XXX
-  customerName: string;
-  customerWa: string;
-  orderType: TrackingOrderType;
-  itemTitle: string;              // "Rakit PC Gaming RTX 4060" / "Deep Cleaning + Repaste"
-  currentStage: TrackingStage;
-  stageHistory: TrackingStageEntry[];
-  estimatedCompletion?: string;   // ISO date string
-  adminNotes?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
  * Status Booking Jasa Servis
  */
 export type ServiceBookingStatus = 'pending' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled';
@@ -419,6 +376,3 @@ export interface ComputerService {
   features: string[];
   warrantyInfo: string;
 }
-
-/** Bentuk yang dikirim ke browser: tanpa nomor WhatsApp pelanggan. */
-export type PublicBuildTracking = Omit<BuildOrderTracking, 'customerWa'>;
