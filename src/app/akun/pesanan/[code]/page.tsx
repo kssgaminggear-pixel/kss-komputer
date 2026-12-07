@@ -71,6 +71,11 @@ function PaymentPanel({ order, payment, methods, bank, whatsapp }: CustomerOrder
               Lanjutkan simulasi pembayaran
             </a>
           )}
+          {(payment?.provider === 'midtrans' || payment?.provider === 'xendit') && payment.status === 'pending' && (
+            <Link href={`/bayar/status/${payment.id}`} className="kss-link text-body-sm">
+              Lanjutkan pembayaran online
+            </Link>
+          )}
           <PayForm code={order.code} methods={methods} />
         </>
       ) : (

@@ -147,7 +147,7 @@ async function Detail({ params }: Props) {
               <li key={payment.id} className="space-y-2 py-3 text-body-sm">
                 <p className="flex items-baseline justify-between gap-2">
                   <span>
-                    {payment.provider === 'manual' ? 'Transfer' : 'Simulator'} · {PAYMENT_LABEL[payment.status]}
+                    {{ manual: 'Transfer', simulator: 'Simulator', midtrans: 'Midtrans', xendit: 'Xendit' }[payment.provider]} ·{PAYMENT_LABEL[payment.status]}
                   </span>
                   <Price value={payment.amountIdr} />
                 </p>

@@ -1,4 +1,4 @@
-/** Bentuk data keranjang dan checkout yang boleh dipakai di browser. */
+﻿/** Bentuk data keranjang dan checkout yang boleh dipakai di browser. */
 export type CartKind = 'produk' | 'paket' | 'jasa';
 
 /** Yang dikirim ke server saat checkout. Harga tidak pernah ikut. */
@@ -28,7 +28,7 @@ export interface CartQuote {
   subtotalIdr: number;
 }
 
-export type PaymentMethodId = 'simulator' | 'manual';
+export type PaymentMethodId = 'simulator' | 'manual' | 'midtrans' | 'xendit';
 
 export interface PaymentMethod {
   id: PaymentMethodId;

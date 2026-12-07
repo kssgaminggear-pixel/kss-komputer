@@ -52,6 +52,11 @@ async function Queue() {
 export default function AdminPaymentsPage() {
   return (
     <AdminPage title="Pembayaran" description="Periksa bukti transfer, lalu setujui atau tolak.">
+      <p className="mb-4 text-body-sm">
+        <Link href="/admin/pembayaran/rekonsiliasi" className="kss-link">
+          Rekonsiliasi gateway
+        </Link>
+      </p>
       <Queue />
     </AdminPage>
   );

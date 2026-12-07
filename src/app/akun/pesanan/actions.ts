@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import type { FormState } from '@/components/account/types';
 import { getCustomer } from '@/lib/dal/customer';
 import { cancelOrder, simulatePayment, startPayment } from '@/lib/dal/orders';
+import { linkOrigin } from '../request';
 
 const EXPIRED: FormState = { error: 'Sesi habis. Masuk lagi.' };
 const field = (form: FormData, name: string) => String(form.get(name) ?? '');
@@ -13,9 +14,11 @@ const field = (form: FormData, name: string) => String(form.get(name) ?? '');
 export async function startPaymentAction(_state: FormState, form: FormData): Promise<FormState> {
   const customer = await getCustomer();
   if (!customer) return EXPIRED;
-  const result = await startPayment(customer.id, field(form, 'code'), field(form, 'method'));
+  const result = await startPayment(customer.id, field(form, 'code'), field(form, 'method'), { origin: await linkOrigin() });
   if (!result.ok) return { error: result.error };
   if (result.provider === 'simulator') redirect(`/bayar/simulator/${result.paymentId}`);
+  // Alamat sudah diperiksa terhadap domain penyedia sebelum disimpan (adaptor.createCharge).
+  if (result.redirectUrl) redirect(result.redirectUrl);
   refresh();
   return {};
 }

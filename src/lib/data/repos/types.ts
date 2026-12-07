@@ -411,6 +411,23 @@ export interface PaymentRepository {
   /** Hasil akhir pembayaran dan dampaknya pada pesanan dalam satu transaksi. */
   settle(paymentId: string, outcome: 'paid' | 'failed' | 'expired', actor: Actor, note?: string): Promise<Payment>;
   getProof(paymentId: string): Promise<PaymentProof | null>;
+  /** Simpan referensi dan tautan bayar dari gateway setelah transaksi dibuat (WP C4). */
+  attachCharge(paymentId: string, charge: { providerRef: string; redirectUrl: string }): Promise<void>;
+  /** Pembayaran gateway yang masih `pending`, terlama dulu. */
+  listOpenGateway(limit?: number): Promise<Payment[]>;
+  /** Kejadian webhook yang perlu dilihat manusia, terbaru dulu. */
+  listFlaggedEvents(limit?: number): Promise<FlaggedPaymentEvent[]>;
+}
+
+export type FlaggedOutcome = 'amount_mismatch' | 'late_paid' | 'ignored_regression' | 'review' | 'refunded_external';
+
+export interface FlaggedPaymentEvent {
+  provider: string;
+  providerEventId: string;
+  paymentId: string | null;
+  outcome: FlaggedOutcome;
+  payload: Record<string, unknown>;
+  receivedAt: Date;
 }
 
 export interface InvoiceSnapshot {

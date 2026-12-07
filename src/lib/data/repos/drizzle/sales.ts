@@ -21,6 +21,7 @@ import {
 import type {
   Actor,
   CheckoutInput,
+  FlaggedOutcome,
   Invoice,
   InvoiceRepository,
   InvoiceSnapshot,
@@ -462,6 +463,41 @@ export function paymentRepository(db: Db): PaymentRepository {
         else if (order.status === 'payment_review') await advanceOrder(tx, order.code, 'awaiting_payment', actor, note);
         return payment;
       }),
+
+    async attachCharge(paymentId, { providerRef, redirectUrl }) {
+      await db.update(payments).set({ providerRef, redirectUrl }).where(eq(payments.id, paymentId));
+    },
+
+    async listOpenGateway(limit = 200) {
+      return (
+        await db
+          .select()
+          .from(payments)
+          .where(and(eq(payments.status, 'pending'), inArray(payments.provider, ['midtrans', 'xendit'])))
+          .orderBy(asc(payments.createdAt))
+          .limit(limit)
+      ).map(toPayment);
+    },
+
+    async listFlaggedEvents(limit = 50) {
+      const rows = await db
+        .select()
+        .from(paymentEvents)
+        .where(sql`${paymentEvents.payload}->>'outcome' in ('amount_mismatch', 'late_paid', 'ignored_regression', 'review', 'refunded_external')`)
+        .orderBy(desc(paymentEvents.receivedAt))
+        .limit(limit);
+      return rows.map((row) => {
+        const payload = (row.payload ?? {}) as Record<string, unknown>;
+        return {
+          provider: row.provider,
+          providerEventId: row.providerEventId,
+          paymentId: row.paymentId,
+          outcome: payload.outcome as FlaggedOutcome,
+          payload,
+          receivedAt: row.receivedAt,
+        };
+      });
+    },
 
     async getProof(paymentId) {
       const [row] = await db

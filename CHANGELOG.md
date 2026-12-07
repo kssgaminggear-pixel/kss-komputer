@@ -26,6 +26,14 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (payment gateway, WP C4)
+- Adaptor Midtrans (Snap, tanda tangan SHA512, peta `transaction_status`/`fraud_status`) dan Xendit (Invoice berisi VA/QRIS/e-wallet, token `x-callback-token`) sebagai modul murni di `src/lib/payments/{midtrans,xendit}.ts` di belakang antarmuka `GatewayAdapter` (buat transaksi, verifikasi webhook, status langsung). HTTP lewat `fetch` suntikan. Hanya aktif bila env lengkap (`MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_ENV`; `XENDIT_SECRET_KEY`, `XENDIT_CALLBACK_TOKEN`); tanpa env tidak tampil di checkout dan webhook-nya 404.
+- Webhook `POST /api/payments/webhook/[provider]`: perbandingan timing-safe, idempoten lewat `payment_events`, nominal dan penyedia dicocokkan, status mundur diabaikan, batas 240/menit/IP dan 64 KB, isi tidak dicatat, audit untuk kejadian janggal. Lunas memakai jalur yang sama dengan verifikasi manual (pesanan `paid`, invoice lunas).
+- Rekonsiliasi: cron `GET /api/cron/payments` (Bearer `CRON_SECRET`, timing-safe; `vercel.json` harian) menanyakan status ke penyedia, menutup pembayaran lewat batas, lalu mengakhiri pesanan kedaluwarsa. Halaman `/admin/pembayaran/rekonsiliasi` menampilkan status gateway, pembayaran menunggu, dan kejadian tidak cocok (nominal beda, lunas terlambat, refund luar), plus tombol jalankan sekarang.
+- Checkout menampilkan metode gateway hanya bila aktif; halaman kembali `/bayar/status/[id]` read-only dari database. Admin Pengaturan menampilkan status gateway (nama env yang kurang, tanpa nilai).
+- Repositori pembayaran: `attachCharge`, `listOpenGateway`, `listFlaggedEvents`. Tanpa migrasi baru (memakai `payment_events` dan kolom `redirect_url` yang sudah ada).
+- Dokumentasi `docs/PAYMENT_GATEWAY.md` (env, go-live, uji sandbox). Tes dengan kunci palsu: `payments-gateway.test.ts`, `payments-cron.test.ts`.
+
 ### Docs/Infra (contoh pesanan)
 - Menambah `npm run db:seed:order`: pelanggan contoh, satu pesanan produk Toko nyata, lunas lewat simulator dan invoice otomatis, khusus database lokal.
 
