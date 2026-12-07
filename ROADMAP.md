@@ -559,6 +559,8 @@ dashboard tanpa GitHub atau spreadsheet. `[B]` vendor database (K-8) · `[C]` pa
 - [ ] P5.6 Konten: banner promo, FAQ, jam buka, harga jasa (saat pemilik siap), tanpa deploy.
 - [ ] P5.7 Toko-sinkron di admin: hasil run, produk ditandai, sembunyikan produk.
 - [ ] P5.8 CS: ringkasan topik anonim dan tombol matikan bot.
+- [x] P5.8a CS web memakai Claude Haiku lewat Anthropic API (SDK resmi), 9Router jadi cadangan
+  (`docs/CS_AI.md`). Aktif setelah pemilik mengisi `ANTHROPIC_API_KEY` di Vercel.
 - [ ] P5.9 Garansi digital per pesanan + cek garansi publik dengan kode.
 - [ ] P5.10 Log audit dapat dilihat pemilik (siapa, apa, kapan, sebelum/sesudah).
 

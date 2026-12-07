@@ -13,11 +13,20 @@ import {
 } from '@/lib/cs-guard';
 import { drainSseBuffer, formatSseEvent } from '@/lib/sse';
 import {
+  getCsClaudeModel,
+  getCsProvider,
   getCsUpstream as getUpstream,
   isCsConfigured as isConfigured,
   isCsReachable as isReachable,
   isPrivateBase,
 } from '@/lib/cs-health';
+import {
+  classifyClaudeError,
+  CS_REFUSAL_MESSAGE,
+  streamClaudeText,
+  toClaudeMessages,
+  type ClaudeStreamResult,
+} from '@/lib/cs-anthropic';
 
 export const maxDuration = 60;
 
@@ -272,6 +281,170 @@ async function createStreamingResponse(
   });
 }
 
+const SSE_HEADERS = {
+  'Content-Type': 'text/event-stream; charset=utf-8',
+  'Cache-Control': 'no-cache, no-transform',
+  Connection: 'keep-alive',
+  'X-Accel-Buffering': 'no',
+};
+
+/** AbortController yang ikut berhenti saat klien memutus atau batas waktu habis. */
+function linkAbort(request: Request) {
+  const abortController = new AbortController();
+  const timer = setTimeout(() => abortController.abort(), MODEL_TIMEOUT_MS);
+  const onAbort = () => abortController.abort();
+  request.signal.addEventListener('abort', onAbort);
+  const cleanup = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+  };
+  return { abortController, cleanup };
+}
+
+function claudeFailure(error: unknown) {
+  const { status, message } = classifyClaudeError(error);
+  return NextResponse.json({ error: 'CS_OFFLINE', message }, { status });
+}
+
+async function openClaudeStream(
+  messages: { role: 'user' | 'assistant'; content: string }[],
+  signal: AbortSignal
+) {
+  return streamClaudeText({
+    model: getCsClaudeModel(),
+    system: await buildSystemPrompt(),
+    messages: toClaudeMessages(messages),
+    signal,
+  });
+}
+
+/** Jalur Claude, format SSE sama dengan jalur 9Router (`delta`, `done`, `error`). */
+async function createClaudeStreamingResponse(
+  request: Request,
+  messages: { role: 'user' | 'assistant'; content: string }[]
+): Promise<Response> {
+  const guard = createStreamGuard(await collectAllowedAmounts());
+  const encoder = new TextEncoder();
+  const { abortController, cleanup } = linkAbort(request);
+
+  const iterator = await openClaudeStream(messages, abortController.signal);
+  let first: IteratorResult<string, ClaudeStreamResult>;
+  try {
+    // Galat autentikasi/limit muncul di event pertama: jawab sebagai JSON seperti jalur lama.
+    first = await iterator.next();
+  } catch (error) {
+    cleanup();
+    return claudeFailure(error);
+  }
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(streamController) {
+      let finished = false;
+      let chars = 0;
+      let replyModel = getCsClaudeModel();
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        try {
+          streamController.close();
+        } catch {
+          // Konsumen sudah menutup stream.
+        }
+      };
+
+      const send = (event: string, data: unknown) => {
+        if (finished) return;
+        try {
+          streamController.enqueue(encoder.encode(formatSseEvent(event, data)));
+        } catch {
+          finished = true;
+          cleanup();
+        }
+      };
+
+      try {
+        let step = first;
+        while (!step.done) {
+          chars += step.value.length;
+          const guarded = guard.push(step.value);
+          if (guarded.text) send('delta', { text: guarded.text });
+
+          if (chars >= MAX_REPLY_CHARS) {
+            const tail = guard.flush();
+            if (tail.text) send('delta', { text: tail.text });
+            send('done', { model: replyModel, redacted: guard.redacted, truncated: true });
+            await iterator.return({ stopReason: null, model: replyModel });
+            return finish();
+          }
+          step = await iterator.next();
+        }
+
+        replyModel = step.value.model || replyModel;
+        const tail = guard.flush();
+        if (tail.text) send('delta', { text: tail.text });
+        if (step.value.stopReason === 'refusal') {
+          send('delta', { text: chars > 0 ? `\n\n${CS_REFUSAL_MESSAGE}` : CS_REFUSAL_MESSAGE });
+        }
+        send('done', { model: replyModel, redacted: guard.redacted });
+      } catch {
+        send('error', {
+          message: 'Koneksi CS AI terputus. Silakan lanjut ke WhatsApp teknisi KSS.',
+        });
+      } finally {
+        finish();
+      }
+    },
+    cancel() {
+      cleanup();
+      abortController.abort();
+    },
+  });
+
+  return new Response(stream, { headers: SSE_HEADERS });
+}
+
+async function createClaudeJsonResponse(
+  request: Request,
+  messages: { role: 'user' | 'assistant'; content: string }[]
+): Promise<Response> {
+  const { abortController, cleanup } = linkAbort(request);
+  try {
+    const iterator = await openClaudeStream(messages, abortController.signal);
+    let text = '';
+    let step = await iterator.next();
+    while (!step.done) {
+      text += step.value;
+      if (text.length >= MAX_REPLY_CHARS) {
+        await iterator.return({ stopReason: null, model: getCsClaudeModel() });
+        break;
+      }
+      step = await iterator.next();
+    }
+    const result = step.done ? step.value : null;
+
+    if (result?.stopReason === 'refusal') {
+      return NextResponse.json({ reply: CS_REFUSAL_MESSAGE, model: result.model });
+    }
+
+    const rawReply = text.trim();
+    if (!rawReply) {
+      return NextResponse.json(
+        { error: 'CS_OFFLINE', message: 'CS AI tidak mengirim balasan.' },
+        { status: 502 }
+      );
+    }
+
+    const { text: reply } = sanitizeReply(rawReply, await collectAllowedAmounts());
+    return NextResponse.json({ reply, model: result?.model || getCsClaudeModel() });
+  } catch (error) {
+    return claudeFailure(error);
+  } finally {
+    cleanup();
+  }
+}
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -294,6 +467,12 @@ export async function POST(request: Request) {
 
   if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
     return NextResponse.json({ error: 'Pesan pengguna tidak ditemukan.' }, { status: 400 });
+  }
+
+  if (getCsProvider() === 'anthropic') {
+    return payload.stream === true
+      ? createClaudeStreamingResponse(request, messages)
+      : createClaudeJsonResponse(request, messages);
   }
 
   const { baseUrl, apiKey, model } = getUpstream();

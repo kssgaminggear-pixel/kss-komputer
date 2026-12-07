@@ -141,7 +141,8 @@ Midtrans dan Xendit sudah terpasang tetapi mati sampai envnya lengkap
 ## CS Agent 24 Jam
 
 Widget CS di pojok kanan bawah memanggil `/api/cs`, yang meneruskan percakapan
-ke 9Router lokal lewat Tailscale Funnel. Harga satuan komponen dilarang muncul:
+ke Claude (Anthropic API) bila `ANTHROPIC_API_KEY` terisi, atau ke 9Router lokal
+lewat Tailscale Funnel bila tidak (detail: `docs/CS_AI.md`). Harga satuan komponen dilarang muncul:
 `createStreamGuard()` menahan teks per batas kalimat lalu meredaksi setiap
 nominal rupiah yang bukan total paket atau harga layanan, sehingga angka yang
 terpotong antar-chunk tetap tidak bisa lolos.
