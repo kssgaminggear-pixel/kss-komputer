@@ -148,7 +148,14 @@ export async function getTicketForAdmin(code: string): Promise<AdminTicketDetail
     ticket,
     phoneWa,
     waUrl: phoneWa
-      ? ticketWhatsAppUrl({ phone: phoneWa, name: ticket.customerName, code: ticket.code, stage: ticket.stage, publicNote: last?.notePublic })
+      ? ticketWhatsAppUrl({
+          phone: phoneWa,
+          name: ticket.customerName,
+          code: ticket.code,
+          stage: ticket.stage,
+          publicNote: last?.notePublic,
+          labels: await (await getRepos()).content.get('site.labels'),
+        })
       : null,
     canWrite: can(user, 'tickets.write'),
     linkedAccount: Boolean(customerId),

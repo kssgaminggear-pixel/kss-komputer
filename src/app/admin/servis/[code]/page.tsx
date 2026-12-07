@@ -7,7 +7,9 @@ import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { Price } from '@/components/ui/Price';
 import { StatusPill } from '@/components/ui/StatusPill';
-import { SERVICE_CANCELLED_STAGE, SERVICE_STAGE_LABELS } from '@/lib/constants';
+import { SERVICE_CANCELLED_STAGE } from '@/lib/constants';
+import { getContent } from '@/lib/content/get';
+import { stageLabel } from '@/lib/content/labels';
 import { getTicketForAdmin, requireTickets, ticketsEnabled } from '@/lib/dal/tickets';
 import { AdvanceForm, TicketNoteForm } from '../TicketForms';
 
@@ -24,6 +26,7 @@ async function Detail({ params }: Props) {
   await requireTickets();
   if (!ticketsEnabled()) return <StorageOffNotice reason="Penyimpanan belum aktif." />;
   const detail = await getTicketForAdmin((await params).code);
+  const labels = await getContent('site.labels');
   if (!detail) notFound();
   const { ticket, phoneWa, waUrl, canWrite, linkedAccount, nextStages } = detail;
 
@@ -34,7 +37,7 @@ async function Detail({ params }: Props) {
           <h2 className="kss-num text-title text-ink">{ticket.code}</h2>
           <span data-ticket-stage={ticket.stage}>
             <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'accent'}>
-              {SERVICE_STAGE_LABELS[ticket.stage] ?? ticket.stage}
+              {stageLabel(labels, ticket.stage)}
             </StatusPill>
           </span>
           <Link href="/admin/servis" className="kss-link ml-auto text-body-sm">
@@ -67,7 +70,7 @@ async function Detail({ params }: Props) {
             {[...ticket.events].reverse().map((event, index) => (
               <li key={index} className="space-y-0.5 py-2">
                 <p className="flex flex-wrap justify-between gap-2">
-                  <span className="font-semibold text-ink">{SERVICE_STAGE_LABELS[event.stage] ?? event.stage}</span>
+                  <span className="font-semibold text-ink">{stageLabel(labels, event.stage)}</span>
                   <span className="text-ink-soft">{dateTime(event.createdAt)}</span>
                 </p>
                 {event.notePublic && <p className="text-ink">Untuk pelanggan: {event.notePublic}</p>}

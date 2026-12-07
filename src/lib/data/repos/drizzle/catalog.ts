@@ -37,6 +37,7 @@ function toPublicService(row: AdminService, base?: ServicePackage): PublicServic
     features: row.features,
     includes: row.body.includes,
     excludes: row.body.excludes,
+    steps: row.body.steps,
     popular: row.body.popular,
     imageUrl: row.body.imageUrl,
     ...(row.body.image ? { image: row.body.image } : {}),

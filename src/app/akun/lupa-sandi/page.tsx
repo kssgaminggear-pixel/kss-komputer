@@ -6,15 +6,14 @@ import { ForgotForm } from '@/components/account/AuthForms';
 import { emailChannel } from '@/lib/email';
 import { waUrl } from '@/lib/contact';
 import { getContent } from '@/lib/content/get';
+import { fillWa } from '@/lib/content/wa';
 import { AccountPage, AuthPanel } from '../_components/AccountPage';
-
-const WA_TEXT = 'Halo KSS Komputer, saya lupa sandi akun. Mohon kirim tautan atur sandi.';
 
 async function Forgot() {
   // Ketersediaan email dibaca saat permintaan, bukan saat build.
   await connection();
   const channel = emailChannel();
-  const contact = await getContent('site.contact');
+  const [contact, wa] = await Promise.all([getContent('site.contact'), getContent('site.wa')]);
   return (
     <AuthPanel title="Lupa sandi">
       <p className="mb-3 text-body-sm text-ink-soft">
@@ -22,7 +21,7 @@ async function Forgot() {
       </p>
       {channel && <ForgotForm />}
       <a
-        href={waUrl(contact, WA_TEXT)}
+        href={waUrl(contact, fillWa(wa.forgotPassword))}
         target="_blank"
         rel="noopener noreferrer"
         className="kss-btn-wa mt-3 h-11 w-full"

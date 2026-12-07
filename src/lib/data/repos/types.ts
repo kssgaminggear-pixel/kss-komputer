@@ -88,6 +88,8 @@ export interface ServiceBody {
   category?: ServicePackage['category'];
   includes?: string[];
   excludes?: string[];
+  /** Langkah kerja urut; kosong = langkah umum. */
+  steps?: string[];
   popular?: boolean;
   imageUrl?: string;
   image?: MediaRef;

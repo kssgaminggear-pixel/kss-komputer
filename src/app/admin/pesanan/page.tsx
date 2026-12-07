@@ -7,6 +7,8 @@ import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Price } from '@/components/ui/Price';
+import { getContent } from '@/lib/content/get';
+import { orderLabel } from '@/lib/content/labels';
 import { listOrdersForAdmin, requireSales, salesStored } from '@/lib/dal/sales';
 import type { OrderStatus } from '@/lib/data/repos/types';
 
@@ -20,6 +22,7 @@ async function Orders({ searchParams }: Props) {
   await requireSales();
   if (!salesStored()) return <StorageOffNotice reason="Penyimpanan belum aktif, jadi belum ada pesanan di situs." />;
   const params = await searchParams;
+  const labels = await getContent('site.labels');
   const status = Object.keys(ORDER_STATUS).find((key) => key === params.status) as OrderStatus | undefined;
   const result = await listOrdersForAdmin(status, Number(params.hal) || 1);
   const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
@@ -34,7 +37,7 @@ async function Orders({ searchParams }: Props) {
             href={value ? `/admin/pesanan?status=${value}` : '/admin/pesanan'}
             className={`kss-chip ${value === status ? 'kss-chip-active' : ''}`}
           >
-            {value ? ORDER_STATUS[value][0] : 'Semua'}
+            {value ? orderLabel(labels, value) : 'Semua'}
           </Link>
         ))}
       </nav>

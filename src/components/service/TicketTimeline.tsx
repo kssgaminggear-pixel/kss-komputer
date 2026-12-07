@@ -1,7 +1,11 @@
+'use client';
+
 import React from 'react';
 import { Check, Circle, X } from 'lucide-react';
 import { StatusPill } from '@/components/ui/StatusPill';
-import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES, SERVICE_STAGE_LABELS } from '@/lib/constants';
+import { useLabels } from '@/components/layout/SiteData';
+import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES } from '@/lib/constants';
+import { stageLabel } from '@/lib/content/labels';
 
 const dateTime = (value: string | Date) =>
   new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(value));
@@ -14,6 +18,7 @@ export interface TimelineEvent {
 
 /** Linimasa tahap tiket servis. Hanya memuat catatan publik; dipakai di Cek pesanan dan akun pelanggan. */
 export function TicketTimeline({ stage, events }: { stage: string; events: TimelineEvent[] }) {
+  const labels = useLabels();
   const cancelled = stage === SERVICE_CANCELLED_STAGE;
   const currentIndex = (SERVICE_STAGES as readonly string[]).indexOf(stage);
   const lastIndex = SERVICE_STAGES.length - 1;
@@ -40,7 +45,7 @@ export function TicketTimeline({ stage, events }: { stage: string; events: Timel
                 {done ? <Check aria-hidden className="h-3.5 w-3.5" /> : <Circle aria-hidden className="h-2 w-2" />}
               </span>
               <span className={`text-meta font-semibold ${done || active ? 'text-ink' : 'text-zinc-500'}`}>
-                {SERVICE_STAGE_LABELS[item]}
+                {stageLabel(labels, item)}
               </span>
             </li>
           );
@@ -61,7 +66,7 @@ export function TicketTimeline({ stage, events }: { stage: string; events: Timel
             <li key={index} className="py-2.5 text-body-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusPill tone={event.stage === SERVICE_CANCELLED_STAGE ? 'danger' : 'neutral'}>
-                  {SERVICE_STAGE_LABELS[event.stage] ?? event.stage}
+                  {stageLabel(labels, event.stage)}
                 </StatusPill>
                 <span className="kss-num text-meta text-ink-soft">{dateTime(event.at)}</span>
               </div>

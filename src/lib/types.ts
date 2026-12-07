@@ -175,6 +175,7 @@ export interface ServicePackage {
   features: string[];             // Apa saja yang termasuk
   includes?: string[];            // Detail item yang termasuk
   excludes?: string[];            // Apa yang tidak termasuk / biaya tambahan
+  steps?: string[];               // Langkah kerja; kosong = langkah umum di halaman jasa
   popular?: boolean;
   badge?: string;                 // contoh: 'Paling Dicari', 'Best Value'
   imageUrl?: string;

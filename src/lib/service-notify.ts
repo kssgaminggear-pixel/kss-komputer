@@ -1,4 +1,6 @@
-import { SERVICE_STAGE_LABELS, SITE_URL } from './constants';
+import { SITE_URL } from './constants';
+import { DEFAULT_LABELS, stageLabel } from './content/labels';
+import type { SiteLabels } from './content/types';
 
 /** Pesan WhatsApp untuk pelanggan; admin menekan kirim sendiri (tidak ada pengiriman otomatis). */
 export function ticketWhatsAppUrl(input: {
@@ -7,8 +9,9 @@ export function ticketWhatsAppUrl(input: {
   code: string;
   stage: string;
   publicNote?: string | null;
+  labels?: SiteLabels;
 }): string {
-  const label = SERVICE_STAGE_LABELS[input.stage] ?? input.stage;
+  const label = stageLabel(input.labels ?? DEFAULT_LABELS, input.stage);
   const lines = [
     `Halo ${input.name.trim().split(/\s+/)[0]}, kabar servis di KSS Komputer.`,
     `Kode servis: ${input.code}`,

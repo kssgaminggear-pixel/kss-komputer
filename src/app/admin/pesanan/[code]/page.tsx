@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
-import { ORDER_STATUS, OrderStatusPill } from '@/app/akun/_components/OrderList';
+import { OrderStatusPill } from '@/app/akun/_components/OrderList';
+import { getContent } from '@/lib/content/get';
+import { orderLabel } from '@/lib/content/labels';
 import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { LineThumb } from '@/components/cart/CartLines';
@@ -39,7 +41,8 @@ async function Detail({ params }: Props) {
   if (!detail) notFound();
   const { order, payments, customer, canContact, canWrite, canVerify, next } = detail;
   const invoice = await invoiceForAdminOrder(order.code);
-  const waText = `Halo ${customer.name}, pesanan ${order.code} di KSS Komputer: ${ORDER_STATUS[order.status][0]}.`;
+  const labels = await getContent('site.labels');
+  const waText = `Halo ${customer.name}, pesanan ${order.code} di KSS Komputer: ${orderLabel(labels, order.status)}.`;
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
@@ -103,7 +106,7 @@ async function Detail({ params }: Props) {
             {order.events.map((event, index) => (
               <li key={index} className="flex flex-wrap justify-between gap-2">
                 <span>
-                  {event.from === event.to ? 'Catatan' : ORDER_STATUS[event.to][0]}
+                  {event.from === event.to ? 'Catatan' : orderLabel(labels, event.to)}
                   {event.note && `: ${event.note}`}
                 </span>
                 <span>{dateTime(event.createdAt)}</span>
@@ -121,7 +124,7 @@ async function Detail({ params }: Props) {
         )}
         {next.length > 0 && (
           <section aria-label="Ubah status" className={PANEL}>
-            <StatusForm code={order.code} options={next.map((status) => [status, ORDER_STATUS[status][0]])} />
+            <StatusForm code={order.code} options={next.map((status) => [status, orderLabel(labels, status)])} />
           </section>
         )}
         {(invoice.number || invoice.canIssue) && (

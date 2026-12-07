@@ -56,7 +56,7 @@ function heroFacts(slides: HeroSlide[], services: PublicService[]) {
 const CHAPTERS: HomeSectionId[] = ['services', 'packages', 'bedah3d', 'process', 'shop', 'faq'];
 
 export default async function HomePage() {
-  const [services, hero, banners, faq, layout, copy, contact, paket, catalog] = await Promise.all([
+  const [services, hero, banners, faq, layout, copy, contact, paket, catalog, blocks] = await Promise.all([
     listServices(),
     getLiveHero(),
     getHomeBanners(),
@@ -66,6 +66,7 @@ export default async function HomePage() {
     getContent('site.contact'),
     getPaketItems(),
     getHomeCatalog(8),
+    getContent('home.blocks'),
   ]);
   // "Paling Dicari" paling depan, lalu layanan berlabel, lalu urutan data.
   const rank = (service: PublicService) =>
@@ -90,7 +91,7 @@ export default async function HomePage() {
         // key: jumlah atau urutan slide berubah → hitungan carousel mulai dari awal.
         <HeroCarousel key={hero.map((slide) => slide.id).join()} slides={hero} facts={heroFacts(hero, services)} />
       ),
-    trust: () => <HomeTrust contact={contact} />,
+    trust: () => <HomeTrust contact={contact} items={blocks.trust} />,
     services: () => (
       <HomeServices
         services={featured}
@@ -113,6 +114,7 @@ export default async function HomePage() {
       <HomeProcess
         number={number('process')}
         title={copy['home.process.title']}
+        steps={blocks.process}
         stats={[
           { value: String(services.length), label: 'layanan jasa' },
           { value: String(paket.length), label: 'paket PC siap pakai' },

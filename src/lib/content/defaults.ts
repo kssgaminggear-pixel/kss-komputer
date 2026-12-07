@@ -3,7 +3,7 @@
  * komponen. Tidak ada klaim baru. Kebijakan sengaja kosong sampai pemilik menulis dan menerbitkan.
  */
 import { STORE_WARRANTY_TEXT } from '@/lib/constants';
-import type { AboutContent, FooterContent, PolicyPage, PolicySlug } from './types';
+import type { AboutContent, FooterContent, HomeBlocks, PolicyPage, PolicySlug } from './types';
 
 export const DEFAULT_FOOTER: FooterContent = {
   description: 'Pusat rakit PC dan jasa komputer. Paket siap pakai, upgrade terukur, dan jasa servis.',
@@ -76,3 +76,19 @@ export const POLICY_TITLES: Record<PolicySlug, string> = {
 };
 
 export const defaultPolicy = (slug: PolicySlug): PolicyPage => ({ title: POLICY_TITLES[slug], description: '', body: '' });
+
+/** Blok beranda Info toko dan Alur pengerjaan, sama dengan teks yang dulu tertulis di komponennya. */
+export const DEFAULT_HOME_BLOCKS: HomeBlocks = {
+  trust: [
+    { icon: 'map-pin', kind: 'address', title: '', detail: '' },
+    { icon: 'clock', kind: 'hours', title: '', detail: '' },
+    { icon: 'activity', kind: 'text', title: 'Stress test 24 jam', detail: 'Untuk PC rakitan' },
+    { icon: 'shield-check', kind: 'text', title: 'Garansi distributor', detail: 'Sesuai ketentuan produk' },
+  ],
+  process: [
+    { title: 'Konsultasi', detail: 'Cek kebutuhan, socket, RAM, dan daya.', slot: 'home.konsultasi' },
+    { title: 'Rakit', detail: 'Perakitan dan penataan kabel yang rapi.', slot: 'jasa.rakit-pc-custom' },
+    { title: 'Uji', detail: 'Stress test 24 jam, suhu dipantau.', slot: 'jasa.service-troubleshoot-hardware' },
+    { title: 'Ambil / kirim', detail: 'Cek akhir, lalu diserahkan ke Anda.', slot: 'jasa.rakit-pc-cable-management-premium' },
+  ],
+};

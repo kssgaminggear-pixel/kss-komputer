@@ -8,6 +8,7 @@ import { DEFAULT_WHATSAPP_PHONE } from '@/lib/format';
 import { getSlot } from '@/lib/media/slots';
 import { getPublicServiceBySlug } from '@/lib/server-catalog';
 import type { HeroSlide, MediaRef, PromoBanner } from './types';
+import { DEFAULT_WA, fillWa } from './wa';
 
 /** Urutan slide: servis di depan karena Beranda berfokus pada jasa. */
 const HERO = [
@@ -52,7 +53,7 @@ export function staticHeroSlides(): HeroSlide[] {
         primary: { label: 'Lihat layanan', href: `/jasa/${service.slug}` },
         secondary: {
           label: 'Chat teknisi',
-          href: waLink(`Halo KSS Komputer, saya ingin booking layanan: *${service.title}*`),
+          href: waLink(fillWa(DEFAULT_WA.booking, { layanan: service.title })),
         },
         media,
       },

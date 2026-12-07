@@ -1,6 +1,22 @@
 /** Validasi zod yang sama untuk klien (pesan inline) dan server. */
 import { z } from 'zod';
-import { ABOUT_AREA_ICONS, COPY_KEYS, HOME_SECTION_IDS, SEO_PAGE_IDS, type ContentKey, type ContentMap } from './types';
+import { SLOT_IDS } from '@/lib/media/slots';
+import {
+  ABOUT_AREA_ICONS,
+  COPY_KEYS,
+  HOME_SECTION_IDS,
+  ORDER_STATUS_KEYS,
+  SEO_PAGE_IDS,
+  SERVICE_STAGE_KEYS,
+  TRUST_ICONS,
+  WA_KEYS,
+  type ContentKey,
+  type ContentMap,
+  type OrderStatusKey,
+  type ServiceStageKey,
+  type WaKey,
+} from './types';
+import { waProblem } from './wa';
 
 const text = (max: number) => z.string().trim().min(1, 'Wajib diisi').max(max, `Maksimal ${max} karakter`);
 const id = text(60);
@@ -80,7 +96,50 @@ const policy = z.object({
 
 const cap = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max, `Maksimal ${max} baris`);
 
+const waShape = Object.fromEntries(
+  WA_KEYS.map((key) => [
+    key,
+    z
+      .string()
+      .trim()
+      .min(1, 'Wajib diisi')
+      .max(500, 'Maksimal 500 karakter')
+      .superRefine((value, ctx) => {
+        const problem = waProblem(key, value);
+        if (problem) ctx.addIssue({ code: 'custom', message: problem });
+      }),
+  ])
+) as Record<WaKey, z.ZodString>;
+
+const labelText = z.string().trim().min(1, 'Wajib diisi').max(40, 'Maksimal 40 karakter');
+const slotId = z.string().refine((value) => SLOT_IDS.includes(value), 'Slot tidak dikenal');
+
 export const CONTENT_SCHEMAS: { [K in ContentKey]: z.ZodType<ContentMap[K]> } = {
+  'site.wa': z.object(waShape),
+  'site.labels': z.object({
+    orderStatus: z.object(Object.fromEntries(ORDER_STATUS_KEYS.map((key) => [key, labelText])) as Record<OrderStatusKey, z.ZodString>),
+    serviceStage: z.object(Object.fromEntries(SERVICE_STAGE_KEYS.map((key) => [key, labelText])) as Record<ServiceStageKey, z.ZodString>),
+  }),
+  'home.blocks': z.object({
+    trust: z
+      .array(
+        z
+          .object({
+            icon: z.enum(TRUST_ICONS),
+            kind: z.enum(['address', 'hours', 'text']),
+            title: z.string().trim().max(40, 'Maksimal 40 karakter'),
+            detail: z.string().trim().max(80, 'Maksimal 80 karakter'),
+          })
+          .refine((item) => item.kind !== 'text' || item.title.length > 0, { message: 'Judul wajib diisi', path: ['title'] })
+      )
+      .min(1, 'Minimal 1 butir')
+      .max(4, 'Maksimal 4 butir'),
+    process: z
+      .array(z.object({ title: text(30), detail: text(100), slot: slotId }))
+      .min(2, 'Minimal 2 langkah')
+      .max(4, 'Maksimal 4 langkah'),
+  }),
+  'site.slots': z.record(slotId, mediaRefSchema),
   'home.hero': z
     .array(heroSlide)
     .min(1, 'Minimal 1 slide')

@@ -18,6 +18,10 @@ export const serviceInputSchema = z.object({
   priceFromIdr: price,
   badge: z.string().trim().max(30, 'Maksimal 30 karakter').nullable(),
   features: z.array(text(120)).max(12, 'Maksimal 12 butir'),
+  /** Kosong = pakai bawaan halaman jasa. */
+  includes: z.array(text(160)).max(12, 'Maksimal 12 butir'),
+  excludes: z.array(text(160)).max(12, 'Maksimal 12 butir'),
+  steps: z.array(text(160)).max(8, 'Maksimal 8 langkah'),
   active: z.boolean(),
   image: mediaRefSchema.optional(),
 });

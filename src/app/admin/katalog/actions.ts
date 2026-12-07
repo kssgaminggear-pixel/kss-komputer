@@ -34,7 +34,7 @@ async function run(
 
 export async function saveServiceAction(slug: string, value: unknown): Promise<ActionResult> {
   return run('services', async ({ services }, actor) => {
-    const { image, ...fields } = serviceInputSchema.parse(value);
+    const { image, includes, excludes, steps, ...fields } = serviceInputSchema.parse(value);
     const current = (await services.listAdmin()).find((row) => row.slug === slug);
     if (!current) throw new NotFoundError('Jasa tidak ditemukan.');
     await services.upsert(
@@ -42,7 +42,14 @@ export async function saveServiceAction(slug: string, value: unknown): Promise<A
         slug: current.slug,
         sort: current.sort,
         mediaId: image?.mediaId ?? null,
-        body: { ...current.body, image },
+        // Daftar kosong dihapus agar halaman jasa kembali ke teks bawaan.
+        body: {
+          ...current.body,
+          image,
+          includes: includes.length ? includes : undefined,
+          excludes: excludes.length ? excludes : undefined,
+          steps: steps.length ? steps : undefined,
+        },
         ...fields,
         badge: fields.badge || null,
       },

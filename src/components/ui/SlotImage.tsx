@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { getImageProps } from 'next/image';
+import { useSlotOverride } from '@/components/layout/SiteData';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { getSlot, type MediaSlot } from '@/lib/media/slots';
 
@@ -22,7 +23,8 @@ export interface SlotImageProps {
  * (induk wajib `relative` dan berasio tetap). Ilustrasi selalu diberi label.
  */
 export function SlotImage({ slot: id, media, sizes, lcp = false, labelClassName = 'left-2 top-2' }: SlotImageProps) {
-  const slot = media ?? (id ? getSlot(id) : undefined);
+  const override = useSlotOverride(id);
+  const slot = media ?? override ?? (id ? getSlot(id) : undefined);
   return (
     <>
       {slot?.mobile ? (

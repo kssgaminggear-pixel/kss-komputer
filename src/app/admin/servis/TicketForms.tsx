@@ -3,7 +3,8 @@
 import React, { useActionState } from 'react';
 import { Field, FormMessage, SubmitButton } from '@/components/account/fields';
 import type { FormState } from '@/components/account/types';
-import { SERVICE_STAGE_LABELS } from '@/lib/constants';
+import { useLabels } from '@/components/layout/SiteData';
+import { stageLabel } from '@/lib/content/labels';
 import { createTicketAction, ticketAction } from './actions';
 
 const EMPTY: FormState = {};
@@ -48,6 +49,7 @@ export function NewTicketForm({ canLink }: { canLink: boolean }) {
 
 export function AdvanceForm({ code, options }: { code: string; options: string[] }) {
   const [state, action, pending] = useActionState(ticketAction, EMPTY);
+  const labels = useLabels();
   return (
     <form action={action} className="space-y-2">
       <input type="hidden" name="code" value={code} />
@@ -59,7 +61,7 @@ export function AdvanceForm({ code, options }: { code: string; options: string[]
         <select id="advance-stage" name="stage" className="kss-input h-11 w-full">
           {options.map((stage) => (
             <option key={stage} value={stage}>
-              {SERVICE_STAGE_LABELS[stage] ?? stage}
+              {stageLabel(labels, stage)}
             </option>
           ))}
         </select>
