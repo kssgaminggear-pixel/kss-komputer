@@ -322,8 +322,17 @@ export const quotes = pgTable('quotes', {
   items: jsonb('items').notNull(),
   totalIdr: integer('total_idr').notNull(),
   validUntil: time('valid_until').notNull(),
-  status: text('status', { enum: ['open', 'accepted', 'cancelled'] }).notNull(),
+  /** `expired` dihitung dari `valid_until` saat dibaca; nilainya jarang tersimpan. `cancelled` = tautan dicabut admin. */
+  status: text('status', {
+    enum: ['draft', 'sent', 'viewed', 'accepted', 'expired', 'rejected', 'cancelled'],
+  }).notNull(),
+  phoneWaLast4: text('phone_wa_last4'),
+  notes: text('notes'),
+  /** Pesanan hasil persetujuan; dipakai supaya persetujuan ulang idempoten. */
+  orderCode: text('order_code'),
+  sentAt: time('sent_at'),
   viewedAt: time('viewed_at'),
+  decidedAt: time('decided_at'),
   createdAt: createdAt(),
 });
 

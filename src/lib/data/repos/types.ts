@@ -541,7 +541,9 @@ export interface QuoteItem {
   kind: LineKind;
   refId?: string | null;
   name: string;
+  image?: string | null;
   qty: number;
+  /** Harga satuan baris ini (paket = total paket). Rakitan custom: total rakitan, tanpa harga part. */
   priceIdr: number;
   /** Daftar komponen rakitan custom, sengaja tanpa harga satuan. */
   components?: string[];
@@ -553,26 +555,53 @@ export interface QuoteInput {
   phoneWa?: string | null;
   items: QuoteItem[];
   validUntil: Date;
+  notes?: string | null;
 }
+
+/** `expired` selalu dihitung dari `validUntil`; `cancelled` = tautan dicabut admin. */
+export type QuoteStatus = 'draft' | 'sent' | 'viewed' | 'accepted' | 'expired' | 'rejected' | 'cancelled';
 
 export interface QuoteSummary {
   code: string;
   customerName: string;
   totalIdr: number;
-  status: 'open' | 'accepted' | 'cancelled';
+  status: QuoteStatus;
   validUntil: Date;
   viewedAt: Date | null;
+  createdAt: Date;
 }
 
-export type Quote = QuoteSummary & { items: QuoteItem[] };
-export type PublicQuote = Omit<Quote, 'viewedAt'>;
-export type QuoteQuery = PageQuery & { status?: Quote['status'] };
+export type Quote = QuoteSummary & {
+  items: QuoteItem[];
+  notes: string | null;
+  phoneWaLast4: string | null;
+  orderCode: string | null;
+  sentAt: Date | null;
+  decidedAt: Date | null;
+};
+/** Tampilan tautan publik: tanpa nomor lengkap, tanpa kode pesanan. */
+export type PublicQuote = Pick<Quote, 'code' | 'customerName' | 'phoneWaLast4' | 'totalIdr' | 'status' | 'validUntil' | 'items' | 'notes'>;
+export type QuoteQuery = PageQuery & { status?: QuoteStatus };
 
 export interface QuoteRepository {
+  /** Selalu berstatus `draft`; belum terlihat publik sampai `markSent`. */
   create(input: QuoteInput, actor: Actor): Promise<Quote>;
+  /** Untuk admin dan DAL; `customerId` tidak pernah sampai ke tampilan publik. */
+  getByCode(code: string): Promise<(Quote & { customerId: string | null }) | null>;
+  /** `null` bila tidak ada, masih draft, atau tautan dicabut. */
   getPublic(code: string): Promise<PublicQuote | null>;
+  /** Nomor lengkap (didekripsi). Hanya dipanggil setelah DAL memeriksa izin `customers.contact`. */
+  phoneOf(code: string): Promise<string | null>;
+  /** `sent` menjadi `viewed` pada kunjungan pertama; status lain tidak berubah. */
   markViewed(code: string): Promise<void>;
-  accept(code: string, actor: Actor): Promise<Order>;
+  /** Draft menjadi terkirim. Idempoten untuk yang sudah terkirim. */
+  markSent(code: string, actor: Actor): Promise<Quote>;
+  /** Cabut tautan: tidak lagi terbuka publik. Tidak bisa untuk yang sudah disetujui. */
+  cancel(code: string, actor: Actor): Promise<Quote>;
+  /** Penolakan oleh pemegang tautan. Idempoten. */
+  reject(code: string, actor: Actor): Promise<void>;
+  /** Idempoten: persetujuan ulang mengembalikan pesanan yang sama. `customerId` menggantikan penautan awal. */
+  accept(code: string, actor: Actor, accepter?: { customerId: string | null }): Promise<Order>;
   listAdmin(q: QuoteQuery): Promise<Page<QuoteSummary>>;
 }
 

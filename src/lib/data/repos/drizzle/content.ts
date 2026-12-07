@@ -1,6 +1,7 @@
 import { and, desc, eq } from 'drizzle-orm';
 import { CONTENT_SCHEMAS } from '@/lib/content/schemas';
 import type { ContentKey, ContentMap } from '@/lib/content/types';
+import { DEFAULT_WA } from '@/lib/content/wa';
 import type { Db } from '../../db';
 import { ConflictError, NotFoundError } from '../../errors';
 import { contentEntries, contentRevisions } from '../../schema';
@@ -56,7 +57,10 @@ export function contentRepository(db: Db): ContentRepository {
     async get<K extends ContentKey>(key: K, opts?: { draft?: boolean }): Promise<ContentMap[K]> {
       const [row] = await db.select().from(contentEntries).where(eq(contentEntries.key, key));
       const stored = ((opts?.draft ? row?.draft : null) ?? row?.published) as Wrapped;
-      return stored ? (stored.v as ContentMap[K]) : getStaticContent(key);
+      if (!stored) return getStaticContent(key);
+      // Pesan WhatsApp yang disimpan sebelum ada kunci baru tetap lengkap.
+      if (key === 'site.wa') return { ...DEFAULT_WA, ...(stored.v as object) } as ContentMap[K];
+      return stored.v as ContentMap[K];
     },
 
     async state(key) {

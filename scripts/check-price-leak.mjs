@@ -7,6 +7,9 @@
  *
  * `priceIdr` (harga produk eceran Toko) hanya boleh ada di /toko (termasuk data /api/toko-index) dan beranda.
  *
+ *  3. Kode penawaran publik (`src/app/penawaran`, `src/lib/quotes`): dirender per permintaan,
+ *     jadi dijaga lewat larangan mengimpor data harga part atau katalog internal.
+ *
  * Batasan: halaman yang dirender saat request (tanpa file prerender) tidak
  * terpindai di sini. Bentuk DTO-nya dijaga oleh unit test sanitizer.
  *
@@ -86,6 +89,20 @@ for (const file of walk(SERVER_ROOT)) {
   // Payload RSC di dalam HTML meng-escape tanda kutip; samakan dulu bentuknya.
   const text = fs.readFileSync(file, 'utf8').replace(/\\+"/g, '"');
   scan(file, text, STORE_PAGES.test(relative) ? SERVER_FORBIDDEN : [...SERVER_FORBIDDEN, STORE_PRICE]);
+}
+
+// Halaman penawaran dirender per permintaan (kode acak), jadi tak ada berkas prerender untuk dipindai.
+// Gantinya: kodenya tidak boleh menyentuh data harga part atau katalog internal sama sekali.
+const QUOTE_SOURCES = ['src/app/penawaran', 'src/lib/quotes'];
+const QUOTE_FORBIDDEN = /costPrice|sellPrice|retailPrice|server-pricing|server-catalog|mock-data/;
+for (const dir of QUOTE_SOURCES) {
+  const root = path.resolve(process.cwd(), dir);
+  if (!fs.existsSync(root)) continue;
+  for (const file of walk(root)) {
+    if (!/\.(ts|tsx)$/.test(file)) continue;
+    const match = fs.readFileSync(file, 'utf8').match(QUOTE_FORBIDDEN);
+    if (match) hits.push(` -> kode penawaran memakai data harga part (${match[0]})`);
+  }
 }
 
 // Tanpa halaman paket yang terpindai, hasil "bersih" tidak berarti apa-apa.

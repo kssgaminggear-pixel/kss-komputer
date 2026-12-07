@@ -33,6 +33,18 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Checkout menampilkan metode gateway hanya bila aktif; halaman kembali `/bayar/status/[id]` read-only dari database. Admin Pengaturan menampilkan status gateway (nama env yang kurang, tanpa nilai).
 - Repositori pembayaran: `attachCharge`, `listOpenGateway`, `listFlaggedEvents`. Tanpa migrasi baru (memakai `payment_events` dan kolom `redirect_url` yang sudah ada).
 - Dokumentasi `docs/PAYMENT_GATEWAY.md` (env, go-live, uji sandbox). Tes dengan kunci palsu: `payments-gateway.test.ts`, `payments-cron.test.ts`.
+### Added (penawaran server, WP D2)
+- Admin > Penawaran (/admin/penawaran): daftar dengan saringan status, buat penawaran, dan detail. Baris bisa berupa paket (nama dan total saja), produk Toko (harga eceran dari data sinkron), jasa (harga jasa), rakitan custom (total dan daftar komponen tanpa harga satuan), atau Biaya lain dengan harga yang diketik admin. Harga katalog dihitung ulang di server; harga dari browser diabaikan.
+- Siklus penawaran: draf, terkirim, dilihat, disetujui, kedaluwarsa, ditolak, dicabut. Masa berlaku 1 sampai 60 hari; terkirim atau dilihat yang lewat masa berlaku otomatis kedaluwarsa. Tombol Kirim lewat WhatsApp memakai templat baru di Pesan WhatsApp (`quoteSend`), tanpa pengiriman otomatis.
+- Tautan publik `/penawaran/[kode]` (kode acak `PNW-XXXX-XXXX`, tidak diindeks, tanpa referrer): memuat nama depan, 4 digit akhir WA, baris dan total. Tombol Setujui mengubahnya jadi pesanan bersumber `quote` (perlu masuk akun pelanggan bila akun aktif, idempoten: persetujuan ulang memberi pesanan yang sama) dan tombol Tolak. Draf, dicabut, kode salah, dan mode penyimpanan off memberi 404.
+- Migrasi `0004_penawaran_server`: kolom `phone_wa_last4`, `notes`, `order_code`, `sent_at`, `decided_at`; status lama `open` menjadi `sent`.
+
+### Security (penawaran server, WP D2)
+- Daftar komponen rakitan custom ditolak bila memuat teks berbentuk harga (Rp, 1.500.000, 500rb, 1,5jt, 700k, kata harga) di Server Action dan repo. `npm run check:price` kini juga memastikan kode penawaran publik tidak mengimpor data harga part atau katalog internal.
+- Nomor WA penawaran tersimpan terenkripsi; hanya pemilik dan staf yang bisa membukanya. Aksi publik dibatasi 10 per kode dan 30 per IP per jam.
+
+### Changed (penawaran server, WP D2)
+- `/penawaran` tanpa kode tetap dialihkan ke Konsultasi; pengalihan lama `/penawaran/:kode*` dihapus. `/admin/quotes` kini dialihkan ke `/admin/penawaran`.
 
 ### Docs/Infra (contoh pesanan)
 - Menambah `npm run db:seed:order`: pelanggan contoh, satu pesanan produk Toko nyata, lunas lewat simulator dan invoice otomatis, khusus database lokal.

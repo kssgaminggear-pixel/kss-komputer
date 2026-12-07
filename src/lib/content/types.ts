@@ -182,6 +182,7 @@ export const WA_KEYS = [
   'trackAsk',
   'ticketAsk',
   'forgotPassword',
+  'quoteSend',
 ] as const;
 export type WaKey = (typeof WA_KEYS)[number];
 export type WaTemplates = Record<WaKey, string>;

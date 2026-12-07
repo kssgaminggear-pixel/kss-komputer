@@ -243,17 +243,22 @@ describe('pesanan, pembayaran, invoice, penawaran', () => {
     await expect(repos.payments.markStatus(payment.id, 'pending', admin)).rejects.toThrow();
   });
 
-  it('penawaran disetujui sekali dan tidak membawa field asing', async () => {
+  it('penawaran draf, terkirim, disetujui idempoten dan tidak membawa field asing', async () => {
     const item = { kind: 'paket' as const, name: 'Rakitan uji', qty: 1, priceIdr: 900000, costPrice: 1 };
     const quote = await repos.quotes.create(
       { customerName: 'Uji', items: [item], validUntil: new Date(Date.now() + 86_400_000) },
       admin
     );
+    expect(quote.status).toBe('draft');
+    expect(await repos.quotes.getPublic(quote.code)).toBeNull();
+    await expect(repos.quotes.accept(quote.code, admin)).rejects.toThrow();
+    await repos.quotes.markSent(quote.code, admin);
     expect(JSON.stringify(await repos.quotes.getPublic(quote.code))).not.toContain('costPrice');
     await repos.quotes.markViewed(quote.code);
     expect((await repos.quotes.listAdmin({})).items[0].viewedAt).not.toBeNull();
-    expect((await repos.quotes.accept(quote.code, admin)).source).toBe('quote');
-    await expect(repos.quotes.accept(quote.code, admin)).rejects.toThrow();
+    const order = await repos.quotes.accept(quote.code, admin);
+    expect(order.source).toBe('quote');
+    expect((await repos.quotes.accept(quote.code, admin)).code).toBe(order.code);
   });
 });
 

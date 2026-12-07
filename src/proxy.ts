@@ -16,6 +16,8 @@ export async function proxy(request: NextRequest) {
 
   if (pathname.startsWith('/invoice/')) return invoiceProxy(request);
 
+  if (pathname.startsWith('/penawaran/')) return quoteProxy(request);
+
   if (pathname === '/akun' || pathname.startsWith('/akun/')) return customerProxy(request);
 
   if (pathname === '/admin/login' || pathname === '/api/admin/login' || pathname === '/api/admin/login/totp' || pathname === '/api/admin/logout' || pathname.startsWith('/admin/atur-sandi/')) {
@@ -87,6 +89,15 @@ async function invoiceProxy(request: NextRequest) {
   return check?.status === 404 ? missing() : NextResponse.next();
 }
 
+/** Sama seperti invoice: kode tidak dikenal, draf, dicabut, atau mode off mendapat 404. */
+async function quoteProxy(request: NextRequest) {
+  const code = /^\/penawaran\/(PNW-[0-9A-Za-z]{4}-[0-9A-Za-z]{4})$/.exec(request.nextUrl.pathname)?.[1];
+  const missing = () => NextResponse.rewrite(new URL('/tautan-tidak-berlaku', request.url));
+  if (!code || getStorageStatus().mode === 'off') return missing();
+  const check = await fetch(new URL(`/api/quote-link/${code}`, request.nextUrl.origin), { cache: 'no-store' }).catch(() => null);
+  return check?.status === 404 ? missing() : NextResponse.next();
+}
+
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/akun/:path*', '/invoice/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/akun/:path*', '/invoice/:path*', '/penawaran/:path*'],
 };
