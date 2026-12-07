@@ -50,6 +50,8 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [x] WP B5 `[A]` Halaman teks: Tentang kami (hero, cerita, standar, area, tim) ke CMS, halaman kebijakan Syarat/Privasi/Garansi/Retur kosong sampai pemilik menulis, SEO per halaman + gambar OG, jam toko JSON-LD dari kontak.
 - [x] WP B6 `[A]` Pesan dan jasa: template pesan WhatsApp terpusat (placeholder {kode}, {produk}), "tidak termasuk" dan langkah kerja jasa, blok beranda Trust/Process, pemetaan slot gambar di Media, label status pesanan dan tahap tracking.
 - [ ] WP B7 `[A]` Paket lanjutan: spesifikasi/komponen paket bisa diedit tanpa harga part (AGENTS.md 1.1).
+- [ ] WP B6 `[A]` Pesan dan jasa: template pesan WhatsApp terpusat (placeholder {kode}, {produk}), "tidak termasuk" dan langkah kerja jasa, blok beranda Trust/Process, pemetaan slot gambar di Media, label status pesanan dan tahap tracking.
+- [x] WP B7 `[A]` Paket lanjutan: spesifikasi/komponen paket bisa diedit tanpa harga part (AGENTS.md 1.1).
 - [ ] WP B8 `[A]` Staf dan audit: digabung ke WP D3 (akun staf, peran owner/admin/kasir, log perubahan).
 - [x] WP D1 `[A]` Tiket servis (admin, bukan kanban seret-lepas), booking tersimpan, pelanggan, `/cek-pesanan`
   sungguhan, `/akun/servis`. ∥ C3, D2 (teruji di mode lokal. Belum: tampilan kanban, mode demo dan

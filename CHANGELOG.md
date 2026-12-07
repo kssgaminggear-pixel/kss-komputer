@@ -36,6 +36,8 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Pemetaan slot gambar di `/admin/media/slot`: ganti gambar bawaan situs (hero, jasa, alur) dari pustaka tanpa deploy; slot tanpa isian tetap memakai gambar bawaan.
 - Nama status pesanan dan tahap tracking servis bisa diubah di `/admin/konten/status` (warna dan urutan tetap). Dipakai di akun, Cek pesanan, admin pesanan dan servis, serta pesan WhatsApp status servis ke pelanggan.
 - Semua isian baru memakai pola draf, pratinjau, terbit, dan riwayat; nilai awal sama dengan teks yang tampil sebelumnya, dan mode penyimpanan off tetap read-only.
+### Added (spesifikasi paket, WP B7)
+- Admin bisa mengubah daftar komponen paket rakitan (jenis, label, nama; tambah, hapus, urutkan) di /admin/katalog/paket/[slug] dengan pratinjau langsung. Tersimpan sebagai timpaan (kolom specs, migrasi 0003); tanpa timpaan isi tetap dari berkas. Baris yang memuat harga ditolak di klien, Server Action, dan repo; data tersimpan dibersihkan ke tiga field saat tayang, jadi DTO publik tetap hanya membawa total paket.
 
 ### Added (CMS rapi dan halaman teks, WP B4 dan B5)
 - Admin bisa mengubah footer (deskripsi, tautan, distributor, teks garansi, pembayaran), akun sosial di Kontak, halaman Tentang kami (judul, kalimat pembuka, gambar, cerita opsional, standar, area, tim), dan judul/deskripsi/gambar pratinjau tautan (OG) enam halaman utama. Semua memakai draf, pratinjau, terbit, dan riwayat; nilai awalnya sama dengan tampilan sebelumnya dan produksi mode off tampil seperti biasa.

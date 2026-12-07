@@ -1,15 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Trash2 } from 'lucide-react';
-import { Field } from '@/components/admin/Field';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import { Field, SelectField } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import { packageInputSchema, parsePrice } from '@/lib/catalog/admin-input';
+import { SPEC_CATEGORIES, SPEC_LABELS, type SpecCategoryId } from '@/lib/catalog/spec-fields';
 import type { AdminPackage } from '@/lib/data/repos/types';
 import type { MediaLibrary } from '@/lib/media/library';
+import type { PackageSpec } from '@/lib/store-packages';
 import { savePackageAction } from '../actions';
 import { SaveBar, useSave } from '../SaveBar';
 
@@ -31,6 +33,7 @@ export function PackageForm({
   const [title, setTitle] = useState(overlay?.title ?? base.name);
   const [description, setDescription] = useState(overlay?.description ?? base.description);
   const [highlights, setHighlights] = useState((overlay?.highlights ?? base.highlights).join('\n'));
+  const [specs, setSpecs] = useState<PackageSpec[]>(overlay?.specs ?? base.specs);
   const [gallery, setGallery] = useState(overlay?.gallery ?? []);
   const [featured, setFeatured] = useState(overlay?.featured ?? Boolean(base.featured));
   const [hidden, setHidden] = useState(overlay?.hidden ?? false);
@@ -39,6 +42,7 @@ export function PackageForm({
   const value = {
     title,
     description,
+    specs,
     highlights: highlights.split('\n').map((line) => line.trim()).filter(Boolean),
     gallery,
     featured,
@@ -49,6 +53,20 @@ export function PackageForm({
   const errors = Object.fromEntries(
     (parsed.success ? [] : parsed.error.issues).map((issue) => [String(issue.path[0]), issue.message])
   );
+  const specIssues = parsed.success ? [] : parsed.error.issues.filter((issue) => issue.path[0] === 'specs');
+  const specError = (index: number, key: string) => specIssues.find((issue) => issue.path[1] === index && issue.path[2] === key)?.message;
+  const specListError = specIssues.find((issue) => issue.path.length === 1)?.message;
+  const changeSpecs = (next: PackageSpec[]) => {
+    reset();
+    setSpecs(next);
+  };
+  const patchSpec = (index: number, patch: Partial<PackageSpec>) => changeSpecs(specs.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  const moveSpec = (index: number, step: -1 | 1) => {
+    const next = [...specs];
+    [next[index], next[index + step]] = [next[index + step], next[index]];
+    changeSpecs(next);
+  };
+  const freeCategories = SPEC_CATEGORIES.filter((id) => !specs.some((row) => row.category === id));
   const edit = (set: (next: string) => void) => (next: string) => {
     reset();
     set(next);
@@ -68,7 +86,51 @@ export function PackageForm({
           <Field label="Nama paket" value={title} onChange={edit(setTitle)} error={errors.title} max={80} />
           <Field label="Deskripsi" value={description} onChange={edit(setDescription)} error={errors.description} max={400} multiline />
           <Field label="Label ringkas, satu per baris" value={highlights} onChange={edit(setHighlights)} error={errors.highlights} multiline />
-          <Field
+          <div>
+            <p className="kss-field-label">Komponen paket (tanpa harga)</p>
+            <ul className="space-y-3">
+              {specs.map((row, index) => (
+                <li key={row.category} className="space-y-2 rounded-md border border-line p-3">
+                  <SelectField
+                    label="Jenis"
+                    value={row.category}
+                    onChange={(next) => {
+                      const category = next as SpecCategoryId;
+                      const wasDefault = row.label === SPEC_LABELS[row.category as SpecCategoryId];
+                      patchSpec(index, { category, label: wasDefault ? SPEC_LABELS[category] : row.label });
+                    }}
+                    options={SPEC_CATEGORIES.filter((id) => id === row.category || freeCategories.includes(id)).map((id) => [id, SPEC_LABELS[id]])}
+                  />
+                  <Field label="Label" value={row.label} onChange={(next) => patchSpec(index, { label: next })} error={specError(index, 'label')} max={40} />
+                  <Field label="Nama komponen" value={row.name} onChange={(next) => patchSpec(index, { name: next })} error={specError(index, 'name')} max={120} />
+                  <div className="flex gap-2">
+                    <button type="button" aria-label={`Naikkan ${row.label}`} disabled={index === 0} onClick={() => moveSpec(index, -1)} className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink disabled:opacity-40">
+                      <ArrowUp aria-hidden className="h-4 w-4" />
+                    </button>
+                    <button type="button" aria-label={`Turunkan ${row.label}`} disabled={index === specs.length - 1} onClick={() => moveSpec(index, 1)} className="flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink disabled:opacity-40">
+                      <ArrowDown aria-hidden className="h-4 w-4" />
+                    </button>
+                    <button type="button" onClick={() => changeSpecs(specs.filter((_, i) => i !== index))} className="flex h-11 items-center gap-1.5 rounded-md border border-line px-3 text-meta font-semibold text-ink">
+                      <Trash2 aria-hidden className="h-4 w-4" />
+                      Hapus baris
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              disabled={freeCategories.length === 0}
+              onClick={() => changeSpecs([...specs, { category: freeCategories[0], label: SPEC_LABELS[freeCategories[0]], name: '' }])}
+              className="mt-2 flex h-11 items-center gap-1.5 rounded-md border border-line px-3 text-body-sm font-semibold text-ink disabled:opacity-40"
+            >
+              <Plus aria-hidden className="h-4 w-4" />
+              Tambah komponen
+            </button>
+            <p className={`mt-1 text-meta ${specListError ? 'font-semibold text-red-700' : 'text-zinc-500'}`}>
+              {specListError ?? 'Tulis nama dan spesifikasi saja. Harga satuan komponen tidak ditampilkan di situs.'}
+            </p>
+          </div>          <Field
             label="Harga total manual (opsional)"
             value={price}
             onChange={edit(setPrice)}
@@ -126,6 +188,14 @@ export function PackageForm({
             <p className="kss-label mt-3 text-zinc-500">Total paket</p>
             <Price value={value.priceOverrideIdr || base.totalBundlePrice} className="text-2xl text-ink" />
             {hidden && <p className="kss-tag kss-tag-warn mt-2">Disembunyikan</p>}
+            <dl className="mt-3 divide-y divide-line rounded-md border border-line" aria-label="Komponen paket">
+              {specs.map((row) => (
+                <div key={row.category} className="grid grid-cols-[110px_minmax(0,1fr)] gap-3 px-3 py-2">
+                  <dt className="text-meta text-zinc-600">{row.label}</dt>
+                  <dd className="text-body-sm font-semibold text-ink">{row.name || 'Belum diisi'}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

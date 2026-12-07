@@ -1,6 +1,7 @@
 /** Kontrak repositori (docs/PLATFORM_PLAN.md §1.2). Izin diperiksa di DAL, bukan di sini. */
 import type { BankAccount, ContentKey, ContentMap, InvoiceSettings, MediaRef } from '@/lib/content/types';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
+import type { PackageSpec } from '@/lib/store-packages';
 import type { ServicePackage } from '@/lib/types';
 
 export interface Actor {
@@ -131,6 +132,8 @@ export interface PackageOverlayInput {
   highlights?: string[] | null;
   coverMediaId?: string | null;
   gallery?: string[] | null;
+  /** Baris spesifikasi pengganti; null = ikut isi asli. */
+  specs?: PackageSpec[] | null;
   featured?: boolean | null;
   hidden?: boolean;
   sort?: number | null;

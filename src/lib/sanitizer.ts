@@ -29,6 +29,23 @@ export interface PublicPrebuiltPCDTO {
 }
 
 /**
+ * Baris spesifikasi dari penyimpanan admin: hanya kategori, label, dan nama yang disalin,
+ * jadi field lain (termasuk harga) yang terselip di data tersimpan tidak ikut ke publik.
+ * Bentuk yang tidak sah dianggap tidak ada (null) agar isi asli dipakai.
+ */
+export function sanitizeSpecRows(raw: unknown): PackageSpec[] | null {
+  if (!Array.isArray(raw) || raw.length === 0) return null;
+  const rows: PackageSpec[] = [];
+  for (const row of raw) {
+    if (typeof row !== 'object' || row === null) return null;
+    const { category, label, name } = row as Record<string, unknown>;
+    if (typeof category !== 'string' || typeof label !== 'string' || typeof name !== 'string') return null;
+    rows.push({ category: category as PackageSpec['category'], label, name });
+  }
+  return rows;
+}
+
+/**
  * Sanitize HardwarePart sebelum dikirim ke browser.
  * Tidak ada field harga yang disalin. Daftar field ditulis eksplisit agar
  * field harga baru tidak ikut terbawa.

@@ -74,6 +74,8 @@ export const packageOverlays = pgTable('package_overlays', {
   highlights: text('highlights').array(),
   coverMediaId: text('cover_media_id'),
   gallery: jsonb('gallery'),
+  /** Baris spesifikasi pengganti: kategori, label, nama. Tanpa harga. */
+  specs: jsonb('specs'),
   featured: boolean('featured'),
   hidden: boolean('hidden').notNull().default(false),
   sort: integer('sort'),
