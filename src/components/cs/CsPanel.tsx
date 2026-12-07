@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Loader2, PhoneCall, Send, ShieldCheck, X } from 'lucide-react';
-import { useContact } from '@/components/layout/SiteData';
+import { useContact, useWaTemplates } from '@/components/layout/SiteData';
+import { fillWa } from '@/lib/content/wa';
 import { drainSseBuffer } from '@/lib/sse';
 
 interface ChatMessage {
@@ -29,6 +30,7 @@ const GREETING: ChatMessage = {
 export default function CsPanel({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
   const contact = useContact();
+  const templates = useWaTemplates();
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [hasStreaming, setHasStreaming] = useState(false);
@@ -200,9 +202,7 @@ export default function CsPanel({ isOpen, onClose }: { isOpen: boolean; onClose:
     }
   };
 
-  const waUrl = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-    'Halo KSS Komputer, saya ingin konsultasi dari website.'
-  )}`;
+  const waUrl = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(fillWa(templates.general))}`;
 
   if (!isOpen) return null;
 

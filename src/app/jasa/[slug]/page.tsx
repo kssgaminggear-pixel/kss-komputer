@@ -7,6 +7,7 @@ import { CalendarClock, Check, ChevronRight, Clock, MessageCircle, ShieldCheck, 
 import { getPublicServiceSlugs } from '@/lib/server-catalog';
 import { findService, listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
+import { fillWa } from '@/lib/content/wa';
 import { BookingForm } from '@/components/service/BookingForm';
 import { ServiceCartButton } from '@/components/cart/ServiceCartButton';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -76,6 +77,9 @@ const MODEL_BY_SLUG: Record<string, { mode: SceneMode; note: string }> = {
   'upgrade-tambah-ram': { mode: 'upgrade', note: 'Slot RAM dan SSD disorot warna oranye.' },
 };
 
+const DEFAULT_EXCLUDES = ['Biaya komponen pengganti (dihitung terpisah)'];
+
+/** Dipakai bila jasa belum punya langkah kerja sendiri (admin > Katalog > Jasa). */
 const WORK_STEPS = [
   'Konfirmasi jadwal & keluhan via WhatsApp',
   'Pemeriksaan awal dan estimasi biaya',
@@ -95,9 +99,10 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   }
 
   const allServices = await listServices();
-  const [{ whatsapp }, { service: faqs }] = await Promise.all([
+  const [{ whatsapp }, { service: faqs }, wa] = await Promise.all([
     getContent('site.contact'),
     getContent('site.faq'),
+    getContent('site.wa'),
   ]);
   const relatedServices = [
     ...allServices.filter((item) => item.category === service.category && item.slug !== service.slug),
@@ -111,10 +116,9 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
   const model = MODEL_BY_SLUG[service.slug];
   // Unik per jasa: Next menyimpan halaman sebelumnya secara tersembunyi di DOM.
   const formId = `booking-${service.slug}`;
-  const askUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-    `Halo KSS Komputer, saya ingin tanya layanan: *${service.title}*`
-  )}`;
-  const excludes = service.excludes?.length ? service.excludes : ['Biaya komponen pengganti (dihitung terpisah)'];
+  const askUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(fillWa(wa.serviceAsk, { layanan: service.title }))}`;
+  const excludes = service.excludes?.length ? service.excludes : DEFAULT_EXCLUDES;
+  const steps = service.steps?.length ? service.steps : WORK_STEPS;
 
   return (
     <PageShell>
@@ -237,7 +241,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
                     <>
                       <h2 className="sr-only">Alur pengerjaan</h2>
                       <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {WORK_STEPS.map((step, index) => (
+                        {steps.map((step, index) => (
                           <li key={step} className="rounded-md bg-block-butter p-4">
                             <span aria-hidden className="kss-num block text-[2.5rem] font-semibold leading-none text-orange-800">
                               {index + 1}

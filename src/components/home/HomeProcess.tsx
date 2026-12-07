@@ -2,23 +2,28 @@ import React from 'react';
 import { ChapterHeader } from '@/components/ui/ChapterHeader';
 import { SlotImage } from '@/components/ui/SlotImage';
 import { StatStrip, type Stat } from '@/components/ui/StatStrip';
+import { DEFAULT_HOME_BLOCKS } from '@/lib/content/defaults';
+import type { ProcessStep } from '@/lib/content/types';
 
-const STEPS = [
-  { title: 'Konsultasi', detail: 'Cek kebutuhan, socket, RAM, dan daya.', slot: 'home.konsultasi' },
-  { title: 'Rakit', detail: 'Perakitan dan penataan kabel yang rapi.', slot: 'jasa.rakit-pc-custom' },
-  { title: 'Uji', detail: 'Stress test 24 jam, suhu dipantau.', slot: 'jasa.service-troubleshoot-hardware' },
-  { title: 'Ambil / kirim', detail: 'Cek akhir, lalu diserahkan ke Anda.', slot: 'jasa.rakit-pc-cable-management-premium' },
-];
-
-export function HomeProcess({ stats, number, title }: { stats: Stat[]; number: string; title: string }) {
+export function HomeProcess({
+  stats,
+  number,
+  title,
+  steps = DEFAULT_HOME_BLOCKS.process,
+}: {
+  stats: Stat[];
+  number: string;
+  title: string;
+  steps?: ProcessStep[];
+}) {
   return (
     <section aria-labelledby="alur-kerja" className="kss-block-butter kss-wave-top mt-3.5 py-6 md:mt-6 lg:py-20">
       <div className="kss-container">
         <ChapterHeader number={number} label="Proses" id="alur-kerja" title={title} />
         {/* Di HP berupa rak geser; bisa difokus agar dapat digeser lewat keyboard. */}
         <ol tabIndex={0} aria-label="Langkah pengerjaan" className="kss-focusable kss-rail mt-6 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="kss-reveal overflow-hidden rounded-md bg-paper">
+          {steps.map((step, index) => (
+            <li key={`${index}-${step.title}`} className="kss-reveal overflow-hidden rounded-md bg-paper">
               <div className="relative aspect-[2/1] sm:aspect-[4/3]">
                 <SlotImage slot={step.slot} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 80vw" labelClassName="right-2 top-2" />
               </div>

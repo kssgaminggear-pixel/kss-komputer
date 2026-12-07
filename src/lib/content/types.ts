@@ -171,7 +171,86 @@ export interface InvoiceSettings {
   dueDays: number;
 }
 
+/** Pesan WhatsApp tombol publik. Placeholder ditulis `{nama}`; daftar tiap kunci ada di `wa.ts`. */
+export const WA_KEYS = [
+  'general',
+  'consult',
+  'booking',
+  'serviceAsk',
+  'productAsk',
+  'orderAsk',
+  'trackAsk',
+  'ticketAsk',
+  'forgotPassword',
+] as const;
+export type WaKey = (typeof WA_KEYS)[number];
+export type WaTemplates = Record<WaKey, string>;
+
+export const ORDER_STATUS_KEYS = [
+  'awaiting_shipping_quote',
+  'awaiting_payment',
+  'payment_review',
+  'paid',
+  'processing',
+  'ready_for_pickup',
+  'shipped',
+  'completed',
+  'cancelled',
+  'expired',
+  'refunded',
+] as const;
+export type OrderStatusKey = (typeof ORDER_STATUS_KEYS)[number];
+
+export const SERVICE_STAGE_KEYS = [
+  'received',
+  'diagnosis',
+  'awaiting_approval',
+  'repairing',
+  'testing',
+  'ready',
+  'completed',
+  'cancelled',
+] as const;
+export type ServiceStageKey = (typeof SERVICE_STAGE_KEYS)[number];
+
+/** Nama status yang dilihat pelanggan dan admin. Urutan dan warna status tetap di kode. */
+export interface SiteLabels {
+  orderStatus: Record<OrderStatusKey, string>;
+  serviceStage: Record<ServiceStageKey, string>;
+}
+
+export const TRUST_ICONS = ['map-pin', 'clock', 'activity', 'shield-check', 'wrench', 'package'] as const;
+export type TrustIcon = (typeof TRUST_ICONS)[number];
+
+/** `address` dan `hours` mengikuti Kontak; judul dan detail diisi hanya untuk `text`. */
+export interface TrustItem {
+  icon: TrustIcon;
+  kind: 'address' | 'hours' | 'text';
+  title: string;
+  detail: string;
+}
+
+export interface ProcessStep {
+  title: string;
+  detail: string;
+  /** Id slot gambar (lihat Pustaka media > Slot gambar). */
+  slot: string;
+}
+
+/** Blok beranda Info toko dan Alur pengerjaan. Urutan dan tampil-sembunyi lewat Susunan beranda. */
+export interface HomeBlocks {
+  trust: TrustItem[];
+  process: ProcessStep[];
+}
+
+/** Gambar pengganti per slot bawaan; slot tanpa isian tetap memakai gambar bawaan. */
+export type SlotOverrides = Record<string, MediaRef>;
+
 export interface ContentMap {
+  'site.wa': WaTemplates;
+  'site.labels': SiteLabels;
+  'home.blocks': HomeBlocks;
+  'site.slots': SlotOverrides;
   'home.hero': HeroSlide[];
   'promo.banners': PromoBanner[];
   'site.announcement': Announcement;

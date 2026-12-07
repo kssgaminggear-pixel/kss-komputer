@@ -9,7 +9,8 @@ import { TicketTimeline } from '@/components/service/TicketTimeline';
 import { PcbLines } from '@/components/ui/PcbLines';
 import { Price } from '@/components/ui/Price';
 import { SlotImage } from '@/components/ui/SlotImage';
-import { useContact } from '@/components/layout/SiteData';
+import { useContact, useWaTemplates } from '@/components/layout/SiteData';
+import { fillWa } from '@/lib/content/wa';
 import { trackTicketAction, type TrackingState } from './actions';
 
 const EMPTY: TrackingState = {};
@@ -21,6 +22,7 @@ function waUrl(whatsapp: string, text?: string) {
 /** Mode `off`: tidak ada data pelanggan di server ini, jadi halaman hanya menjelaskan jalur yang benar-benar ada. */
 function TrackingOff() {
   const contact = useContact();
+  const templates = useWaTemplates();
   return (
     <section className="kss-block kss-block-butter relative mt-2 overflow-hidden md:mt-3">
       <PcbLines className="-right-16 top-0 w-[32rem] text-ink opacity-[0.08]" />
@@ -32,7 +34,7 @@ function TrackingOff() {
             balas dengan kabar terbaru.
           </p>
           <a
-            href={waUrl(contact.whatsapp, 'Halo KSS Komputer, saya ingin menanyakan status servis/rakitan saya.')}
+            href={waUrl(contact.whatsapp, fillWa(templates.trackAsk))}
             target="_blank"
             rel="noopener noreferrer"
             className="kss-btn-wa mt-5 h-12 px-6 text-sm"
@@ -51,6 +53,7 @@ function TrackingOff() {
 
 function TrackingForm({ accounts }: { accounts: boolean }) {
   const contact = useContact();
+  const templates = useWaTemplates();
   const params = useSearchParams();
   const [state, action, pending] = useActionState(trackTicketAction, EMPTY);
   const { result } = state;
@@ -152,7 +155,7 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
                 )}
               </ul>
               <a
-                href={waUrl(contact.whatsapp, `Halo KSS Komputer, saya ingin menanyakan servis dengan kode ${result.code}.`)}
+                href={waUrl(contact.whatsapp, fillWa(templates.ticketAsk, { kode: result.code }))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="kss-btn-wa mt-4 h-11 w-full"

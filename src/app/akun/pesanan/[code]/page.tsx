@@ -5,6 +5,8 @@ import { MessageCircle, ReceiptText } from 'lucide-react';
 import { LineThumb } from '@/components/cart/CartLines';
 import { Price } from '@/components/ui/Price';
 import { getContent } from '@/lib/content/get';
+import { orderLabel } from '@/lib/content/labels';
+import { fillWa } from '@/lib/content/wa';
 import { whatsappDisplay } from '@/lib/contact';
 import { requireCustomer } from '@/lib/dal/customer';
 import { customerInvoice } from '@/lib/dal/invoices';
@@ -12,7 +14,7 @@ import { customerOrder, type CustomerOrder } from '@/lib/dal/orders';
 import { canCustomerCancel } from '@/lib/orders/transitions';
 import { AccountPage } from '../../_components/AccountPage';
 import { AccountTabs } from '../../_components/AccountTabs';
-import { ORDER_STATUS, OrderStatusPill, orderDate } from '../../_components/OrderList';
+import { OrderStatusPill, orderDate } from '../../_components/OrderList';
 import { CancelForm, PayForm, ProofForm } from './OrderActions';
 
 type Props = { params: Promise<{ code: string }> };
@@ -85,8 +87,8 @@ async function Detail({ params }: Props) {
   if (!detail) notFound();
   const { order } = detail;
   const invoice = await customerInvoice(customer.id, order.code);
-  const { whatsapp } = await getContent('site.contact');
-  const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Halo KSS Komputer, saya mau tanya pesanan ${order.code}.`)}`;
+  const [{ whatsapp }, wa, labels] = await Promise.all([getContent('site.contact'), getContent('site.wa'), getContent('site.labels')]);
+  const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(fillWa(wa.orderAsk, { kode: order.code }))}`;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -141,7 +143,7 @@ async function Detail({ params }: Props) {
                 .filter((event) => event.from !== event.to)
                 .map((event, index) => (
                   <li key={index} className="flex justify-between gap-3">
-                    <span>{ORDER_STATUS[event.to][0]}</span>
+                    <span>{orderLabel(labels, event.to)}</span>
                     <span>{dateTime(event.createdAt)}</span>
                   </li>
                 ))}

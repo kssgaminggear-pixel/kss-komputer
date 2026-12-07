@@ -6,7 +6,9 @@ import { TicketTimeline } from '@/components/service/TicketTimeline';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Price } from '@/components/ui/Price';
 import { StatusPill } from '@/components/ui/StatusPill';
-import { SERVICE_CANCELLED_STAGE, SERVICE_STAGE_LABELS } from '@/lib/constants';
+import { SERVICE_CANCELLED_STAGE } from '@/lib/constants';
+import { getContent } from '@/lib/content/get';
+import { stageLabel } from '@/lib/content/labels';
 import { listMyTickets } from '@/lib/dal/tickets';
 import { AccountPage } from '../_components/AccountPage';
 import { AccountTabs } from '../_components/AccountTabs';
@@ -16,7 +18,7 @@ export const metadata: Metadata = { title: 'Servis saya — KSS Komputer', robot
 const date = (value: Date) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' }).format(value);
 
 async function Tickets() {
-  const tickets = await listMyTickets();
+  const [tickets, labels] = await Promise.all([listMyTickets(), getContent('site.labels')]);
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-4 font-display text-h2 font-extrabold tracking-tight text-ink">Servis saya</h1>
@@ -38,7 +40,7 @@ async function Tickets() {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="kss-num text-title text-ink">{ticket.code}</span>
                 <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'accent'}>
-                  {SERVICE_STAGE_LABELS[ticket.stage] ?? ticket.stage}
+                  {stageLabel(labels, ticket.stage)}
                 </StatusPill>
                 <span className="ml-auto text-meta text-ink-soft">{date(ticket.createdAt)}</span>
               </div>

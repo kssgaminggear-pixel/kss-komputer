@@ -2,6 +2,7 @@
  * Konstanta Global KSS Komputer
  * Single source of truth untuk identitas toko, kontak, dan konfigurasi statis.
  */
+import { DEFAULT_LABELS } from './content/labels';
 
 export const STORE_NAME = 'KSS Komputer';
 export const STORE_TAGLINE = 'Jasa Rakit PC Custom & Service Komputer Profesional';
@@ -25,16 +26,8 @@ export const DEFAULT_MARKUP_PERCENT = 12;
 export const SERVICE_STAGES = ['received', 'diagnosis', 'awaiting_approval', 'repairing', 'testing', 'ready', 'completed'] as const;
 export const SERVICE_CANCELLED_STAGE = 'cancelled';
 
-export const SERVICE_STAGE_LABELS: Record<string, string> = {
-  received: 'Diterima',
-  diagnosis: 'Diagnosis',
-  awaiting_approval: 'Menunggu persetujuan',
-  repairing: 'Dikerjakan',
-  testing: 'Pengujian',
-  ready: 'Siap diambil',
-  completed: 'Selesai',
-  cancelled: 'Dibatalkan',
-};
+/** Nama bawaan. Yang tampil di situs dibaca dari CMS (`site.labels`), lihat `content/labels.ts`. */
+export const SERVICE_STAGE_LABELS: Record<string, string> = DEFAULT_LABELS.serviceStage;
 
 export const SERVICE_DEVICE_TYPES = ['PC Desktop', 'Laptop', 'PC Warnet/Lab'] as const;
 

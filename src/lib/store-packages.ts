@@ -1,3 +1,4 @@
+import { SPEC_CATEGORIES, SPEC_LABELS } from './catalog/spec-fields';
 import type { ProductCategory } from './types';
 
 /**
@@ -29,20 +30,9 @@ export interface StorePackage {
   featured?: boolean;
 }
 
-const LABELS: Record<string, string> = {
-  cpu: 'Prosesor',
-  cooler: 'Pendingin',
-  motherboard: 'Motherboard',
-  gpu: 'Kartu grafis',
-  ram: 'Memori RAM',
-  ssd: 'Penyimpanan',
-  case: 'Casing',
-  psu: 'Catu daya',
-  input: 'Keyboard dan mouse',
-  wireless: 'Wi-Fi dan Bluetooth',
-};
+const LABELS: Record<string, string> = SPEC_LABELS;
 
-const ORDER = ['cpu', 'cooler', 'motherboard', 'gpu', 'ram', 'ssd', 'case', 'psu', 'input', 'wireless'] as const;
+const ORDER = SPEC_CATEGORIES;
 
 type SpecNames = Record<Exclude<(typeof ORDER)[number], 'wireless'>, string> & { wireless?: string };
 

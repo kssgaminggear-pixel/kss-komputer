@@ -1,5 +1,7 @@
 /** Jasa dan paket: berkas repo tetap dasarnya, baris database menimpa per slug. */
 import { eq } from 'drizzle-orm';
+import { mentionsPrice } from '@/lib/catalog/spec-fields';
+import { sanitizeSpecRows } from '@/lib/sanitizer';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 import type { ServicePackage } from '@/lib/types';
 import type { Db } from '../../db';
@@ -37,6 +39,7 @@ function toPublicService(row: AdminService, base?: ServicePackage): PublicServic
     features: row.features,
     includes: row.body.includes,
     excludes: row.body.excludes,
+    steps: row.body.steps,
     popular: row.body.popular,
     imageUrl: row.body.imageUrl,
     ...(row.body.image ? { image: row.body.image } : {}),
@@ -110,6 +113,7 @@ export function packageRepository(db: Db): PackageRepository {
       .map((pkg, index) => {
         const overlay = overlays.get(pkg.slug);
         const gallery = (overlay?.gallery ?? null) as string[] | null;
+        const specs = sanitizeSpecRows(overlay?.specs);
         const item: PublicPackage = !overlay
           ? pkg
           : {
@@ -117,11 +121,12 @@ export function packageRepository(db: Db): PackageRepository {
               name: overlay.title ?? pkg.name,
               description: overlay.description ?? pkg.description,
               highlights: overlay.highlights ?? pkg.highlights,
+              specs: specs ?? pkg.specs,
               featured: overlay.featured ?? pkg.featured,
               totalBundlePrice: overlay.priceOverrideIdr ?? pkg.totalBundlePrice,
               ...(gallery?.length ? { gallery } : {}),
             };
-        const input: PackageOverlayInput | null = overlay ? { ...overlay, gallery } : null;
+        const input: PackageOverlayInput | null = overlay ? { ...overlay, gallery, specs } : null;
         return { base: pkg, overlay: input, item, hidden: overlay?.hidden ?? false, sort: overlay?.sort ?? index };
       })
       .sort((a, b) => a.sort - b.sort);
@@ -159,9 +164,13 @@ export function packageRepository(db: Db): PackageRepository {
       if (price != null && !(Number.isInteger(price) && price > 0)) {
         throw new ConflictError('Harga harus bilangan bulat rupiah, atau kosong.');
       }
+      if (input.specs?.some((row) => mentionsPrice(row.name) || mentionsPrice(row.label))) {
+        throw new ConflictError('Spesifikasi paket tidak boleh memuat harga komponen.');
+      }
+      const specs = input.specs ? input.specs.map(({ category, label, name }) => ({ category, label, name })) : input.specs;
       await db.transaction(async (tx) => {
         const [before] = await tx.select().from(packageOverlays).where(eq(packageOverlays.slug, input.slug));
-        const set = { ...input, updatedBy: actor.id };
+        const set = { ...input, specs, updatedBy: actor.id };
         await tx.insert(packageOverlays).values(set).onConflictDoUpdate({ target: packageOverlays.slug, set });
         await writeAudit(tx, {
           actorId: actor.id,

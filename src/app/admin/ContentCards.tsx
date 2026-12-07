@@ -58,9 +58,13 @@ export async function ContentCards() {
     { key: 'page.about', href: '/admin/konten/tentang', title: 'Tentang kami', note: 'Bagian atas, standar, area, tim' },
     { key: 'site.footer', href: '/admin/konten/footer', title: 'Footer', note: 'Deskripsi, tautan, distributor' },
     { key: 'site.seo', href: '/admin/konten/seo', title: 'SEO', note: 'Judul, deskripsi, gambar OG' },
+    { key: 'home.blocks', href: '/admin/konten/blok-beranda', title: 'Blok beranda', note: 'Info toko dan alur pengerjaan' },
+    { key: 'site.wa', href: '/admin/konten/pesan-wa', title: 'Pesan WhatsApp', note: 'Teks awal chat tiap tombol' },
+    { key: 'site.labels', href: '/admin/konten/status', title: 'Nama status', note: 'Status pesanan dan tahap servis' },
+    { key: 'site.slots', href: '/admin/media/slot', title: 'Slot gambar', note: 'Ganti gambar bawaan situs' },
   ];
   const moreDrafts = await Promise.all(more.map((item) => draft(item.key)));
-  const art = ['home.hero.rakit', 'jasa.rakit-pc-cable-management-premium', 'home.konsultasi', 'home.hero.servis', 'home.hero.rakit', 'jasa.upgrade-tambah-ram', 'jasa.service-troubleshoot-hardware'];
+  const art = ['home.hero.rakit', 'jasa.rakit-pc-cable-management-premium', 'home.konsultasi', 'home.hero.servis', 'home.hero.rakit', 'jasa.upgrade-tambah-ram', 'jasa.service-troubleshoot-hardware', 'jasa.rakit-pc-custom', 'home.hero.rawat', 'jasa.instalasi-ulang-os', 'jasa.maintenance-bulanan'];
   const drafts = await Promise.all([draft('home.hero'), draft('promo.banners'), draft('site.announcement')]);
   // Mode `off` tidak punya unggahan.
   const latest = await media.list({ pageSize: 1 }).catch(() => null);

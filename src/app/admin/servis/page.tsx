@@ -6,7 +6,9 @@ import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatusPill } from '@/components/ui/StatusPill';
-import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES, SERVICE_STAGE_LABELS } from '@/lib/constants';
+import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES } from '@/lib/constants';
+import { getContent } from '@/lib/content/get';
+import { stageLabel } from '@/lib/content/labels';
 import { can, requireAdmin } from '@/lib/dal/admin';
 import { listTicketsForAdmin, requireTickets, ticketsEnabled } from '@/lib/dal/tickets';
 import { NewTicketForm } from './TicketForms';
@@ -22,6 +24,7 @@ async function Tickets({ searchParams }: Props) {
   if (!ticketsEnabled()) return <StorageOffNotice reason="Penyimpanan belum aktif, jadi belum ada tiket servis di situs." />;
   const user = await requireAdmin();
   const params = await searchParams;
+  const labels = await getContent('site.labels');
   const stages: string[] = [...SERVICE_STAGES, SERVICE_CANCELLED_STAGE];
   const stage = stages.find((value) => value === params.tahap);
   const result = await listTicketsForAdmin(stage, Number(params.hal) || 1);
@@ -45,7 +48,7 @@ async function Tickets({ searchParams }: Props) {
             href={value ? `/admin/servis?tahap=${value}` : '/admin/servis'}
             className={`kss-chip ${value === stage ? 'kss-chip-active' : ''}`}
           >
-            {value ? SERVICE_STAGE_LABELS[value] : 'Semua'}
+            {value ? stageLabel(labels, value) : 'Semua'}
           </Link>
         ))}
       </nav>
@@ -63,7 +66,7 @@ async function Tickets({ searchParams }: Props) {
                   </span>
                   <span className="mt-1 inline-block">
                     <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'neutral'}>
-                      {SERVICE_STAGE_LABELS[ticket.stage] ?? ticket.stage}
+                      {stageLabel(labels, ticket.stage)}
                     </StatusPill>
                   </span>
                 </span>

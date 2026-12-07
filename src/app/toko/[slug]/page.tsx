@@ -12,6 +12,7 @@ import { ProductCard, RatingLine } from '@/components/toko/ProductCard';
 import { Price } from '@/components/ui/Price';
 import { SITE_URL } from '@/lib/constants';
 import { getContent } from '@/lib/content/get';
+import { fillWa } from '@/lib/content/wa';
 import {
   getMarketplaceEtalase,
   getMarketplaceProductBySlug,
@@ -55,9 +56,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const shelf = getMarketplaceEtalase().find((item) => product.etalaseIds.includes(item.id));
   const related = getRelatedProducts(product);
   const soldOut = product.stock === 'out_of_stock';
-  const { whatsapp } = await getContent('site.contact');
+  const [{ whatsapp }, wa] = await Promise.all([getContent('site.contact'), getContent('site.wa')]);
   const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-    `Halo KSS Komputer, saya mau tanya produk ini:\n*${product.name}*\n${SITE_URL}/toko/${product.slug}`
+    fillWa(wa.productAsk, { produk: product.name, tautan: `${SITE_URL}/toko/${product.slug}` })
   )}`;
 
   const cartProduct = {

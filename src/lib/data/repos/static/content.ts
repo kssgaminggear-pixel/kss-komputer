@@ -2,13 +2,19 @@
  * Nilai awal konten, dibangun dari berkas repo yang sekarang dipakai situs.
  * Teks seksi disalin dari komponennya; B2/B3 yang menyambungkan komponen ke sini.
  */
-import { DEFAULT_ABOUT, DEFAULT_FOOTER, defaultPolicy } from '@/lib/content/defaults';
+import { DEFAULT_ABOUT, DEFAULT_FOOTER, DEFAULT_HOME_BLOCKS, defaultPolicy } from '@/lib/content/defaults';
+import { DEFAULT_LABELS } from '@/lib/content/labels';
+import { DEFAULT_WA } from '@/lib/content/wa';
 import { staticBanners, staticHeroSlides } from '@/lib/content/static';
 import { HOME_SECTION_IDS, type ContentKey, type ContentMap } from '@/lib/content/types';
 import { DEFAULT_CONTACT } from '@/lib/contact';
 import { SERVICE_FAQS, STORE_FAQS } from '@/lib/faq';
 
 const BUILDERS: { [K in ContentKey]: () => ContentMap[K] } = {
+  'site.wa': () => ({ ...DEFAULT_WA }),
+  'site.labels': () => structuredClone(DEFAULT_LABELS),
+  'home.blocks': () => structuredClone(DEFAULT_HOME_BLOCKS),
+  'site.slots': () => ({}),
   'home.hero': staticHeroSlides,
   'promo.banners': staticBanners,
   'site.announcement': () => ({ enabled: false, text: '' }),

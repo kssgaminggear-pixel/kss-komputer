@@ -114,7 +114,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [services, contact] = await Promise.all([listServices(), getContent('site.contact')]);
+  const [services, contact, wa, labels, slots] = await Promise.all([
+    listServices(),
+    getContent('site.contact'),
+    getContent('site.wa'),
+    getContent('site.labels'),
+    getContent('site.slots'),
+  ]);
   const serviceEntries = services.map((service) => ({ slug: service.slug, name: service.title }));
   const serviceImages = Object.fromEntries(
     services.flatMap((service) => (service.image ? [[service.slug, service.image]] : []))
@@ -140,7 +146,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-zinc-900 pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
-        <SiteDataProvider contact={contact} serviceImages={serviceImages}>
+        <SiteDataProvider contact={contact} serviceImages={serviceImages} wa={wa} labels={labels} slots={slots}>
         <a
           href="#konten"
           className="sr-only rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60]"

@@ -30,6 +30,9 @@ export interface MediaSlot {
 
 const SLOTS = slots as Record<string, MediaSlot>;
 
+/** Semua id slot bawaan; slot lain tidak bisa dipetakan dari admin. */
+export const SLOT_IDS: string[] = Object.keys(SLOTS);
+
 /**
  * Satu-satunya pintu gambar yang bisa diganti. Semua kode memanggil fungsi ini
  * agar nanti sumbernya bisa dipindah ke database panel admin tanpa mengubah komponen.

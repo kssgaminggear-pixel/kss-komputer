@@ -4,28 +4,36 @@ import { ChevronRight, Store } from 'lucide-react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Price } from '@/components/ui/Price';
 import { StatusPill, type StatusTone } from '@/components/ui/StatusPill';
+import { getContent } from '@/lib/content/get';
+import { DEFAULT_LABELS, orderLabel } from '@/lib/content/labels';
 import type { OrderStatus, OrderSummary } from '@/lib/data/repos/types';
 
-export const ORDER_STATUS: Record<OrderStatus, [string, StatusTone]> = {
-  awaiting_shipping_quote: ['Menunggu ongkir', 'warn'],
-  awaiting_payment: ['Menunggu pembayaran', 'warn'],
-  payment_review: ['Pembayaran diperiksa', 'warn'],
-  paid: ['Lunas', 'ok'],
-  processing: ['Diproses', 'neutral'],
-  ready_for_pickup: ['Siap diambil', 'accent'],
-  shipped: ['Dikirim', 'accent'],
-  completed: ['Selesai', 'ok'],
-  cancelled: ['Dibatalkan', 'danger'],
-  expired: ['Kedaluwarsa', 'danger'],
-  refunded: ['Dana dikembalikan', 'neutral'],
+const TONES: Record<OrderStatus, StatusTone> = {
+  awaiting_shipping_quote: 'warn',
+  awaiting_payment: 'warn',
+  payment_review: 'warn',
+  paid: 'ok',
+  processing: 'neutral',
+  ready_for_pickup: 'accent',
+  shipped: 'accent',
+  completed: 'ok',
+  cancelled: 'danger',
+  expired: 'danger',
+  refunded: 'neutral',
 };
+
+/** `[nama bawaan, warna]`. Nama yang tampil ke pengguna dibaca lewat `orderLabel` dari CMS. */
+export const ORDER_STATUS = Object.fromEntries(
+  (Object.keys(TONES) as OrderStatus[]).map((status) => [status, [DEFAULT_LABELS.orderStatus[status], TONES[status]]])
+) as Record<OrderStatus, [string, StatusTone]>;
 
 export const orderDate = (date: Date) =>
   new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'Asia/Jakarta' }).format(date);
 
-export function OrderStatusPill({ status }: { status: OrderStatus }) {
-  const [label, tone] = ORDER_STATUS[status];
-  return <StatusPill tone={tone}>{label}</StatusPill>;
+/** Nama status dari CMS (admin > Konten > Nama status); warna tetap di kode. */
+export async function OrderStatusPill({ status }: { status: OrderStatus }) {
+  const labels = await getContent('site.labels');
+  return <StatusPill tone={ORDER_STATUS[status][1]}>{orderLabel(labels, status)}</StatusPill>;
 }
 
 export function OrderList({ orders }: { orders: OrderSummary[] }) {

@@ -7,6 +7,7 @@ import { ArrowRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
 import { listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
 import { waUrl } from '@/lib/contact';
+import { fillWa } from '@/lib/content/wa';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { FaqList } from '@/components/service/FaqList';
 import { BentoGrid } from '@/components/ui/BentoGrid';
@@ -42,11 +43,12 @@ const STANDARDS = [
 ];
 
 export default async function JasaLayananPage() {
-  const [services, faq, contact, copy] = await Promise.all([
+  const [services, faq, contact, copy, wa] = await Promise.all([
     listServices(),
     getContent('site.faq'),
     getContent('site.contact'),
     getContent('site.copy'),
+    getContent('site.wa'),
   ]);
   const waLink = (message: string) => waUrl(contact, message);
   // Dua jasa unggulan memimpin bento dengan kartu besar.
@@ -74,7 +76,7 @@ export default async function JasaLayananPage() {
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <a
-                  href={waLink('Halo Teknisi KSS Komputer, saya ingin konsultasi jadwal service/rakit PC')}
+                  href={waLink(fillWa(wa.consult))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="kss-btn-dark h-12 px-6 text-sm"
@@ -154,7 +156,7 @@ export default async function JasaLayananPage() {
                         Lihat detail
                       </Link>
                       <a
-                        href={waLink(`Halo KSS Komputer, saya ingin booking layanan: *${service.title}*`)}
+                        href={waLink(fillWa(wa.booking, { layanan: service.title }))}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="kss-btn-outline h-11 flex-1"

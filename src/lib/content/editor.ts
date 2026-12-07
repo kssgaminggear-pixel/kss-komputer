@@ -3,6 +3,10 @@ import type { ContentKey, ContentMap } from './types';
 
 /** Kunci yang sudah punya editor. */
 export const EDITABLE_KEYS = [
+  'site.wa',
+  'site.labels',
+  'home.blocks',
+  'site.slots',
   'home.hero',
   'promo.banners',
   'site.announcement',
