@@ -93,7 +93,10 @@ test('halaman jasa tanpa angka harga dan tanpa janji gratis', async ({ page }) =
   await expect(page.locator('body')).not.toContainText(/gratis|tanpa biaya|biaya jasa paling rendah/i);
 });
 
-test('alamat penawaran contoh lama diarahkan ke konsultasi', async ({ page }) => {
-  await page.goto('/penawaran/KSS-Q-202611-001', { waitUntil: 'networkidle' });
+test('alamat penawaran contoh lama tidak lagi tampil, /penawaran ke konsultasi', async ({ page, request }) => {
+  // /penawaran/[kode] kini penawaran sungguhan (WP D2); kode contoh lama tidak ada.
+  const old = await request.get('/penawaran/KSS-Q-202611-001', { maxRedirects: 0 });
+  expect(old.status()).toBe(404);
+  await page.goto('/penawaran', { waitUntil: 'networkidle' });
   await expect(page).toHaveURL(/\/konsultasi$/);
 });
