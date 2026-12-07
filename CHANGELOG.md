@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (CS memakai Claude)
+- Penyedia CS `anthropic` lewat SDK resmi `@anthropic-ai/sdk` (`src/lib/cs-anthropic.ts`): aktif bila `ANTHROPIC_API_KEY` ada dan `CS_AI_PROVIDER` bukan `9router`; model `CS_AI_MODEL`, default `claude-haiku-5-5`. Stream `messages.stream` (`max_tokens` 4096, effort `low`), hanya `text_delta` diteruskan dalam format SSE yang sama, refusal dijawab dengan arahan WhatsApp, galat SDK bertipe dipetakan ke jawaban lama tanpa detail, stream dibatalkan saat klien memutus. Jalur 9Router tetap utuh.
+- Kesehatan CS untuk Claude memakai `models.retrieve` (tanpa memanggil model berbayar, timeout 4 detik); bentuk `/api/health` tidak berubah.
+- Dokumentasi `docs/CS_AI.md`; tes `cs-anthropic.test.ts` dengan SDK di-mock.
+
 ### Added (payment gateway, WP C4)
 - Adaptor Midtrans (Snap, tanda tangan SHA512, peta `transaction_status`/`fraud_status`) dan Xendit (Invoice berisi VA/QRIS/e-wallet, token `x-callback-token`) sebagai modul murni di `src/lib/payments/{midtrans,xendit}.ts` di belakang antarmuka `GatewayAdapter` (buat transaksi, verifikasi webhook, status langsung). HTTP lewat `fetch` suntikan. Hanya aktif bila env lengkap (`MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_ENV`; `XENDIT_SECRET_KEY`, `XENDIT_CALLBACK_TOKEN`); tanpa env tidak tampil di checkout dan webhook-nya 404.
 - Webhook `POST /api/payments/webhook/[provider]`: perbandingan timing-safe, idempoten lewat `payment_events`, nominal dan penyedia dicocokkan, status mundur diabaikan, batas 240/menit/IP dan 64 KB, isi tidak dicatat, audit untuk kejadian janggal. Lunas memakai jalur yang sama dengan verifikasi manual (pesanan `paid`, invoice lunas).

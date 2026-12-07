@@ -1,11 +1,13 @@
 /**
- * Status kesehatan upstream CS (9Router).
+ * Status kesehatan penyedia CS: Claude (Anthropic) atau 9Router.
  *
  * Dipakai oleh `/api/cs` (GET) dan `/api/health` agar logika konfigurasi,
  * deteksi endpoint privat, dan cache reachability tidak terduplikasi.
  */
+import { checkClaudeModel, DEFAULT_CS_CLAUDE_MODEL } from '@/lib/cs-anthropic';
 
 const HEALTH_CACHE_MS = 30_000;
+const CLAUDE_CHECK_TIMEOUT_MS = 4000;
 const ANSWER_TIMEOUT_MS = 12_000;
 const ANSWER_OK_CACHE_MS = 300_000;
 const ANSWER_FAIL_CACHE_MS = 60_000;
@@ -32,6 +34,22 @@ export function isPrivateBase(baseUrl: string): boolean {
   }
 }
 
+export type CsProvider = 'anthropic' | '9router';
+
+/**
+ * Claude (Anthropic) dipakai bila ANTHROPIC_API_KEY terisi, kecuali
+ * CS_AI_PROVIDER=9router memaksa jalur lama. Tanpa kunci Anthropic: 9Router.
+ */
+export function getCsProvider(): CsProvider {
+  const forced = process.env.CS_AI_PROVIDER?.trim().toLowerCase();
+  if (forced === '9router') return '9router';
+  return process.env.ANTHROPIC_API_KEY?.trim() ? 'anthropic' : '9router';
+}
+
+export function getCsClaudeModel(): string {
+  return process.env.CS_AI_MODEL?.trim() || DEFAULT_CS_CLAUDE_MODEL;
+}
+
 export function getCsUpstream(): CsUpstream {
   return {
     baseUrl: (process.env.NINEROUTER_BASE_URL || 'http://127.0.0.1:20128/v1').replace(/\/+$/, ''),
@@ -41,6 +59,7 @@ export function getCsUpstream(): CsUpstream {
 }
 
 export function isCsConfigured(): boolean {
+  if (getCsProvider() === 'anthropic') return true;
   const { baseUrl, apiKey } = getCsUpstream();
   if (!apiKey) return false;
   if (process.env.VERCEL && isPrivateBase(baseUrl)) return false;
@@ -49,9 +68,15 @@ export function isCsConfigured(): boolean {
 
 let healthCache = { at: 0, ok: false };
 
-/** Cek nyata ke 9Router, di-cache 30 detik agar tidak membebani tiap request. */
+/** Cek nyata ke penyedia CS, di-cache 30 detik agar tidak membebani tiap request. */
 export async function isCsReachable(): Promise<boolean> {
   if (Date.now() - healthCache.at < HEALTH_CACHE_MS) return healthCache.ok;
+
+  if (getCsProvider() === 'anthropic') {
+    const status = await checkClaudeModel(getCsClaudeModel(), CLAUDE_CHECK_TIMEOUT_MS);
+    healthCache = { at: Date.now(), ok: status === 'ok' };
+    return healthCache.ok;
+  }
 
   const { baseUrl, apiKey } = getCsUpstream();
   try {
@@ -93,6 +118,8 @@ let answerCache = { at: 0, ok: false };
 
 /** Hasil sehat disimpan lebih lama agar pemantau tidak memicu banyak panggilan AI; kegagalan cepat dicek ulang. */
 export async function isCsAnswering(): Promise<boolean> {
+  // Claude: jangan memanggil model (berbayar); status dari models.retrieve sudah cukup.
+  if (getCsProvider() === 'anthropic') return isCsReachable();
   const age = Date.now() - answerCache.at;
   if (age < (answerCache.ok ? ANSWER_OK_CACHE_MS : ANSWER_FAIL_CACHE_MS)) return answerCache.ok;
   answerCache = { at: Date.now(), ok: await probeCsAnswer() };

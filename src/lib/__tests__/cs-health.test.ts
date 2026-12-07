@@ -1,8 +1,14 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isCsConfigured, isPrivateBase, probeCsAnswer } from '@/lib/cs-health';
 
-const ENV_KEYS = ['NINEROUTER_BASE_URL', 'NINEROUTER_API_KEY', 'VERCEL'] as const;
+const ENV_KEYS = ['NINEROUTER_BASE_URL', 'NINEROUTER_API_KEY', 'VERCEL', 'ANTHROPIC_API_KEY', 'CS_AI_PROVIDER'] as const;
 const saved = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
+
+beforeEach(() => {
+  // Tes ini menguji jalur 9Router; kunci Anthropic di lingkungan pengembang tidak boleh ikut.
+  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.CS_AI_PROVIDER;
+});
 
 afterEach(() => {
   vi.unstubAllGlobals();
