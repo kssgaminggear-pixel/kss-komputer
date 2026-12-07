@@ -29,6 +29,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Docs/Infra (contoh pesanan)
 - Menambah `npm run db:seed:order`: pelanggan contoh, satu pesanan produk Toko nyata, lunas lewat simulator dan invoice otomatis, khusus database lokal.
 
+### Added (spesifikasi paket, WP B7)
+- Admin bisa mengubah daftar komponen paket rakitan (jenis, label, nama; tambah, hapus, urutkan) di /admin/katalog/paket/[slug] dengan pratinjau langsung. Tersimpan sebagai timpaan (kolom specs, migrasi 0003); tanpa timpaan isi tetap dari berkas. Baris yang memuat harga ditolak di klien, Server Action, dan repo; data tersimpan dibersihkan ke tiga field saat tayang, jadi DTO publik tetap hanya membawa total paket.
+
 ### Added (CMS rapi dan halaman teks, WP B4 dan B5)
 - Admin bisa mengubah footer (deskripsi, tautan, distributor, teks garansi, pembayaran), akun sosial di Kontak, halaman Tentang kami (judul, kalimat pembuka, gambar, cerita opsional, standar, area, tim), dan judul/deskripsi/gambar pratinjau tautan (OG) enam halaman utama. Semua memakai draf, pratinjau, terbit, dan riwayat; nilai awalnya sama dengan tampilan sebelumnya dan produksi mode off tampil seperti biasa.
 - Halaman kebijakan Syarat, Privasi, Garansi, dan Retur di `/kebijakan/...` yang ditulis dan diterbitkan sendiri oleh pemilik. Tidak ada teks hukum bawaan: selama isinya kosong halaman menyatakan belum terbit (tidak diindeks), dan tautan footer serta peta situs baru muncul setelah terbit.

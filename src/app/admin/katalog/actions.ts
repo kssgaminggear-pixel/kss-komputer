@@ -82,6 +82,7 @@ export async function savePackageAction(slug: string, value: unknown): Promise<A
         title: unlessSame(fields.title, base.name),
         description: unlessSame(fields.description, base.description),
         highlights: unlessSame(fields.highlights, base.highlights),
+        specs: unlessSame(fields.specs, base.specs),
         gallery: fields.gallery.length ? fields.gallery : null,
         featured: unlessSame(fields.featured, Boolean(base.featured)),
         hidden: fields.hidden,

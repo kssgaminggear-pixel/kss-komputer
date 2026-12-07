@@ -1,6 +1,7 @@
 /** Validasi isian katalog admin; dipakai klien (pesan inline) dan server. */
 import { z } from 'zod';
 import { mediaRefSchema } from '@/lib/content/schemas';
+import { mentionsPrice, SPEC_CATEGORIES } from './spec-fields';
 
 const text = (max: number) => z.string().trim().min(1, 'Wajib diisi').max(max, `Maksimal ${max} karakter`);
 const price = z
@@ -23,7 +24,22 @@ export const serviceInputSchema = z.object({
 });
 export type ServiceFields = z.infer<typeof serviceInputSchema>;
 
+const noPrice = (value: string) => !mentionsPrice(value);
+const PRICE_MESSAGE = 'Jangan tulis harga di spesifikasi';
+
+export const specRowSchema = z.object({
+  category: z.enum(SPEC_CATEGORIES),
+  label: text(40).refine(noPrice, PRICE_MESSAGE),
+  name: text(120).refine(noPrice, PRICE_MESSAGE),
+});
+
 export const packageInputSchema = z.object({
+  /** Daftar komponen paket, tanpa harga satuan (AGENTS.md 1.1). */
+  specs: z
+    .array(specRowSchema)
+    .min(1, 'Minimal 1 komponen')
+    .max(SPEC_CATEGORIES.length, `Maksimal ${SPEC_CATEGORIES.length} komponen`)
+    .refine((rows) => new Set(rows.map((row) => row.category)).size === rows.length, 'Setiap jenis komponen cukup satu baris'),
   title: text(80),
   description: text(400),
   highlights: z.array(text(40)).min(1, 'Minimal 1 label').max(3, 'Maksimal 3 label'),
