@@ -131,6 +131,13 @@ Untuk merotasi kredensial: ganti `ADMIN_PASSWORD` dan/atau
 `ADMIN_SESSION_SECRET`, lalu deploy ulang. Semua sesi lama otomatis batal saat
 secret berubah.
 
+## Payment gateway (opsional)
+
+Midtrans dan Xendit sudah terpasang tetapi mati sampai envnya lengkap
+(`MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_ENV`; `XENDIT_SECRET_KEY`,
+`XENDIT_CALLBACK_TOKEN`; `CRON_SECRET` untuk cron rekonsiliasi). Langkah go-live dan uji sandbox:
+`docs/PAYMENT_GATEWAY.md`.
+
 ## CS Agent 24 Jam
 
 Widget CS di pojok kanan bawah memanggil `/api/cs`, yang meneruskan percakapan

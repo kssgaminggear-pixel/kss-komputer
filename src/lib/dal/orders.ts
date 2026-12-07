@@ -15,7 +15,8 @@ import { MAX_IMAGE_BYTES, sniffImage } from '@/lib/media/sniff';
 import { priceCart } from '@/lib/orders/pricing';
 import { PAYMENT_WINDOW_MS, canCustomerCancel } from '@/lib/orders/transitions';
 import { MAX_LINES, MAX_QTY, type CartQuote, type CartRef, type PaymentMethod } from '@/lib/orders/types';
-import { getEnabledProviders } from '@/lib/payments';
+import { getEnabledProviders, getGateway, type Env } from '@/lib/payments';
+import type { FetchLike } from '@/lib/payments/gateway';
 import { findOrderOf, type Result } from './customer';
 
 const fail = (error: string) => ({ ok: false as const, error });
@@ -176,31 +177,77 @@ export async function customerOrder(customerId: string, code: string): Promise<C
   return { order, payment, methods: await paymentMethods(), bank: await bankAccount() };
 }
 
+export interface StartPaymentOptions {
+  /** Asal situs untuk tautan kembali dari gateway; dari server, bukan dari browser. */
+  origin?: string;
+  /** Suntikan untuk tes. */
+  fetch?: FetchLike;
+  env?: Env;
+}
+
 export async function startPayment(
   customerId: string,
   code: string,
-  method: string
-): Promise<Result<{ paymentId: string; provider: PaymentMethod['id'] }>> {
+  method: string,
+  options: StartPaymentOptions = {}
+): Promise<Result<{ paymentId: string; provider: PaymentMethod['id']; redirectUrl?: string }>> {
   await settleOverdueOrders();
   const order = await findOrderOf(customerId, code);
   if (!order) return fail(NOT_FOUND);
-  const provider = getEnabledProviders(await bankAccount()).find((item) => item.id === method);
+  const env = options.env ?? process.env;
+  const provider = getEnabledProviders(await bankAccount(), env).find((item) => item.id === method);
   if (!provider) return fail('Cara bayar ini tidak tersedia.');
+  if (provider.gateway && !options.origin) return fail('Cara bayar ini tidak tersedia.');
   if (!(await allowed('payment-start', customerId, 3600, 20))) return fail(TOO_MANY);
 
   return guarded(async () => {
     const readyAt = order.events.findLast((event) => event.to === 'awaiting_payment' && event.from !== event.to);
-    const payment = await (await repos()).payments.start(
+    const { payments } = await repos();
+    const actor = { kind: 'customer' as const, id: customerId };
+    const payment = await payments.start(
       {
         orderCode: order.code,
         provider: provider.id,
         ...provider.prepare(),
         expiresAt: new Date((readyAt?.createdAt ?? order.createdAt).getTime() + PAYMENT_WINDOW_MS),
       },
-      { kind: 'customer', id: customerId }
+      actor
     );
-    return { ok: true, paymentId: payment.id, provider: provider.id };
+    if (!provider.gateway) return { ok: true, paymentId: payment.id, provider: provider.id };
+
+    try {
+      const charge = await provider.gateway.createCharge(
+        {
+          paymentId: payment.id,
+          orderCode: order.code,
+          amountIdr: payment.amountIdr,
+          expiresAt: payment.expiresAt ?? new Date(Date.now() + PAYMENT_WINDOW_MS),
+          returnUrl: `${options.origin}/bayar/status/${payment.id}`,
+        },
+        { fetch: options.fetch ?? ((input, init) => fetch(input, init)), env }
+      );
+      await payments.attachCharge(payment.id, charge);
+      return { ok: true, paymentId: payment.id, provider: provider.id, redirectUrl: charge.redirectUrl };
+    } catch {
+      // Transaksi gagal dibuat: pembayaran ditutup supaya pembeli bisa mencoba lagi atau memilih cara lain.
+      await payments.settle(payment.id, 'failed', { kind: 'system', id: 'checkout' }, 'Pembayaran online sedang tidak tersedia.');
+      return fail('Pembayaran online sedang bermasalah. Coba lagi atau pilih cara bayar lain.');
+    }
   });
+}
+
+/** Status pembayaran gateway untuk halaman kembali. Hanya dari database, tidak dari query string. */
+export async function gatewayPaymentStatus(customerId: string, paymentId: string) {
+  const found = await paymentOf(customerId, paymentId);
+  if (!found || (found.payment.provider !== 'midtrans' && found.payment.provider !== 'xendit')) return null;
+  const adapter = getGateway(found.payment.provider);
+  const url = found.payment.redirectUrl;
+  return {
+    payment: found.payment,
+    order: found.order,
+    /** Hanya tautan yang masih bisa dipakai dan berasal dari domain penyedia. */
+    resumeUrl: found.payment.status === 'pending' && url && adapter?.isTrustedRedirect(url) ? url : null,
+  };
 }
 
 /** `null` bila pembayaran tidak ada atau milik orang lain. */
