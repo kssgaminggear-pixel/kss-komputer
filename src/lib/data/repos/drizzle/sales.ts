@@ -1,10 +1,18 @@
 /** Pesanan, pembayaran, invoice, penawaran. Aturan status ada di tabel transisi di bawah. */
-import { and, asc, count, desc, eq, inArray, lt, ne, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, inArray, lt, lte, ne, or, sql } from 'drizzle-orm';
 import { randomInt } from 'node:crypto';
 import { hashToken, newToken } from '@/lib/auth/session';
 import { nextInvoiceNumber } from '@/lib/invoices/numbering';
 import { buildSnapshot } from '@/lib/invoices/snapshot';
 import { ORDER_TRANSITIONS } from '@/lib/orders/transitions';
+import {
+  MAX_QUOTE_ITEMS,
+  OPEN_STATUSES,
+  PART_PRICE_MESSAGE,
+  cleanComponents,
+  effectiveQuoteStatus,
+  looksLikePrice,
+} from '@/lib/quotes/rules';
 import type { Db } from '../../db';
 import { ConflictError, NotFoundError } from '../../errors';
 import {
@@ -36,9 +44,10 @@ import type {
   Quote,
   QuoteItem,
   QuoteRepository,
+  QuoteStatus,
 } from '../types';
 import { contentRepository } from './content';
-import { encryptField, newCode, newId, paging, toPage, writeAudit } from './shared';
+import { decryptField, encryptField, newCode, newId, paging, toPage, writeAudit } from './shared';
 
 export { ORDER_TRANSITIONS };
 
@@ -588,25 +597,59 @@ const toQuote = (row: QuoteRow): Quote => ({
   code: row.code,
   customerName: row.customerName,
   totalIdr: row.totalIdr,
-  status: row.status,
+  status: effectiveQuoteStatus(row.status, row.validUntil),
   validUntil: row.validUntil,
   viewedAt: row.viewedAt,
+  createdAt: row.createdAt,
   items: row.items as QuoteItem[],
+  notes: row.notes,
+  phoneWaLast4: row.phoneWaLast4,
+  orderCode: row.orderCode,
+  sentAt: row.sentAt,
+  decidedAt: row.decidedAt,
 });
+
+/** Field dipilih satu per satu supaya harga part tidak ikut tersimpan; daftar komponen diperiksa ulang di sini. */
+function cleanQuoteItem(item: QuoteItem): QuoteItem {
+  const custom = item.kind === 'paket' && !item.refId;
+  if (item.components?.length && !custom) throw new ConflictError('Daftar komponen hanya untuk rakitan custom.');
+  if (!item.refId && looksLikePrice(item.name)) throw new ConflictError(PART_PRICE_MESSAGE);
+  let components: string[] | undefined;
+  if (item.components?.length) {
+    try {
+      components = cleanComponents(item.components.map(String));
+    } catch (error) {
+      throw new ConflictError((error as Error).message);
+    }
+  }
+  const name = item.name.trim();
+  if (!name || name.length > 160) throw new ConflictError('Nama barang 1 sampai 160 karakter.');
+  return {
+    kind: item.kind,
+    refId: item.refId ?? null,
+    name,
+    image: item.image ?? null,
+    qty: custom ? 1 : quantity(item.qty),
+    priceIdr: money(item.priceIdr, 'Harga'),
+    ...(components ? { components } : {}),
+  };
+}
+
+/** Kondisi SQL untuk satu status efektif (`expired` dihitung dari masa berlaku). */
+function statusFilter(status: QuoteStatus) {
+  const now = new Date();
+  const open = inArray(quotes.status, OPEN_STATUSES);
+  if (status === 'expired') return or(eq(quotes.status, 'expired'), and(open, lte(quotes.validUntil, now)));
+  if (OPEN_STATUSES.includes(status)) return and(eq(quotes.status, status), gt(quotes.validUntil, now));
+  return eq(quotes.status, status);
+}
 
 export function quoteRepository(db: Db): QuoteRepository {
   return {
     async create(input, actor) {
       if (input.items.length === 0) throw new ConflictError('Penawaran kosong.');
-      // Field dipilih satu per satu supaya harga part tidak ikut tersimpan.
-      const items: QuoteItem[] = input.items.map((item) => ({
-        kind: item.kind,
-        refId: item.refId ?? null,
-        name: item.name,
-        qty: quantity(item.qty),
-        priceIdr: money(item.priceIdr, 'Harga'),
-        components: item.components?.map(String),
-      }));
+      if (input.items.length > MAX_QUOTE_ITEMS) throw new ConflictError(`Maksimal ${MAX_QUOTE_ITEMS} baris.`);
+      const items = input.items.map(cleanQuoteItem);
       const total = money(
         items.reduce((sum, item) => sum + item.priceIdr * item.qty, 0),
         'Total'
@@ -620,72 +663,127 @@ export function quoteRepository(db: Db): QuoteRepository {
             customerId: input.customerId ?? null,
             customerName: input.customerName,
             phoneWaEnc: input.phoneWa ? encryptField(input.phoneWa) : null,
+            phoneWaLast4: input.phoneWa ? input.phoneWa.slice(-4) : null,
             items,
+            notes: input.notes?.trim() || null,
             totalIdr: total,
             validUntil: input.validUntil,
-            status: 'open',
+            status: 'draft',
           })
           .returning();
-        await writeAudit(tx, { actorId: actor.id, action: 'quote.create', entity: 'quote', entityId: row.code });
+        await writeAudit(tx, {
+          actorId: actor.id,
+          action: 'quote.create',
+          entity: 'quote',
+          entityId: row.code,
+          after: { totalIdr: total, items: items.length },
+        });
         return toQuote(row);
       });
     },
 
+    async getByCode(code) {
+      const [row] = await db.select().from(quotes).where(eq(quotes.code, code));
+      return row ? { ...toQuote(row), customerId: row.customerId } : null;
+    },
+
     async getPublic(code) {
       const [row] = await db.select().from(quotes).where(eq(quotes.code, code));
-      if (!row) return null;
-      const { code: id, customerName, totalIdr, status, validUntil, items } = toQuote(row);
-      return { code: id, customerName, totalIdr, status, validUntil, items };
+      if (!row || row.status === 'draft' || row.status === 'cancelled') return null;
+      const { customerName, phoneWaLast4, totalIdr, status, validUntil, items, notes } = toQuote(row);
+      return { code: row.code, customerName, phoneWaLast4, totalIdr, status, validUntil, items, notes };
+    },
+
+    async phoneOf(code) {
+      const [row] = await db.select({ enc: quotes.phoneWaEnc }).from(quotes).where(eq(quotes.code, code));
+      return row?.enc ? decryptField(row.enc) : null;
     },
 
     async markViewed(code) {
+      const now = new Date();
       await db
         .update(quotes)
-        .set({ viewedAt: new Date() })
-        .where(and(eq(quotes.code, code), sql`${quotes.viewedAt} is null`));
+        .set({ status: 'viewed', viewedAt: now })
+        .where(and(eq(quotes.code, code), eq(quotes.status, 'sent'), gt(quotes.validUntil, now)));
     },
 
-    accept: (code, actor) =>
+    markSent: (code, actor) =>
       db.transaction(async (tx) => {
         const [row] = await tx.select().from(quotes).where(eq(quotes.code, code)).for('update');
         if (!row) throw new NotFoundError('Penawaran tidak ditemukan.');
-        if (row.status !== 'open' || row.validUntil.getTime() <= Date.now()) {
+        if (row.status !== 'draft') return toQuote(row);
+        if (row.validUntil.getTime() <= Date.now()) throw new ConflictError('Masa berlaku sudah lewat. Buat penawaran baru.');
+        const [sent] = await tx.update(quotes).set({ status: 'sent', sentAt: new Date() }).where(eq(quotes.id, row.id)).returning();
+        await writeAudit(tx, { actorId: actor.id, action: 'quote.send', entity: 'quote', entityId: code });
+        return toQuote(sent);
+      }),
+
+    cancel: (code, actor) =>
+      db.transaction(async (tx) => {
+        const [row] = await tx.select().from(quotes).where(eq(quotes.code, code)).for('update');
+        if (!row) throw new NotFoundError('Penawaran tidak ditemukan.');
+        if (row.status === 'cancelled') return toQuote(row);
+        if (row.status === 'accepted') throw new ConflictError('Penawaran sudah disetujui dan menjadi pesanan.');
+        const [done] = await tx
+          .update(quotes)
+          .set({ status: 'cancelled', decidedAt: new Date() })
+          .where(eq(quotes.id, row.id))
+          .returning();
+        await writeAudit(tx, { actorId: actor.id, action: 'quote.cancel', entity: 'quote', entityId: code, before: { status: row.status } });
+        return toQuote(done);
+      }),
+
+    reject: (code, actor) =>
+      db.transaction(async (tx) => {
+        const [row] = await tx.select().from(quotes).where(eq(quotes.code, code)).for('update');
+        if (!row || row.status === 'draft' || row.status === 'cancelled') throw new NotFoundError('Penawaran tidak ditemukan.');
+        if (row.status === 'rejected') return;
+        if (effectiveQuoteStatus(row.status, row.validUntil) === 'expired') throw new ConflictError('Penawaran sudah kedaluwarsa.');
+        if (row.status === 'accepted') throw new ConflictError('Penawaran sudah disetujui.');
+        await tx.update(quotes).set({ status: 'rejected', decidedAt: new Date() }).where(eq(quotes.id, row.id));
+        await writeAudit(tx, { actorId: actor.id, action: 'quote.reject', entity: 'quote', entityId: code });
+      }),
+
+    accept: (code, actor, accepter) =>
+      db.transaction(async (tx) => {
+        const [row] = await tx.select().from(quotes).where(eq(quotes.code, code)).for('update');
+        if (!row) throw new NotFoundError('Penawaran tidak ditemukan.');
+        if (row.status === 'accepted' && row.orderCode) return requireOrder(tx, row.orderCode);
+        if (!OPEN_STATUSES.includes(row.status) || row.validUntil.getTime() <= Date.now()) {
           throw new ConflictError('Penawaran sudah tidak berlaku.');
         }
-        await tx.update(quotes).set({ status: 'accepted' }).where(eq(quotes.id, row.id));
-        return insertOrder(
+        const order = await insertOrder(
           tx,
           {
-            customerId: row.customerId,
+            customerId: accepter ? accepter.customerId : row.customerId,
             fulfillment: 'pickup',
             source: 'quote',
+            notes: `Dari penawaran ${row.code}`,
             lines: (row.items as QuoteItem[]).map((item) => ({
               kind: item.kind,
               refId: item.refId,
               name: item.name,
+              image: item.image,
               unitPriceIdr: item.priceIdr,
               qty: item.qty,
             })),
           },
           actor
         );
+        await tx.update(quotes).set({ status: 'accepted', orderCode: order.code, decidedAt: new Date() }).where(eq(quotes.id, row.id));
+        await writeAudit(tx, { actorId: actor.id, action: 'quote.accept', entity: 'quote', entityId: code, after: { orderCode: order.code } });
+        return order;
       }),
 
     async listAdmin(q) {
       const p = paging(q);
-      const where = q.status ? eq(quotes.status, q.status) : undefined;
-      const rows = await db
-        .select()
-        .from(quotes)
-        .where(where)
-        .orderBy(desc(quotes.createdAt))
-        .limit(p.pageSize)
-        .offset(p.offset);
+      const where = q.status ? statusFilter(q.status) : undefined;
+      const rows = await db.select().from(quotes).where(where).orderBy(desc(quotes.createdAt)).limit(p.pageSize).offset(p.offset);
       const [{ total }] = await db.select({ total: count() }).from(quotes).where(where);
       return toPage(
         rows.map((row) => {
-          const { code, customerName, totalIdr, status, validUntil, viewedAt } = toQuote(row);
-          return { code, customerName, totalIdr, status, validUntil, viewedAt };
+          const { code, customerName, totalIdr, status, validUntil, viewedAt, createdAt } = toQuote(row);
+          return { code, customerName, totalIdr, status, validUntil, viewedAt, createdAt };
         }),
         total,
         p

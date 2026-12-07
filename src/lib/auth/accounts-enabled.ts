@@ -16,7 +16,7 @@ const PUBLIC_PREFIXES = ['/akun/masuk', '/akun/daftar', '/akun/lupa-sandi', '/ak
 export const isPublicAccountPath = (pathname: string): boolean =>
   PUBLIC_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
-/** Tujuan setelah masuk: jalur di bawah /akun atau checkout, tanpa alamat luar. */
+/** Tujuan setelah masuk: jalur di bawah /akun, checkout, atau satu penawaran, tanpa alamat luar. */
 export function safeAccountPath(next: unknown): string {
-  return typeof next === 'string' && /^(\/akun(\/[A-Za-z0-9_-]+)*|\/checkout)$/.test(next) ? next : '/akun';
+  return typeof next === 'string' && /^(\/akun(\/[A-Za-z0-9_-]+)*|\/checkout|\/penawaran\/PNW-[0-9A-Z]{4}-[0-9A-Z]{4})$/.test(next) ? next : '/akun';
 }

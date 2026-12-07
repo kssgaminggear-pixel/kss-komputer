@@ -9,7 +9,7 @@ import { WA_KEYS, type WaTemplates } from '@/lib/content/types';
 import { fillWa, WA_META } from '@/lib/content/wa';
 
 /** Contoh isian untuk pratinjau; bukan data nyata. */
-const SAMPLE = { layanan: 'Deep cleaning & repaste', produk: 'Nama produk', tautan: 'https://www.kssgo.com/toko/contoh', kode: 'KSS-XXXX' };
+const SAMPLE = { layanan: 'Deep cleaning & repaste', produk: 'Nama produk', tautan: 'https://www.kssgo.com/toko/contoh', kode: 'KSS-XXXX', nama: 'Budi', berlaku: '14 Des 2026' };
 
 const hintOf = (key: (typeof WA_KEYS)[number]) => {
   const { where, allowed } = WA_META[key];

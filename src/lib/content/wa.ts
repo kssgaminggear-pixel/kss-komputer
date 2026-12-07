@@ -12,6 +12,7 @@ export const WA_META: Record<WaKey, { label: string; where: string; allowed: str
   trackAsk: { label: 'Tanya status', where: 'Cek pesanan', allowed: [], required: [] },
   ticketAsk: { label: 'Tanya servis', where: 'Hasil Cek pesanan', allowed: ['kode'], required: ['kode'] },
   forgotPassword: { label: 'Lupa sandi', where: 'Halaman Lupa sandi', allowed: [], required: [] },
+  quoteSend: { label: 'Kirim penawaran', where: 'Admin, tombol kirim penawaran ke pelanggan', allowed: ['nama', 'tautan', 'berlaku'], required: ['tautan'] },
 };
 
 /** Sama persis dengan teks yang dulu tertulis di tiap tombol. */
@@ -25,6 +26,7 @@ export const DEFAULT_WA: WaTemplates = {
   trackAsk: 'Halo KSS Komputer, saya ingin menanyakan status servis/rakitan saya.',
   ticketAsk: 'Halo KSS Komputer, saya ingin menanyakan servis dengan kode {kode}.',
   forgotPassword: 'Halo KSS Komputer, saya lupa sandi akun. Mohon kirim tautan atur sandi.',
+  quoteSend: 'Halo {nama}, berikut penawaran dari KSS Komputer (berlaku sampai {berlaku}):\n{tautan}',
 };
 
 const PLACEHOLDER = /\{([a-z]+)\}/g;

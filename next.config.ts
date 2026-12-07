@@ -28,6 +28,15 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'private, no-store' },
         ],
       },
+      // Tautan penawaran memuat kode acak: sama seperti invoice.
+      {
+        source: '/penawaran/:code',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
       // Service worker harus selalu diperiksa ulang agar pembaruan cepat sampai.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }] },
     ];
@@ -63,11 +72,11 @@ const nextConfig: NextConfig = {
       { source: '/produk/:slug', destination: '/toko?q=:slug', permanent: true },
       { source: '/katalog', destination: '/toko', permanent: true },
       { source: '/simulasi', destination: '/paket-rakitan', permanent: true },
-      // Halaman surat penawaran contoh sudah dihapus.
-      { source: '/penawaran/:kode*', destination: '/konsultasi', permanent: false },
+      // Halaman surat penawaran contoh sudah dihapus; /penawaran/[kode] kini penawaran sungguhan.
+      { source: '/penawaran', destination: '/konsultasi', permanent: false },
       // Alat harga dan penawaran lokal (hanya tersimpan di browser) sudah dihapus dari admin.
       { source: '/admin/pricing', destination: '/admin', permanent: false },
-      { source: '/admin/quotes', destination: '/admin', permanent: false },
+      { source: '/admin/quotes', destination: '/admin/penawaran', permanent: false },
       // Paket contoh dan paket tanpa foto yang sudah diganti.
       {
         source:
