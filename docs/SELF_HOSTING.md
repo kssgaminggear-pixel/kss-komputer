@@ -47,6 +47,8 @@ dan pengunjung masuk lewat Cloudflare Tunnel (tanpa membuka port router). Semua 
    service Windows sesuai perintah yang diberikan → Public hostname `www.kssgo.com` dan `kssgo.com`
    ke `http://127.0.0.1:3100`.
 7. **Admin**: buka `https://www.kssgo.com/admin`, klaim akun dengan `ADMIN_PASSWORD`, pasang 2FA.
+   `ADMIN_2FA=optional` menunda kewajiban 2FA pemilik/staf; hapus baris itu (lalu nyalakan ulang
+   task "KSS Website") untuk mewajibkannya lagi.
 
 ## Sehari-hari
 
