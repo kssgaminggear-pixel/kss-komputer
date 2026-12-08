@@ -70,6 +70,10 @@ describe('berkas unggahan', () => {
     expect(getMediaStorage({ NODE_ENV: 'production' })).toBeNull();
     expect(getMediaStorage({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x' })).toBeNull();
     expect(getMediaStorage({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x', BLOB_READ_WRITE_TOKEN: 't' })?.id).toBe('blob');
+    // Hosting sendiri: Postgres + folder disk.
+    expect(getMediaStorage({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x', MEDIA_DIR: 'D:/kss-media' })?.id).toBe('local');
+    // Tanpa database, folder saja tidak mengaktifkan unggah.
+    expect(getMediaStorage({ NODE_ENV: 'production', MEDIA_DIR: 'D:/kss-media' })).toBeNull();
   });
 });
 

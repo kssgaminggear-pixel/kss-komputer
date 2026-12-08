@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { clientIp } from '@/lib/client-ip';
 import { SESSION_COOKIES, SESSION_POLICY, hashToken, sessionCookie } from '@/lib/auth/session';
 import { verifyLoginSecondFactor } from '@/lib/dal/team';
 import { getRepos } from '@/lib/data';
@@ -26,8 +27,7 @@ export async function POST(request: Request) {
   if (!check.ok) return fail(401, 'INVALID_CODE', check.error);
 
   await sessions.revoke(pendingToken!);
-  const forwarded = request.headers.get('x-forwarded-for') || '';
-  const ip = forwarded.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const ip = clientIp(request.headers);
   const { token } = await sessions.create(pending.id, 'admin', {
     ipHash: hashToken(ip),
     ua: request.headers.get('user-agent') ?? undefined,

@@ -9,6 +9,8 @@ export function getMediaStorage(env: Record<string, string | undefined> = proces
   const { mode } = getStorageStatus(env);
   if (mode === 'off') return null;
   if (env.BLOB_READ_WRITE_TOKEN) return blobStorageAdapter;
+  // Hosting sendiri: Postgres + folder unggahan di disk server.
+  if (env.MEDIA_DIR?.trim()) return localStorageAdapter;
   return mode === 'postgres' ? null : localStorageAdapter;
 }
 

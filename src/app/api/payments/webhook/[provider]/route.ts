@@ -4,6 +4,7 @@
  * (pemanggil adalah server penyedia), dan isi permintaan tidak dicatat.
  */
 import { NextResponse } from 'next/server';
+import { clientIp } from '@/lib/client-ip';
 import { handleWebhook } from '@/lib/payments/webhook';
 
 type Context = { params: Promise<{ provider: string }> };
@@ -12,7 +13,7 @@ const NO_STORE = { 'Cache-Control': 'private, no-store' };
 
 export async function POST(request: Request, { params }: Context) {
   const { provider } = await params;
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const ip = clientIp(request.headers);
   // Batas ukuran dicek dari header dulu, lalu dari isi sebenarnya di pengolah.
   if (Number(request.headers.get('content-length') ?? 0) > 64 * 1024) {
     return NextResponse.json({ ok: false }, { status: 413, headers: NO_STORE });
