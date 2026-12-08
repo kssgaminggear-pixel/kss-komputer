@@ -1,7 +1,10 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
+import { listOrdersForAdmin } from '@/lib/dal/sales';
+import { listTicketsForAdmin } from '@/lib/dal/tickets';
+import type { AdminUser } from '@/lib/dal/admin';
 import { AdminHeading } from '@/components/admin/AdminPage';
 import { ContentCards } from './ContentCards';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
@@ -53,6 +56,70 @@ function Panel({ title, status, children }: { title: string; status?: Status; ch
   );
 }
 
+/** Antrean yang menunggu admin. Gagal dibaca (mis. penyimpanan mati) berarti kotak tidak ditampilkan. */
+async function NeedsAction({ user }: { user: AdminUser }) {
+  const queue: { label: string; href: string; count: number }[] = [];
+  try {
+    if (can(user, 'sales.read')) {
+      const [ongkir, cekBayar, dibayar] = await Promise.all([
+        listOrdersForAdmin('awaiting_shipping_quote'),
+        listOrdersForAdmin('payment_review'),
+        listOrdersForAdmin('paid'),
+      ]);
+      queue.push(
+        { label: 'Pesanan menunggu ongkir', href: '/admin/pesanan?status=awaiting_shipping_quote', count: ongkir.total },
+        { label: 'Bukti bayar perlu dicek', href: '/admin/pembayaran', count: cekBayar.total },
+        { label: 'Pesanan dibayar, siap diproses', href: '/admin/pesanan?status=paid', count: dibayar.total }
+      );
+    }
+    if (can(user, 'tickets.read')) {
+      const [masuk, setuju, siap] = await Promise.all([
+        listTicketsForAdmin('received'),
+        listTicketsForAdmin('awaiting_approval'),
+        listTicketsForAdmin('ready'),
+      ]);
+      queue.push(
+        { label: 'Servis baru masuk', href: '/admin/servis?tahap=received', count: masuk.total },
+        { label: 'Servis menunggu persetujuan', href: '/admin/servis?tahap=awaiting_approval', count: setuju.total },
+        { label: 'Servis siap diambil', href: '/admin/servis?tahap=ready', count: siap.total }
+      );
+    }
+  } catch {
+    return null;
+  }
+  if (queue.length === 0) return null;
+  const open = queue.filter((item) => item.count > 0);
+
+  return (
+    <section aria-labelledby="perlu-tindakan" className="kss-card mt-5 p-5" data-needs-action>
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="perlu-tindakan" className="text-body font-semibold text-ink">Perlu tindakan</h2>
+        <span className={`kss-tag ${open.length ? 'kss-tag-warn' : 'kss-tag-ok'}`}>
+          {open.length ? `${open.reduce((sum, item) => sum + item.count, 0)} menunggu` : 'Semua beres'}
+        </span>
+      </div>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {queue.map((item) => (
+          <li key={item.label}>
+            <Link
+              href={item.href}
+              className={`flex min-h-14 items-center justify-between gap-3 rounded-lg border px-4 py-2 transition-colors hover:border-ink ${
+                item.count > 0 ? 'border-line bg-white' : 'border-line-soft bg-paper text-zinc-500'
+              }`}
+            >
+              <span className="text-body-sm font-medium">{item.label}</span>
+              <span className="flex items-center gap-1">
+                <span className={`kss-num text-title ${item.count > 0 ? 'text-ink' : 'text-zinc-400'}`}>{item.count}</span>
+                <ChevronRight aria-hidden className="h-4 w-4 text-zinc-400" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 const STORAGE_LABEL = {
   postgres: 'Database',
   local: 'Lokal di komputer ini',
@@ -91,6 +158,8 @@ async function Overview() {
           <StorageOffNotice reason="Penyimpanan belum aktif di server ini. Isi situs bisa dilihat, belum bisa diubah." />
         </div>
       )}
+
+      {storage.mode !== 'off' && <NeedsAction user={user} />}
 
       {can(user, 'content.read') && (
         <section aria-label="Konten situs" className="mt-5">

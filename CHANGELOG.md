@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP6: admin shell dan dasbor)
+- Dasbor admin dibuka dengan kotak "Perlu tindakan": pesanan menunggu ongkir, bukti bayar perlu dicek, pesanan siap diproses, servis baru, menunggu persetujuan, dan siap diambil; tiap baris menuju daftar terfilter.
+- Menu admin ditata ulang (Penjualan, Katalog, Konten, Pengaturan); Tim memakai ikon `UserCog` agar tidak sama dengan Pelanggan.
+- Tab bawah admin HP (D8): Dasbor, Pesanan, Servis, Media, Lainnya.
+- Judul halaman admin memakai font isi (Plus Jakarta Sans).
+
 ### Changed (redesign marketplace WP5: halaman daftar)
 - Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4–5 kolom.
 - Urutan memakai menu pil `SortMenu` (popover, panah dan Esc) menggantikan dropdown bawaan browser.
