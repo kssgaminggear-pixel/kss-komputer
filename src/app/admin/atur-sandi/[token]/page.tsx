@@ -18,7 +18,7 @@ export default function AdminResetPage(props: { params: Promise<{ token: string 
           <Image src="/images/brand/kss-logo-dark.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
           <span className="text-body font-semibold text-ink">KSS Admin</span>
         </div>
-        <h1 className="font-display text-h3 font-extrabold text-ink">Atur sandi baru</h1>
+        <h1 className="font-display text-h3 font-bold text-ink">Atur sandi baru</h1>
         <p className="mb-4 mt-1 text-body-sm text-ink-soft">Tautan dari pemilik berlaku sekali. Setelah tersimpan, masuk dengan email dan sandi ini.</p>
         <React.Suspense fallback={null}>
           <Reset {...props} />

@@ -36,7 +36,7 @@ async function Queue() {
               </p>
             </div>
             <p className="text-body-sm text-ink">
-              <Link href={`/admin/pesanan/${order.code}`} className="kss-link kss-num">
+              <Link href={`/admin/pesanan/${order.code}`} className="kss-link kss-code">
                 {order.code}
               </Link>{' '}
               · {customerName}

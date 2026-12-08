@@ -3,7 +3,7 @@ import React, { Suspense } from 'react';
 export function AdminHeading({ title, description }: { title: string; description?: string }) {
   return (
     <header>
-      <h1 className="font-display text-h2 font-extrabold tracking-tight text-ink">{title}</h1>
+      <h1 className="font-display text-h2 font-bold tracking-tight text-ink">{title}</h1>
       {description && <p className="mt-1 max-w-[60ch] text-body-sm text-ink-soft">{description}</p>}
     </header>
   );

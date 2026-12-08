@@ -51,7 +51,7 @@ async function Detail({ params }: Props) {
 export default function AdminInvoicePage(props: Props) {
   return (
     <div data-print-page className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
-      <h1 data-print-hide className="mb-5 font-display text-h2 font-extrabold tracking-tight text-ink">
+      <h1 data-print-hide className="mb-5 font-display text-h2 font-bold tracking-tight text-ink">
         Detail invoice
       </h1>
       <Suspense fallback={<div role="status" className="h-64 animate-pulse rounded-lg bg-paper-deep text-transparent">Memuat</div>}>

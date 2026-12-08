@@ -56,7 +56,7 @@ export function SlotEditor({ data, library }: { data: EditorData<'site.slots'>; 
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-body font-semibold capitalize text-ink">{nameOf(id)}</span>
-                  <span className="kss-num block break-all text-meta text-zinc-500">{id}</span>
+                  <span className="kss-code block break-all text-meta text-zinc-500">{id}</span>
                   <span className="kss-tag kss-tag-neutral mt-1">{custom ? 'Diganti' : 'Bawaan'}</span>
                   {errors[id] && <span className="mt-1 block text-meta font-semibold text-red-700">{errors[id]}</span>}
                 </span>

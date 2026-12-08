@@ -166,7 +166,7 @@ function SlidePreview({ slide, device }: { slide: HeroSlide; device: Device }) {
   const text = (
     <div className={wide ? 'absolute bottom-[8%] left-[5%] w-[55%] text-white' : 'p-3 text-ink'}>
       {slide.eyebrow && <p className={`font-semibold ${wide ? 'text-[2cqw] text-orange-300' : 'text-meta text-orange-800'}`}>{slide.eyebrow}</p>}
-      <p className={`mt-1 text-balance font-display font-extrabold leading-none tracking-tight ${wide ? 'text-[6cqw]' : 'text-[28px]'}`}>
+      <p className={`mt-1 text-balance font-display font-bold leading-none tracking-tight ${wide ? 'text-[6cqw]' : 'text-[28px]'}`}>
         {slide.title || 'Judul slide'}
       </p>
       {wide && slide.body && <p className="mt-[1.5cqw] text-[2cqw] text-zinc-200">{slide.body}</p>}

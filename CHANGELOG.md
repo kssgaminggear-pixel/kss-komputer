@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP1: tipografi)
+- Huruf isi dan harga diganti Plus Jakarta Sans (angka tabular terverifikasi); Geist Mono kini hanya untuk kode pesanan/servis/invoice (`kss-code`).
+- Skala tipe baru (HP 390 → desktop 1440): judul display/bab 700 dengan tracking dilonggarkan, token baru `text-h1-product`, `text-card-name`, `text-price-xl`, `text-price`, `text-price-sm`.
+- Komponen `Price`: "Rp" tidak lagi redup; token warna `price`, `rating`, `line-soft`, `surface`, bayangan `shadow-hover`.
+- DESIGN.md §3 diperbarui sesuai keputusan pemilik D1–D2.
+
 ### Added (admin: ukuran gambar)
 - Setiap tombol ganti gambar di admin menampilkan ukuran ideal tempatnya (piksel + rasio + catatan potongan), dari `src/lib/media/specs.ts`: hero desktop/HP, banner, jasa, paket, slot, Tentang kami, dan gambar bagikan (SEO).
 - Pustaka media menampilkan ukuran tiap gambar dengan tanda "Pas"/"Rasio beda"; unggah baru memberi tahu ukuran berkas, rasio yang tidak cocok, atau gambar yang terlalu kecil.

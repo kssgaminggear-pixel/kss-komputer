@@ -10,7 +10,7 @@ async function Summary() {
   const orders = await listMyOrders('/akun');
   return (
     <>
-      <h1 className="mb-4 font-display text-h2 font-extrabold tracking-tight text-ink">Halo, {customer.name}</h1>
+      <h1 className="mb-4 font-display text-h2 font-bold tracking-tight text-ink">Halo, {customer.name}</h1>
       <AccountTabs current="/akun" />
       <div className="grid gap-5 lg:grid-cols-[2fr_1fr] lg:items-start">
         <section aria-label="Pesanan terbaru">

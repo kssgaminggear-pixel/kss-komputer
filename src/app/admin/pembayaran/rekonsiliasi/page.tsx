@@ -67,7 +67,7 @@ async function Reconciliation() {
             {view.pending.map(({ payment, orderCode, stale }) => (
               <li key={payment.id} data-stale={stale} className="flex flex-wrap items-baseline justify-between gap-2 py-3 text-body-sm">
                 <span>
-                  <Link href={`/admin/pesanan/${orderCode}`} className="kss-link kss-num">
+                  <Link href={`/admin/pesanan/${orderCode}`} className="kss-link kss-code">
                     {orderCode}
                   </Link>{' '}
                   · {payment.provider} · {dateTime(payment.createdAt)}

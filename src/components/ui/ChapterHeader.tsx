@@ -12,7 +12,7 @@ export interface ChapterHeaderProps {
   tone?: 'light' | 'dark';
 }
 
-/** Kepala bab V4: nomor mono kecil, judul besar, satu aksi di kanan. */
+/** Kepala bab V4: nomor kecil, judul besar, satu aksi di kanan. */
 export function ChapterHeader({ number, label, title, id, sub, action, tone = 'light' }: ChapterHeaderProps) {
   const dark = tone === 'dark';
   return (

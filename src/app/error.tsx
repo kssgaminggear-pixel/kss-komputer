@@ -33,7 +33,7 @@ export default function Error({
         Kalau masih gagal, tim KSS siap membantu lewat WhatsApp.
       </p>
       {error.digest && (
-        <p className="mt-3 font-mono text-micro text-zinc-500">
+        <p className="mt-3 kss-code text-micro text-zinc-500">
           Kode laporan: {error.digest}
         </p>
       )}

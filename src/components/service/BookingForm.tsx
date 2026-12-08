@@ -172,7 +172,7 @@ export function BookingForm({ serviceTitle }: BookingFormProps) {
 
       {booking?.saved && (
         <p role="status" className="rounded-md border border-emerald-700/25 bg-emerald-50 px-3 py-2 text-meta font-semibold text-emerald-700">
-          Booking tersimpan. Kode servis <span className="kss-num">{booking.code}</span>. Untuk mengecek status, pakai kode ini dan 4 digit akhir nomor WhatsApp Anda di halaman Cek pesanan.
+          Booking tersimpan. Kode servis <span className="kss-code">{booking.code}</span>. Untuk mengecek status, pakai kode ini dan 4 digit akhir nomor WhatsApp Anda di halaman Cek pesanan.
         </p>
       )}
 

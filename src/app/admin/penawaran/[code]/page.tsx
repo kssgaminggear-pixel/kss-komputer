@@ -34,7 +34,7 @@ async function Detail({ params }: Props) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="kss-num text-title text-ink">{quote.code}</h2>
+          <h2 className="kss-code text-title text-ink">{quote.code}</h2>
           <span data-quote-status={quote.status}>
             <StatusPill tone={QUOTE_STATUS_TONE[quote.status]}>{QUOTE_STATUS_LABEL[quote.status]}</StatusPill>
           </span>
@@ -103,7 +103,7 @@ async function Detail({ params }: Props) {
           <section aria-label="Pesanan" className={PANEL}>
             <p className="text-body-sm text-ink">
               Menjadi pesanan{' '}
-              <Link href={`/admin/pesanan/${quote.orderCode}`} className="kss-link kss-num">
+              <Link href={`/admin/pesanan/${quote.orderCode}`} className="kss-link kss-code">
                 {quote.orderCode}
               </Link>
             </p>

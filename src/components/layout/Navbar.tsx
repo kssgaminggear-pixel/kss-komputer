@@ -212,7 +212,7 @@ export function Navbar({ serviceLinks, shopLinks, accountSlot }: NavbarProps) {
             >
               <ShoppingBag aria-hidden className="h-4 w-4" />
               {isMounted && retailCartCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zinc-900 px-1 font-mono text-[11px] font-semibold tabular-nums text-white">
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zinc-900 px-1 text-[11px] font-semibold tabular-nums text-white">
                   {retailCartCount}
                 </span>
               )}

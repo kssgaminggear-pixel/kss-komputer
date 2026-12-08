@@ -48,7 +48,7 @@ async function Detail({ params }: Props) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="kss-num text-title text-ink">{order.code}</h2>
+          <h2 className="kss-code text-title text-ink">{order.code}</h2>
           <span data-order-status={order.status}>
             <OrderStatusPill status={order.status} />
           </span>
@@ -131,7 +131,7 @@ async function Detail({ params }: Props) {
           <section aria-label="Invoice" className={PANEL}>
             <h3 className="mb-2 text-body font-semibold text-ink">Invoice</h3>
             {invoice.number ? (
-              <Link href={`/admin/invoice/${invoiceSlug(invoice.number)}`} className="kss-link kss-num text-body-sm">
+              <Link href={`/admin/invoice/${invoiceSlug(invoice.number)}`} className="kss-link kss-code text-body-sm">
                 {invoice.number}
               </Link>
             ) : (

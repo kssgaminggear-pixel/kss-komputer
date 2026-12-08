@@ -22,7 +22,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
     <article data-invoice aria-label={`Invoice ${invoice.number}`} className="rounded-lg border border-line bg-white p-5 text-body-sm text-ink sm:p-8">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
         <div className="min-w-0 max-w-[20rem]">
-          <p className="font-display text-title font-extrabold">{seller.name || STORE_NAME}</p>
+          <p className="font-display text-title font-bold">{seller.name || STORE_NAME}</p>
           {seller.address && <p className="text-ink-soft">{seller.address}</p>}
           {seller.npwp && (
             <p className="text-ink-soft">
@@ -32,7 +32,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
         </div>
         <div className="sm:text-right">
           <p className="kss-label text-ink-soft">Invoice</p>
-          <p data-invoice-number className="kss-num text-body font-semibold">
+          <p data-invoice-number className="kss-code text-body font-semibold">
             {invoice.number}
           </p>
           <p className="mt-1">
@@ -54,7 +54,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
         </div>
         <div>
           <dt className="kss-label text-ink-soft">Pesanan</dt>
-          <dd className="kss-num break-all">{invoice.orderCode}</dd>
+          <dd className="kss-code break-all">{invoice.orderCode}</dd>
         </div>
       </dl>
 

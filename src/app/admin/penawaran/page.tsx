@@ -59,7 +59,7 @@ async function Quotes({ searchParams }: Props) {
             <li key={quote.code}>
               <Link href={`/admin/penawaran/${quote.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
                 <span className="min-w-0 flex-1">
-                  <span className="kss-num block text-body-sm font-semibold text-ink">{quote.code}</span>
+                  <span className="kss-code block text-body-sm font-semibold text-ink">{quote.code}</span>
                   <span className="block text-meta text-ink-soft">
                     {quote.customerName} · berlaku sampai {date(quote.validUntil)}
                   </span>

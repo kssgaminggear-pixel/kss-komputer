@@ -57,7 +57,7 @@ export function OrderList({ orders }: { orders: OrderSummary[] }) {
         <li key={order.code}>
           <Link href={`/akun/pesanan/${order.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
             <span className="min-w-0 flex-1">
-              <span className="kss-num block text-body-sm font-semibold text-ink">{order.code}</span>
+              <span className="kss-code block text-body-sm font-semibold text-ink">{order.code}</span>
               <span className="text-meta text-ink-soft">{orderDate(order.createdAt)}</span>
               <span className="mt-1 flex flex-wrap gap-1.5">
                 <OrderStatusPill status={order.status} />

@@ -141,7 +141,7 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
             <div className="rounded-lg border border-line bg-white p-5">
               <span className="kss-label text-zinc-500">Kode servis</span>
-              <p className="kss-num mt-1 text-title text-ink">{result.code}</p>
+              <p className="kss-code mt-1 text-title text-ink">{result.code}</p>
               <ul className="mt-3 space-y-2 text-body-sm text-ink-soft">
                 <li className="flex items-start gap-2">
                   <Wrench aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink" />

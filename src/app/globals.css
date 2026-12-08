@@ -11,7 +11,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
@@ -22,6 +22,10 @@
   --color-paper: #f6f2ea;        /* kanvas utama */
   --color-paper-deep: #ece5d8;   /* kartu/seksi lembut di atas paper */
   --color-line: #ddd5c6;         /* hairline di paper */
+  --color-line-soft: #e7e1d6;    /* border kartu produk grid */
+  --color-surface: #ffffff;      /* kartu produk di area grid */
+  --color-price: #141414;        /* harga: ink, bukan orange */
+  --color-rating: #f59e0b;       /* HANYA ikon bintang, non-teks */
   /* Blok warna seksi (V3). Tidak ada blok hijau agar tidak rancu dengan Tokopedia. */
   --color-block-clay: #f2dccb;   /* jasa */
   --color-block-steel: #dbe3ea;  /* toko/katalog */
@@ -46,45 +50,63 @@
   --color-tokopedia-brand: #00aa5b; /* HANYA tanda/ikon non-teks */
 
   /* ---- Skala tipe (min 11px) ---- */
-  --text-micro: 0.6875rem;          /* 11px — label mono uppercase */
+  /* Nilai HP (390px) → desktop (1440px); lihat DESIGN.md §3. */
+  --text-micro: 0.6875rem;          /* 11px — badge */
   --text-micro--line-height: 1rem;
-  --text-micro--letter-spacing: 0.06em;
-  --text-meta: 0.75rem;             /* 12px — metadata, tombol kecil */
-  --text-meta--line-height: 1.125rem;
-  --text-body-sm: 0.8125rem;        /* 13px — deskripsi kartu */
-  --text-body-sm--line-height: 1.3125rem;
-  --text-body: 0.9375rem;           /* 15px — paragraf */
-  --text-body--line-height: 1.5rem;
-  --text-title: 1.0625rem;          /* 17px — judul kartu */
-  --text-title--line-height: 1.4rem;
-  --text-title--letter-spacing: -0.01em;
+  --text-micro--letter-spacing: 0.02em;
+  --text-meta: 0.75rem;             /* 12px — metadata, rating, terjual */
+  --text-meta--line-height: 1.05rem;
+  --text-body-sm: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);  /* 13→14px */
+  --text-body-sm--line-height: 1.5;
+  --text-body: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);         /* 15→16px */
+  --text-body--line-height: 1.6;
+  --text-card-name: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem); /* 13→14px, nama produk grid */
+  --text-card-name--line-height: 1.45;
+  --text-title: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);        /* 15→16px — judul kartu */
+  --text-title--line-height: 1.4;
   --text-title--font-weight: 600;
-  --text-h3: 1.25rem;               /* 20px */
-  --text-h3--line-height: 1.6rem;
-  --text-h3--letter-spacing: -0.015em;
+  --text-h3: clamp(1.0625rem, 0.993rem + 0.286vw, 1.25rem);        /* 17→20px */
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 600;
-  --text-h2: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);      /* 26→36px */
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.02em;
+  --text-h2: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);         /* 22→28px */
+  --text-h2--line-height: 1.18;
+  --text-h2--letter-spacing: -0.015em;
   --text-h2--font-weight: 700;
-  --text-h1-page: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem); /* 30→44px */
-  --text-h1-page--line-height: 1.05;
-  --text-h1-page--letter-spacing: -0.02em;
-  --text-h1-page--font-weight: 800;
-  --text-h1: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);       /* 34→56px */
-  --text-h1--line-height: 1.02;
+  --text-h1-product: clamp(1.125rem, 1.032rem + 0.381vw, 1.375rem); /* 18→22px, nama produk di detail */
+  --text-h1-product--line-height: 1.35;
+  --text-h1-product--letter-spacing: -0.005em;
+  --text-h1-product--font-weight: 600;
+  --text-h1-page: clamp(1.625rem, 1.393rem + 0.952vw, 2.25rem);    /* 26→36px */
+  --text-h1-page--line-height: 1.12;
+  --text-h1-page--letter-spacing: -0.015em;
+  --text-h1-page--font-weight: 700;
+  --text-h1: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);            /* 30→48px */
+  --text-h1--line-height: 1.08;
   --text-h1--letter-spacing: -0.02em;
-  --text-h1--font-weight: 800;
+  --text-h1--font-weight: 700;
+
+  /* ---- Harga: sans tebal dengan angka tabular ---- */
+  --text-price-xl: clamp(1.625rem, 1.393rem + 0.952vw, 2rem);      /* 26→32px, detail produk */
+  --text-price-xl--line-height: 1.1;
+  --text-price-xl--letter-spacing: -0.01em;
+  --text-price-xl--font-weight: 800;
+  --text-price: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);        /* 15→16px, kartu grid */
+  --text-price--line-height: 1.3;
+  --text-price--font-weight: 700;
+  --text-price-sm: clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem); /* 13→14px, bar lengket, tabel */
+  --text-price-sm--line-height: 1.3;
+  --text-price-sm--font-weight: 700;
 
   /* ---- V4: skala tampilan untuk hero dan judul bab ---- */
-  --text-display: clamp(2.75rem, min(6.4vw, 11svh), 5.5rem);   /* 44→88px */
-  --text-display--line-height: 0.96;
-  --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 800;
-  --text-chapter: clamp(2.25rem, 1rem + 4.4vw, 4.5rem);        /* 36→72px */
-  --text-chapter--line-height: 0.98;
-  --text-chapter--letter-spacing: -0.035em;
-  --text-chapter--font-weight: 800;
+  --text-display: clamp(2.5rem, min(1.756rem + 3.048vw, 11svh), 4.5rem); /* 40→72px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+  --text-chapter: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);               /* 32→56px */
+  --text-chapter--line-height: 1.05;
+  --text-chapter--letter-spacing: -0.02em;
+  --text-chapter--font-weight: 700;
 
   /* ---- Radius V3: tag 6, input 8, kartu 14, panel 20, blok besar 28; tombol & chip pil ---- */
   --radius-xs: 0.375rem;
@@ -97,9 +119,11 @@
 
   /* ---- Bayangan: hanya kartu melayang di atas blok warna ---- */
   --shadow-float: 0 1px 2px rgb(20 20 20 / 0.06), 0 12px 32px -16px rgb(20 20 20 / 0.28);
+  /* Umpan balik hover kartu produk di atas paper (keputusan D6). */
+  --shadow-hover: 0 6px 20px -8px rgb(20 20 20 / 0.18);
 
   /* ---- Huruf judul ---- */
-  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   /* ---- Motion ---- */
   --ease-snap: cubic-bezier(0.2, 0, 0, 1);
@@ -307,8 +331,10 @@ body[data-home-closing] [data-footer-cta] { display: none; }
   .kss-label   { @apply text-meta font-semibold; }
   /* orange-800: lolos kontras juga di atas blok warna */
   .kss-eyebrow { @apply inline-flex items-center gap-2 text-meta font-semibold text-orange-800; }
-  .kss-price   { @apply font-mono font-semibold tracking-tight tabular-nums; }
-  .kss-num     { @apply font-mono tracking-tight tabular-nums; }
+  /* Harga & angka: huruf isi tebal dengan angka tabular. Mono hanya untuk kode (kss-code). */
+  .kss-price   { @apply font-sans font-bold tabular-nums; }
+  .kss-num     { @apply font-sans tabular-nums; }
+  .kss-code    { @apply font-mono tracking-tight tabular-nums; }
   .kss-link    { @apply font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors duration-150 hover:decoration-orange-600; }
 
   /* ---------- Tombol (semua pil, h-10 default, 13px) ---------- */
@@ -382,9 +408,9 @@ body[data-home-closing] [data-footer-cta] { display: none; }
   .kss-spec-pill { @apply inline-flex h-5 items-center rounded-full border border-line bg-white px-2 text-[11px] font-medium leading-none tabular-nums text-zinc-700; }
 
   /* Delta tag upgrade (kontras sudah lolos 4.5:1) */
-  .kss-delta-included { @apply inline-flex h-6 items-center rounded-xs bg-zinc-100 px-2 font-mono text-meta text-zinc-600 tabular-nums; }
-  .kss-delta-plus     { @apply inline-flex h-6 items-center rounded-xs border border-amber-700/30 bg-amber-50 px-2 font-mono text-meta font-semibold text-amber-800 tabular-nums; }
-  .kss-delta-minus    { @apply inline-flex h-6 items-center rounded-xs border border-emerald-700/25 bg-emerald-50 px-2 font-mono text-meta font-semibold text-emerald-700 tabular-nums; }
+  .kss-delta-included { @apply inline-flex h-6 items-center rounded-xs bg-zinc-100 px-2 text-meta font-semibold text-zinc-600 tabular-nums; }
+  .kss-delta-plus     { @apply inline-flex h-6 items-center rounded-xs border border-amber-700/30 bg-amber-50 px-2 text-meta font-semibold text-amber-800 tabular-nums; }
+  .kss-delta-minus    { @apply inline-flex h-6 items-center rounded-xs border border-emerald-700/25 bg-emerald-50 px-2 text-meta font-semibold text-emerald-700 tabular-nums; }
 
   /* FPS telemetry */
   .kss-fps-track { @apply h-1 w-full overflow-hidden bg-zinc-200; }
