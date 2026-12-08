@@ -147,7 +147,7 @@ export function CheckoutClient({ canPay, address }: { canPay: boolean; address: 
         <Field label="Catatan (opsional)" name="notes" maxLength={500} />
       </div>
 
-      <aside className="space-y-3 rounded-lg border border-line bg-white p-4 lg:sticky lg:top-24">
+      <aside className="space-y-3 rounded-lg border border-line bg-white p-4 lg:sticky lg:top-32">
         {current ? (
           <>
             <ul className="divide-y divide-line">

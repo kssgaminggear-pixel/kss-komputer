@@ -100,7 +100,7 @@ export default function PaketRakitanPage({ packages, title }: PaketRakitanClient
         </div>
       </header>
 
-      <div className="border-b border-line bg-paper lg:sticky lg:top-[57px] lg:z-30">
+      <div className="border-b border-line bg-paper lg:sticky lg:top-[106px] lg:z-30">
         <div className="kss-container flex flex-col gap-2 py-3 lg:flex-row lg:items-center lg:gap-4">
           <ul
             aria-label="Budget"

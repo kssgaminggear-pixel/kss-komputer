@@ -283,7 +283,7 @@ export default async function JasaDetailPage({ params }: JasaDetailPageProps) {
             )}
           </div>
 
-          <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
+          <aside className="hidden lg:sticky lg:top-32 lg:block lg:self-start">
             <div id={formId} data-booking-form className="scroll-mt-24 rounded-lg border border-line bg-white p-5">
               <h2 className="font-display text-xl font-bold text-ink">Booking jadwal</h2>
               <p className="mb-4 mt-1 text-body-sm text-zinc-600">Isi form singkat, lalu pesan WhatsApp terbuka otomatis.</p>

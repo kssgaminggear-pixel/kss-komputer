@@ -85,7 +85,7 @@ export default function PaketDetailContent({
           />
         </div>
 
-        <aside className="contents lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4 lg:self-start">
+        <aside className="contents lg:sticky lg:top-32 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4 lg:self-start">
           <div className="order-2 min-w-0">
             <p className="kss-eyebrow">PC rakitan siap pakai</p>
             <h1 className="mt-2 font-sans text-h1-product text-balance text-ink">

@@ -183,7 +183,7 @@ export function TokoCatalog({
 
   return (
     <div className="flex flex-col">
-      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-16">
+      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-16 lg:top-[106px]">
         <div className="relative min-w-0 flex-1">
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
@@ -252,16 +252,16 @@ export function TokoCatalog({
 
       {/* Desktop: sidebar filter di kiri; HP/tablet: chip dan laci Filter. */}
       <div className="lg:mt-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-6">
-      <aside aria-label="Filter toko" className="hidden lg:sticky lg:top-36 lg:block" data-filter-sidebar>
+      <aside aria-label="Filter toko" className="hidden lg:sticky lg:top-44 lg:block" data-filter-sidebar>
         {jenisButtons && (
-          <div className="border-b border-line pb-4">
+          <div className="border-b border-line pb-4 [&_button]:h-9 [&_button]:px-3.5 [&_button]:text-[13px]">
             <p className="mb-2 text-body-sm font-semibold text-ink">Jenis</p>
             {jenisButtons}
           </div>
         )}
         <div className="pt-4">
           <p className="mb-1 text-body-sm font-semibold text-ink">Etalase</p>
-          <ul className="max-h-[calc(100svh-16rem)] overflow-y-auto pr-1">
+          <ul className="max-h-[calc(100svh-20rem)] overflow-y-auto pr-1">
             {activeShelf && (
               <li>
                 <Link href={shelfHref()} className="flex min-h-9 items-center px-2 text-body-sm font-semibold text-ink hover:underline">

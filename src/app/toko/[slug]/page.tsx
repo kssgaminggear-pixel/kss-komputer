@@ -117,7 +117,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         {/* PDP gaya marketplace: foto (5/12), info (4/12), kotak beli lengket (3/12). HP: foto, harga, nama. */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <div className="min-w-0 max-lg:mx-auto max-lg:w-full max-lg:max-w-[600px] lg:sticky lg:top-28 lg:col-span-5">
+          <div className="min-w-0 max-lg:mx-auto max-lg:w-full max-lg:max-w-[600px] lg:sticky lg:top-32 lg:col-span-5">
             <Morph name={`produk-${product.slug}`}>
               <div>
                 <Gallery variant="square" images={[{ src: product.image, alt: product.name }]} />
@@ -145,7 +145,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
-                Bisa diambil di toko Mangga Dua
+                Toko fisik di Mangga Dua, Jakarta
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </details>
           </div>
 
-          <aside aria-label="Beli produk" className="min-w-0 lg:sticky lg:top-28 lg:col-span-3">
+          <aside aria-label="Beli produk" className="min-w-0 lg:sticky lg:top-32 lg:col-span-3">
             <div className="kss-card p-4">
               <p className="text-body-sm font-semibold text-ink">Atur pembelian</p>
               <div className="mt-2 flex items-baseline justify-between gap-2 border-b border-line pb-3">
