@@ -158,8 +158,12 @@ test.describe('editor admin', () => {
     await page.goto('/admin/media/slot');
     await page.waitForLoadState('networkidle');
     const row = page.getByRole('listitem').filter({ hasText: 'home.konsultasi' }).first();
+    await expect(row.locator('[data-media-spec]')).toContainText('1920 × 1080 px (16:9)');
     await row.getByRole('button', { name: 'Ganti gambar' }).click();
     await page.getByRole('tab', { name: /Bawaan/ }).click().catch(() => undefined);
+    // Pustaka menampilkan ukuran tiap gambar dan tanda rasio yang pas.
+    await expect(page.getByRole('dialog').locator('[data-media-spec]')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('Pas').first()).toBeVisible();
     await page.getByRole('dialog').getByRole('button').filter({ has: page.locator('img') }).nth(3).click();
     await expect(row.getByText('Diganti')).toBeVisible();
     await publish(page);

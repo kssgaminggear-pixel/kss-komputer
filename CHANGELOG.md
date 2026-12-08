@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (admin: ukuran gambar)
+- Setiap tombol ganti gambar di admin menampilkan ukuran ideal tempatnya (piksel + rasio + catatan potongan), dari `src/lib/media/specs.ts`: hero desktop/HP, banner, jasa, paket, slot, Tentang kami, dan gambar bagikan (SEO).
+- Pustaka media menampilkan ukuran tiap gambar dengan tanda "Pas"/"Rasio beda"; unggah baru memberi tahu ukuran berkas, rasio yang tidak cocok, atau gambar yang terlalu kecil.
+- Editor hero menampilkan ukuran dan format video slide (video belum bisa diunggah dari admin).
+
 ### Added (hosting sendiri di PC toko)
 - `MEDIA_DIR`: foto unggahan disimpan di folder disk saat memakai Postgres sendiri (tanpa Vercel Blob); `/api/media/[...key]` menyajikannya bila penyimpanan disk aktif.
 - `TRUSTED_PROXY=cloudflare`: IP pengunjung untuk batas percobaan diambil dari `cf-connecting-ip`; semua rute memakai `src/lib/client-ip.ts`.

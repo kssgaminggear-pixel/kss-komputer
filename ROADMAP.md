@@ -34,6 +34,8 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 - [x] WP B2 `[A]` Admin shell baru + CMS slide hero, banner promo, pengumuman, pustaka media
   (unggah), pratinjau draf dan terbitkan. ∥ A2 (tayang PR #91; teruji di mode lokal.
   Belum: preview mode demo, unggah Blob sungguhan, unggah video, varian ukuran gambar, pencarian di bilah atas admin)
+  - [x] Panduan ukuran ideal di setiap tombol ganti gambar + ukuran/kecocokan rasio di pustaka dan unggah (2026-12-08).
+  - [ ] Unggah video hero dari admin (kini hanya panduan ukuran video).
 - [ ] Selidiki: di `next start` lokal, kunjungan kedua kadang menahan prefetch ~30 dtk (`/toko`, juga
   `/` dan `/paket-rakitan`; terjadi pula di `main` sebelum B2). Periksa di produksi sebelum penyimpanan aktif.
 - [x] WP A2 `[A]` Redesign Paket, detail paket (galeri, tab 3D, bilah beli HP), Toko, produk Toko. ∥ B2

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ImagePlus, Loader2, Upload } from 'lucide-react';
 import type { LibraryItem } from '@/lib/media/library';
 import { MAX_IMAGE_BYTES, MAX_IMAGE_EDGE } from '@/lib/media/sniff';
+import { fitsSpec, specLabel, type MediaSpec } from '@/lib/media/specs';
 import { Field, SelectField } from './Field';
 
 /** Perkecil di browser sebelum unggah; bila gagal, berkas asli dikirim dan server yang menilai. */
@@ -23,9 +24,10 @@ async function shrink(file: File): Promise<Blob> {
   }
 }
 
-export function UploadForm({ onUploaded }: { onUploaded: (item: LibraryItem) => void }) {
+export function UploadForm({ onUploaded, spec }: { onUploaded: (item: LibraryItem) => void; spec?: MediaSpec }) {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState('');
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [alt, setAlt] = useState('');
   const [origin, setOrigin] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38,8 +40,11 @@ export function UploadForm({ onUploaded }: { onUploaded: (item: LibraryItem) => 
     if (!next) return;
     setError('');
     setFile(next);
+    setSize(null);
     setPreview(URL.createObjectURL(next));
   };
+  const fit = spec && size ? fitsSpec(spec, size.width, size.height) : null;
+  const small = spec && size ? Math.max(size.width / spec.width, size.height / spec.height) < 0.6 : false;
 
   const upload = async () => {
     if (!file) return;
@@ -57,6 +62,7 @@ export function UploadForm({ onUploaded }: { onUploaded: (item: LibraryItem) => 
         return;
       }
       setFile(null);
+      setSize(null);
       setPreview('');
       setAlt('');
       setOrigin('');
@@ -87,12 +93,29 @@ export function UploadForm({ onUploaded }: { onUploaded: (item: LibraryItem) => 
       >
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element -- pratinjau berkas lokal (blob:), bukan aset situs
-          <img src={preview} alt="" className="max-h-44 rounded-sm object-contain" />
+          <img
+            src={preview}
+            alt=""
+            className="max-h-44 rounded-sm object-contain"
+            onLoad={(event) => setSize({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
+          />
         ) : (
           <ImagePlus aria-hidden className="h-6 w-6 text-ink-soft" />
         )}
         <span className="text-body-sm font-semibold text-ink">{file ? file.name : 'Pilih atau seret foto ke sini'}</span>
-        <span className="text-meta text-zinc-500">JPEG, PNG, WebP, atau AVIF</span>
+        <span className="text-meta text-zinc-500">
+          JPEG, PNG, WebP, atau AVIF{spec ? ` · ideal ${specLabel(spec)}` : ''}
+        </span>
+        {size && (
+          <span className="text-meta" data-upload-size>
+            <span className="kss-num text-ink">
+              {size.width} × {size.height} px
+            </span>
+            {fit === true && !small && <span className="font-semibold text-ink"> · pas</span>}
+            {fit === false && <span className="font-semibold text-orange-700"> · rasio beda, sebagian gambar akan terpotong</span>}
+            {small && <span className="font-semibold text-orange-700"> · terlalu kecil, bisa terlihat buram</span>}
+          </span>
+        )}
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp,image/avif"

@@ -3,6 +3,7 @@
 import React from 'react';
 import { ContentEditor } from '@/components/admin/ContentEditor';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { slotSpec } from '@/lib/media/specs';
 import { SlotImage } from '@/components/ui/SlotImage';
 import type { EditorData } from '@/lib/content/editor';
 import type { MediaRef, SlotOverrides } from '@/lib/content/types';
@@ -62,6 +63,7 @@ export function SlotEditor({ data, library }: { data: EditorData<'site.slots'>; 
                 <span className="flex flex-wrap gap-2">
                   <MediaPicker
                     label="Ganti gambar"
+                    spec={slotSpec(id)}
                     library={library}
                     disabled={disabled}
                     onPick={(item) => onChange({ ...value, [id]: toRef(item, nameOf(id)) })}

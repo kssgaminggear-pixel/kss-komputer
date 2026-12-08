@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { Field, SelectField } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { MEDIA_SPECS } from '@/lib/media/specs';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
@@ -166,6 +167,7 @@ export function PackageForm({
             <div className="mt-2">
               <MediaPicker
                 label="Tambah foto"
+                spec={MEDIA_SPECS.package}
                 library={photos}
                 disabled={!canEdit || pending || gallery.length >= 6}
                 onPick={(item) => {
