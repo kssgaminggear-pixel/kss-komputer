@@ -24,7 +24,6 @@
   --color-line: #ddd5c6;         /* hairline di paper */
   --color-line-soft: #e7e1d6;    /* border kartu produk grid */
   --color-surface: #ffffff;      /* kartu produk di area grid */
-  --color-price: #141414;        /* harga: ink, bukan orange */
   --color-rating: #f59e0b;       /* HANYA ikon bintang, non-teks */
   /* Blok warna seksi (V3). Tidak ada blok hijau agar tidak rancu dengan Tokopedia. */
   --color-block-clay: #f2dccb;   /* jasa */
@@ -326,6 +325,8 @@ body[data-home-closing] [data-footer-cta] { display: none; }
   /* ---------- Surface ---------- */
   .kss-card { @apply rounded-md border border-line bg-white; }
   .kss-card-hover { @apply transition-colors duration-150 ease-snap hover:border-zinc-400; }
+  /* Kartu produk grid (keputusan D6/D7): radius 12px, border lembut, bayangan halus saat hover di atas paper. */
+  .kss-product-card { @apply overflow-hidden rounded-[0.75rem] border border-line-soft bg-surface transition-[box-shadow,border-color] duration-150 ease-snap hover:border-line hover:shadow-hover; }
 
   /* ---------- Tipografi utilitas ---------- */
   .kss-label   { @apply text-meta font-semibold; }
@@ -403,6 +404,8 @@ body[data-home-closing] [data-footer-cta] { display: none; }
   .kss-tag-warn    { @apply border-amber-700/30 bg-amber-50 text-amber-800; }
   .kss-tag-danger  { @apply border-red-700/25 bg-red-50 text-red-700; }
   .kss-tag-on-dark { @apply border-zinc-700 bg-zinc-950 text-zinc-200; }
+  /* Badge info netral di atas foto (mis. "PC siap pakai"). */
+  .kss-tag-soft    { @apply border-line bg-white text-ink; }
 
   /* Spec pill (socket/RAM/watt) — tanpa harga */
   .kss-spec-pill { @apply inline-flex h-5 items-center rounded-full border border-line bg-white px-2 text-[11px] font-medium leading-none tabular-nums text-zinc-700; }

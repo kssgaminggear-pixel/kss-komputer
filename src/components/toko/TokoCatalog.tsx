@@ -438,7 +438,7 @@ function Grid({
   wide?: boolean;
 }) {
   return (
-    <ul className={`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 ${wide ? 'xl:grid-cols-6' : 'lg:grid-cols-4 lg:gap-4'}`}>
+    <ul className={`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4 ${wide ? 'xl:grid-cols-6' : 'xl:grid-cols-5'}`}>
       {items.map((item, index) => (
         <li key={item.key} className="min-w-0">
           <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" lcp={lcpFirst && index === 0} />

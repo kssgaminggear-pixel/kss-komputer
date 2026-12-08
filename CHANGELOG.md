@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP2: kartu dan grid)
+- Kartu produk Toko gaya marketplace: seluruh kartu jadi tautan ke detail, foto 1:1 selebar kartu, radius 12px, border lembut, bayangan halus saat hover (D3, D6, D7).
+- Tombol Tokopedia penuh di kartu grid diganti tautan ringkas berwarna Tokopedia (tidak terpotong di HP); tombol penuh tetap di halaman detail.
+- Kartu paket tanpa bingkai gelap bermotif PCB: foto unit di latar terang sebesar mungkin, badge "PC siap pakai" dan "Unggulan" (pengganti bingkai orange).
+- Grid Toko 2/3/4/5 kolom (6 saat lebar), kerangka kartu `CardSkeleton` saat memuat.
+
 ### Changed (redesign marketplace WP1: tipografi)
 - Huruf isi dan harga diganti Plus Jakarta Sans (angka tabular terverifikasi); Geist Mono kini hanya untuk kode pesanan/servis/invoice (`kss-code`).
 - Skala tipe baru (HP 390 → desktop 1440): judul display/bab 700 dengan tracking dilonggarkan, token baru `text-h1-product`, `text-card-name`, `text-price-xl`, `text-price`, `text-price-sm`.
