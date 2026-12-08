@@ -5,6 +5,7 @@ import { ContentEditor } from '@/components/admin/ContentEditor';
 import { Field, SelectField } from '@/components/admin/Field';
 import { ListRows } from '@/components/admin/ListRows';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { MEDIA_SPECS, type MediaSpec } from '@/lib/media/specs';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { EditorData } from '@/lib/content/editor';
 import { ABOUT_AREA_ICONS, type AboutContent, type MediaRef } from '@/lib/content/types';
@@ -50,8 +51,10 @@ function ImagePicker({
   disabled,
   onPick,
   onReset,
+  spec,
 }: {
   label: string;
+  spec: MediaSpec;
   src?: string;
   alt: string;
   custom: boolean;
@@ -67,7 +70,7 @@ function ImagePicker({
         <MediaImage src={src} alt={alt} sizes="240px" />
       </span>
       <div className="mt-2 flex flex-wrap gap-2">
-        <MediaPicker label="Ganti gambar" library={library} onPick={onPick} disabled={disabled} />
+        <MediaPicker label="Ganti gambar" spec={spec} library={library} onPick={onPick} disabled={disabled} />
         {custom && (
           <button type="button" onClick={onReset} disabled={disabled} className="min-h-11 px-2 text-body-sm font-semibold underline underline-offset-4">
             Pakai gambar bawaan
@@ -97,6 +100,7 @@ export function AboutEditor({ data, library }: { data: EditorData<'page.about'>;
               <Field label="Kalimat pembuka" value={value.hero.body} onChange={(body) => set({ hero: { ...value.hero, body } })} error={errors['hero.body']} max={200} multiline />
               <ImagePicker
                 label="Gambar utama"
+                spec={MEDIA_SPECS.aboutHero}
                 src={value.hero.image?.desktop ?? getSlot('home.hero.rakit')?.desktop}
                 alt={value.hero.image?.alt ?? getSlot('home.hero.rakit')?.alt ?? ''}
                 custom={Boolean(value.hero.image)}
@@ -129,6 +133,7 @@ export function AboutEditor({ data, library }: { data: EditorData<'page.about'>;
                   <Field label="Isi" value={item.body} onChange={(body) => patch({ body })} error={errors[`standards.${index}.body`]} max={200} multiline />
                   <ImagePicker
                     label="Gambar"
+                    spec={MEDIA_SPECS.card}
                     src={item.image?.desktop ?? getSlot(item.slot)?.desktop}
                     alt={item.image?.alt ?? getSlot(item.slot)?.alt ?? ''}
                     custom={Boolean(item.image)}

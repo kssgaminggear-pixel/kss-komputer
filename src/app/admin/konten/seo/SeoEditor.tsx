@@ -4,6 +4,7 @@ import React from 'react';
 import { ContentEditor } from '@/components/admin/ContentEditor';
 import { Field } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { MEDIA_SPECS } from '@/lib/media/specs';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { EditorData } from '@/lib/content/editor';
 import { SEO_PAGE_IDS, type SeoOverrides, type SeoPageId } from '@/lib/content/types';
@@ -73,7 +74,7 @@ export function SeoEditor({ data, library }: { data: EditorData<'site.seo'>; lib
                       <p className="text-body-sm text-ink-soft">{id === 'home' ? 'Memakai gambar bawaan situs.' : 'Mengikuti gambar bawaan situs (isian Beranda).'}</p>
                     )}
                     <div className="mt-2 flex flex-wrap gap-2">
-                      <MediaPicker label="Pilih gambar" library={library} onPick={(item: LibraryItem) => patch(id, { ogImage: item.url })} disabled={disabled} />
+                      <MediaPicker label="Pilih gambar" spec={MEDIA_SPECS.social} library={library} onPick={(item: LibraryItem) => patch(id, { ogImage: item.url })} disabled={disabled} />
                       {entry.ogImage && (
                         <button type="button" onClick={() => patch(id, { ogImage: undefined })} disabled={disabled} className="min-h-11 px-2 text-body-sm font-semibold underline underline-offset-4">
                           Pakai gambar bawaan

@@ -6,6 +6,7 @@ import { ContentEditor, type FormProps } from '@/components/admin/ContentEditor'
 import { DevicePreview, PreviewMedia, type Device } from '@/components/admin/DevicePreview';
 import { Field, SelectField } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { HERO_VIDEO_SPEC, MEDIA_SPECS } from '@/lib/media/specs';
 import { ScheduleFields, scheduleTag } from '@/components/admin/ScheduleFields';
 import { SortableList, move } from '@/components/admin/SortableList';
 import { MediaImage } from '@/components/ui/MediaImage';
@@ -94,8 +95,8 @@ function SlideForm({
           </span>
         </div>
         <div className="mt-2 flex flex-wrap gap-2">
-          <MediaPicker label="Ganti gambar" library={library} onPick={pickMain} disabled={disabled} />
-          <MediaPicker label="Gambar khusus HP" library={library} onPick={pickMobile} disabled={disabled} />
+          <MediaPicker label="Ganti gambar" spec={MEDIA_SPECS.heroDesktop} library={library} onPick={pickMain} disabled={disabled} />
+          <MediaPicker label="Gambar khusus HP" spec={MEDIA_SPECS.heroMobile} library={library} onPick={pickMobile} disabled={disabled} />
           {media.mobile && (
             <button type="button" onClick={() => setMedia({ mobile: undefined })} className="min-h-11 px-2 text-body-sm font-semibold underline underline-offset-4">
               Hapus gambar HP
@@ -112,6 +113,17 @@ function SlideForm({
         ) : (
           <p className="mt-2 text-meta text-ink-soft">Slide ini memakai gambar diam.</p>
         )}
+        <details className="mt-2 text-meta text-ink-soft" data-video-spec>
+          <summary className="cursor-pointer font-semibold text-ink">Ukuran video slide</summary>
+          <ul className="mt-1 space-y-0.5 pl-4">
+            <li>
+              Desktop <span className="kss-num text-ink">{HERO_VIDEO_SPEC.desktop}</span>, HP{' '}
+              <span className="kss-num text-ink">{HERO_VIDEO_SPEC.mobile}</span>
+            </li>
+            <li>{HERO_VIDEO_SPEC.rules}</li>
+            <li>Video belum bisa diunggah dari admin; kirim berkasnya ke tim teknis.</li>
+          </ul>
+        </details>
       </div>
 
       <Field label="Teks alternatif gambar" value={media.alt} onChange={(alt) => setMedia({ alt })} error={error('media.alt')} max={200} />

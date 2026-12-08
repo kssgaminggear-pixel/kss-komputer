@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Field } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { MEDIA_SPECS } from '@/lib/media/specs';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
 import { ServiceMedia } from '@/components/service/ServiceMedia';
 import { SlotImage } from '@/components/ui/SlotImage';
@@ -85,6 +86,7 @@ export function ServiceForm({
           <div className="flex flex-wrap gap-2">
             <MediaPicker
               label="Ganti gambar"
+              spec={MEDIA_SPECS.service}
               library={library}
               disabled={!canEdit || pending}
               onPick={(item) => {

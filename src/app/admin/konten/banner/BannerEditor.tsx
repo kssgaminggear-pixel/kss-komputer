@@ -6,6 +6,7 @@ import { ContentEditor, type FormProps } from '@/components/admin/ContentEditor'
 import { DevicePreview, PreviewMedia } from '@/components/admin/DevicePreview';
 import { Field, SelectField } from '@/components/admin/Field';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { MEDIA_SPECS } from '@/lib/media/specs';
 import { ScheduleFields, scheduleTag } from '@/components/admin/ScheduleFields';
 import { SortableList, move } from '@/components/admin/SortableList';
 import { MediaImage } from '@/components/ui/MediaImage';
@@ -62,8 +63,7 @@ function BannerForm({
           <MediaImage src={banner.media.desktop} alt={banner.media.alt} sizes="520px" />
         </span>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <MediaPicker label="Ganti gambar" library={library} disabled={disabled} onPick={(item) => onChange({ media: media(item) })} />
-          <span className="text-meta text-ink-soft">Rasio 2:1; sisi lain terpotong.</span>
+          <MediaPicker label="Ganti gambar" spec={MEDIA_SPECS.banner} library={library} disabled={disabled} onPick={(item) => onChange({ media: media(item) })} />
         </div>
       </div>
       <Field
@@ -124,6 +124,7 @@ export function BannerEditor({ data, library }: { data: EditorData<'promo.banner
             <div className="flex flex-wrap gap-2">
               <MediaPicker
                 label="Tambah banner"
+                spec={MEDIA_SPECS.banner}
                 library={library}
                 disabled={disabled || value.length >= 8}
                 onPick={(item) => {
