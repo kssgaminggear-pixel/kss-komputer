@@ -62,6 +62,8 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
   penyedia asli, menunggu akun pemilik; langkah di docs/PAYMENT_GATEWAY.md)
 - [ ] WP E `[C]` Aktivasi produksi: pemilik menyiapkan database, penyimpanan file, kunci gateway,
   legal L1–L3; migrasi, klaim akun pemilik, uji E2E preview, lalu aktif.
+  Keputusan 2026-12-08: tanpa layanan berbayar, hosting di PC toko (Postgres lokal, folder foto,
+  Cloudflare Tunnel). Kode dan skrip siap (docs/SELF_HOSTING.md); menunggu pemasangan pemilik.
 
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
 baru tetap berjalan (mode `off`) · `check:price` lulus.

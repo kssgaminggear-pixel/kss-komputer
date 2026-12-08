@@ -1,10 +1,11 @@
 import 'server-only';
 import { headers } from 'next/headers';
 import { SITE_URL } from '@/lib/constants';
+import { clientIp } from '@/lib/client-ip';
 
 export async function requestMeta(): Promise<{ ip: string; ua?: string }> {
   const list = await headers();
-  const ip = list.get('x-forwarded-for')?.split(',')[0]?.trim() || list.get('x-real-ip') || 'unknown';
+  const ip = clientIp(list);
   return { ip, ua: list.get('user-agent') ?? undefined };
 }
 

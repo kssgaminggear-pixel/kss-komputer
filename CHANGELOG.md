@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added (hosting sendiri di PC toko)
+- `MEDIA_DIR`: foto unggahan disimpan di folder disk saat memakai Postgres sendiri (tanpa Vercel Blob); `/api/media/[...key]` menyajikannya bila penyimpanan disk aktif.
+- `TRUSTED_PROXY=cloudflare`: IP pengunjung untuk batas percobaan diambil dari `cf-connecting-ip`; semua rute memakai `src/lib/client-ip.ts`.
+- Skrip Windows `scripts/selfhost/` (jalan otomatis dan nyala ulang, update, cadangan harian `pg_dump` + foto, cron pembayaran, pendaftaran Task Scheduler) dan panduan `docs/SELF_HOSTING.md`.
+
 ### Added (CS memakai Claude)
 - Penyedia CS `anthropic` lewat SDK resmi `@anthropic-ai/sdk` (`src/lib/cs-anthropic.ts`): aktif bila `ANTHROPIC_API_KEY` ada dan `CS_AI_PROVIDER` bukan `9router`; model `CS_AI_MODEL`, default `claude-haiku-5-5`. Stream `messages.stream` (`max_tokens` 4096, effort `low`), hanya `text_delta` diteruskan dalam format SSE yang sama, refusal dijawab dengan arahan WhatsApp, galat SDK bertipe dipetakan ke jawaban lama tanpa detail, stream dibatalkan saat klien memutus. Jalur 9Router tetap utuh.
 - Kesehatan CS untuk Claude memakai `models.retrieve` (tanpa memanggil model berbayar, timeout 4 detik); bentuk `/api/health` tidak berubah.

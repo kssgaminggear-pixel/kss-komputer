@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { clientIp } from '@/lib/client-ip';
 import { listPackages, listServices } from '@/lib/catalog/live';
 import { getContent } from '@/lib/content/get';
 import { DEFAULT_CONTACT } from '@/lib/contact';
@@ -453,8 +454,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Body JSON tidak valid.' }, { status: 400 });
   }
 
-  const forwarded = request.headers.get('x-forwarded-for') || '';
-  const ip = forwarded.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
+  const ip = clientIp(request.headers);
   if (isRateLimited(ip)) {
     return NextResponse.json(
       { error: 'RATE_LIMITED', message: 'Terlalu banyak pesan. Tunggu sebentar atau lanjut ke WhatsApp.' },

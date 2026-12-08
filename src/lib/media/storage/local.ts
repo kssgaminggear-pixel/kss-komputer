@@ -1,4 +1,7 @@
-/** Unggahan ke disk (`.data/uploads`), disajikan GET /api/media/[...key]. Hanya mode lokal/demo. */
+/**
+ * Unggahan ke disk, disajikan GET /api/media/[...key]. Folder: `MEDIA_DIR` (hosting
+ * sendiri dengan Postgres), atau `.data/uploads` di mode lokal, atau folder sementara di demo.
+ */
 import 'server-only';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -9,6 +12,8 @@ import type { MediaStorage } from './types';
 const KEY = /^\d{4}\/\d{2}\/[a-z0-9-]+\.webp$/;
 
 function root(): string {
+  const dir = process.env.MEDIA_DIR?.trim();
+  if (dir) return path.resolve(/* turbopackIgnore: true */ dir);
   // Preview demo berjalan di fungsi serverless: hanya folder sementara yang bisa ditulis.
   return getStorageStatus().mode === 'demo'
     ? path.join(os.tmpdir(), 'kss-uploads')

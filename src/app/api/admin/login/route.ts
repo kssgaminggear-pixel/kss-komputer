@@ -6,6 +6,7 @@ import { SESSION_POLICY, hashToken, sessionCookie } from '@/lib/auth/session';
 import { getRepos } from '@/lib/data';
 import { ConflictError } from '@/lib/data/errors';
 import { getStorageStatus } from '@/lib/data/mode';
+import { clientIp } from '@/lib/client-ip';
 
 const WINDOW_MS = 5 * 60_000;
 const MAX_ATTEMPTS = 5;
@@ -37,11 +38,6 @@ function fail(status: number, error: string, message?: string) {
 
 const tooMany = () => fail(429, 'RATE_LIMITED', 'Terlalu banyak percobaan. Tunggu 5 menit.');
 
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for') || '';
-  return forwarded.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
-}
-
 const field = (body: Record<string, unknown>, name: string): string =>
   typeof body[name] === 'string' ? (body[name] as string) : '';
 
@@ -51,7 +47,7 @@ export async function POST(request: Request) {
     return fail(503, 'ADMIN_NOT_CONFIGURED', 'Admin belum dikonfigurasi di server.');
   }
 
-  const ip = clientIp(request);
+  const ip = clientIp(request.headers);
   if (shared && isRateLimited(ip)) return tooMany();
 
   let body: Record<string, unknown>;
