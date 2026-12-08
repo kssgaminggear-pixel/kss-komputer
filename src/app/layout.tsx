@@ -165,7 +165,7 @@ export default async function RootLayout({
         </div>
         {/* Tinggi sama dengan navbar asli (tes: tests/visual/navbar-tinggi.spec.ts) agar konten tidak terdorong saat navbar tiba. */}
         <div data-site-chrome className="contents">
-          <Suspense fallback={<div aria-hidden className="h-[57px] sm:h-[89px] md:h-[97px]" />}>
+          <Suspense fallback={<div aria-hidden className="h-[57px] sm:h-[89px] lg:h-[138px]" />}>
             <Navbar
               serviceLinks={serviceLinks}
               shopLinks={shopLinks}

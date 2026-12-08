@@ -183,7 +183,8 @@ export function TokoCatalog({
 
   return (
     <div className="flex flex-col">
-      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-16 lg:top-[106px]">
+      {grouped && banner && <div className="hidden lg:block [&>div]:mt-0 [&>div]:mb-2 [&>div]:max-w-3xl">{banner}</div>}
+      <div className="sticky top-14 z-30 -mx-4 flex gap-2 bg-paper px-4 py-1.5 sm:mx-0 sm:px-0 md:top-[57px] lg:top-[106px]">
         <div className="relative min-w-0 flex-1">
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <input
@@ -410,7 +411,6 @@ export function TokoCatalog({
               </div>
               <Grid items={paket} highlightKey={highlightKey} lcpFirst wide />
               {banner && <div className="lg:hidden">{banner}</div>}
-              {banner && <div className="-order-1 hidden lg:block [&>div]:mt-0 [&>div]:mb-2 [&>div]:max-w-3xl">{banner}</div>}
               <h2 className="mt-8 text-title text-ink">Produk toko</h2>
             </>
           )}

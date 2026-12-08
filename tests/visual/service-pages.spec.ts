@@ -73,7 +73,9 @@ test('pindah antarjasa lalu keluar: bar aksi tetap benar', async ({ page }) => {
   await expect(page).not.toHaveURL(/upgrade-ssd-nvme/);
   const bar = page.locator('[data-action-bar]:visible');
   await expect(bar).toHaveCount(1);
-  await page.locator('nav.fixed').getByRole('link', { name: 'Toko' }).click();
-  await expect(page).toHaveURL(/\/toko$/);
+  // D5: tab bawah tersembunyi selama bar aksi tampil, jadi keluar lewat logo header.
+  await expect(page.locator('[data-bottom-nav]')).toBeHidden();
+  await page.locator('header a[href="/"]').first().click();
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('[data-action-bar-active]')).toHaveCount(0);
 });

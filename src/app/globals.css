@@ -429,7 +429,8 @@ body[data-home-closing] [data-footer-cta] { display: none; }
 @media (max-width: 767px) {
   body:has([data-action-bar]) main:has([data-action-bar-active]) ~ footer { padding-bottom: 4rem; }
   /* Keputusan D5: tab bawah disembunyikan saat halaman punya bar beli; bar turun ke dasar layar. */
-  body:has([data-action-bar-active]) [data-bottom-nav] { display: none; }
+  /* visibility, bukan display:none: elemen bernama view-transition yang hilang dari tata letak membatalkan animasi pindah halaman. */
+  body:has([data-action-bar-active]) [data-bottom-nav] { visibility: hidden; pointer-events: none; }
   body:has([data-action-bar-active]) [data-action-bar] { bottom: env(safe-area-inset-bottom); }
 }
 
