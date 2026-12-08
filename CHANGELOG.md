@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP4: halaman detail)
+- Detail produk Toko 3 kolom di desktop: foto, info (nama `text-h1-product`, harga besar, stok, baris info pembelian berikon), kotak beli lengket (keranjang, Tokopedia, WhatsApp). Di HP urutannya foto, harga, nama.
+- Deskripsi produk memakai accordion bergaya (chevron), terbuka secara bawaan.
+- Detail paket: foto unit di panggung terang tanpa bingkai PCB (tetap tidak diperbesar melebihi ukuran asli), nama dan harga memakai skala baru.
+
 ### Changed (redesign marketplace WP3: header dan navigasi)
 - Header gaya marketplace (D4): logo kiri, kolom cari lebar (membuka pencarian cepat, Ctrl+K), aksi di kanan; baris kategori desktop (Jasa & servis, Toko, Paket PC, Konsultasi, Tentang kami) dengan garis bawah ink saat aktif.
 - Tombol CS selalu tampil (WhatsApp bila CS mati) agar lebar header stabil; hamburger HP dihapus karena menu lain ada di tab bawah.

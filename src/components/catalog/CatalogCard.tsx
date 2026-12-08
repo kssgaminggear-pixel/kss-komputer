@@ -53,7 +53,7 @@ function PaketCard({
           <span data-zoom className="absolute inset-0 flex items-end justify-center pt-6">
             {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
             <Morph name={`paket-${item.href.split('/').pop()}`}>
-              <span className={`relative block aspect-[4/5] ${wide ? 'h-[92%] max-h-[330px]' : 'h-[88%]'}`}>
+              <span className={`relative block aspect-[4/5] ${wide ? 'h-[92%] max-h-[300px]' : 'h-[88%] max-h-[300px]'}`}>
                 <MediaImage src={item.image} alt="" sizes={wide ? '264px' : '200px'} className="object-contain object-bottom" fallbackLabel="Foto menyusul" lcp={lcp} />
               </span>
             </Morph>

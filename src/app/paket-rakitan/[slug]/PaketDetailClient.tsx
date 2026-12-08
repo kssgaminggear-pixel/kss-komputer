@@ -88,7 +88,7 @@ export default function PaketDetailContent({
         <aside className="contents lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4 lg:self-start">
           <div className="order-2 min-w-0">
             <p className="kss-eyebrow">PC rakitan siap pakai</p>
-            <h1 className="mt-2 text-h1-page text-balance text-ink">
+            <h1 className="mt-2 font-sans text-h1-product text-balance text-ink">
               {/* Tiap kata utuh agar "i9-14900K" tidak patah di tanda hubung. */}
               {pkg.name.split(' ').map((word, index) => (
                 <React.Fragment key={index}>
@@ -110,7 +110,7 @@ export default function PaketDetailContent({
 
           <div id={orderId} data-order-card className="kss-card-float order-4 scroll-mt-24 border border-line p-5">
             <span className="kss-label block text-zinc-600">Total harga paket siap pakai</span>
-            <Price value={pkg.totalBundlePrice} className="text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-ink" />
+            <Price value={pkg.totalBundlePrice} className="text-price-xl text-ink" />
             <p className="text-body-sm text-ink">Sudah termasuk perakitan dan instalasi</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               <button type="button" onClick={handleWhatsAppCheckout} className="kss-btn-dark h-12 w-full text-sm">
@@ -203,7 +203,7 @@ export default function PaketDetailContent({
         summary={
           <>
             <span className="block text-meta text-zinc-600">Total paket</span>
-            <Price value={pkg.totalBundlePrice} className="text-lg text-ink" />
+            <Price value={pkg.totalBundlePrice} className="text-price-sm text-ink" />
           </>
         }
         action={
