@@ -64,8 +64,16 @@ export function hasRole(user: AdminUser, min: AdminRole | AdminRole[]): boolean 
   return Array.isArray(min) ? min.includes(user.role) : RANK[user.role] >= RANK[min];
 }
 
-/** 2FA wajib bagi pemilik dan staf hanya di database terkelola (`postgres`); selain itu opsional. */
-export function mfaRequired(role: AdminRole, mode = getStorageStatus().mode): boolean {
+/**
+ * 2FA wajib bagi pemilik dan staf hanya di database terkelola (`postgres`); selain itu opsional.
+ * `ADMIN_2FA=optional` menunda kewajiban itu atas keputusan pemilik (2FA tetap bisa dipasang).
+ */
+export function mfaRequired(
+  role: AdminRole,
+  mode = getStorageStatus().mode,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.ADMIN_2FA?.trim().toLowerCase() === 'optional') return false;
   return mode === 'postgres' && (role === 'owner' || role === 'staff');
 }
 

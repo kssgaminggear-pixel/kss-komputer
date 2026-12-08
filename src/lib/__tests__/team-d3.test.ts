@@ -42,6 +42,12 @@ describe('matriks izin (PLATFORM_PLAN 3.1)', () => {
     expect(mfaRequired('owner', 'local')).toBe(false);
     expect(mfaRequired('owner', 'off')).toBe(false);
   });
+
+  it('ADMIN_2FA=optional menunda kewajiban 2FA', () => {
+    expect(mfaRequired('owner', 'postgres', { ADMIN_2FA: 'optional' })).toBe(false);
+    expect(mfaRequired('staff', 'postgres', { ADMIN_2FA: 'optional' })).toBe(false);
+    expect(mfaRequired('owner', 'postgres', { ADMIN_2FA: 'required' })).toBe(true);
+  });
 });
 
 describe('TOTP dan kode cadangan', () => {
