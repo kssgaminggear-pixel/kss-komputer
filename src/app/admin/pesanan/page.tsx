@@ -49,7 +49,7 @@ async function Orders({ searchParams }: Props) {
             <li key={order.code}>
               <Link href={`/admin/pesanan/${order.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
                 <span className="min-w-0 flex-1">
-                  <span className="kss-num block text-body-sm font-semibold text-ink">{order.code}</span>
+                  <span className="kss-code block text-body-sm font-semibold text-ink">{order.code}</span>
                   <span className="block text-meta text-ink-soft">
                     {order.customerName} · {orderDate(order.createdAt)} · {order.fulfillment === 'pickup' ? 'Ambil' : 'Kirim'}
                   </span>

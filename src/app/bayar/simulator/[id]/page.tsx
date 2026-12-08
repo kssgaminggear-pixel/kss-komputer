@@ -26,7 +26,7 @@ async function Simulator({ params }: Props) {
       </p>
       <Visual />
       <section className="rounded-lg border border-line bg-white p-5">
-        <h1 className="kss-num text-title text-ink">{found.order.code}</h1>
+        <h1 className="kss-code text-title text-ink">{found.order.code}</h1>
         <Price value={found.payment.amountIdr} className="mt-1 text-3xl text-ink" />
         <SimulatorForm paymentId={found.payment.id} />
       </section>

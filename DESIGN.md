@@ -18,7 +18,7 @@ Ramah untuk orang awam yang datang membawa PC rusak, tetapi tetap terasa toko ko
 
 **Tambahan V4:**
 
-- **Skala besar:** hero memakai `text-display`, tiap bab dibuka `ChapterHeader` (nomor mono "01 / Jasa" + judul `text-chapter`).
+- **Skala besar:** hero memakai `text-display`, tiap bab dibuka `ChapterHeader` (nomor "01 / Jasa" + judul `text-chapter`).
 - **Bento dan kartu bergambar:** media 4:3 atau 1:1; teks di atas gambar hanya dengan scrim fungsional.
 - **Bab gelap** untuk 3D dan penutup, dengan motif jalur PCB (`PcbLines`, SVG 1px, opasitas rendah).
 - **Gerak:** `kss-reveal` (naik 12px saat digulir) dan `kss-zoom` (kartu naik 2px, foto 1,03). Mati pada gerak dikurangi.
@@ -46,26 +46,30 @@ Diganti dari v2: radius maks 6px, hero/footer wajib `zinc-950`, label mono upper
 - Dilarang: gradient dekoratif (satu-satunya pengecualian: scrim fungsional di bawah teks di atas foto), blur/glassmorphism, blok hijau/mint.
 ## 3. Tipografi
 
-Bricolage Grotesque (`--font-display`) hanya untuk H1/H2; Geist untuk isi; Geist Mono **hanya untuk angka**.
-Skala di `@theme` globals.css, minimum 11px:
+Keputusan pemilik 2026-12-08 (tinjauan UI, D1–D2): **Bricolage Grotesque** (`--font-display`, 700) untuk H1/H2; **Plus Jakarta Sans** (`--font-sans`) untuk isi, UI, dan harga; **Geist Mono hanya untuk kode** (pesanan, servis, invoice, id) lewat `kss-code`.
+Skala di `@theme` globals.css, nilai HP 390px → desktop 1440px, minimum 11px:
 
 | Token | Ukuran | Pakai untuk |
 |---|---|---|
-| `text-micro` | 11px | label mono uppercase |
-| `text-meta` | 12px | metadata, tombol kecil |
-| `text-body-sm` | 13px | deskripsi kartu |
-| `text-body` | 15px | paragraf |
-| `text-title` | 17px / 600 | judul kartu |
-| `text-h3` | 20px / 600 | judul blok |
-| `text-h2` | 26→36px / 700 | judul section |
-| `text-h1-page` | 30→44px / 800 | judul halaman |
-| `text-h1` | 34→56px / 800 | hero halaman dalam |
-| `text-chapter` | 36→72px / 800, tracking -0.035em | judul bab (V4) |
-| `text-display` | 44→88px / 800, tracking -0.035em | hero Beranda dan penutup (V4) |
+| `text-micro` | 11px / tracking 0.02em | badge |
+| `text-meta` | 12px | metadata, rating, terjual |
+| `text-body-sm` | 13→14px | deskripsi, sel tabel admin |
+| `text-body` | 15→16px | paragraf |
+| `text-card-name` | 13→14px | nama produk di kartu grid (2 baris) |
+| `text-title` | 15→16px / 600 | judul kartu |
+| `text-h3` | 17→20px / 600 | judul blok |
+| `text-h2` | 22→28px / 700 | judul seksi |
+| `text-h1-product` | 18→22px / 600, font isi | nama produk/paket di halaman detail |
+| `text-h1-page` | 26→36px / 700 | judul halaman |
+| `text-h1` | 30→48px / 700 | hero halaman dalam |
+| `text-chapter` | 32→56px / 700, tracking -0.02em | judul bab Beranda |
+| `text-display` | 40→72px / 700, tracking -0.025em | hero Beranda dan penutup |
+| `text-price-xl` | 26→32px / 800 | harga di halaman detail |
+| `text-price` | 15→16px / 700 | harga di kartu grid |
+| `text-price-sm` | 13→14px / 700 | harga di bar lengket, tabel admin |
 
-Headline sentence case, tracking negatif. Angka: `font-mono tabular-nums tracking-tight`, harga lewat komponen `Price` ("Rp" lebih kecil).
+Headline sentence case. Harga: komponen `Price` (`kss-price` = sans tebal + `tabular-nums`, "Rp" 0.72em tanpa redup, warna ink). Angka lain (tanggal, jumlah, statistik): `kss-num` (sans tabular). Kode: `kss-code` (mono).
 Paragraf `max-w-[52ch]`–`[60ch]`, judul `text-balance`.
-
 ## 4. Layout
 
 - Container `kss-container` (maks 1280px). Blok warna: `kss-block` + `kss-block-*` (menjorok dan membulat di desktop).

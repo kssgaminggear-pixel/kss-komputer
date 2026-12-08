@@ -29,7 +29,7 @@
 ## Visual V3 "Bengkel hangat" (detail: DESIGN.md; sumber kebenaran: src/app/globals.css)
 - Kanvas krem `paper`; seksi berganti blok warna clay/steel/butter/ink; pembatas gelombang halus.
 - Radius: kartu 14px, panel 20px, blok 28px; tombol/chip pil. Bayangan lembut hanya untuk kartu di atas blok warna.
-- Judul Bricolage Grotesque; mono hanya untuk angka, lewat komponen `Price`; pakai kelas `kss-*`.
+- Judul Bricolage Grotesque 700; isi dan harga Plus Jakarta Sans (harga lewat komponen `Price`, angka tabular); mono hanya untuk kode (`kss-code`); pakai kelas `kss-*`. Arah redesign marketplace 2026-12-08: `Claude outputs/ui-review-2026-12-08.md` (D1–D11 disetujui).
 - Satu aksi orange-700 per layar. WhatsApp = tombol ink; hijau `#00803F` hanya Tokopedia.
 - Tanpa gradient dekoratif (kecuali scrim fungsional di bawah teks di atas foto), blur, emoji, ikon `Sparkles`. Sentence case.
 - Ikon boleh untuk menjelaskan fitur/spesifikasi: garis (outline) monokrom 14–16px, TANPA kotak/lingkaran latar berwarna.

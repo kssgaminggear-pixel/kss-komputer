@@ -50,7 +50,7 @@ async function Invoices({ searchParams }: Props) {
             <li key={invoice.number}>
               <Link href={`/admin/invoice/${invoiceSlug(invoice.number)}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
                 <span className="min-w-0 flex-1">
-                  <span className="kss-num block break-all text-body-sm font-semibold text-ink">{invoice.number}</span>
+                  <span className="kss-code block break-all text-body-sm font-semibold text-ink">{invoice.number}</span>
                   <span className="block text-meta text-ink-soft">
                     {invoice.buyerName} · {date(invoice.issuedAt)}
                   </span>

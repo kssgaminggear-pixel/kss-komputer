@@ -39,7 +39,7 @@ async function Status({ params }: Props) {
       <Visual />
       <section data-payment-status={payment.status} className="space-y-3 rounded-lg border border-line bg-white p-5">
         <p className="kss-label text-ink-soft">Pesanan</p>
-        <h1 className="kss-num text-title text-ink">{order.code}</h1>
+        <h1 className="kss-code text-title text-ink">{order.code}</h1>
         <Price value={payment.amountIdr} className="text-3xl text-ink" />
         <p role="status" className="text-body font-semibold text-ink">
           {copy.title}

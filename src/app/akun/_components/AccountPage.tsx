@@ -29,7 +29,7 @@ async function ComingSoon({ title }: { title: string }) {
     <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:items-center">
       <Visual />
       <div>
-        <h1 className="font-display text-h2 font-extrabold tracking-tight text-ink">{title}</h1>
+        <h1 className="font-display text-h2 font-bold tracking-tight text-ink">{title}</h1>
         <p className="mt-2 text-body-sm text-ink-soft">Sementara ini pesan lewat WhatsApp atau Tokopedia.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={waUrl(contact)} target="_blank" rel="noopener noreferrer" className="kss-btn-wa">
@@ -69,7 +69,7 @@ export function AuthPanel({ title, children }: { title: string; children: React.
     <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2 md:items-start">
       <Visual />
       <section className="rounded-lg border border-line bg-white p-5 sm:p-6">
-        <h1 className="mb-4 font-display text-h2 font-extrabold tracking-tight text-ink">{title}</h1>
+        <h1 className="mb-4 font-display text-h2 font-bold tracking-tight text-ink">{title}</h1>
         {children}
       </section>
     </div>

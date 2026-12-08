@@ -97,7 +97,7 @@ async function Detail({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <h1 className="kss-num mb-4 text-h2 font-bold text-ink">{order.code}</h1>
+      <h1 className="kss-code mb-4 text-h2 font-bold text-ink">{order.code}</h1>
       <AccountTabs current="/akun/pesanan" />
       <div className="mb-3 flex flex-wrap items-center gap-2 text-body-sm text-ink-soft">
         <span data-order-status={order.status}>

@@ -36,9 +36,9 @@ async function Quote({ params }: Props) {
       <header className="rounded-lg bg-block-butter p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <StatusPill tone={QUOTE_STATUS_TONE[quote.status]}>{QUOTE_STATUS_LABEL[quote.status]}</StatusPill>
-          <span className="kss-num text-meta text-ink-soft">{quote.code}</span>
+          <span className="kss-code text-meta text-ink-soft">{quote.code}</span>
         </div>
-        <h1 className="mt-2 font-display text-h2 font-extrabold tracking-tight text-ink">Penawaran untuk {firstName(quote.customerName)}</h1>
+        <h1 className="mt-2 font-display text-h2 font-bold tracking-tight text-ink">Penawaran untuk {firstName(quote.customerName)}</h1>
         <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-ink-soft">
           <span className="inline-flex items-center gap-1.5">
             <Clock aria-hidden className="h-3.5 w-3.5" />

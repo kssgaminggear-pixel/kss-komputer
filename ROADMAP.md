@@ -69,6 +69,17 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
   - [x] Server, Postgres, tunnel, HTTPS, dan klaim akun pemilik aktif di kssgo.com (2026-12-08).
   - [ ] Pemilik memasang 2FA (sementara ditunda dengan `ADMIN_2FA=optional`).
 
+### Redesign marketplace (tinjauan Opus 2026-12-08, D1–D11 disetujui pemilik)
+Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
+- [x] UI-WP1 Tipografi, angka, token (Plus Jakarta Sans, harga non-mono, skala baru)
+- [ ] UI-WP2 Kartu produk dan grid marketplace + skeleton
+- [ ] UI-WP3 Header (cari lebar, baris kategori) dan nav HP
+- [ ] UI-WP4 Halaman detail (PDP Toko, detail paket)
+- [ ] UI-WP5 Halaman daftar: header ringkas, filter, sort
+- [ ] UI-WP6 Admin: shell, nav, dasbor "Perlu tindakan"
+- [ ] UI-WP7 Admin: tabel data, form, pemilih media
+- [ ] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)
+
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
 baru tetap berjalan (mode `off`) · `check:price` lulus.
 

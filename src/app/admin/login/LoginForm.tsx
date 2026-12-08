@@ -14,7 +14,7 @@ const INPUT =
 function Field({ label, ...props }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="block">
-      <span className="mb-1 block font-mono text-micro font-bold uppercase tracking-wider text-zinc-500">{label}</span>
+      <span className="mb-1 block text-meta font-semibold text-ink-soft">{label}</span>
       <input required className={INPUT} {...props} />
     </label>
   );
@@ -93,7 +93,7 @@ export function LoginForm({
             className="h-8 w-8 object-contain"
           />
           <div>
-            <div className="font-mono text-micro font-bold uppercase tracking-wider text-orange-700">
+            <div className="text-meta font-semibold text-orange-700">
               Admin Portal
             </div>
             <div className="text-xs font-bold text-zinc-900">KSS Komputer</div>
@@ -168,7 +168,7 @@ export function LoginForm({
             />
           )}
           <label className={`block ${needsCode ? 'hidden' : ''}`}>
-            <span className="mb-1 block font-mono text-micro font-bold uppercase tracking-wider text-zinc-500">
+            <span className="mb-1 block text-meta font-semibold text-ink-soft">
               {claim ? 'Sandi baru (minimal 10 karakter)' : variant === 'shared' ? 'Password' : 'Sandi'}
             </span>
             <div className="relative">
@@ -203,7 +203,7 @@ export function LoginForm({
           </button>
         </form>
 
-        <p className="mt-4 text-center font-mono text-micro text-zinc-500">
+        <p className="mt-4 text-center text-meta text-zinc-500">
           KSS Komputer · akses terbatas
         </p>
       </div>

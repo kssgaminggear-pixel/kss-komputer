@@ -21,7 +21,7 @@ async function Tickets() {
   const [tickets, labels] = await Promise.all([listMyTickets(), getContent('site.labels')]);
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="mb-4 font-display text-h2 font-extrabold tracking-tight text-ink">Servis saya</h1>
+      <h1 className="mb-4 font-display text-h2 font-bold tracking-tight text-ink">Servis saya</h1>
       <AccountTabs current="/akun/servis" />
       {tickets.length === 0 ? (
         <EmptyState
@@ -38,7 +38,7 @@ async function Tickets() {
           {tickets.map((ticket) => (
             <li key={ticket.code} className="rounded-lg border border-line bg-white p-4 sm:p-5" data-ticket={ticket.code}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="kss-num text-title text-ink">{ticket.code}</span>
+                <span className="kss-code text-title text-ink">{ticket.code}</span>
                 <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'accent'}>
                   {stageLabel(labels, ticket.stage)}
                 </StatusPill>

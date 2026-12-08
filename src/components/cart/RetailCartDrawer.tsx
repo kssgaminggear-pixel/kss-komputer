@@ -154,7 +154,7 @@ export function RetailCartDrawer({ checkout = false }: { checkout?: boolean }) {
 
             <div className="mb-3 flex items-baseline justify-between">
               <span className="text-xs font-medium text-zinc-500">Subtotal Belanja:</span>
-              <span className="font-mono text-base font-bold text-zinc-900 tabular-nums">
+              <span className="kss-price text-price text-zinc-900">
                 {formatIDR(totalPrice)}
               </span>
             </div>

@@ -60,7 +60,7 @@ async function Tickets({ searchParams }: Props) {
             <li key={ticket.code}>
               <Link href={`/admin/servis/${ticket.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
                 <span className="min-w-0 flex-1">
-                  <span className="kss-num block text-body-sm font-semibold text-ink">{ticket.code}</span>
+                  <span className="kss-code block text-body-sm font-semibold text-ink">{ticket.code}</span>
                   <span className="block text-meta text-ink-soft">
                     {ticket.customerName} · ••••{ticket.phoneWaLast4} · {ticket.device} · {date(ticket.createdAt)}
                   </span>

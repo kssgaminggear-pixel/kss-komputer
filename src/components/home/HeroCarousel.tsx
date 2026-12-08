@@ -169,7 +169,7 @@ export function HeroCarousel({ slides, facts = {} }: { slides: HeroSlide[]; fact
                   )}
                   <h2
                     data-hero-text
-                    className="mt-1.5 max-w-[13ch] font-display text-[clamp(2.125rem,9.4vw,3.5rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-balance text-ink lg:mt-3 lg:text-display lg:text-white"
+                    className="mt-1.5 max-w-[13ch] font-display text-[clamp(2.125rem,9.4vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.025em] text-balance text-ink lg:mt-3 lg:text-display lg:text-white"
                   >
                     {slide.title}
                   </h2>

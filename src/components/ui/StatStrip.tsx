@@ -12,7 +12,7 @@ export function StatStrip({ stats, className = '' }: { stats: Stat[]; className?
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse justify-end px-3 py-3 sm:py-6 lg:px-6">
           <dt className="mt-1.5 text-body-sm text-ink-soft">{stat.label}</dt>
-          <dd className="kss-num whitespace-nowrap text-[clamp(2rem,5vw,4.25rem)] font-semibold leading-none text-ink">
+          <dd className="kss-num whitespace-nowrap text-[clamp(2rem,4.5vw,3.75rem)] font-bold leading-none tracking-tight text-ink">
             {stat.value}
           </dd>
         </div>

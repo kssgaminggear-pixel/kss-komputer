@@ -14,7 +14,7 @@ async function Profile() {
   ];
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="mb-4 font-display text-h2 font-extrabold tracking-tight text-ink">Profil dan data</h1>
+      <h1 className="mb-4 font-display text-h2 font-bold tracking-tight text-ink">Profil dan data</h1>
       <AccountTabs current="/akun/profil" />
       <dl className="divide-y divide-line rounded-lg border border-line bg-white">
         {rows.map(([label, value]) => (

@@ -154,7 +154,7 @@ export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
                 <Menu aria-hidden className="h-5 w-5 text-zinc-400" />
               )}
               {!isMoreOpen && isHydrated && retailCartCount > 0 && (
-                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-xs bg-zinc-900 px-1 font-mono text-[11px] font-semibold tabular-nums text-white">
+                <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-xs bg-zinc-900 px-1 text-[11px] font-semibold tabular-nums text-white">
                   {retailCartCount}
                 </span>
               )}
