@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { ChevronDown, LayoutGrid, Search, SlidersHorizontal, X } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Sheet } from '@/components/ui/Sheet';
+import { SortMenu } from '@/components/catalog/SortMenu';
 import { SORT_OPTIONS, isSortValue, type SortValue } from '@/lib/marketplace/search';
 import type { PublicEtalase, PublicMarketplaceProduct } from '@/lib/marketplace/types';
 import { toProdukItem } from '@/lib/catalog/produk';
@@ -196,19 +197,13 @@ export function TokoCatalog({
             className="h-12 w-full rounded-full border border-line bg-white pl-11 pr-4 text-base text-ink placeholder:text-zinc-500 sm:text-sm"
           />
         </div>
-        <select
+        <SortMenu
           value={filters.sort}
-          onChange={(event) => update({ sort: event.target.value as SortValue })}
-          onFocus={preloadProducts}
-          aria-label="Urutkan"
-          className="hidden h-12 w-48 shrink-0 rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink sm:block"
-        >
-          {SORT_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          options={SORT_OPTIONS}
+          onChange={(sort: SortValue) => update({ sort })}
+          onOpen={preloadProducts}
+          className="hidden w-64 shrink-0 sm:block"
+        />
         <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className={`${CHIP} h-12 sm:hidden ${chipTone(false)}`}>
           <SlidersHorizontal aria-hidden className="h-4 w-4" />
           Filter
@@ -234,7 +229,7 @@ export function TokoCatalog({
             />
           ))}
         </ul>
-        <details className="group mt-1 max-sm:hidden">
+        <details className="group mt-1 max-sm:hidden lg:hidden">
           <summary className="inline-flex h-11 cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-ink underline decoration-line underline-offset-4 [&::-webkit-details-marker]:hidden">
             Semua etalase ({etalase.length})
             <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" />
@@ -255,12 +250,78 @@ export function TokoCatalog({
         </details>
       </nav>
 
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-3">
-        {jenisButtons ? <div className="max-sm:hidden">{jenisButtons}</div> : <span />}
+      {/* Desktop: sidebar filter di kiri; HP/tablet: chip dan laci Filter. */}
+      <div className="lg:mt-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-6">
+      <aside aria-label="Filter toko" className="hidden lg:sticky lg:top-36 lg:block" data-filter-sidebar>
+        {jenisButtons && (
+          <div className="border-b border-line pb-4">
+            <p className="mb-2 text-body-sm font-semibold text-ink">Jenis</p>
+            {jenisButtons}
+          </div>
+        )}
+        <div className="pt-4">
+          <p className="mb-1 text-body-sm font-semibold text-ink">Etalase</p>
+          <ul className="max-h-[calc(100svh-16rem)] overflow-y-auto pr-1">
+            {activeShelf && (
+              <li>
+                <Link href={shelfHref()} className="flex min-h-9 items-center px-2 text-body-sm font-semibold text-ink hover:underline">
+                  Semua produk
+                </Link>
+              </li>
+            )}
+            {etalase.map((shelf) => (
+              <li key={shelf.id}>
+                <Link
+                  href={shelfHref(shelf.slug)}
+                  aria-current={shelf.slug === activeEtalaseSlug ? 'page' : undefined}
+                  className="flex min-h-9 items-center justify-between gap-2 rounded-md px-2 text-body-sm text-ink-soft hover:bg-paper-deep hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
+                >
+                  <span className="min-w-0 truncate">{shelf.name}</span>
+                  <span className="kss-num text-meta opacity-80">{shelf.count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+      <div className="min-w-0">
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:mt-3 lg:mt-0">
+        {jenisButtons ? <div className="max-sm:hidden lg:hidden">{jenisButtons}</div> : <span />}
         <p aria-live="polite" className="kss-num text-meta text-zinc-500">
           {holdResults ? '' : countLabel}
         </p>
       </div>
+      {(filters.q || filters.jenis !== 'semua' || activeShelf) && (
+        <ul aria-label="Filter aktif" className="mt-2 flex flex-wrap gap-1.5" data-active-filters>
+          {filters.q && (
+            <li>
+              <button type="button" onClick={() => update({ q: '' })} className="kss-chip h-9 gap-1.5">
+                “{filters.q}”
+                <X aria-hidden className="h-3.5 w-3.5" />
+                <span className="sr-only">hapus pencarian</span>
+              </button>
+            </li>
+          )}
+          {filters.jenis !== 'semua' && (
+            <li>
+              <button type="button" onClick={() => update({ jenis: 'semua' })} className="kss-chip h-9 gap-1.5">
+                {JENIS_OPTIONS.find((option) => option.value === filters.jenis)?.label}
+                <X aria-hidden className="h-3.5 w-3.5" />
+                <span className="sr-only">hapus filter jenis</span>
+              </button>
+            </li>
+          )}
+          {activeShelf && (
+            <li>
+              <Link href={shelfHref()} className="kss-chip h-9 gap-1.5">
+                {activeShelf.name}
+                <X aria-hidden className="h-3.5 w-3.5" />
+                <span className="sr-only">hapus filter etalase</span>
+              </Link>
+            </li>
+          )}
+        </ul>
+      )}
 
       <Sheet open={sheet} onClose={() => setSheet(false)} title="Filter">
         {sheet && (
@@ -384,6 +445,8 @@ export function TokoCatalog({
           )}
         </>
       )}
+      </div>
+      </div>
     </div>
   );
 }
@@ -438,7 +501,7 @@ function Grid({
   wide?: boolean;
 }) {
   return (
-    <ul className={`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4 ${wide ? 'xl:grid-cols-6' : 'xl:grid-cols-5'}`}>
+    <ul className={`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:gap-4 ${wide ? 'lg:grid-cols-3' : 'lg:grid-cols-4 xl:grid-cols-5'}`}>
       {items.map((item, index) => (
         <li key={item.key} className="min-w-0">
           <CatalogCard item={item} highlight={item.key === highlightKey} heading="h3" lcp={lcpFirst && index === 0} />

@@ -26,6 +26,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP5: halaman daftar)
+- Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4–5 kolom.
+- Urutan memakai menu pil `SortMenu` (popover, panah dan Esc) menggantikan dropdown bawaan browser.
+- Chip filter aktif (kata cari, jenis, etalase) dengan tombol hapus di atas hasil.
+- Header Jasa dan Paket PC lebih pendek agar produk lebih cepat terlihat; hero 3D tetap hanya di Beranda (D11).
+
 ### Changed (redesign marketplace WP4: halaman detail)
 - Detail produk Toko 3 kolom di desktop: foto, info (nama `text-h1-product`, harga besar, stok, baris info pembelian berikon), kotak beli lengket (keranjang, Tokopedia, WhatsApp). Di HP urutannya foto, harga, nama.
 - Deskripsi produk memakai accordion bergaya (chevron), terbuka secara bawaan.

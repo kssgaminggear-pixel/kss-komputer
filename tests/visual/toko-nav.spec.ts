@@ -19,7 +19,8 @@ test('toko gabungan: kelompok paket, tab jenis, pencarian, dan urutan tersimpan 
   await expect(page.locator('main a[href^="/paket-rakitan/"]')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Semua', exact: true }).click();
-  await page.getByLabel('Urutkan').selectOption('termurah');
+  await page.locator('[data-sort-menu]:visible').click();
+  await page.getByRole('option', { name: 'Harga terendah' }).click();
   await expect(page).toHaveURL(/sort=termurah/);
   await page.getByRole('searchbox', { name: 'Cari di toko KSS Komputer' }).fill('zzzz tidak ada');
   await expect(page.getByText('Tidak ada barang yang cocok')).toBeVisible();

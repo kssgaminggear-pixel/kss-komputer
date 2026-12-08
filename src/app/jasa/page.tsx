@@ -61,12 +61,12 @@ export default async function JasaLayananPage() {
 
         <section className="kss-block kss-block-clay relative mt-2 overflow-hidden md:mt-3">
           <PcbLines className="-left-20 bottom-0 w-[34rem] text-ink opacity-[0.08]" />
-          <div className="kss-container relative grid gap-5 py-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[16/10] lg:order-2 lg:col-span-7">
+          <div className="kss-container relative grid gap-5 py-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-8">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:aspect-[21/9] lg:order-2 lg:col-span-7">
               <SlotImage slot="home.hero.servis" sizes="(min-width: 1024px) 720px, 100vw" lcp />
             </div>
             <div className="lg:col-span-5">
-              <h1 className="text-h1 text-balance text-ink">{copy['jasa.title']}</h1>
+              <h1 className="text-h1-page text-balance text-ink">{copy['jasa.title']}</h1>
               <p className="mt-3 max-w-[44ch] text-body text-ink">
                 Dikerjakan teknisi KSS, diuji stabilitasnya sebelum diserahkan.
               </p>
