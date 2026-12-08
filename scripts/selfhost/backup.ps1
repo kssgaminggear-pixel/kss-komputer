@@ -11,7 +11,8 @@ if (-not $pgDump) { throw 'pg_dump tidak ditemukan. Pasang PostgreSQL dulu.' }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmm'
 $file = Join-Path $target "db-$stamp.dump"
-& $pgDump.FullName --format=custom --no-owner --file=$file --dbname=$envs['DATABASE_URL']
+# --no-password: gagal cepat, tidak pernah menunggu ketikan sandi di tugas latar.
+& $pgDump.FullName --no-password --format=custom --no-owner "--file=$file" "--dbname=$($envs['DATABASE_URL'])"
 if ($LASTEXITCODE -ne 0) { Write-ServerLog 'backup' 'pg_dump gagal'; throw 'pg_dump gagal.' }
 
 if ($envs['MEDIA_DIR'] -and (Test-Path $envs['MEDIA_DIR'])) {
