@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ImageIcon, Ruler } from 'lucide-react';
+import { ImageIcon, Ruler, Search } from 'lucide-react';
 import { Dialog } from '@/components/ui/Dialog';
 import { MediaImage } from '@/components/ui/MediaImage';
 import type { LibraryItem, MediaLibrary } from '@/lib/media/library';
@@ -73,6 +73,18 @@ export function MediaPicker({
   const [uploads, setUploads] = useState(library.uploads);
   const [tab, setTab] = useState<Tab>(library.uploads.length ? 'uploads' : 'builtin');
 
+  const [query, setQuery] = useState('');
+  const [onlyFit, setOnlyFit] = useState(false);
+  const filter = (items: LibraryItem[]) => {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return items.filter(
+      (item) =>
+        words.every((word) => `${item.alt} ${item.url}`.toLowerCase().includes(word)) &&
+        (!onlyFit || !spec || fitsSpec(spec, item.width, item.height) === true)
+    );
+  };
+  const empty = <p className="py-6 text-center text-body-sm text-ink-soft">Tidak ada gambar yang cocok dengan saringan.</p>;
+
   const pick = (item: LibraryItem) => {
     onPick(item);
     setOpen(false);
@@ -109,13 +121,34 @@ export function MediaPicker({
                 </button>
               ))}
             </div>
+            {tab !== 'new' && (
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <label className="relative min-w-0 flex-1 basis-48">
+                  <span className="sr-only">Cari gambar</span>
+                  <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Cari teks alternatif atau nama file"
+                    className="kss-input h-10 w-full pl-9"
+                  />
+                </label>
+                {spec && (
+                  <label className="inline-flex h-10 cursor-pointer items-center gap-2 text-body-sm font-medium text-ink">
+                    <input type="checkbox" checked={onlyFit} onChange={(event) => setOnlyFit(event.target.checked)} className="h-4 w-4 accent-ink" />
+                    Hanya yang pas
+                  </label>
+                )}
+              </div>
+            )}
             {tab === 'uploads' &&
               (uploads.length ? (
-                <MediaGrid items={uploads} onPick={pick} spec={spec} />
+                filter(uploads).length ? <MediaGrid items={filter(uploads)} onPick={pick} spec={spec} /> : empty
               ) : (
                 <p className="py-6 text-center text-body-sm text-ink-soft">Belum ada unggahan. Buka tab Unggah baru.</p>
               ))}
-            {tab === 'builtin' && <MediaGrid items={library.builtin} onPick={pick} spec={spec} />}
+            {tab === 'builtin' && (filter(library.builtin).length ? <MediaGrid items={filter(library.builtin)} onPick={pick} spec={spec} /> : empty)}
             {tab === 'new' &&
               (library.canUpload ? (
                 <UploadForm

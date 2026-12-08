@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
+import { DataTable, FilterChips, Pager, ROW } from '@/components/admin/DataList';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { SERVICE_CANCELLED_STAGE, SERVICE_STAGES } from '@/lib/constants';
@@ -28,7 +29,6 @@ async function Tickets({ searchParams }: Props) {
   const stages: string[] = [...SERVICE_STAGES, SERVICE_CANCELLED_STAGE];
   const stage = stages.find((value) => value === params.tahap);
   const result = await listTicketsForAdmin(stage, Number(params.hal) || 1);
-  const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
   const query = (page: number) => `/admin/servis?${new URLSearchParams({ ...(stage ? { tahap: stage } : {}), hal: String(page) })}`;
 
   return (
@@ -41,58 +41,37 @@ async function Tickets({ searchParams }: Props) {
           </div>
         </details>
       )}
-      <nav aria-label="Saring tahap" className="mb-4 flex flex-wrap gap-2">
-        {[undefined, ...stages].map((value) => (
-          <Link
-            key={value ?? 'semua'}
-            href={value ? `/admin/servis?tahap=${value}` : '/admin/servis'}
-            className={`kss-chip ${value === stage ? 'kss-chip-active' : ''}`}
-          >
-            {value ? stageLabel(labels, value) : 'Semua'}
-          </Link>
-        ))}
-      </nav>
+      <FilterChips
+        label="Saring tahap"
+        items={[undefined, ...stages].map((value) => ({
+          href: value ? `/admin/servis?tahap=${value}` : '/admin/servis',
+          label: value ? stageLabel(labels, value) : 'Semua',
+          active: value === stage,
+        }))}
+      />
       {result.items.length === 0 ? (
         <EmptyState title="Belum ada tiket" description="Tiket dari booking web atau yang dibuat di meja muncul di sini." />
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+        <DataTable label="Daftar tiket servis" columns="9rem minmax(0,1fr) minmax(0,1fr) 7.5rem 10rem 1rem" head={['Kode', 'Pelanggan', 'Perangkat', 'Masuk', 'Tahap', '']}>
           {result.items.map((ticket) => (
-            <li key={ticket.code}>
-              <Link href={`/admin/servis/${ticket.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
-                <span className="min-w-0 flex-1">
-                  <span className="kss-code block text-body-sm font-semibold text-ink">{ticket.code}</span>
-                  <span className="block text-meta text-ink-soft">
-                    {ticket.customerName} · ••••{ticket.phoneWaLast4} · {ticket.device} · {date(ticket.createdAt)}
-                  </span>
-                  <span className="mt-1 inline-block">
-                    <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'neutral'}>
-                      {stageLabel(labels, ticket.stage)}
-                    </StatusPill>
-                  </span>
-                </span>
-                <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-zinc-500" />
-              </Link>
-            </li>
+            <Link key={ticket.code} role="row" href={`/admin/servis/${ticket.code}`} className={ROW}>
+              <span role="cell" className="kss-code text-body-sm font-semibold text-ink max-md:w-full">{ticket.code}</span>
+              <span role="cell" className="min-w-0 truncate text-body-sm text-ink">
+                {ticket.customerName} <span className="kss-num text-ink-soft">••••{ticket.phoneWaLast4}</span>
+              </span>
+              <span role="cell" className="min-w-0 truncate text-body-sm text-ink-soft">{ticket.device}</span>
+              <span role="cell" className="text-meta text-ink-soft">{date(ticket.createdAt)}</span>
+              <span role="cell">
+                <StatusPill tone={ticket.stage === SERVICE_CANCELLED_STAGE ? 'danger' : ticket.stage === 'completed' ? 'ok' : 'neutral'}>
+                  {stageLabel(labels, ticket.stage)}
+                </StatusPill>
+              </span>
+              <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-zinc-500 max-md:hidden" />
+            </Link>
           ))}
-        </ul>
+        </DataTable>
       )}
-      {pages > 1 && (
-        <p className="mt-3 flex items-center gap-3 text-body-sm">
-          {result.page > 1 && (
-            <Link href={query(result.page - 1)} className="kss-link">
-              Sebelumnya
-            </Link>
-          )}
-          <span className="kss-num">
-            {result.page}/{pages}
-          </span>
-          {result.page < pages && (
-            <Link href={query(result.page + 1)} className="kss-link">
-              Berikutnya
-            </Link>
-          )}
-        </p>
-      )}
+      <Pager page={result.page} pageSize={result.pageSize} total={result.total} href={query} noun="tiket" />
     </>
   );
 }

@@ -77,7 +77,7 @@ Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
 - [x] UI-WP4 Halaman detail (PDP Toko, detail paket)
 - [x] UI-WP5 Halaman daftar: header ringkas, filter, sort
 - [x] UI-WP6 Admin: shell, nav, dasbor "Perlu tindakan"
-- [ ] UI-WP7 Admin: tabel data, form, pemilih media
+- [x] UI-WP7 Admin: tabel data, form, pemilih media
 - [ ] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)
 
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env

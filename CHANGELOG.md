@@ -26,6 +26,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP7: tabel admin dan pemilih media)
+- Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1–30 dari N".
+- Pemilih media: kolom cari (teks alternatif/nama file) dan saklar "Hanya yang pas" untuk gambar dengan rasio sesuai tempatnya.
+
 ### Changed (redesign marketplace WP6: admin shell dan dasbor)
 - Dasbor admin dibuka dengan kotak "Perlu tindakan": pesanan menunggu ongkir, bukti bayar perlu dicek, pesanan siap diproses, servis baru, menunggu persetujuan, dan siap diambil; tiap baris menuju daftar terfilter.
 - Menu admin ditata ulang (Penjualan, Katalog, Konten, Pengaturan); Tim memakai ikon `UserCog` agar tidak sama dengan Pelanggan.
