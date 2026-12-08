@@ -53,6 +53,8 @@ dan pengunjung masuk lewat Cloudflare Tunnel (tanpa membuka port router). Semua 
 ## Sehari-hari
 
 - **Update ke versi terbaru**: jalankan `scripts\selfhost\update.ps1` di folder server setelah PR digabung.
+  Skrip meminta izin administrator (UAC) untuk menghentikan server; `npm ci` hanya berjalan bila
+  `package-lock.json` berubah. Keluaran lengkap: `logs\update-output.log`.
 - **Log**: `C:\kss-server\.selfhost\logs\` (`server.log`, `server-output.log`, `backup.log`, `cron.log`, `update.log`).
 - **Pulihkan cadangan**: `pg_restore --clean --no-owner --dbname=<DATABASE_URL> db-YYYYMMDD-HHMM.dump`,
   lalu salin isi `backups\media` ke `MEDIA_DIR`.
