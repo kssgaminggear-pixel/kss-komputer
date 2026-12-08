@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP3: header dan navigasi)
+- Header gaya marketplace (D4): logo kiri, kolom cari lebar (membuka pencarian cepat, Ctrl+K), aksi di kanan; baris kategori desktop (Jasa & servis, Toko, Paket PC, Konsultasi, Tentang kami) dengan garis bawah ink saat aktif.
+- Tombol CS selalu tampil (WhatsApp bila CS mati) agar lebar header stabil; hamburger HP dihapus karena menu lain ada di tab bawah.
+- Tab bawah HP: indikator aktif ink; disembunyikan saat halaman punya bar beli dan bar turun ke dasar layar (D5).
+
 ### Changed (redesign marketplace WP2: kartu dan grid)
 - Kartu produk Toko gaya marketplace: seluruh kartu jadi tautan ke detail, foto 1:1 selebar kartu, radius 12px, border lembut, bayangan halus saat hover (D3, D6, D7).
 - Tombol Tokopedia penuh di kartu grid diganti tautan ringkas berwarna Tokopedia (tidak terpotong di HP); tombol penuh tetap di halaman detail.

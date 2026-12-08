@@ -77,7 +77,7 @@ test('menu bawah HP dan pencarian paket', async ({ page }) => {
   const bottom = page.getByRole('navigation', { name: 'Navigasi bawah' });
   await expect(bottom.getByRole('link')).toHaveText(['Beranda', 'Jasa', 'Toko', 'Konsultasi']);
 
-  await page.getByRole('button', { name: 'Cari (Ctrl+K)' }).click();
+  await page.getByRole('button', { name: /^Cari paket, jasa, atau produk/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Cari di situs' });
   await dialog.getByRole('searchbox').fill('14900k');
   await expect(dialog.locator('a[href="/paket-rakitan/kss-pc-i9-14900k-rtx-5070"]')).toBeVisible();

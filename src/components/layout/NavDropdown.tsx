@@ -12,7 +12,18 @@ export interface NavDropdownLink {
 }
 
 /** Tombol menu desktop. Tautan selalu ada di HTML; ditutup dengan Esc, klik di luar, atau pindah halaman. */
-export function NavDropdown({ label, links, active }: { label: string; links: NavDropdownLink[]; active: boolean }) {
+/** `tab`: teks di baris kategori header (garis bawah saat aktif); `pill`: tombol pil. */
+export function NavDropdown({
+  label,
+  links,
+  active,
+  variant = 'pill',
+}: {
+  label: string;
+  links: NavDropdownLink[];
+  active: boolean;
+  variant?: 'pill' | 'tab';
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -57,9 +68,13 @@ export function NavDropdown({ label, links, active }: { label: string; links: Na
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${
-          active || open ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink'
-        }`}
+        className={
+          variant === 'tab'
+            ? `kss-nav-tab ${active || open ? 'kss-nav-tab-active' : ''}`
+            : `flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${
+                active || open ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink'
+              }`
+        }
       >
         {label}
         <ChevronDown aria-hidden className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />

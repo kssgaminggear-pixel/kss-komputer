@@ -12,7 +12,7 @@ test('alamat kanonis, sitemap, dan robots memakai www.kssgo.com', async ({ page,
 
 const search = async (page: Page, query: string) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Cari (Ctrl+K)' }).click();
+  await page.getByRole('button', { name: /^Cari paket, jasa, atau produk/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Cari di situs' });
   await dialog.getByRole('searchbox').fill(query);
   return dialog;

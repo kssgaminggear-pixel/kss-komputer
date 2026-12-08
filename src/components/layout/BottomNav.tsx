@@ -112,6 +112,7 @@ export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
 
       <nav
         aria-label="Navigasi bawah"
+        data-bottom-nav
         className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)] [view-transition-name:site-bottom-nav] md:hidden"
       >
         <div className="grid h-14 grid-cols-5">
@@ -126,7 +127,7 @@ export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
               }`}
             >
               {isActive && (
-                <span aria-hidden className="absolute inset-x-5 top-0 h-0.5 bg-orange-600" />
+                <span aria-hidden className="absolute inset-x-5 top-0 h-0.5 bg-ink" />
               )}
               <Icon
                 aria-hidden
@@ -145,7 +146,7 @@ export function BottomNav({ showAccount = false }: { showAccount?: boolean }) {
             }`}
           >
             {isMoreOpen && (
-              <span aria-hidden className="absolute inset-x-5 top-0 h-0.5 bg-orange-600" />
+              <span aria-hidden className="absolute inset-x-5 top-0 h-0.5 bg-ink" />
             )}
             <span className="relative">
               {isMoreOpen ? (

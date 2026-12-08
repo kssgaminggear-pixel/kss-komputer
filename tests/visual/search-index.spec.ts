@@ -23,7 +23,7 @@ test('indeks pencarian tidak ikut di halaman dan tidak memuat harga', async ({ p
   await page.goto('/tentang-kami', { waitUntil: 'networkidle' });
   expect(requests).toBe(0);
 
-  const button = page.getByRole('button', { name: 'Cari (Ctrl+K)' });
+  const button = page.getByRole('button', { name: /^Cari paket, jasa, atau produk/ });
   const dialog = page.getByRole('dialog', { name: 'Cari di situs' });
   await button.click();
   await expect(dialog.locator('a[href^="/toko/"]').first()).toBeVisible();
@@ -38,7 +38,7 @@ test('indeks pencarian tidak ikut di halaman dan tidak memuat harga', async ({ p
 test('pencarian memberi tahu bila daftar gagal dimuat, lalu bisa dicoba lagi', async ({ page }) => {
   await page.route('**/api/search-index', (route) => route.abort());
   await page.goto('/tentang-kami', { waitUntil: 'networkidle' });
-  const button = page.getByRole('button', { name: 'Cari (Ctrl+K)' });
+  const button = page.getByRole('button', { name: /^Cari paket, jasa, atau produk/ });
   const dialog = page.getByRole('dialog', { name: 'Cari di situs' });
   await button.click();
   await expect(dialog.getByRole('status')).toContainText('gagal dimuat');
