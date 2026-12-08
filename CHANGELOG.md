@@ -29,6 +29,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Added (hosting sendiri di PC toko)
 - `MEDIA_DIR`: foto unggahan disimpan di folder disk saat memakai Postgres sendiri (tanpa Vercel Blob); `/api/media/[...key]` menyajikannya bila penyimpanan disk aktif.
 - `TRUSTED_PROXY=cloudflare`: IP pengunjung untuk batas percobaan diambil dari `cf-connecting-ip`; semua rute memakai `src/lib/client-ip.ts`.
+- `update.ps1` meminta hak administrator, menghentikan server sebelum `npm ci`, dan melewati `npm ci` bila `package-lock.json` tidak berubah (modul native terkunci oleh server yang berjalan).
 - `ADMIN_2FA=optional`: kewajiban 2FA pemilik/staf bisa ditunda atas keputusan pemilik; 2FA tetap bisa dipasang kapan saja di `/admin/keamanan`.
 - Skrip Windows `scripts/selfhost/` (jalan otomatis dan nyala ulang, update, cadangan harian `pg_dump` + foto, cron pembayaran, pendaftaran Task Scheduler) dan panduan `docs/SELF_HOSTING.md`.
 - Perbaikan cadangan: alamat database kini terbaca oleh `pg_dump`, dan `--no-password` mencegah tugas latar menunggu sandi.
