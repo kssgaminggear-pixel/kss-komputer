@@ -26,6 +26,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP8: halaman pendukung)
+- Tentang kami: bila foto toko belum diunggah (D9), hero menampilkan foto unit paket asli, bukan ilustrasi 3D yang sama dengan halaman Paket.
+- Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
+- Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
+
 ### Changed (redesign marketplace WP7: tabel admin dan pemilih media)
 - Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1–30 dari N".
 - Pemilih media: kolom cari (teks alternatif/nama file) dan saklar "Hanya yang pas" untuk gambar dengan rasio sesuai tempatnya.

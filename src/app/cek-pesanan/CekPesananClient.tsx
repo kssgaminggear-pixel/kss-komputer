@@ -3,12 +3,10 @@
 import React, { Suspense, useActionState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { MessageCircle, Search, Wrench } from 'lucide-react';
+import { Gauge, Inbox, MessageCircle, PackageCheck, ScanSearch, Search, Wrench } from 'lucide-react';
 import { SubmitButton } from '@/components/account/fields';
 import { TicketTimeline } from '@/components/service/TicketTimeline';
-import { PcbLines } from '@/components/ui/PcbLines';
 import { Price } from '@/components/ui/Price';
-import { SlotImage } from '@/components/ui/SlotImage';
 import { useContact, useWaTemplates } from '@/components/layout/SiteData';
 import { fillWa } from '@/lib/content/wa';
 import { trackTicketAction, type TrackingState } from './actions';
@@ -19,13 +17,45 @@ function waUrl(whatsapp: string, text?: string) {
   return `https://wa.me/${whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 }
 
+const STAGES = [
+  { icon: Inbox, label: 'Diterima', hint: 'Unit dicatat, kode servis dibuat' },
+  { icon: ScanSearch, label: 'Dicek', hint: 'Teknisi mendiagnosis kerusakan' },
+  { icon: Wrench, label: 'Dikerjakan', hint: 'Setelah biaya Anda setujui' },
+  { icon: Gauge, label: 'Diuji', hint: 'Suhu dan beban dicatat' },
+  { icon: PackageCheck, label: 'Siap diambil', hint: 'Kabar dikirim lewat WhatsApp' },
+] as const;
+
+/** Pratinjau tahapan status servis: mengisi ruang kosong dengan info yang berguna, bukan ilustrasi berulang. */
+function StagePreview({ className = '' }: { className?: string }) {
+  return (
+    <div className={`rounded-lg bg-white p-4 sm:p-5 ${className}`} data-stage-preview>
+      <p className="text-body-sm font-semibold text-ink">Tahapan yang akan Anda lihat</p>
+      <ol className="mt-3 space-y-0">
+        {STAGES.map(({ icon: Icon, label, hint }, index) => (
+          <li key={label} className="relative flex gap-3 pb-3 last:pb-0">
+            {index < STAGES.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 h-[calc(100%-1.75rem)] w-px bg-line" />}
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-paper">
+              <Icon aria-hidden className="h-4 w-4 text-ink" />
+            </span>
+            <span className="min-w-0 pt-1">
+              <span className="block text-body-sm font-semibold text-ink">{label}</span>
+              <span className="block text-meta text-ink-soft">{hint}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 border-t border-line pt-3 text-meta text-ink-soft">
+        Kode servis tertulis di bukti penerimaan dan pesan WhatsApp pertama dari teknisi, contoh <span className="kss-code text-ink">SRV-XXXX-XXXX</span>.
+      </p>
+    </div>
+  );
+}
 /** Mode `off`: tidak ada data pelanggan di server ini, jadi halaman hanya menjelaskan jalur yang benar-benar ada. */
 function TrackingOff() {
   const contact = useContact();
   const templates = useWaTemplates();
   return (
     <section className="kss-block kss-block-butter relative mt-2 overflow-hidden md:mt-3">
-      <PcbLines className="-right-16 top-0 w-[32rem] text-ink opacity-[0.08]" />
       <div className="kss-container relative grid gap-6 py-8 lg:grid-cols-12 lg:items-center lg:py-14">
         <div className="lg:col-span-7">
           <h1 className="text-h1-page text-balance text-ink">Pelacakan online belum aktif</h1>
@@ -43,9 +73,8 @@ function TrackingOff() {
             Tanya status lewat WhatsApp
           </a>
         </div>
-        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg lg:col-span-5 lg:block">
-          <SlotImage slot="jasa.service-troubleshoot-hardware" sizes="(min-width: 1024px) 500px, 1px" />
-        </div>
+        <StagePreview className="lg:col-span-5" />
+
       </div>
     </section>
   );
@@ -62,8 +91,7 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
   return (
     <div>
       <section className="kss-block kss-block-butter relative mt-2 overflow-hidden md:mt-3">
-        <PcbLines className="-right-16 top-0 w-[32rem] text-ink opacity-[0.08]" />
-        <div className="kss-container relative grid gap-6 py-6 lg:grid-cols-12 lg:items-center lg:py-12">
+          <div className="kss-container relative grid gap-6 py-6 lg:grid-cols-12 lg:items-center lg:py-12">
           <div className="lg:col-span-7">
             <h1 className="text-h1-page text-balance text-ink">Cek status servis</h1>
             <p className="mt-2 max-w-[56ch] text-body text-ink-soft">
@@ -85,7 +113,7 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
                     defaultValue={state.code ?? initialCode}
                     key={state.code ?? initialCode}
                     placeholder="SRV-XXXX-XXXX"
-                    className="kss-input h-12 w-full font-mono text-base uppercase tracking-wide"
+                    className="kss-input kss-code h-12 w-full text-base uppercase tracking-wide"
                   />
                 </div>
                 <div>
@@ -102,7 +130,7 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
                     maxLength={4}
                     autoComplete="off"
                     placeholder="1234"
-                    className="kss-input h-12 w-full font-mono text-base tracking-widest"
+                    className="kss-input kss-num h-12 w-full text-base tracking-[0.3em]"
                   />
                 </div>
               </div>
@@ -130,9 +158,8 @@ function TrackingForm({ accounts }: { accounts: boolean }) {
               </p>
             </form>
           </div>
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg lg:col-span-5 lg:block">
-            <SlotImage slot="jasa.service-troubleshoot-hardware" sizes="(min-width: 1024px) 500px, 1px" />
-          </div>
+          <StagePreview className="lg:col-span-5" />
+
         </div>
       </section>
 
