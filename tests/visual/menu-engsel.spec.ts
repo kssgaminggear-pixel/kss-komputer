@@ -27,12 +27,12 @@ test('menu engsel: panel bawah beranimasi singkat dan bisa dipakai dengan keyboa
   await expect(page).toHaveURL(/\/paket-rakitan$/);
 });
 
-test('menu engsel: menu atas HP dan menu desktop membuka dari atas', async ({ page }) => {
+test('menu engsel: HP tanpa hamburger (menu lain di tab bawah), menu desktop membuka dari atas', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/jasa', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Buka menu' }).click();
-  expect((await hinges(page)).map((x) => x.name)).toContain('hinge-down');
+  await expect(page.getByRole('button', { name: 'Buka menu' })).toHaveCount(0);
+  await expect(page.locator('header [data-header-search]')).toBeVisible();
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'networkidle' });

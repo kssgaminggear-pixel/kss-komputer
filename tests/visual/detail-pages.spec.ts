@@ -27,6 +27,9 @@ test('detail paket di HP: bar total menempel lalu hilang saat kartu pesan terlih
   await expect(bar).toBeVisible();
   await expect(bar.getByRole('button', { name: 'Pesan' })).toBeVisible();
   await expect(bar.getByRole('link', { name: 'Tokopedia' })).toBeVisible();
+  // D5: tab bawah disembunyikan selama bar beli tampil; bar turun ke dasar layar.
+  await expect(page.locator('[data-bottom-nav]')).toBeHidden();
+  expect(Math.round((await bar.boundingBox())!.y + (await bar.boundingBox())!.height)).toBeGreaterThanOrEqual(843);
   await page.locator('[data-order-card]').scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

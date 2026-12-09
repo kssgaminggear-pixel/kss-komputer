@@ -28,21 +28,27 @@ test('HP: layar pertama Toko sudah memuat dua kartu barang dan banner di bawahny
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('kartu produk: satu tombol Tokopedia dan ikon keranjang, tinggi 44 px', async ({ page }) => {
+test('kartu produk: tautan Tokopedia ringkas dan ikon keranjang, target 44 px, kartu bisa diklik', async ({ page }) => {
   for (const path of ['/', '/toko']) {
     await phone(page, path);
-    const card = page.locator('main article:visible', { has: page.locator('.kss-btn-tokopedia') }).first();
+    const card = page.locator('main article:visible', { has: page.locator('[data-tokopedia]') }).first();
     // Diukur saat kartu sudah tegak; kartu yang baru masuk layar masih miring (kedalaman saat digulir).
     await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    await expect.poll(async () => (await card.locator('.kss-btn-tokopedia').boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    await expect(card.locator('.kss-btn-tokopedia')).toHaveCount(1);
-    for (const target of [card.locator('.kss-btn-tokopedia'), card.getByRole('button', { name: /ke keranjang$/ })]) {
-      const box = await target.boundingBox();
-      expect(box!.height).toBeGreaterThanOrEqual(44);
-      expect(box!.width).toBeGreaterThanOrEqual(44);
-    }
-    // Teks tombol Tokopedia tidak boleh terpotong.
-    const clipped = await card.locator('.kss-btn-tokopedia span').evaluate((el) => el.scrollWidth > el.clientWidth);
-    expect(clipped, path).toBe(false);
+    const tokopedia = card.locator('[data-tokopedia]');
+    await expect.poll(async () => (await tokopedia.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(tokopedia).toHaveCount(1);
+    await expect(card.locator('.kss-btn-tokopedia')).toHaveCount(0);
+    const cart = await card.getByRole('button', { name: /ke keranjang$/ }).boundingBox();
+    expect(cart!.height).toBeGreaterThanOrEqual(44);
+    expect(cart!.width).toBeGreaterThanOrEqual(44);
+    // Teks Tokopedia utuh, tidak terpotong.
+    expect(await tokopedia.evaluate((el) => el.scrollWidth > el.clientWidth), path).toBe(false);
+    // Seluruh kartu menuju halaman detail (tautan nama diregangkan).
+    const area = await card.boundingBox();
+    const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('a')?.getAttribute('href') ?? '', {
+      x: area!.x + area!.width / 2,
+      y: area!.y + area!.height / 4,
+    });
+    expect(hit, path).toMatch(/^\/toko\//);
   }
 });

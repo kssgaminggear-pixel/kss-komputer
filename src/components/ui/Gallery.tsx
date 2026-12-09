@@ -5,13 +5,12 @@ import { Maximize2 } from 'lucide-react';
 import { Lightbox, type LightboxImage } from '@/components/ui/Lightbox';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Morph } from '@/components/ui/Morph';
-import { PcbLines } from '@/components/ui/PcbLines';
 
 export interface GalleryProps {
   images: LightboxImage[];
   /** Tab tambahan di strip, mis. model 3D. */
   extra?: { label: string; icon: React.ReactNode; content: React.ReactNode };
-  /** `unit`: foto unit kecil di panggung gelap 4:3. `square`: foto produk 1:1. */
+  /** `unit`: foto unit kecil di panggung terang 4:3 (tanpa bingkai PCB). `square`: foto produk 1:1. */
   variant: 'unit' | 'square';
   morphName?: string;
 }
@@ -46,7 +45,7 @@ export function Gallery({ images, extra, variant, morphName }: GalleryProps) {
     <span
       className={
         unit
-          ? 'relative block aspect-[4/5] h-[90%] max-h-[300px] overflow-hidden rounded-md shadow-float'
+          ? 'relative block aspect-[4/5] h-[92%] max-h-[300px] self-end overflow-hidden'
           : 'absolute inset-0 block'
       }
     >
@@ -55,7 +54,7 @@ export function Gallery({ images, extra, variant, morphName }: GalleryProps) {
         alt={image.alt}
         lcp
         sizes={unit ? `${UNIT_WIDTH}px` : '(min-width:1024px) 600px, 100vw'}
-        className={unit ? 'object-cover' : 'object-contain'}
+        className={unit ? 'object-contain object-bottom' : 'object-contain'}
         fallbackLabel="Foto belum tersedia"
       />
     </span>
@@ -74,10 +73,9 @@ export function Gallery({ images, extra, variant, morphName }: GalleryProps) {
             onClick={() => setZoomed(selected)}
             aria-label={`Perbesar ${image.alt}`}
             className={`kss-focusable group relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg ${
-              unit ? 'aspect-[4/3] bg-block-ink' : 'aspect-square border border-line bg-white'
+              unit ? 'aspect-[4/3] border border-line bg-paper-deep' : 'aspect-square border border-line bg-white'
             }`}
           >
-            {unit && <PcbLines className="inset-0 h-full w-full text-white/15" />}
             {morphName ? <Morph name={morphName}>{picture}</Morph> : picture}
             <span
               aria-hidden

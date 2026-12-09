@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronRight, ExternalLink, MessageCircle } from 'lucide-react';
+import { ChevronDown, ChevronRight, ExternalLink, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Gallery } from '@/components/ui/Gallery';
 import { Morph } from '@/components/ui/Morph';
@@ -115,9 +115,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <span aria-current="page" className="line-clamp-1 text-zinc-900">{product.name}</span>
         </nav>
 
-        {/* Galeri 1:1 di kiri, panel harga eceran lengket di kanan. */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
-          <div className="min-w-0 max-lg:mx-auto max-lg:w-full max-lg:max-w-[600px]">
+        {/* PDP gaya marketplace: foto (5/12), info (4/12), kotak beli lengket (3/12). HP: foto, harga, nama. */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 max-lg:mx-auto max-lg:w-full max-lg:max-w-[600px] lg:sticky lg:top-32 lg:col-span-5">
             <Morph name={`produk-${product.slug}`}>
               <div>
                 <Gallery variant="square" images={[{ src: product.image, alt: product.name }]} />
@@ -125,31 +125,59 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </Morph>
           </div>
 
-          <div className="min-w-0 lg:sticky lg:top-24">
-            <h1 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-balance text-ink sm:text-3xl">
-              {product.name}
-            </h1>
-            <div className="mt-2">
+          <div className="flex min-w-0 flex-col lg:col-span-4">
+            <h1 className="font-sans text-h1-product text-balance text-ink">{product.name}</h1>
+            <div className="mt-1.5">
               <RatingLine rating={product.rating} soldLabel={product.soldLabel} />
             </div>
-
-            <div className="kss-card-float mt-4 border border-line p-5">
-              <span className="kss-label block text-zinc-600">Harga normal toko</span>
-              <Price value={product.priceIdr} className="text-[clamp(2.25rem,4vw,3.25rem)] leading-tight text-ink" />
-              <p className="mt-1">
-                <span className={`kss-tag ${soldOut ? 'kss-tag-warn' : 'kss-tag-ok'}`}>
-                  {soldOut ? 'Stok habis' : 'Stok tersedia'}
-                </span>
+            <div className="max-lg:order-first max-lg:mb-2 lg:mt-4">
+              <Price value={product.priceIdr} className="text-price-xl text-ink" />
+              <p className="mt-1.5 flex items-center gap-2">
+                <span className={`kss-tag ${soldOut ? 'kss-tag-warn' : 'kss-tag-ok'}`}>{soldOut ? 'Stok habis' : 'Stok tersedia'}</span>
+                <span className="text-meta text-zinc-500">Harga normal toko</span>
               </p>
-              <div className="mt-4 flex flex-col gap-2">
-                <AddToCartButton primary label="Tambah ke keranjang" disabled={soldOut} className="h-12 w-full" product={cartProduct} />
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {tokopediaButton('h-12')}
-                  <a href={waUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-wa h-12">
-                    <MessageCircle aria-hidden className="h-4 w-4" />
-                    <span>Tanya via WhatsApp</span>
-                  </a>
-                </div>
+            </div>
+
+            <ul className="mt-5 space-y-2.5 border-y border-line py-4 text-body-sm text-ink" aria-label="Info pembelian">
+              <li className="flex items-start gap-2.5">
+                <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
+                Garansi distributor sesuai ketentuan produk
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
+                Toko fisik di Mangga Dua, Jakarta
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MessageCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
+                Pesan lewat WhatsApp admin atau Tokopedia
+              </li>
+            </ul>
+
+            <details className="group mt-2 border-b border-line" open>
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-body-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                Deskripsi produk
+                <ChevronDown aria-hidden className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="whitespace-pre-line break-words pb-4 text-body-sm text-ink-soft">
+                {product.description || 'Spesifikasi dan deskripsi lengkap tersedia di halaman produk Tokopedia.'}
+              </p>
+            </details>
+          </div>
+
+          <aside aria-label="Beli produk" className="min-w-0 lg:sticky lg:top-32 lg:col-span-3">
+            <div className="kss-card p-4">
+              <p className="text-body-sm font-semibold text-ink">Atur pembelian</p>
+              <div className="mt-2 flex items-baseline justify-between gap-2 border-b border-line pb-3">
+                <span className="text-meta text-zinc-500">Subtotal</span>
+                <Price value={product.priceIdr} className="text-price text-ink" />
+              </div>
+              <div className="mt-3 flex flex-col gap-2">
+                <AddToCartButton primary label="Tambah ke keranjang" disabled={soldOut} className="h-11 w-full" product={cartProduct} />
+                {tokopediaButton('h-11 w-full')}
+                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="kss-btn-wa h-11 w-full">
+                  <MessageCircle aria-hidden className="h-4 w-4" />
+                  <span>Tanya via WhatsApp</span>
+                </a>
               </div>
               <p className="mt-3 text-meta text-zinc-500">
                 Dicek di Tokopedia{' '}
@@ -157,20 +185,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 Harga di Tokopedia dapat berbeda karena promo.
               </p>
             </div>
-
-            <details className="group mt-4 rounded-lg border border-line bg-white px-4">
-              <summary className="min-h-12 cursor-pointer py-3 text-body-sm font-semibold text-ink">Deskripsi produk</summary>
-              <p className="whitespace-pre-line break-words pb-4 text-body text-ink-soft">
-                {product.description || 'Spesifikasi dan deskripsi lengkap tersedia di halaman produk Tokopedia.'}
-              </p>
-            </details>
-          </div>
+          </aside>
         </div>
-
         {related.length > 0 && (
           <section className="mt-12">
             <h2 className="mb-4 text-h2 text-ink">Produk lain di etalase ini</h2>
-            <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4 xl:grid-cols-5">
               {related.map((item) => (
                 <li key={item.id} className="flex min-w-0 [&>article]:w-full">
                   <ProductCard product={item} />
@@ -181,7 +201,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         )}
 
         <StickyBuyBar
-          summary={<Price value={product.priceIdr} className="text-base text-ink" />}
+          summary={<Price value={product.priceIdr} className="text-price-sm text-ink" />}
           action={
             <>
               <AddToCartButton iconOnly disabled={soldOut} product={cartProduct} />

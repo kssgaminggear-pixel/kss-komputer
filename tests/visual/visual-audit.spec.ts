@@ -201,7 +201,7 @@ for (const viewport of VIEWPORTS) {
       await page.route(/\/_next\/image|\/images\/(tokopedia|marketplace)\//, (route) => route.abort());
       for (const url of ['/toko', '/paket-rakitan']) {
         await page.goto(url);
-        const fallback = page.locator('main [data-media-fallback] img').first();
+        const fallback = page.locator('main [data-media-fallback]:visible img').first();
         await expect(fallback).toBeVisible();
         await expect.poll(() => fallback.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       }

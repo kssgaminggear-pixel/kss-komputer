@@ -39,7 +39,7 @@ export function CartPageClient({ checkout }: { checkout: boolean }) {
       <section aria-label="Isi keranjang" className="rounded-lg border border-line bg-white px-4">
         <CartLines />
       </section>
-      <aside className="space-y-3 rounded-lg border border-line bg-white p-4 lg:sticky lg:top-24">
+      <aside className="space-y-3 rounded-lg border border-line bg-white p-4 lg:sticky lg:top-32">
         <p className="flex items-baseline justify-between text-body-sm font-semibold text-ink">
           <span>Subtotal</span>
           <Price value={total} className="text-title" />

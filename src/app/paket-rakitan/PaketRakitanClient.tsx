@@ -76,7 +76,7 @@ export default function PaketRakitanPage({ packages, title }: PaketRakitanClient
             className="absolute inset-0 hidden bg-[linear-gradient(90deg,var(--color-block-ink)_0%,rgb(20_20_20/0.7)_22%,rgb(20_20_20/0)_50%)] md:block"
           />
         </div>
-        <div className="kss-container relative flex flex-col justify-end py-5 md:min-h-[27rem] md:py-10">
+        <div className="kss-container relative flex flex-col justify-end py-5 md:min-h-[18rem] md:py-8">
           <nav aria-label="Breadcrumb" className="text-body-sm text-zinc-300">
             <Link transitionTypes={NAV_BACK} href="/toko" className="underline underline-offset-4 hover:text-white">
               Toko
@@ -84,7 +84,7 @@ export default function PaketRakitanPage({ packages, title }: PaketRakitanClient
             <span aria-hidden className="px-2">›</span>
             <span aria-current="page">Paket PC siap pakai</span>
           </nav>
-          <h1 className="mt-3 max-w-[12ch] text-chapter text-balance text-white">{title}</h1>
+          <h1 className="mt-3 max-w-[16ch] text-h1-page text-balance text-white">{title}</h1>
           <p className="mt-3 max-w-[40ch] text-body text-pretty text-zinc-300">
             Satu harga total, sesuai listing Tokopedia KSS. Termasuk perakitan dan instalasi.
           </p>
@@ -100,7 +100,7 @@ export default function PaketRakitanPage({ packages, title }: PaketRakitanClient
         </div>
       </header>
 
-      <div className="border-b border-line bg-paper lg:sticky lg:top-[57px] lg:z-30">
+      <div className="border-b border-line bg-paper lg:sticky lg:top-[106px] lg:z-30">
         <div className="kss-container flex flex-col gap-2 py-3 lg:flex-row lg:items-center lg:gap-4">
           <ul
             aria-label="Budget"

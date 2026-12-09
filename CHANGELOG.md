@@ -26,6 +26,28 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP5: halaman daftar)
+- Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4–5 kolom.
+- Urutan memakai menu pil `SortMenu` (popover, panah dan Esc) menggantikan dropdown bawaan browser.
+- Chip filter aktif (kata cari, jenis, etalase) dengan tombol hapus di atas hasil.
+- Header Jasa dan Paket PC lebih pendek agar produk lebih cepat terlihat; hero 3D tetap hanya di Beranda (D11).
+
+### Changed (redesign marketplace WP4: halaman detail)
+- Detail produk Toko 3 kolom di desktop: foto, info (nama `text-h1-product`, harga besar, stok, baris info pembelian berikon), kotak beli lengket (keranjang, Tokopedia, WhatsApp). Di HP urutannya foto, harga, nama.
+- Deskripsi produk memakai accordion bergaya (chevron), terbuka secara bawaan.
+- Detail paket: foto unit di panggung terang tanpa bingkai PCB (tetap tidak diperbesar melebihi ukuran asli), nama dan harga memakai skala baru.
+
+### Changed (redesign marketplace WP3: header dan navigasi)
+- Header gaya marketplace (D4): logo kiri, kolom cari lebar (membuka pencarian cepat, Ctrl+K), aksi di kanan; baris kategori desktop (Jasa & servis, Toko, Paket PC, Konsultasi, Tentang kami) dengan garis bawah ink saat aktif.
+- Tombol CS selalu tampil (WhatsApp bila CS mati) agar lebar header stabil; hamburger HP dihapus karena menu lain ada di tab bawah.
+- Tab bawah HP: indikator aktif ink; disembunyikan saat halaman punya bar beli dan bar turun ke dasar layar (D5).
+
+### Changed (redesign marketplace WP2: kartu dan grid)
+- Kartu produk Toko gaya marketplace: seluruh kartu jadi tautan ke detail, foto 1:1 selebar kartu, radius 12px, border lembut, bayangan halus saat hover (D3, D6, D7).
+- Tombol Tokopedia penuh di kartu grid diganti tautan ringkas berwarna Tokopedia (tidak terpotong di HP); tombol penuh tetap di halaman detail.
+- Kartu paket tanpa bingkai gelap bermotif PCB: foto unit di latar terang sebesar mungkin, badge "PC siap pakai" dan "Unggulan" (pengganti bingkai orange).
+- Grid Toko 2/3/4/5 kolom (6 saat lebar), kerangka kartu `CardSkeleton` saat memuat.
+
 ### Changed (redesign marketplace WP1: tipografi)
 - Huruf isi dan harga diganti Plus Jakarta Sans (angka tabular terverifikasi); Geist Mono kini hanya untuk kode pesanan/servis/invoice (`kss-code`).
 - Skala tipe baru (HP 390 → desktop 1440): judul display/bab 700 dengan tracking dilonggarkan, token baru `text-h1-product`, `text-card-name`, `text-price-xl`, `text-price`, `text-price-sm`.

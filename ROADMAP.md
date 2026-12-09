@@ -72,10 +72,10 @@ file per paket: `docs/PLATFORM_PLAN.md` §9. Satu WP = satu PR. **∥** = boleh 
 ### Redesign marketplace (tinjauan Opus 2026-12-08, D1–D11 disetujui pemilik)
 Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
 - [x] UI-WP1 Tipografi, angka, token (Plus Jakarta Sans, harga non-mono, skala baru)
-- [ ] UI-WP2 Kartu produk dan grid marketplace + skeleton
-- [ ] UI-WP3 Header (cari lebar, baris kategori) dan nav HP
-- [ ] UI-WP4 Halaman detail (PDP Toko, detail paket)
-- [ ] UI-WP5 Halaman daftar: header ringkas, filter, sort
+- [x] UI-WP2 Kartu produk dan grid marketplace + skeleton
+- [x] UI-WP3 Header (cari lebar, baris kategori) dan nav HP
+- [x] UI-WP4 Halaman detail (PDP Toko, detail paket)
+- [x] UI-WP5 Halaman daftar: header ringkas, filter, sort
 - [ ] UI-WP6 Admin: shell, nav, dasbor "Perlu tindakan"
 - [ ] UI-WP7 Admin: tabel data, form, pemilih media
 - [ ] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)

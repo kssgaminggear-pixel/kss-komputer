@@ -1,19 +1,21 @@
 import React from 'react';
 import Link from 'next/link';
-import { ExternalLink, Star } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import type { PublicMarketplaceProduct } from '@/lib/marketplace/types';
+import type { CartInput } from '@/store/useCartStore';
 import { AddToCartButton } from './AddToCartButton';
 import { NAV_FORWARD } from '@/lib/motion';
 
 export const formatRating = (value: number) =>
   value.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+/** Rating dan jumlah terjual per produk dari data Tokopedia; tidak pernah dijumlah jadi klaim toko. */
 export function RatingLine({ rating, soldLabel }: { rating: number; soldLabel: string }) {
   return (
     <p className="flex items-center gap-1 text-meta text-zinc-500">
-      <Star aria-hidden className="h-3 w-3 fill-amber-500 text-amber-500" />
+      <Star aria-hidden className="h-3 w-3 fill-rating text-rating" />
       <span className="sr-only">Rating </span>
       <span className="kss-num">{formatRating(rating)}</span>
       <span aria-hidden>·</span>
@@ -22,58 +24,106 @@ export function RatingLine({ rating, soldLabel }: { rating: number; soldLabel: s
   );
 }
 
-export function ProductCard({ product }: { product: PublicMarketplaceProduct }) {
-  const soldOut = product.stock === 'out_of_stock';
-
+/**
+ * Kartu produk grid gaya marketplace: seluruh kartu jadi tautan ke detail (tautan nama
+ * diregangkan), Tokopedia dan keranjang tetap aksi kecil terpisah di atasnya.
+ */
+export function ProductCardShell({
+  href,
+  name,
+  image,
+  priceIdr,
+  rating,
+  soldLabel,
+  soldOut,
+  tokopediaUrl,
+  cart,
+  lcp = false,
+  sizes = '(min-width:1280px) 220px, (min-width:1024px) 22vw, (min-width:640px) 30vw, 46vw',
+  Name = 'h3',
+  media,
+}: {
+  href: string;
+  name: string;
+  image?: string;
+  priceIdr: number;
+  rating: number;
+  soldLabel: string;
+  soldOut: boolean;
+  tokopediaUrl?: string;
+  cart: CartInput;
+  lcp?: boolean;
+  sizes?: string;
+  Name?: 'h3' | 'h4';
+  /** Pembungkus foto opsional (mis. transisi Morph). */
+  media?: (node: React.ReactNode) => React.ReactNode;
+}) {
+  const photo = (
+    <span data-zoom className="absolute inset-0 block">
+      <MediaImage src={image} alt="" sizes={sizes} className="object-contain" lcp={lcp} fallbackLabel="Foto menyusul" />
+    </span>
+  );
   return (
-    <article className="kss-depth-in kss-zoom flex min-w-0 flex-col rounded-md border border-line bg-white p-3">
-      <Link transitionTypes={NAV_FORWARD} href={`/toko/${product.slug}`} className="kss-focusable group block">
-        <div className={`relative aspect-square overflow-hidden rounded-md bg-zinc-100 ${soldOut ? 'opacity-60' : ''}`}>
-          <span data-zoom className="absolute inset-0 block">
-            <MediaImage
-              src={product.image}
-              alt=""
-              sizes="(min-width:1280px) 290px, (min-width:640px) 30vw, 46vw"
-              className="object-contain"
-              fallbackLabel="Foto menyusul"
-            />
-          </span>
-          {soldOut && <span className="kss-tag kss-tag-warn absolute left-1.5 top-1.5">Stok habis</span>}
+    <article className="kss-depth-in kss-zoom kss-product-card group relative flex h-full min-w-0 flex-col">
+      <span className={`relative block aspect-square overflow-hidden bg-white ${soldOut ? 'opacity-60' : ''}`}>
+        {media ? media(photo) : photo}
+        {soldOut && <span className="kss-tag kss-tag-warn absolute left-1.5 top-1.5 z-[1]">Stok habis</span>}
+      </span>
+      <div className="flex flex-1 flex-col px-2.5 pb-2 pt-2 sm:px-3">
+        <Name className="line-clamp-2 min-h-[2.9em] font-sans text-card-name text-ink">
+          <Link
+            transitionTypes={NAV_FORWARD}
+            href={href}
+            className="kss-focusable after:absolute after:inset-0 after:rounded-[0.75rem] after:content-[''] group-hover:underline"
+          >
+            {name}
+          </Link>
+        </Name>
+        <Price value={priceIdr} className="mt-1 text-price text-ink" />
+        <RatingLine rating={rating} soldLabel={soldLabel} />
+        <div className="relative z-[1] mt-auto flex items-center justify-between gap-2 pt-1.5">
+          {tokopediaUrl ? (
+            <a
+              href={tokopediaUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label={`${soldOut ? 'Lihat' : 'Beli'} ${name} di Tokopedia (tab baru)`}
+              data-tokopedia
+              className="kss-focusable inline-flex min-h-11 min-w-0 items-center gap-1 rounded-full text-meta font-semibold text-tokopedia hover:underline"
+            >
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tokopedia-brand" />
+              Tokopedia
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          ) : (
+            <span />
+          )}
+          <AddToCartButton iconOnly disabled={soldOut} product={cart} />
         </div>
-        <h3 className="mt-2 line-clamp-2 min-h-[2.5rem] text-sm leading-snug text-zinc-900 group-hover:underline">
-          {product.name}
-        </h3>
-      </Link>
-
-      <div className="mt-1">
-        <Price value={product.priceIdr} className="text-base text-zinc-950" />
-        <RatingLine rating={product.rating} soldLabel={product.soldLabel} />
-      </div>
-
-      <div className="mt-auto flex gap-1.5 pt-3">
-        <a
-          href={product.tokopediaUrl}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          aria-label={`${soldOut ? 'Lihat' : 'Beli'} ${product.name} di Tokopedia (tab baru)`}
-          className="kss-btn-tokopedia h-11 min-w-0 flex-1 gap-1 px-2 text-meta"
-        >
-          <span className="truncate">Tokopedia</span>
-          <ExternalLink aria-hidden className="h-3.5 w-3.5 shrink-0" />
-        </a>
-        <AddToCartButton
-          iconOnly
-          disabled={soldOut}
-          product={{
-            id: product.id,
-            slug: product.slug,
-            name: product.name,
-            unitPrice: product.priceIdr,
-            tokopediaUrl: product.tokopediaUrl,
-            image: product.image,
-          }}
-        />
       </div>
     </article>
+  );
+}
+
+export function ProductCard({ product }: { product: PublicMarketplaceProduct }) {
+  return (
+    <ProductCardShell
+      href={`/toko/${product.slug}`}
+      name={product.name}
+      image={product.image}
+      priceIdr={product.priceIdr}
+      rating={product.rating}
+      soldLabel={product.soldLabel}
+      soldOut={product.stock === 'out_of_stock'}
+      tokopediaUrl={product.tokopediaUrl}
+      cart={{
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        unitPrice: product.priceIdr,
+        tokopediaUrl: product.tokopediaUrl,
+        image: product.image,
+      }}
+    />
   );
 }
