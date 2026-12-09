@@ -45,7 +45,7 @@ function StagePreview({ className = '' }: { className?: string }) {
         ))}
       </ol>
       <p className="mt-3 border-t border-line pt-3 text-meta text-ink-soft">
-        Kode servis tertulis di bukti penerimaan dan pesan WhatsApp pertama dari teknisi, contoh <span className="kss-code text-ink">SRV-XXXX-XXXX</span>.
+        Kode servis tertulis di bukti penerimaan dan pesan WhatsApp pertama dari teknisi, berbentuk <span className="kss-code text-ink">SRV-XXXX-XXXX</span>.
       </p>
     </div>
   );
