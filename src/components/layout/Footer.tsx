@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { TOKOPEDIA_STORE_URL } from '@/lib/constants';
 import { waUrl, whatsappDisplay } from '@/lib/contact';
 import { getContent } from '@/lib/content/get';
 import { POLICY_SLUGS } from '@/lib/content/types';
@@ -151,7 +152,17 @@ export async function Footer() {
           <p className="mt-4 text-body-sm text-zinc-300">{footer.warranty}</p>
           <h3 className="kss-label mt-5 text-zinc-400 sm:mt-8">Pembayaran</h3>
           <p className="mt-3 text-body-sm text-zinc-300">{footer.payment}</p>
-          <span className="kss-tag kss-tag-on-dark mt-3">Tokopedia</span>
+          <h3 className="kss-label mt-5 text-zinc-400 sm:mt-8">Pesan lewat</h3>
+          <div className="mt-3 flex flex-wrap gap-2" data-footer-order>
+            <a href={waUrl(store)} target="_blank" rel="noopener noreferrer" className="kss-btn-inverse h-11 px-4 text-sm">
+              <MessageCircle aria-hidden className="h-4 w-4" />
+              WhatsApp admin
+            </a>
+            <a href={TOKOPEDIA_STORE_URL} target="_blank" rel="noopener noreferrer nofollow" className="kss-btn-tokopedia h-11 px-4 text-sm">
+              Tokopedia
+              <ArrowUpRight aria-hidden className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
 

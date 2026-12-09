@@ -26,6 +26,21 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed (redesign marketplace WP8: halaman pendukung)
+- Tentang kami: bila foto toko belum diunggah (D9), hero menampilkan foto unit paket asli, bukan ilustrasi 3D yang sama dengan halaman Paket.
+- Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
+- Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
+
+### Changed (redesign marketplace WP7: tabel admin dan pemilih media)
+- Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1–30 dari N".
+- Pemilih media: kolom cari (teks alternatif/nama file) dan saklar "Hanya yang pas" untuk gambar dengan rasio sesuai tempatnya.
+
+### Changed (redesign marketplace WP6: admin shell dan dasbor)
+- Dasbor admin dibuka dengan kotak "Perlu tindakan": pesanan menunggu ongkir, bukti bayar perlu dicek, pesanan siap diproses, servis baru, menunggu persetujuan, dan siap diambil; tiap baris menuju daftar terfilter.
+- Menu admin ditata ulang (Penjualan, Katalog, Konten, Pengaturan); Tim memakai ikon `UserCog` agar tidak sama dengan Pelanggan.
+- Tab bawah admin HP (D8): Dasbor, Pesanan, Servis, Media, Lainnya.
+- Judul halaman admin memakai font isi (Plus Jakarta Sans).
+
 ### Changed (redesign marketplace WP5: halaman daftar)
 - Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4–5 kolom.
 - Urutan memakai menu pil `SortMenu` (popover, panah dan Esc) menggantikan dropdown bawaan browser.

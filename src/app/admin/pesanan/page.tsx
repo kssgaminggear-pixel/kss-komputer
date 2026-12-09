@@ -5,6 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import { ORDER_STATUS, OrderStatusPill, orderDate } from '@/app/akun/_components/OrderList';
 import { AdminPage } from '@/components/admin/AdminPage';
 import { StorageOffNotice } from '@/components/admin/StorageOffNotice';
+import { DataTable, FilterChips, Pager, ROW } from '@/components/admin/DataList';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Price } from '@/components/ui/Price';
 import { getContent } from '@/lib/content/get';
@@ -25,66 +26,45 @@ async function Orders({ searchParams }: Props) {
   const labels = await getContent('site.labels');
   const status = Object.keys(ORDER_STATUS).find((key) => key === params.status) as OrderStatus | undefined;
   const result = await listOrdersForAdmin(status, Number(params.hal) || 1);
-  const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
   const query = (page: number) => `/admin/pesanan?${new URLSearchParams({ ...(status ? { status } : {}), hal: String(page) })}`;
 
   return (
     <>
-      <nav aria-label="Saring status" className="mb-4 flex flex-wrap gap-2">
-        {[undefined, ...FILTERS].map((value) => (
-          <Link
-            key={value ?? 'semua'}
-            href={value ? `/admin/pesanan?status=${value}` : '/admin/pesanan'}
-            className={`kss-chip ${value === status ? 'kss-chip-active' : ''}`}
-          >
-            {value ? orderLabel(labels, value) : 'Semua'}
-          </Link>
-        ))}
-      </nav>
+      <FilterChips
+        label="Saring status"
+        items={[undefined, ...FILTERS].map((value) => ({
+          href: value ? `/admin/pesanan?status=${value}` : '/admin/pesanan',
+          label: value ? orderLabel(labels, value) : 'Semua',
+          active: value === status,
+        }))}
+      />
       {result.items.length === 0 ? (
         <EmptyState title="Belum ada pesanan" description="Pesanan dari situs muncul di sini." />
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-white">
+        <DataTable label="Daftar pesanan" columns="9rem minmax(0,1fr) 7.5rem 11rem 8rem 1rem" head={['Kode', 'Pelanggan', 'Tanggal', 'Status', 'Total', '']}>
           {result.items.map((order) => (
-            <li key={order.code}>
-              <Link href={`/admin/pesanan/${order.code}`} className="flex items-center gap-3 p-4 hover:bg-paper-deep">
-                <span className="min-w-0 flex-1">
-                  <span className="kss-code block text-body-sm font-semibold text-ink">{order.code}</span>
-                  <span className="block text-meta text-ink-soft">
-                    {order.customerName} · {orderDate(order.createdAt)} · {order.fulfillment === 'pickup' ? 'Ambil' : 'Kirim'}
-                  </span>
-                  <span className="mt-1 inline-block">
-                    <OrderStatusPill status={order.status} />
-                  </span>
-                </span>
-                <Price value={order.totalIdr} className="text-body-sm" />
-                <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-zinc-500" />
-              </Link>
-            </li>
+            <Link key={order.code} role="row" href={`/admin/pesanan/${order.code}`} className={ROW}>
+              <span role="cell" className="kss-code text-body-sm font-semibold text-ink max-md:w-full">{order.code}</span>
+              <span role="cell" className="min-w-0 truncate text-body-sm text-ink">
+                {order.customerName}
+                <span className="text-ink-soft"> · {order.fulfillment === 'pickup' ? 'Ambil' : 'Kirim'}</span>
+              </span>
+              <span role="cell" className="text-meta text-ink-soft">{orderDate(order.createdAt)}</span>
+              <span role="cell">
+                <OrderStatusPill status={order.status} />
+              </span>
+              <span role="cell" className="max-md:ml-auto md:text-right">
+                <Price value={order.totalIdr} className="text-body-sm text-ink" />
+              </span>
+              <ChevronRight aria-hidden className="h-4 w-4 shrink-0 text-zinc-500 max-md:hidden" />
+            </Link>
           ))}
-        </ul>
+        </DataTable>
       )}
-      {pages > 1 && (
-        <p className="mt-3 flex items-center gap-3 text-body-sm">
-          {result.page > 1 && (
-            <Link href={query(result.page - 1)} className="kss-link">
-              Sebelumnya
-            </Link>
-          )}
-          <span className="kss-num">
-            {result.page}/{pages}
-          </span>
-          {result.page < pages && (
-            <Link href={query(result.page + 1)} className="kss-link">
-              Berikutnya
-            </Link>
-          )}
-        </p>
-      )}
+      <Pager page={result.page} pageSize={result.pageSize} total={result.total} href={query} noun="pesanan" />
     </>
   );
 }
-
 export default function AdminOrdersPage(props: Props) {
   return (
     <AdminPage title="Pesanan" description="Isi ongkir, ubah status, dan lihat riwayat pesanan.">

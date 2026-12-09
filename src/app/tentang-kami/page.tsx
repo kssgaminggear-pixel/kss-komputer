@@ -11,6 +11,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { FaqList } from '@/components/service/FaqList';
 import { ChapterHeader } from '@/components/ui/ChapterHeader';
 import { SlotImage } from '@/components/ui/SlotImage';
+import { MediaImage } from '@/components/ui/MediaImage';
+import { toPaketItem } from '@/lib/catalog/server';
 import { StatStrip } from '@/components/ui/StatStrip';
 import { faqSchema } from '@/lib/seo';
 import { listPackages, listServices } from '@/lib/catalog/live';
@@ -32,6 +34,7 @@ export default async function TentangKamiPage() {
     listServices(),
     listPackages(),
   ]);
+  const units = packages.map(toPaketItem).filter((item) => item.image).slice(0, 4);
   const mapsUrl = mapsSearchUrl(contact);
   const waUrl = contactWaUrl(contact);
   const stats = [
@@ -48,9 +51,22 @@ export default async function TentangKamiPage() {
 
         <section className="kss-block kss-block-butter mt-2 md:mt-3">
           <div className="kss-container grid gap-5 py-5 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-12">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[16/10] lg:order-2 lg:col-span-7">
-              <SlotImage slot="home.hero.rakit" media={about.hero.image} sizes="(min-width: 1024px) 720px, 100vw" lcp />
-            </div>
+            {about.hero.image ? (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg sm:aspect-[16/10] lg:order-2 lg:col-span-7">
+                <SlotImage slot="home.hero.rakit" media={about.hero.image} sizes="(min-width: 1024px) 720px, 100vw" lcp />
+              </div>
+            ) : (
+              // Belum ada foto toko dari pemilik (D9): tampilkan foto unit paket asli, bukan ilustrasi yang sama dengan halaman lain.
+              <ul aria-label="Contoh PC rakitan KSS" className="grid grid-cols-4 gap-2 lg:order-2 lg:col-span-7 lg:gap-3" data-about-units>
+                {units.map((unit, index) => (
+                  <li key={unit.key} className="relative flex aspect-[3/4] items-end justify-center overflow-hidden rounded-lg bg-white">
+                    <span className="relative block aspect-[4/5] h-[88%] max-h-[300px]">
+                      <MediaImage src={unit.image} alt={unit.name} sizes="(min-width: 1024px) 180px, 25vw" className="object-contain object-bottom" lcp={index === 0} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="lg:col-span-5">
               <h1 className="text-h1 text-balance text-ink">{about.hero.title}</h1>
               {about.hero.body && <p className="mt-3 max-w-[48ch] text-body text-ink">{about.hero.body}</p>}
