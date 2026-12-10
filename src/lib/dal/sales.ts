@@ -53,10 +53,10 @@ async function customerName(id: string | null): Promise<string> {
   return user?.name ?? 'Akun dihapus';
 }
 
-export async function listOrdersForAdmin(status?: OrderStatus, page = 1): Promise<Page<AdminOrderRow>> {
+export async function listOrdersForAdmin(status?: OrderStatus, page = 1, code?: string): Promise<Page<AdminOrderRow>> {
   await requireSales();
   await expireOverdue();
-  const result = await (await getRepos()).orders.listAdmin({ status, page, pageSize: 30 });
+  const result = await (await getRepos()).orders.listAdmin({ status, page, pageSize: 30, code: code?.slice(0, 40) });
   const items = await Promise.all(
     result.items.map(async (row) => ({ ...row, customerName: await customerName(row.customerId) }))
   );
