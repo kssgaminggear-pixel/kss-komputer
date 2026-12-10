@@ -1,5 +1,5 @@
 /** Pesanan, pembayaran, invoice, penawaran. Aturan status ada di tabel transisi di bawah. */
-import { and, asc, count, desc, eq, gt, inArray, lt, lte, ne, or, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gt, ilike, inArray, lt, lte, ne, or, sql } from 'drizzle-orm';
 import { randomInt } from 'node:crypto';
 import { hashToken, newToken } from '@/lib/auth/session';
 import { nextInvoiceNumber } from '@/lib/invoices/numbering';
@@ -280,7 +280,8 @@ export function orderRepository(db: Db): OrderRepository {
 
     async listAdmin(q) {
       const p = paging(q);
-      const where = q.status ? eq(orders.status, q.status) : undefined;
+      const term = q.code?.trim().replace(/[%_\\]/g, '\\$&');
+      const where = and(q.status ? eq(orders.status, q.status) : undefined, term ? ilike(orders.code, `%${term}%`) : undefined);
       const rows = await db
         .select()
         .from(orders)

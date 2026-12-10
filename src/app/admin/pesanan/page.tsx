@@ -15,7 +15,7 @@ import type { OrderStatus } from '@/lib/data/repos/types';
 
 export const metadata: Metadata = { title: 'Pesanan — Admin KSS', robots: { index: false, follow: false } };
 
-type Props = { searchParams: Promise<{ status?: string; hal?: string }> };
+type Props = { searchParams: Promise<{ status?: string; hal?: string; q?: string }> };
 
 const FILTERS: OrderStatus[] = ['awaiting_shipping_quote', 'awaiting_payment', 'payment_review', 'paid', 'processing'];
 
@@ -25,21 +25,39 @@ async function Orders({ searchParams }: Props) {
   const params = await searchParams;
   const labels = await getContent('site.labels');
   const status = Object.keys(ORDER_STATUS).find((key) => key === params.status) as OrderStatus | undefined;
-  const result = await listOrdersForAdmin(status, Number(params.hal) || 1);
-  const query = (page: number) => `/admin/pesanan?${new URLSearchParams({ ...(status ? { status } : {}), hal: String(page) })}`;
+  const q = (params.q ?? '').trim().slice(0, 40);
+  const result = await listOrdersForAdmin(status, Number(params.hal) || 1, q || undefined);
+  const base = { ...(q ? { q } : {}) };
+  const query = (page: number) => `/admin/pesanan?${new URLSearchParams({ ...base, ...(status ? { status } : {}), hal: String(page) })}`;
 
   return (
     <>
+      <form action="/admin/pesanan" role="search" className="mb-3 flex gap-2">
+        {status && <input type="hidden" name="status" value={status} />}
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          maxLength={40}
+          placeholder="Cari kode pesanan"
+          aria-label="Cari kode pesanan"
+          className="kss-code h-11 min-w-0 flex-1 rounded-full border border-zinc-300 bg-white px-4 text-body-sm text-ink sm:max-w-xs"
+        />
+        <button type="submit" className="kss-btn kss-btn-outline">Cari</button>
+      </form>
       <FilterChips
         label="Saring status"
         items={[undefined, ...FILTERS].map((value) => ({
-          href: value ? `/admin/pesanan?status=${value}` : '/admin/pesanan',
+          href: `/admin/pesanan${value || q ? `?${new URLSearchParams({ ...base, ...(value ? { status: value } : {}) })}` : ''}`,
           label: value ? orderLabel(labels, value) : 'Semua',
           active: value === status,
         }))}
       />
       {result.items.length === 0 ? (
-        <EmptyState title="Belum ada pesanan" description="Pesanan dari situs muncul di sini." />
+        <EmptyState
+          title={q ? 'Kode tidak ditemukan' : 'Belum ada pesanan'}
+          description={q ? 'Coba potongan kode lain atau hapus saringan status.' : 'Pesanan dari situs muncul di sini.'}
+        />
       ) : (
         <DataTable label="Daftar pesanan" columns="9rem minmax(0,1fr) 7.5rem 11rem 8rem 1rem" head={['Kode', 'Pelanggan', 'Tanggal', 'Status', 'Total', '']}>
           {result.items.map((order) => (

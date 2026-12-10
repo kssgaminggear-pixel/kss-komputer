@@ -339,7 +339,7 @@ export interface Order extends OrderSummary {
   events: { from: OrderStatus | null; to: OrderStatus; actorId: string; note: string | null; createdAt: Date }[];
 }
 
-export type OrderQuery = PageQuery & { status?: OrderStatus };
+export type OrderQuery = PageQuery & { status?: OrderStatus; /** Potongan kode pesanan. */ code?: string };
 
 export interface OrderRepository {
   createFromCheckout(input: CheckoutInput, actor: Actor): Promise<Order>;

@@ -31,6 +31,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Added (admin Pesanan)
+- Kolom cari kode pesanan (potongan kode, tanpa membedakan huruf besar/kecil); bisa digabung dengan saringan status dan paginasi.
+
 ### Changed (redesign marketplace WP7: tabel admin dan pemilih media)
 - Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1–30 dari N".
 - Pemilih media: kolom cari (teks alternatif/nama file) dan saklar "Hanya yang pas" untuk gambar dengan rasio sesuai tempatnya.
