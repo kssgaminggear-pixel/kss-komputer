@@ -1,7 +1,7 @@
 # Playbook sinkron katalog Toko
 
 Memperbarui `data/marketplace/*` dan `public/images/marketplace/*` dari toko Tokopedia KSS.
-Seluruh langkah dikerjakan `scripts/sync/run.mjs`. Hydrogen hanya merapikan teks deskripsi;
+Seluruh langkah dikerjakan `scripts/sync/run.mjs`. AI (agy, cadangan 9router) hanya merapikan teks deskripsi;
 harga, takedown, dan merge tidak pernah diputuskan model. Jangan menyunting JSON dengan tangan.
 
 ## Menjalankan
@@ -52,3 +52,8 @@ Salah: tutup PR; run berikutnya mengulang dari data `main`.
 
 Tidak menembus captcha/blokir, tidak memakai alat penyamar bot, tidak menaikkan ambang agar lolos,
 tidak force-push, tidak melewati hook atau CI, dan tidak menyimpan token atau kunci di repo.
+
+## AI deskripsi
+
+- Utama: Antigravity CLI (`agy`, model `SYNC_AGY_MODEL`, bawaan `gemini-4-hydrogen-medium`), dijalankan di `%USERPROFILE%\.kss-sync\ruang-agy` dengan hooks yang menolak semua alat; percakapan dihapus per id. Cadangan: 9router. Keduanya gagal: deskripsi mentah yang dibersihkan aturan dipakai dan dicoba lagi run berikutnya.
+- Batas 20 panggilan agy per run; dilewati bila kuota Gemini < 3% atau 2 gagal beruntun. `SYNC_AI=agy|9router|mati` di `%USERPROFILE%\.kss-sync\.env` memaksa jalur.
