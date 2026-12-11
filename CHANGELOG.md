@@ -31,6 +31,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Changed (jadwal sinkron Toko)
+- `run-daily.ps1` melewati run bila sinkron hari ini (WIB) sudah sukses dan menulis baris mulai/selesai ke log. Baru `scripts/sync/setup-task.ps1`: tugas harian 10:17 dengan susulan 14:17 dan saat login (+15 menit), jalan walau terlewat atau di baterai, batas 3 jam, satu instans.
+
 ### Changed (sinkron Toko memakai Antigravity)
 - Perapi deskripsi sinkron memakai agy (utama) dengan cadangan 9router (`scripts/sync/lib/ai-penyedia.mjs`), maksimal 20 panggilan per run, hooks tanpa alat, percakapan dihapus per id, dilewati bila kuota < 3%; laporan PR menampilkan "AI deskripsi". Cek pasca-merge kini ke kssgo.com.
 
