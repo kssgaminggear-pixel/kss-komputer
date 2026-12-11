@@ -2,7 +2,8 @@
 // Mengumpulkan katalog toko KSS sendiri: semua produk lalu keanggotaan tiap etalase.
 // Hanya membaca respons yang memang dimuat halaman. Satu tab, jeda 2-4 detik.
 // 403/429/captcha menghentikan run tanpa menulis snapshot (data lama tidak tertimpa).
-// Pakai: node collect-store.mjs [--max-loads 90] [--out out/store]
+// Pakai: node collect-store.mjs [--max-loads 90] [--out out/store] [--diagnose]
+// --diagnose: hanya 2 muat halaman, mencatat bukti render dan respons ke scripts/sync/.out/diagnose/<waktu>/, tanpa snapshot.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,10 @@ const STORE = 'https://www.tokopedia.com/ksskomputer';
 
 const argv = process.argv.slice(2);
 const option = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback);
-const MAX_LOADS = Number(option('--max-loads', 90));
+const DIAGNOSE = argv.includes('--diagnose');
+const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', 90));
+const EVIDENCE = path.resolve(HERE, '../../scripts/sync/.out');
+const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = path.resolve(HERE, option('--out', 'out/store'));
 const PROFILE = path.join(HERE, '.profile');
 
@@ -49,6 +53,8 @@ async function main() {
   const context = await chromium.launchPersistentContext(PROFILE, {
     channel: 'chrome', headless: false, viewport: null, locale: 'id-ID', timezoneId: 'Asia/Jakarta',
   });
+  const evidence = []; // ringkasan per muat, untuk --diagnose dan log
+  let gql = [];
   const page = await context.newPage();
 
   let showcases = [];
@@ -60,9 +66,14 @@ async function main() {
   page.on('response', (response) => {
     if (!/gql\.tokopedia|graphql/i.test(response.url()) || response.request().method() !== 'POST') return;
     if (response.status() === 403 || response.status() === 429) blockedStatus = response.status();
+    const entry = { op: response.url().split('/').filter(Boolean).pop()?.split('?')[0], status: response.status(), read: false, error: '', hasErrors: false, matched: false };
+    gql.push(entry);
     const task = (async () => {
       const sent = [].concat(JSON.parse(response.request().postData() || '[]'));
       const body = await response.json();
+      entry.read = true;
+      entry.hasErrors = [].concat(body).some((part) => Array.isArray(part?.errors) && part.errors.length > 0);
+      entry.op = [].concat(sent).map((part) => part?.operationName).filter(Boolean).join(',') || entry.op;
       for (const [index, part] of [].concat(body).entries()) {
         const list = part?.data?.shopShowcasesByShopID?.result;
         if (Array.isArray(list)) showcases = list;
@@ -75,9 +86,10 @@ async function main() {
           Number(variables?.page) === expected.page;
         if (matches && Array.isArray(products?.data)) {
           batch = { rows: products.data.map(toRow), hasNext: Boolean(products.links?.next) };
+          entry.matched = true;
         }
       }
-    })().catch(() => {});
+    })().catch((error) => { entry.error = String(error?.message || error).slice(0, 160); });
     pending.add(task);
     task.finally(() => pending.delete(task));
   });
@@ -88,6 +100,7 @@ async function main() {
     if (loads > 0) await sleep(jitter());
     loads += 1;
     batch = null;
+    gql = [];
     expected = want;
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     const status = response?.status();
@@ -96,15 +109,40 @@ async function main() {
       throw new Blocked(`terblokir di ${url} (status ${status})`);
     }
     // Produk baru diminta setelah bagian daftar terlihat.
+    await page.bringToFront().catch(() => {});
     for (let i = 0; i < 60 && !batch; i++) {
       await page.evaluate(() => window.scrollBy(0, 700));
       await sleep(500);
       await Promise.all([...pending]);
       if (blockedStatus) throw new Blocked(`respons ${blockedStatus} di ${url}`);
     }
+    if (DIAGNOSE || !batch) await recordEvidence(url, Boolean(batch));
     return batch;
   }
 
+
+  // Bukti render dan respons: kosong pada run normal, selalu pada --diagnose. Tidak di-commit (.out di-.gitignore).
+  async function recordEvidence(url, ok) {
+    const dir = path.join(EVIDENCE, DIAGNOSE ? 'diagnose' : 'empty', RUN_STAMP);
+    const probe = await page.evaluate(async () => {
+      const ticks = await new Promise((resolve) => {
+        let n = 0; const end = Date.now() + 1000;
+        const step = () => { n++; if (Date.now() < end) requestAnimationFrame(step); else resolve(n); };
+        requestAnimationFrame(step);
+        setTimeout(() => resolve(n), 1500);
+      });
+      return { vis: document.visibilityState, focus: document.hasFocus(), raf: ticks, title: document.title, text: (document.body?.innerText || '').slice(0, 300) };
+    }).catch((error) => ({ vis: 'galat', focus: false, raf: -1, title: '', text: String(error?.message || error).slice(0, 120) }));
+    const item = { url, ok, ...probe, gql: gql.slice(0, 20), at: new Date().toISOString() };
+    evidence.push(item);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'summary.json'), JSON.stringify({ chrome: context.browser()?.version?.() ?? '', loads: evidence }, null, 1));
+    await page.screenshot({ path: path.join(dir, `muat-${loads}.png`), timeout: 5000 }).catch(() => {});
+    if (!ok) {
+      const ops = [...new Set(gql.map((entry) => entry.op))].join(',');
+      console.log(`  kosong: vis=${probe.vis} raf=${probe.raf} ops=[${ops}] galat=${gql.filter((entry) => entry.error).length} judul="${probe.title.slice(0, 60)}"`);
+    }
+  }
   async function collect(firstUrl, etalaseId, onRow) {
     let count = 0;
     for (let number = 1; ; number++) {
@@ -145,6 +183,10 @@ async function main() {
       if (!result.complete) failures.push(shelf.alias);
     }
 
+    if (DIAGNOSE) {
+      console.log(`nDiagnosa selesai: ${evidence.length} muat dicatat di ${path.join(EVIDENCE, 'diagnose', RUN_STAMP)}`);
+      return;
+    }
     fs.mkdirSync(OUT, { recursive: true });
     const file = path.join(OUT, 'snapshot.json');
     fs.writeFileSync(file, JSON.stringify({ fetchedAt: new Date().toISOString(), loads, failures, etalase, products: [...products.values()] }, null, 1));
