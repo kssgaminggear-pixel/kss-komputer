@@ -30,6 +30,7 @@ export async function GET() {
         catalog: catalogOk ? 'ok' : 'fail',
         pricing: pricingOk ? 'ok' : 'fail',
         cs: cs.ok ? 'ok' : !cs.configured ? 'not_configured' : cs.reachable ? 'not_answering' : 'unreachable',
+        csAi: cs.csAi,
       },
       storage: { mode: storage.mode, writable: storage.writable },
       counts: {

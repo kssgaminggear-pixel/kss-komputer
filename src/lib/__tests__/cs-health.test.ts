@@ -1,13 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { isCsConfigured, isPrivateBase, probeCsAnswer } from '@/lib/cs-health';
+import { getCsProvider, getCsUpstreamChain, isCsConfigured, isPrivateBase, probeCsAnswer } from '@/lib/cs-health';
 
-const ENV_KEYS = ['NINEROUTER_BASE_URL', 'NINEROUTER_API_KEY', 'VERCEL', 'ANTHROPIC_API_KEY', 'CS_AI_PROVIDER'] as const;
+const ENV_KEYS = ['NINEROUTER_BASE_URL', 'NINEROUTER_API_KEY', 'VERCEL', 'ANTHROPIC_API_KEY', 'CS_AI_PROVIDER', 'CS_AGY_GATEWAY_URL'] as const;
 const saved = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
 
 beforeEach(() => {
   // Tes ini menguji jalur 9Router; kunci Anthropic di lingkungan pengembang tidak boleh ikut.
   delete process.env.ANTHROPIC_API_KEY;
   delete process.env.CS_AI_PROVIDER;
+  delete process.env.CS_AGY_GATEWAY_URL;
+  delete process.env.VERCEL;
 });
 
 afterEach(() => {
@@ -88,5 +90,30 @@ describe('probeCsAnswer', () => {
       throw new Error('putus');
     });
     expect(await probeCsAnswer()).toBe(false);
+  });
+});
+
+describe('penyedia agy', () => {
+  it('dipilih bila gerbang diisi dan tidak ada kunci Anthropic; 9router bila tidak', () => {
+    expect(getCsProvider()).toBe('9router');
+    process.env.CS_AGY_GATEWAY_URL = 'http://127.0.0.1:20131/v1';
+    expect(getCsProvider()).toBe('agy');
+    process.env.CS_AI_PROVIDER = '9router';
+    expect(getCsProvider()).toBe('9router');
+  });
+
+  it('tidak pernah dipilih di Vercel', () => {
+    process.env.CS_AGY_GATEWAY_URL = 'http://127.0.0.1:20131/v1';
+    process.env.CS_AI_PROVIDER = 'agy';
+    process.env.VERCEL = '1';
+    expect(getCsProvider()).toBe('9router');
+  });
+
+  it('rantai: gerbang dulu, lalu 9Router langsung', () => {
+    process.env.CS_AGY_GATEWAY_URL = 'http://127.0.0.1:20131/v1/';
+    process.env.NINEROUTER_API_KEY = 'k';
+    const chain = getCsUpstreamChain();
+    expect(chain.map((c) => c.baseUrl)).toEqual(['http://127.0.0.1:20131/v1', 'http://127.0.0.1:20128/v1']);
+    expect(isCsConfigured()).toBe(true);
   });
 });

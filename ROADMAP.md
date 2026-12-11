@@ -79,6 +79,7 @@ Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
 - [x] UI-WP6 Admin: shell, nav, dasbor "Perlu tindakan"
 - [x] UI-WP7 Admin: tabel data, form, pemilih media
 - [x] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)
+- [x] CS web memakai Antigravity (gerbang agy + cadangan 9router); sisa: pasang gerbang di PC toko dan uji 20 pertanyaan (langkah pemilik)
 
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
 baru tetap berjalan (mode `off`) · `check:price` lulus.

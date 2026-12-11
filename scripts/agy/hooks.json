@@ -1,0 +1,12 @@
+{
+  "kss-tolak-semua-alat": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "echo {\"decision\":\"deny\",\"reason\":\"Alat dimatikan untuk bot CS. Jawab hanya dengan teks.\"}", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

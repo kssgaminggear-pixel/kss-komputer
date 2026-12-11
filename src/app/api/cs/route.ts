@@ -17,6 +17,7 @@ import {
   getCsClaudeModel,
   getCsProvider,
   getCsUpstream as getUpstream,
+  getCsUpstreamChain as getUpstreamChain,
   isCsConfigured as isConfigured,
   isCsReachable as isReachable,
   isPrivateBase,
@@ -138,7 +139,8 @@ async function createStreamingResponse(
   request: Request,
   messages: { role: 'user' | 'assistant'; content: string }[]
 ): Promise<Response> {
-  const { baseUrl, apiKey, model } = getUpstream();
+  const chain = getUpstreamChain();
+  let model = chain[0].model;
   const guard = createStreamGuard(await collectAllowedAmounts());
   const encoder = new TextEncoder();
   const abortController = new AbortController();
@@ -151,28 +153,44 @@ async function createStreamingResponse(
     request.signal.removeEventListener('abort', onAbort);
   };
 
-  let upstream: Response;
-  try {
-    upstream = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.3,
-        max_tokens: 420,
-        stream: true,
-        messages: [{ role: 'system', content: await buildSystemPrompt() }, ...messages],
-      }),
-      signal: abortController.signal,
-      cache: 'no-store',
-    });
-  } catch {
+  const systemPrompt = await buildSystemPrompt();
+  let upstream: Response | null = null;
+  let lastOffline = true;
+  // Gerbang agy dulu; bila mati atau menolak, langsung ke 9Router.
+  for (const candidate of chain) {
+    try {
+      const attempt = await fetch(`${candidate.baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${candidate.apiKey}`,
+        },
+        body: JSON.stringify({
+          model: candidate.model,
+          temperature: 0.3,
+          max_tokens: 420,
+          stream: true,
+          messages: [{ role: 'system', content: systemPrompt }, ...messages],
+        }),
+        signal: abortController.signal,
+        cache: 'no-store',
+      });
+      lastOffline = false;
+      if (attempt.ok && attempt.body) {
+        upstream = attempt;
+        model = candidate.model;
+        break;
+      }
+      upstream = attempt;
+    } catch {
+      if (abortController.signal.aborted) break;
+    }
+  }
+
+  if (!upstream) {
     cleanup();
     return NextResponse.json(
-      { error: 'CS_OFFLINE', message: 'CS AI tidak dapat dihubungi saat ini.' },
+      { error: 'CS_OFFLINE', message: lastOffline ? 'CS AI tidak dapat dihubungi saat ini.' : 'CS AI sedang sibuk. Silakan coba lagi.' },
       { status: 503 }
     );
   }
@@ -475,9 +493,10 @@ export async function POST(request: Request) {
       : createClaudeJsonResponse(request, messages);
   }
 
-  const { baseUrl, apiKey, model } = getUpstream();
+  const { baseUrl, apiKey } = getUpstream();
+  const chain = getUpstreamChain();
 
-  if (!apiKey) {
+  if (!apiKey && getCsProvider() !== 'agy') {
     return NextResponse.json(
       { error: 'CS_OFFLINE', message: 'Layanan CS AI belum dikonfigurasi.' },
       { status: 503 }
@@ -501,22 +520,35 @@ export async function POST(request: Request) {
   }
 
   try {
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.3,
-        max_tokens: 420,
-        stream: false,
-        messages: [{ role: 'system', content: await buildSystemPrompt() }, ...messages],
-      }),
-      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
-      cache: 'no-store',
-    });
+    const systemPrompt = await buildSystemPrompt();
+    const deadline = AbortSignal.timeout(MODEL_TIMEOUT_MS);
+    let response: Response | null = null;
+    let model = chain[0].model;
+    for (const candidate of chain) {
+      try {
+        response = await fetch(`${candidate.baseUrl}/chat/completions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${candidate.apiKey}`,
+          },
+          body: JSON.stringify({
+            model: candidate.model,
+            temperature: 0.3,
+            max_tokens: 420,
+            stream: false,
+            messages: [{ role: 'system', content: systemPrompt }, ...messages],
+          }),
+          signal: deadline,
+          cache: 'no-store',
+        });
+        model = candidate.model;
+        if (response.ok) break;
+      } catch {
+        if (deadline.aborted) throw new Error('timeout');
+      }
+    }
+    if (!response) throw new Error('offline');
 
     if (!response.ok) {
       return NextResponse.json(
