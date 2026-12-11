@@ -31,6 +31,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Added (diagnostik scraper Toko)
+- `collect-store.mjs` berhenti membuang galat baca respons, mencatat nama operasi, status, dan galat tiap respons GraphQL, lalu menyimpan bukti (visibilityState, frame render, judul, tangkapan layar) ke `scripts/sync/.out/empty/` saat daftar produk kosong. Mode `--diagnose`: 2 muat halaman saja, bukti di `.out/diagnose/`, tanpa snapshot. Halaman dibawa ke depan sebelum scroll.
+
 ### Changed (jadwal sinkron Toko)
 - `run-daily.ps1` melewati run bila sinkron hari ini (WIB) sudah sukses dan menulis baris mulai/selesai ke log. Baru `scripts/sync/setup-task.ps1`: tugas harian 10:17 dengan susulan 14:17 dan saat login (+15 menit), jalan walau terlewat atau di baterai, batas 3 jam, satu instans.
 
