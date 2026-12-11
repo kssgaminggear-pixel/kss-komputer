@@ -34,6 +34,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Added (CS web lewat Antigravity)
 - Penyedia CS `agy`: `/api/cs` memanggil gerbang lokal `scripts/cs-agy-gateway.mjs` (127.0.0.1:20131, tanpa paket tambahan) yang menjalankan Antigravity CLI. Bila agy gagal, lambat (20 dtk), kuota Gemini < 3%, penuh (2 bersamaan), atau melewati 400 panggilan/hari, gerbang meneruskan ke 9router; bila gerbang mati, route memanggil 9router langsung. 3 gagal beruntun mengistirahatkan agy 10 menit.
 - Keamanan gerbang: agy berjalan di folder di luar repo dengan hooks yang menolak semua alat (digandakan dari templat `scripts/agy/hooks.json`, agy tidak dipakai bila isinya berubah); teks pelanggan dibersihkan dari pembatas palsu; percakapan agy dihapus per id begitu selesai; log tanpa isi chat.
+- Pemasangan sekali di PC toko: `scripts/agy/pasang-gerbang.ps1` (tugas "KSS CS Agy Gateway" saat login akun, hidup lagi bila berhenti, plus `CS_AGY_GATEWAY_URL` dan `CS_AI_PROVIDER` di env server).
 - Saklar tanpa restart: `scripts/agy/KEMBALI-KE-9ROUTER.bat` dan `PAKAI-ANTIGRAVITY.bat`. `/api/health` menambah `checks.csAi` (`agy`, `cadangan`, `lain`, `mati`). Env baru: `CS_AGY_GATEWAY_URL`, `CS_AI_PROVIDER=agy` (tidak pernah aktif di Vercel).
 
 ### Added (admin Pesanan)
