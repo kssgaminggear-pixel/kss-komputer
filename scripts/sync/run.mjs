@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { diffCatalog, isShown, renderReport, sha1 } from './lib/diff.mjs';
-import { cleanDescription, createPolisher } from './lib/describe.mjs';
+import { cleanDescription } from './lib/describe.mjs';
+import { BATAS_AGY_PER_RUN, createPolisher, ringkasAi } from './lib/ai-penyedia.mjs';
 import { syncImages } from './lib/images.mjs';
 
 const ROOT = process.cwd();
@@ -20,7 +21,7 @@ const OUT = path.join(ROOT, 'scripts', 'sync', '.out');
 const DATA = path.join(ROOT, 'data', 'marketplace');
 const PUBLIC = path.join(ROOT, 'public');
 const SCRAPER = path.join(ROOT, 'tools', 'tokopedia-scraper');
-const SITE = 'https://kss-komputer-seven.vercel.app';
+const SITE = 'https://kssgo.com';
 const DATA_PATHS = ['data/marketplace', 'public/images/marketplace'];
 
 const argv = process.argv.slice(2);
@@ -143,7 +144,7 @@ async function syncDescriptions(products) {
       stats.changed += 1;
     }
     // Teks yang belum dirapikan model dicoba lagi saat model sudah merespons.
-    if (polish && !DRY && product.descriptionBy === 'aturan' && product.description && calls < 30 && !polish.state.down) {
+    if (polish && !DRY && product.descriptionBy === 'aturan' && product.description && calls < BATAS_AGY_PER_RUN && !polish.state.down) {
       calls += 1;
       const output = await polish(product.description);
       if (output) {
@@ -153,7 +154,7 @@ async function syncDescriptions(products) {
       }
     }
   }
-  if (polish) stats.llm = polish.state.down ? `tidak merespons (${polish.state.down})` : `${stats.polished} dari ${calls} panggilan dipakai`;
+  stats.llm = ringkasAi(polish);
   return stats;
 }
 
@@ -259,7 +260,7 @@ async function main() {
   const images = DRY ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir });
 
   const report = renderReport(result, [
-    `Deskripsi: ${descriptions.checked} diperiksa, ${descriptions.changed} diperbarui. Hydrogen: ${descriptions.llm}.`,
+    `Deskripsi: ${descriptions.checked} diperiksa, ${descriptions.changed} diperbarui. AI deskripsi: ${descriptions.llm}.`,
     `Gambar: ${images.downloaded} diunduh, ${images.failed} gagal.`,
   ]);
   const reportFile = path.join(OUT, 'report.md');

@@ -31,6 +31,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Changed (sinkron Toko memakai Antigravity)
+- Perapi deskripsi sinkron memakai agy (utama) dengan cadangan 9router (`scripts/sync/lib/ai-penyedia.mjs`), maksimal 20 panggilan per run, hooks tanpa alat, percakapan dihapus per id, dilewati bila kuota < 3%; laporan PR menampilkan "AI deskripsi". Cek pasca-merge kini ke kssgo.com.
+
 ### Added (CS web lewat Antigravity)
 - Penyedia CS `agy`: `/api/cs` memanggil gerbang lokal `scripts/cs-agy-gateway.mjs` (127.0.0.1:20131, tanpa paket tambahan) yang menjalankan Antigravity CLI. Bila agy gagal, lambat (20 dtk), kuota Gemini < 3%, penuh (2 bersamaan), atau melewati 400 panggilan/hari, gerbang meneruskan ke 9router; bila gerbang mati, route memanggil 9router langsung. 3 gagal beruntun mengistirahatkan agy 10 menit.
 - Keamanan gerbang: agy berjalan di folder di luar repo dengan hooks yang menolak semua alat (digandakan dari templat `scripts/agy/hooks.json`, agy tidak dipakai bila isinya berubah); teks pelanggan dibersihkan dari pembatas palsu; percakapan agy dihapus per id begitu selesai; log tanpa isi chat.
