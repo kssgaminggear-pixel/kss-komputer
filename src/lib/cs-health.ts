@@ -34,16 +34,25 @@ export function isPrivateBase(baseUrl: string): boolean {
   }
 }
 
-export type CsProvider = 'anthropic' | '9router';
+export type CsProvider = 'anthropic' | 'agy' | '9router';
+
+/** Alamat gerbang Antigravity lokal (self-host), mis. http://127.0.0.1:20131/v1. Kosong = tidak dipakai. */
+export function getCsAgyGatewayUrl(): string {
+  if (process.env.VERCEL) return '';
+  return (process.env.CS_AGY_GATEWAY_URL || '').trim().replace(/\/+$/, '');
+}
 
 /**
- * Claude (Anthropic) dipakai bila ANTHROPIC_API_KEY terisi, kecuali
- * CS_AI_PROVIDER=9router memaksa jalur lama. Tanpa kunci Anthropic: 9Router.
+ * CS_AI_PROVIDER memaksa penyedia (9router | agy | anthropic). Tanpa paksaan: Claude bila
+ * ANTHROPIC_API_KEY terisi; selain itu gerbang Antigravity bila CS_AGY_GATEWAY_URL terisi
+ * (hanya self-host, tidak pernah di Vercel); selain itu 9Router.
  */
 export function getCsProvider(): CsProvider {
   const forced = process.env.CS_AI_PROVIDER?.trim().toLowerCase();
   if (forced === '9router') return '9router';
-  return process.env.ANTHROPIC_API_KEY?.trim() ? 'anthropic' : '9router';
+  if (forced === 'agy') return getCsAgyGatewayUrl() ? 'agy' : '9router';
+  if (process.env.ANTHROPIC_API_KEY?.trim()) return 'anthropic';
+  return getCsAgyGatewayUrl() ? 'agy' : '9router';
 }
 
 export function getCsClaudeModel(): string {
@@ -58,8 +67,52 @@ export function getCsUpstream(): CsUpstream {
   };
 }
 
+/** Gerbang agy lebih dulu (bila dipilih), lalu 9Router sebagai cadangan langsung. */
+export function getCsUpstreamChain(): CsUpstream[] {
+  const nine = getCsUpstream();
+  if (getCsProvider() !== 'agy') return [nine];
+  return [{ baseUrl: getCsAgyGatewayUrl(), apiKey: 'lokal', model: 'kss-cs' }, nine];
+}
+
+export interface AgyGatewayStatus {
+  up: boolean;
+  /** Gerbang sedang memakai agy (bukan mode 9router, istirahat, penuh, kuota rendah, atau batas harian). */
+  usingAgy: boolean;
+}
+
+let gatewayCache: { at: number; value: AgyGatewayStatus } = { at: 0, value: { up: false, usingAgy: false } };
+
+/** Status gerbang dari /health-nya (tanpa memanggil model). Di-cache 30 detik. */
+export async function fetchAgyGatewayStatus(): Promise<AgyGatewayStatus> {
+  if (Date.now() - gatewayCache.at < HEALTH_CACHE_MS) return gatewayCache.value;
+  let value: AgyGatewayStatus = { up: false, usingAgy: false };
+  try {
+    const response = await fetch(`${getCsAgyGatewayUrl().replace(/\/v1$/, '')}/health`, {
+      signal: AbortSignal.timeout(3000),
+      cache: 'no-store',
+    });
+    if (response.ok) {
+      const h = (await response.json()) as Record<string, unknown>;
+      value = {
+        up: h.ok === true,
+        usingAgy:
+          h.ok === true &&
+          h.mode === 'agy' &&
+          h.hooksSah === true &&
+          !h.istirahat &&
+          !h.kuotaRendah &&
+          !h.batasHarianTercapai,
+      };
+    }
+  } catch {
+    /* gerbang mati */
+  }
+  gatewayCache = { at: Date.now(), value };
+  return value;
+}
+
 export function isCsConfigured(): boolean {
-  if (getCsProvider() === 'anthropic') return true;
+  if (getCsProvider() === 'anthropic' || getCsProvider() === 'agy') return true;
   const { baseUrl, apiKey } = getCsUpstream();
   if (!apiKey) return false;
   if (process.env.VERCEL && isPrivateBase(baseUrl)) return false;
@@ -76,6 +129,11 @@ export async function isCsReachable(): Promise<boolean> {
     const status = await checkClaudeModel(getCsClaudeModel(), CLAUDE_CHECK_TIMEOUT_MS);
     healthCache = { at: Date.now(), ok: status === 'ok' };
     return healthCache.ok;
+  }
+
+  if (getCsProvider() === 'agy' && (await fetchAgyGatewayStatus()).up) {
+    healthCache = { at: Date.now(), ok: true };
+    return true;
   }
 
   const { baseUrl, apiKey } = getCsUpstream();
@@ -120,6 +178,8 @@ let answerCache = { at: 0, ok: false };
 export async function isCsAnswering(): Promise<boolean> {
   // Claude: jangan memanggil model (berbayar); status dari models.retrieve sudah cukup.
   if (getCsProvider() === 'anthropic') return isCsReachable();
+  // Gerbang agy hidup = CS bisa menjawab (agy atau cadangan di dalam gerbang); jangan memakai kuota untuk probe.
+  if (getCsProvider() === 'agy' && (await fetchAgyGatewayStatus()).up) return true;
   const age = Date.now() - answerCache.at;
   if (age < (answerCache.ok ? ANSWER_OK_CACHE_MS : ANSWER_FAIL_CACHE_MS)) return answerCache.ok;
   answerCache = { at: Date.now(), ok: await probeCsAnswer() };
@@ -131,11 +191,21 @@ export interface CsHealth {
   reachable: boolean;
   answering: boolean;
   ok: boolean;
+  /** Jalur AI yang dipakai sekarang. 'lain' = penyedia selain agy. Hanya 'agy' | 'cadangan' | 'lain' | 'mati' (tanpa kuota, model, atau alasan). */
+  csAi: 'agy' | 'cadangan' | 'lain' | 'mati';
 }
 
 export async function getCsHealth(): Promise<CsHealth> {
   const configured = isCsConfigured();
   const reachable = configured ? await isCsReachable() : false;
   const answering = reachable ? await isCsAnswering() : false;
-  return { configured, reachable, answering, ok: configured && reachable && answering };
+  const ok = configured && reachable && answering;
+  const csAi: CsHealth['csAi'] = !ok
+    ? 'mati'
+    : getCsProvider() !== 'agy'
+      ? 'lain'
+      : (await fetchAgyGatewayStatus()).usingAgy
+        ? 'agy'
+        : 'cadangan';
+  return { configured, reachable, answering, ok, csAi };
 }

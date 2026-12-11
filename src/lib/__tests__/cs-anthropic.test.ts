@@ -234,7 +234,7 @@ describe('getCsHealth dengan Claude', () => {
   it('memakai models.retrieve, bukan memanggil model', async () => {
     skipCache();
     sdk.retrieve.mockResolvedValue({ id: 'claude-haiku-5-5' });
-    expect(await getCsHealth()).toEqual({ configured: true, reachable: true, answering: true, ok: true });
+    expect(await getCsHealth()).toEqual({ configured: true, reachable: true, answering: true, ok: true, csAi: 'lain' });
     expect(sdk.retrieve).toHaveBeenCalledWith('claude-haiku-5-5');
     expect(sdk.stream).not.toHaveBeenCalled();
   });
