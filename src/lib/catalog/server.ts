@@ -12,9 +12,17 @@ import { analyzeUseCases, PC_ETALASE_IDS } from './use-case';
 import { getPackageImage } from '@/lib/package-images';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import { toProdukItem } from './produk';
+import unitPhotos from './unit-photos.json';
 import type { CatalogPaketItem, CatalogProdukItem } from './types';
 
 export { toProdukItem };
+
+const UNIT_PHOTOS = new Set<string>(unitPhotos);
+
+/** Hasil rekomendasi memakai potongan foto unit (bukan spanduk templat) bila tersedia. */
+function withUnitPhoto(item: CatalogProdukItem): CatalogProdukItem {
+  return UNIT_PHOTOS.has(item.productId) ? { ...item, image: `/images/unit/${item.productId}.webp` } : item;
+}
 
 export function toPaketItem(pkg: PublicPrebuiltPCDTO): CatalogPaketItem {
   return {
@@ -60,7 +68,7 @@ export async function getPcCandidates(): Promise<Candidate<CatalogPaketItem | Ca
     if (!product.etalaseIds.some((id) => pcShelves.has(id))) continue;
     const kind = analyzeUseCases({ name: product.name, etalaseIds: product.etalaseIds });
     if (kind.useCases.length === 0) continue;
-    fromToko.push({ item: toProdukItem(product), priceIdr: product.priceIdr, source: 'toko', useCases: kind.useCases, aiStarter: kind.aiStarter });
+    fromToko.push({ item: withUnitPhoto(toProdukItem(product)), priceIdr: product.priceIdr, source: 'toko', useCases: kind.useCases, aiStarter: kind.aiStarter });
   }
   return [...fromPaket, ...fromToko];
 }
