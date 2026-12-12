@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 Semua perubahan penting KSS Komputer dicatat di sini. Format mengikuti
 [Keep a Changelog 1.1.0](https://keepachangelog.com/id-ID/1.1.0/) dan
@@ -20,11 +20,14 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 -->
 
 > **Catatan rekonstruksi.** Repo belum punya tag git maupun rilis resmi;
-> `package.json` tetap `0.1.0`. Nomor 0.1.0–0.7.0 di bawah adalah **rekonstruksi**
+> `package.json` tetap `0.1.0`. Nomor 0.1.0â€“0.7.0 di bawah adalah **rekonstruksi**
 > dari `git log` per 2026-11-28, dikelompokkan per tonggak kerja, dan tidak
 > mewakili tag yang pernah dibuat. Tanggal = tanggal commit terakhir dalam kelompok.
 
 ## [Unreleased]
+
+### Changed
+- Hasil rekomendasi di /paket-rakitan memakai potongan foto unit PC (bukan spanduk templat Tokopedia) untuk 177 listing Toko; 26 spanduk yang tak cocok dipotong (all-in-one, mini PC bertabel) tetap utuh. Skrip: scripts/media/unit-photos.mjs; hasil di public/images/unit.
 
 ### Changed
 - Kartu PC di /paket-rakitan dipercantik: border hangat yang berubah saat hover/fokus, zoom foto 1,055x (juga saat fokus keyboard dan pada kartu jenis), alas foto berlapis, tombol 'Lihat detail' dengan panah dan umpan balik hover, judul berubah warna saat hover; mati pada gerak dikurangi.
@@ -60,7 +63,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Added (pemandu jenis PC, tahap 1: data dan admin)
 
 - Setiap paket PC kini punya jenis (office, gaming, desain, AI) yang dihitung otomatis dari CPU, VGA, dan RAM; satu paket boleh punya beberapa jenis.
-- Admin › Paket: bagian "Jenis PC" menampilkan hasil otomatis dan bisa diatur manual; daftar paket menampilkan jenis dan tag "Tanpa jenis".
+- Admin â€º Paket: bagian "Jenis PC" menampilkan hasil otomatis dan bisa diatur manual; daftar paket menampilkan jenis dan tag "Tanpa jenis".
 - Kolom baru `use_cases` pada timpaan paket (migrasi `0005`, tanpa mengubah data lama).
 
 ### Added (diagnostik scraper Toko)
@@ -82,7 +85,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Kolom cari kode pesanan (potongan kode, tanpa membedakan huruf besar/kecil); bisa digabung dengan saringan status dan paginasi.
 
 ### Changed (redesign marketplace WP7: tabel admin dan pemilih media)
-- Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1–30 dari N".
+- Daftar Pesanan dan Servis memakai tabel data: kepala kolom di desktop (kode, pelanggan, tanggal, status, total/tahap), baris bertumpuk di HP, chip status bergeser horizontal, paginasi dengan jumlah "1â€“30 dari N".
 - Pemilih media: kolom cari (teks alternatif/nama file) dan saklar "Hanya yang pas" untuk gambar dengan rasio sesuai tempatnya.
 
 ### Changed (redesign marketplace WP6: admin shell dan dasbor)
@@ -92,7 +95,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Judul halaman admin memakai font isi (Plus Jakarta Sans).
 
 ### Changed (redesign marketplace WP5: halaman daftar)
-- Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4–5 kolom.
+- Toko desktop: sidebar filter kiri (jenis dan semua etalase, etalase aktif ditandai ink); grid kanan 4â€“5 kolom.
 - Urutan memakai menu pil `SortMenu` (popover, panah dan Esc) menggantikan dropdown bawaan browser.
 - Chip filter aktif (kata cari, jenis, etalase) dengan tombol hapus di atas hasil.
 - Header Jasa dan Paket PC lebih pendek agar produk lebih cepat terlihat; hero 3D tetap hanya di Beranda (D11).
@@ -115,9 +118,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ### Changed (redesign marketplace WP1: tipografi)
 - Huruf isi dan harga diganti Plus Jakarta Sans (angka tabular terverifikasi); Geist Mono kini hanya untuk kode pesanan/servis/invoice (`kss-code`).
-- Skala tipe baru (HP 390 → desktop 1440): judul display/bab 700 dengan tracking dilonggarkan, token baru `text-h1-product`, `text-card-name`, `text-price-xl`, `text-price`, `text-price-sm`.
+- Skala tipe baru (HP 390 â†’ desktop 1440): judul display/bab 700 dengan tracking dilonggarkan, token baru `text-h1-product`, `text-card-name`, `text-price-xl`, `text-price`, `text-price-sm`.
 - Komponen `Price`: "Rp" tidak lagi redup; token warna `price`, `rating`, `line-soft`, `surface`, bayangan `shadow-hover`.
-- DESIGN.md §3 diperbarui sesuai keputusan pemilik D1–D2.
+- DESIGN.md Â§3 diperbarui sesuai keputusan pemilik D1â€“D2.
 
 ### Added (admin: ukuran gambar)
 - Setiap tombol ganti gambar di admin menampilkan ukuran ideal tempatnya (piksel + rasio + catatan potongan), dari `src/lib/media/specs.ts`: hero desktop/HP, banner, jasa, paket, slot, Tentang kami, dan gambar bagikan (SEO).
@@ -300,7 +303,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ### Added (anggaran performa)
 - Langkah Lighthouse di CI (job `verify`) menjalankan anggaran yang sama di setiap PR; sementara belum memblokir.
-- `npm run perf:lighthouse` mengukur 5 halaman dengan profil HP (performa, aksesibilitas, LCP, CLS, TBT, ukuran transfer) dan gagal bila melewati anggaran. Hasil lokal: skor 0,93–1,00, a11y 1,00. Menambah devDependency `lighthouse` dan `chrome-launcher`.
+- `npm run perf:lighthouse` mengukur 5 halaman dengan profil HP (performa, aksesibilitas, LCP, CLS, TBT, ukuran transfer) dan gagal bila melewati anggaran. Hasil lokal: skor 0,93â€“1,00, a11y 1,00. Menambah devDependency `lighthouse` dan `chrome-launcher`.
 
 ### Removed (kelas dark:)
 - 232 pemakaian kelas `dark:` dihapus dari 11 berkas karena kelas `.dark` tidak pernah dipasang, sehingga tidak ada perubahan tampilan. Judul di alat admin dibuat sentence case.
@@ -343,7 +346,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Batas uji performa 3D disesuaikan: di bawah 100 mesh dan 150.000 segitiga.
 
 ### Fixed (hero di tablet tegak)
-- Pada layar 768–1023 px posisi tegak, gambar/video hero mengisi bagian atas dan teks berada di bawahnya,
+- Pada layar 768â€“1023 px posisi tegak, gambar/video hero mengisi bagian atas dan teks berada di bawahnya,
   sehingga judul dan tombol tidak lagi menimpa PC dan alat ukur.
 
 ### Changed (pemesanan hanya lewat WhatsApp admin atau Tokopedia)
@@ -469,7 +472,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Fixed (tombol CS)
 
 - Tombol CS pindah dari posisi melayang ke kepala halaman, sehingga tidak lagi menutupi tombol beli, lanjut, atau tab di HP maupun desktop.
-- Panel chat baru diunduh saat dibuka; gayanya disamakan dengan V3 dan statusnya ditulis "Asisten otomatis · 24 jam".
+- Panel chat baru diunduh saat dibuka; gayanya disamakan dengan V3 dan statusnya ditulis "Asisten otomatis Â· 24 jam".
 
 ### Performance (halaman Toko)
 
@@ -567,11 +570,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ### Docs/Infra
 
-- Izinkan ikon garis monokrom 14–16 px tanpa latar untuk menjelaskan fitur/spesifikasi.
+- Izinkan ikon garis monokrom 14â€“16 px tanpa latar untuk menjelaskan fitur/spesifikasi.
 - Tambah aturan multi-agent (Opus/Sonnet/Haiku), arah desain visual-first dominan
   gambar, dan struktur kerja wajib (changelog, checklist roadmap, uji visual
   Playwright/Mobile MCP) ke `CLAUDE.md`.
-- Susun ulang `ROADMAP.md` menjadi v4: rekam jejak Fase 1–12 dicocokkan dengan kode,
+- Susun ulang `ROADMAP.md` menjadi v4: rekam jejak Fase 1â€“12 dicocokkan dengan kode,
   audit visual per route, Pilar V redesign web visual-first (MVP Go-Live) dengan
   metode ukur rasio visual, fondasi platform, integrasi web + aplikasi HP (Expo),
   scale-up, dan keputusan pemilik.
