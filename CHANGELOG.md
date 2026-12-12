@@ -31,6 +31,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Added (paket PC kantor)
+
+- Paket baru "PC Kantor Core i5-14400" (grafis bawaan, SSD 512GB) agar jenis PC office punya paket KSS sendiri. Spesifikasi disalin dari bagian Spesifikasi listing Tokopedia.
+
 ### Changed (pemandu jenis PC, tahap 2: halaman Paket PC)
 
 - Halaman /paket-rakitan kini dimulai dari pilihan 4 jenis (PC office, gaming, desain, AI), lalu budget, lalu rekomendasi: paling pas, pilihan lain di bawah budget, dan sedikit di atas budget (maks 115%, tanpa menulis selisih).
