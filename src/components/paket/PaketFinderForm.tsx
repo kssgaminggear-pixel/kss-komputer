@@ -30,6 +30,11 @@ export function PaketFinderForm({
     setError(undefined);
   };
 
+  const range = USE_CASE_META[jenis ?? 'gaming'].slider;
+  const parsed = parseBudget(budget);
+  const sliderValue = Math.min(range.max, Math.max(range.min, parsed ?? range.min));
+  const SLIDER_STEP = 500_000;
+
   return (
     <Form
       action="/paket-rakitan"
@@ -121,6 +126,24 @@ export function PaketFinderForm({
               aria-describedby={error ? 'f-budget-error' : 'f-budget-hint'}
               className="kss-input h-14 w-full rounded-full pl-12 text-lg font-semibold"
             />
+          </div>
+          <div>
+            <input
+              type="range"
+              aria-label="Geser untuk mengubah budget"
+              aria-valuetext={formatBudgetShort(sliderValue)}
+              min={range.min}
+              max={range.max}
+              step={SLIDER_STEP}
+              value={sliderValue}
+              onChange={(event) => pickBudget(Number(event.target.value))}
+              className="h-11 w-full cursor-pointer accent-ink"
+            />
+            <div className="flex justify-between text-meta text-zinc-500" aria-hidden>
+              <span>{formatBudgetShort(range.min)}</span>
+              <span className="font-semibold text-ink">{parsed ? formatBudgetShort(parsed) : ''}</span>
+              <span>{formatBudgetShort(range.max)}</span>
+            </div>
           </div>
           {error ? (
             <p id="f-budget-error" role="alert" className="text-body-sm font-semibold text-red-700">{error}</p>

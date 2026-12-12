@@ -18,6 +18,8 @@ export interface UseCaseMeta {
   pills: [string, string];
   /** Chip budget cepat (rupiah). */
   presets: number[];
+  /** Rentang penggeser budget (rupiah); angka di luar rentang tetap bisa diketik. */
+  slider: { min: number; max: number };
   /** Gambar kartu pilihan; foto unit asli kecuali ditandai ilustrasi. */
   image: string;
   illustration?: boolean;
@@ -31,6 +33,7 @@ export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
     blurb: 'Dokumen, Excel, Zoom, kasir, dan kerja harian.',
     pills: ['Excel · Zoom', 'Hemat listrik'],
     presets: [4_000_000, 6_000_000, 8_000_000, 12_000_000],
+    slider: { min: 2_000_000, max: 30_000_000 },
     image: '/images/ilustrasi/ilu-jasa-instalasi-warnet-kantor-lab-v1.webp',
     illustration: true,
     etalaseSlug: 'pc-kantor',
@@ -40,6 +43,7 @@ export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
     blurb: 'Main game lancar, dari e-sports sampai AAA.',
     pills: ['Frame rate tinggi', 'VGA terpisah'],
     presets: [8_000_000, 12_000_000, 18_000_000, 30_000_000],
+    slider: { min: 3_000_000, max: 60_000_000 },
     image: '/images/tokopedia/pc-i5-12400f-unit.webp',
     etalaseSlug: 'pc-game-dan-desain',
   },
@@ -48,6 +52,7 @@ export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
     blurb: 'Photoshop, video editing, 3D, dan render.',
     pills: ['Editing · Render', 'RAM besar'],
     presets: [12_000_000, 18_000_000, 30_000_000, 50_000_000],
+    slider: { min: 8_000_000, max: 80_000_000 },
     image: '/images/tokopedia/pc-i7-12700f-unit.webp',
     etalaseSlug: 'pc-game-dan-desain-expert',
   },
@@ -56,6 +61,7 @@ export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
     blurb: 'Menjalankan model AI lokal, Stable Diffusion, dan LLM.',
     pills: ['VGA NVIDIA RTX', 'VRAM besar'],
     presets: [20_000_000, 30_000_000, 50_000_000, 80_000_000],
+    slider: { min: 15_000_000, max: 150_000_000 },
     image: '/images/tokopedia/pc-i9-14900k-unit.webp',
     etalaseSlug: 'pc-game-dan-desain-profesional',
   },
