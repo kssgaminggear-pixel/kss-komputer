@@ -1,18 +1,15 @@
 ﻿import { expect, test } from '@playwright/test';
 
-test.describe('filter budget paket rakitan', () => {
+test.describe('pemandu paket rakitan', () => {
   for (const width of [390, 1440]) {
-    test(`chip budget memfilter tanpa overflow halaman di ${width}px`, async ({ page }) => {
+    test(`tanpa overflow halaman dan chip budget cepat mengisi input di ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/paket-rakitan', { waitUntil: 'networkidle' });
-      const chips = page.getByRole('list', { name: 'Budget' }).getByRole('button');
-      await expect(chips).toHaveCount(5);
-      await expect(chips.first()).toHaveAttribute('aria-pressed', 'true');
-      const before = await page.locator('main a[href^="/paket-rakitan/"]').count();
-      await chips.nth(4).click();
-      await expect(chips.nth(4)).toHaveAttribute('aria-pressed', 'true');
-      const after = await page.locator('main a[href^="/paket-rakitan/"]').count();
-      expect(after).toBeLessThanOrEqual(before);
+      await page.getByText('PC desain', { exact: true }).first().click();
+      const chips = page.getByRole('list', { name: 'Budget cepat' }).getByRole('button');
+      await expect(chips).toHaveCount(4);
+      await chips.nth(2).click();
+      await expect(page.getByLabel('Budget dalam rupiah')).toHaveValue('30.000.000');
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });
