@@ -8,7 +8,7 @@ test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', as
   expect(await response!.text(), 'rincian komponen tidak ikut terkirim').not.toMatch(/\\?"parts\\?"/);
 
   const cards = page.locator('main article:visible');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   for (const card of await cards.all()) {
     await expect(card.locator('a, button')).toHaveCount(1);
     await expect(card).toContainText('Total paket');

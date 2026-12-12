@@ -14,7 +14,7 @@ vi.stubEnv('NODE_ENV', 'production');
 const catalog = await getHomeCatalog();
 
 describe('katalog gabungan', () => {
-  it('berisi 6 paket dan 12 produk, unggulan di depan', () => {
+  it('berisi 6 paket di Beranda dan 12 produk, unggulan di depan', () => {
     expect(catalog.paket).toHaveLength(6);
     expect(catalog.produk).toHaveLength(12);
     const flags = catalog.paket.map((item) => Number(item.featured));

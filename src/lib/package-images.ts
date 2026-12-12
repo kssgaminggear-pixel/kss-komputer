@@ -12,6 +12,7 @@ const PACKAGE_IMAGE_BY_SLUG: Record<string, string> = {
   'kss-pc-i7-12700f-rx-7600': '/images/tokopedia/pc-i7-12700f-unit.webp',
   'kss-pc-i7-14700kf-rtx-5060-ti': '/images/tokopedia/pc-i7-14700kf-unit.webp',
   'kss-pc-i9-14900k-rtx-5070': '/images/tokopedia/pc-i9-14900k-unit.webp',
+  'kss-pc-i5-14400-kantor': '/images/marketplace/102141987449.webp',
 };
 
 /** Foto asli yang didaftarkan di slot `paket.<slug>` menggantikan potongan foto etalase. */
