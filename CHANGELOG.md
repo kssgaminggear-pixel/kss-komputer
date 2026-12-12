@@ -27,6 +27,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ## [Unreleased]
 
 ### Changed
+- Kartu PC di /paket-rakitan dipercantik: border hangat yang berubah saat hover/fokus, zoom foto 1,055x (juga saat fokus keyboard dan pada kartu jenis), alas foto berlapis, tombol 'Lihat detail' dengan panah dan umpan balik hover, judul berubah warna saat hover; mati pada gerak dikurangi.
+
+### Changed
 - Halaman /paket-rakitan dirapikan: tombol dan teks 'Rakit custom' dihapus; kartu produk Toko di hasil memakai bingkai 4:3 dengan foto maks 300px (tidak lagi dibentangkan 1:1); 'Semua paket KSS' memakai kartu pertama 2 kolom + kartu persegi agar baris penuh; foto PC Kantor diganti potongan unit tanpa teks; pesan WA hasil jadi konsultasi.
 
 ### Changed (redesign marketplace WP8: halaman pendukung)

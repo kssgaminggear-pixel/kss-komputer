@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import { Morph } from '@/components/ui/Morph';
@@ -54,7 +55,7 @@ function PaketCard({
     <article className="kss-depth-in kss-zoom kss-product-card relative flex h-full flex-col">
       <Link transitionTypes={NAV_FORWARD} href={item.href} className={`kss-focusable group flex h-full flex-col ${featured ? 'sm:flex-row' : ''}`}>
         {/* Foto unit asli kecil (±240px): ditampilkan sebesar mungkin tanpa dibentangkan sampai buram. */}
-        <span className={`relative flex items-end justify-center overflow-hidden bg-paper-deep ${wide ? 'aspect-[4/3]' : 'aspect-square'} ${featured ? 'sm:w-5/12 sm:shrink-0' : ''}`}>
+        <span className={`relative flex items-end justify-center overflow-hidden kss-photo-stage border-b border-line-soft ${wide ? 'aspect-[4/3]' : 'aspect-square'} ${featured ? 'sm:w-5/12 sm:shrink-0' : ''}`}>
           <span data-zoom className="absolute inset-0 flex items-end justify-center pt-6">
             {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
             <Morph name={`paket-${item.href.split('/').pop()}`}>
@@ -69,7 +70,7 @@ function PaketCard({
           </span>
         </span>
         <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'} ${featured ? 'sm:justify-center sm:p-6' : ''}`}>
-          <Name className={`font-sans text-ink group-hover:underline ${wide ? 'text-title' : 'line-clamp-2 min-h-[2.9em] text-card-name font-medium'}`}>
+          <Name className={`font-sans text-ink transition-colors group-hover:text-orange-800 ${wide ? 'text-title' : 'line-clamp-2 min-h-[2.9em] text-card-name font-medium'}`}>
             {item.name}
           </Name>
           <span className="mt-2 flex flex-wrap gap-1">
@@ -80,7 +81,7 @@ function PaketCard({
           <span className={`block pt-3 ${featured ? 'sm:mt-4 sm:max-w-[280px]' : 'mt-auto'}`}>
             <span className="block text-meta text-zinc-500">{item.priceLabel}</span>
             <Price value={item.priceIdr} className={`text-ink ${wide ? 'text-price-xl' : 'text-price'}`} />
-            <span className={`kss-btn-dark w-full px-2 ${wide ? 'mt-3 h-11' : 'mt-2 h-10 text-meta'}`}>Lihat detail</span>
+            <span className={`kss-btn-dark w-full gap-1.5 px-2 transition-[background-color,gap] duration-200 group-hover:gap-2.5 group-hover:bg-zinc-800 ${wide ? 'mt-3 h-11' : 'mt-2 h-10 text-meta'}`}>Lihat detail<ArrowRight aria-hidden className="h-4 w-4" /></span>
           </span>
         </div>
       </Link>
