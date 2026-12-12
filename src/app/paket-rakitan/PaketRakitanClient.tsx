@@ -2,11 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MessageCircle } from 'lucide-react';
-import { generateCustomBuildWAMessage } from '@/lib/format';
-import { useContact } from '@/components/layout/SiteData';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
 import { SlotImage } from '@/components/ui/SlotImage';
+import { allGridLayout } from '@/lib/catalog/result-layout';
 import type { CatalogPaketItem } from '@/lib/catalog/types';
 import { NAV_BACK, NAV_FORWARD } from '@/lib/motion';
 
@@ -20,7 +18,6 @@ export interface PaketRakitanClientProps {
 
 /** Kepala pendek dipimpin gambar lebar; teks di atas gambar hanya dengan scrim fungsional. */
 export function PaketHeader({ title }: { title: string }) {
-  const contact = useContact();
   return (
       <header className="kss-block kss-block-ink relative overflow-hidden">
         <div className="relative aspect-[16/9] md:absolute md:inset-y-0 md:left-[34%] md:right-0 md:aspect-auto">
@@ -46,10 +43,6 @@ export function PaketHeader({ title }: { title: string }) {
             <Link transitionTypes={NAV_FORWARD} href="/konsultasi" className="kss-btn-outline-dark h-11">
               Konsultasi budget
             </Link>
-            <a href={generateCustomBuildWAMessage(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="kss-btn-outline-dark h-11">
-              <MessageCircle aria-hidden className="h-4 w-4" />
-              Rakit custom via WA
-            </a>
           </div>
         </div>
       </header>
@@ -58,15 +51,29 @@ export function PaketHeader({ title }: { title: string }) {
 
 /** Semua paket KSS tanpa filter: menjaga tautan ke halaman detail dan memberi gambaran harga total. */
 export function PaketAllGrid({ packages }: Pick<PaketRakitanClientProps, 'packages'>) {
+  const { spanFirst, lgCols } = allGridLayout(packages.length);
   return (
     <section aria-labelledby="semua-paket" className="border-t border-line bg-paper">
       <div className="kss-container py-8 lg:py-12">
         <h2 id="semua-paket" className="text-h2 text-ink">Semua paket KSS</h2>
         <p className="mt-1 text-body-sm text-ink-soft">PC siap pakai dengan satu harga total.</p>
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {packages.map(({ card, totalBundlePrice }, index) => (
-            <CatalogCard key={card.key} item={{ ...card, priceIdr: totalBundlePrice }} heading="h3" wide highlight={index === 0 && card.featured} />
-          ))}
+        <div className={`mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 ${lgCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+          {packages.map(({ card, totalBundlePrice }, index) => {
+            const first = index === 0 && spanFirst;
+            return (
+              <div key={card.key} className={first ? 'flex md:col-span-2' : 'flex'}>
+                <div className="w-full">
+                  <CatalogCard
+                    item={{ ...card, priceIdr: totalBundlePrice }}
+                    heading="h3"
+                    wide={first}
+                    featured={first}
+                    highlight={index === 0 && card.featured}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

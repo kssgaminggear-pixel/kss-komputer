@@ -21,7 +21,7 @@ function Cards({ entries }: { entries: Entry[] }) {
       {shown.map((entry) => (
         <li key={entry.item.key} className="relative flex">
           {entry.aiStarter && <span className="kss-tag kss-tag-accent absolute right-2 top-2 z-10">AI pemula</span>}
-          <div className="w-full">
+          <div className="flex w-full flex-col">
             <CatalogCard item={entry.item} heading="h4" wide={!compact} featured={n === 1} />
           </div>
         </li>
@@ -88,7 +88,7 @@ export function PaketFinderResults({
       </h2>
       <p className="mt-2 text-body-sm text-ink-soft" aria-live="polite">
         {result.empty
-          ? 'Ini pilihan terdekat. Teknisi KSS juga bisa merakit sesuai budget Anda.'
+          ? 'Ini pilihan terdekat. Tanyakan teknisi KSS lewat WhatsApp bila belum pas.'
           : 'Harga total sesuai listing Tokopedia KSS, sudah termasuk perakitan dan instalasi.'}
       </p>
 

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PageShell } from '@/components/ui/PageShell';
 import { PaketFinderForm } from '@/components/paket/PaketFinderForm';
@@ -17,7 +17,7 @@ import {
 } from '@/lib/catalog/use-case';
 import { getContent } from '@/lib/content/get';
 import { pageMetadata } from '@/lib/content/seo-meta';
-import { generateCustomBuildWAMessage } from '@/lib/format';
+import { generateConsultationWAMessage } from '@/lib/format';
 import { PaketAllGrid, PaketHeader } from './PaketRakitanClient';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -52,9 +52,7 @@ async function Finder({ searchParams }: { searchParams: SearchParams }) {
             jenis={jenis}
             budget={budget}
             result={recommend(candidates, jenis, budget)}
-            whatsappUrl={generateCustomBuildWAMessage(contact.whatsapp, {
-              subject: `${USE_CASE_LABEL(jenis)}, budget ${formatBudgetShort(budget)}`,
-            })}
+            whatsappUrl={generateConsultationWAMessage(contact.whatsapp, { budget, usageNeed: USE_CASE_LABEL(jenis) })}
             tokoHref={`/toko/etalase/${USE_CASE_META[jenis].etalaseSlug}`}
           />
         </div>

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const rupiah = (text: string) => Number(text.replace(/\D/g, ''));
 
-test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', async ({ page }) => {
+test('daftar paket: kartu foto persegi dengan satu tombol, tanpa tabel komponen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const response = await page.goto('/paket-rakitan', { waitUntil: 'networkidle' });
   expect(await response!.text(), 'rincian komponen tidak ikut terkirim').not.toMatch(/\\?"parts\\?"/);
@@ -22,8 +22,8 @@ test('daftar paket: kartu foto 4:3 dengan satu tombol, tanpa tabel komponen', as
   await expect(page.locator('main [data-media-fallback]:visible'), 'tidak ada kartu tanpa foto').toHaveCount(0);
   await cards.first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  const frame = await cards.first().locator('a > span').first().boundingBox();
-  expect(frame!.width / frame!.height).toBeCloseTo(4 / 3, 1);
+  const frame = await cards.nth(1).locator('a > span').first().boundingBox();
+  expect(frame!.width / frame!.height).toBeCloseTo(1, 1);
 });
 
 test('pemandu jenis PC: pilih jenis, isi budget, rekomendasi tampil dan bisa dibagikan', async ({ page }) => {

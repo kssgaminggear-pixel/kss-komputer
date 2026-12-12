@@ -30,7 +30,7 @@ export function CatalogCard({
   return item.kind === 'paket' ? (
     <PaketCard item={item} highlight={highlight} wide={wide || featured} featured={featured} lcp={lcp} Name={heading} />
   ) : (
-    <ProdukCard item={item} lcp={lcp} Name={heading} />
+    <ProdukCard item={item} lcp={lcp} Name={heading} wide={wide} />
   );
 }
 
@@ -88,9 +88,11 @@ function PaketCard({
   );
 }
 
-function ProdukCard({ item, lcp, Name }: { item: CatalogProdukItem; lcp: boolean; Name: 'h3' | 'h4' }) {
+function ProdukCard({ item, lcp, Name, wide }: { item: CatalogProdukItem; lcp: boolean; Name: 'h3' | 'h4'; wide: boolean }) {
   return (
     <ProductCardShell
+      frame={wide ? 'wide' : 'square'}
+      badge={wide ? 'Produk Toko' : undefined}
       href={item.href}
       name={item.name}
       image={item.image}
