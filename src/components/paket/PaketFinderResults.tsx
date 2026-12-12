@@ -2,32 +2,67 @@ import React from 'react';
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import { CatalogCard } from '@/components/catalog/CatalogCard';
+import { ResultTabs, type ResultPanel } from '@/components/paket/ResultTabs';
 import { ScrollToResults } from '@/components/paket/ScrollToResults';
 import type { Candidate, Recommendation } from '@/lib/catalog/recommend';
 import type { CatalogPaketItem, CatalogProdukItem } from '@/lib/catalog/types';
+import { balance, gridClass, isCompact } from '@/lib/catalog/result-layout';
 import { formatBudgetShort, USE_CASE_LABEL, type UseCase } from '@/lib/catalog/use-case';
 import { NAV_FORWARD } from '@/lib/motion';
 
 type Entry = Candidate<CatalogPaketItem | CatalogProdukItem>;
 
-function Group({ title, note, entries, wide = true }: { title: string; note?: string; entries: Entry[]; wide?: boolean }) {
-  if (entries.length === 0) return null;
+function Cards({ entries }: { entries: Entry[] }) {
+  const n = balance(entries.length);
+  const shown = entries.slice(0, n);
+  const compact = isCompact(n);
   return (
-    <section className="mt-8 first:mt-0" aria-label={title}>
-      <h3 className="text-title text-ink">{title}</h3>
-      {note && <p className="mt-1 text-body-sm text-ink-soft">{note}</p>}
-      <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {entries.map((entry) => (
-          <li key={entry.item.key} className="relative">
-            {entry.aiStarter && <span className="kss-tag kss-tag-accent absolute right-2 top-2 z-10">AI pemula</span>}
-            <CatalogCard item={entry.item} heading="h4" wide={wide} />
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className={gridClass(n)}>
+      {shown.map((entry) => (
+        <li key={entry.item.key} className="relative flex">
+          {entry.aiStarter && <span className="kss-tag kss-tag-accent absolute right-2 top-2 z-10">AI pemula</span>}
+          <div className="w-full">
+            <CatalogCard item={entry.item} heading="h4" wide={!compact} featured={n === 1} />
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
+function buildPanels(result: Recommendation<CatalogPaketItem | CatalogProdukItem>): ResultPanel[] {
+  const panels: ResultPanel[] = [];
+  if (result.best) {
+    panels.push({
+      id: 'pas',
+      label: 'Paling pas',
+      title: 'Paling pas untuk budget Anda',
+      content: (
+        <>
+          <Cards entries={[result.best]} />
+          {result.alternatives.length === 2 && (
+            <div className="mt-6">
+              <h4 className="mb-3 text-body-sm font-semibold text-ink-soft">Alternatif dekat</h4>
+              <Cards entries={result.alternatives} />
+            </div>
+          )}
+        </>
+      ),
+    });
+  }
+  if (result.under.length > 0) {
+    const count = balance(result.under.length);
+    panels.push({ id: 'bawah', label: 'Di bawah budget', count, title: 'Pilihan di bawah budget', content: <Cards entries={result.under} /> });
+  }
+  if (result.over.length > 0) {
+    const count = balance(result.over.length);
+    panels.push({ id: 'atas', label: 'Di atas budget', count, title: 'Sedikit di atas budget', content: <Cards entries={result.over} /> });
+  }
+  if (result.nearest.length > 0) {
+    panels.push({ id: 'terdekat', label: 'Terdekat', title: 'Terdekat dengan budget Anda', content: <Cards entries={result.nearest} /> });
+  }
+  return panels;
+}
 /** Langkah 3: hasil rekomendasi, dirender server dari parameter URL. */
 export function PaketFinderResults({
   jenis,
@@ -58,10 +93,7 @@ export function PaketFinderResults({
       </p>
 
       <div className="mt-6">
-        {result.best && <Group title="Paling pas" entries={[result.best]} />}
-        <Group title="Pilihan lain di bawah budget" entries={result.under} />
-        <Group title="Sedikit di atas budget" entries={result.over} />
-        <Group title="Terdekat dengan budget Anda" entries={result.nearest} />
+        <ResultTabs key={`-`} panels={buildPanels(result)} />
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">

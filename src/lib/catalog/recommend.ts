@@ -17,6 +17,8 @@ export interface Recommendation<T> {
   best: Candidate<T> | null;
   /** Pilihan lain di bawah budget, harga menurun. */
   under: Candidate<T>[];
+  /** Dua pendamping paling pas (dari bawah budget, dilengkapi dari atas budget); kosong bila kurang dari dua. */
+  alternatives: Candidate<T>[];
   /** Sedikit di atas budget (maks 115%), harga naik. */
   over: Candidate<T>[];
   /** Bila tidak ada yang di bawah budget: yang termurah dari jenis itu. */
@@ -25,9 +27,9 @@ export interface Recommendation<T> {
 }
 
 export const OVER_BUDGET_RATIO = 1.15;
-const MAX_UNDER = 4;
-const MAX_OVER = 2;
-const MAX_NEAREST = 2;
+const MAX_UNDER = 6;
+const MAX_OVER = 3;
+const MAX_NEAREST = 3;
 
 export function recommend<T>(pool: readonly Candidate<T>[], jenis: UseCase, budget: number): Recommendation<T> {
   const kind = pool.filter((entry) => entry.useCases.includes(jenis));
@@ -39,14 +41,17 @@ export function recommend<T>(pool: readonly Candidate<T>[], jenis: UseCase, budg
 
   if (under.length === 0) {
     const nearest = kind.filter((entry) => entry.priceIdr > budget).sort((a, b) => a.priceIdr - b.priceIdr).slice(0, MAX_NEAREST);
-    return { best: null, under: [], over: [], nearest, empty: true };
+    return { best: null, alternatives: [], under: [], over: [], nearest, empty: true };
   }
 
   const paketNearBudget = under.find((entry) => entry.source === 'paket' && entry.priceIdr >= budget * 0.75);
   const best = paketNearBudget ?? under[0];
+  const rest = under.filter((entry) => entry !== best);
+  const pair = [...rest.slice(0, 2), ...over].slice(0, 2);
   return {
     best,
-    under: under.filter((entry) => entry !== best).slice(0, MAX_UNDER),
+    alternatives: pair.length === 2 ? pair : [],
+    under: rest.slice(0, MAX_UNDER),
     over,
     nearest: [],
     empty: false,

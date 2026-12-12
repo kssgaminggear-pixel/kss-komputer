@@ -31,6 +31,11 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Changed (tab hasil rekomendasi)
+
+- Hasil rekomendasi kini punya tab di atas: Paling pas (1 kartu besar + 2 alternatif), Di bawah budget (hingga 6), dan Di atas budget (hingga 3); tab menempel saat digulir dan bisa dipakai dengan keyboard. Jumlah kartu diatur 1/2/3/4/6 agar setiap baris penuh.
+- Tombol budget cepat di bawah penggeser dihapus.
+
 ### Added (penggeser budget)
 
 - Budget di halaman Paket PC kini bisa digeser dengan penggeser, selain diketik atau memakai tombol cepat. Rentang penggeser menyesuaikan jenis PC dan tersinkron dengan kolom ketik.

@@ -14,6 +14,7 @@ export function CatalogCard({
   heading = 'h4',
   wide = false,
   lcp = false,
+  featured = false,
 }: {
   item: CatalogItem;
   highlight?: boolean;
@@ -23,9 +24,11 @@ export function CatalogCard({
   wide?: boolean;
   /** Hanya untuk kartu pertama yang terlihat di halaman. */
   lcp?: boolean;
+  /** Kartu paket horizontal (foto kiri, isi kanan) mulai layar sm; untuk satu kartu utama. */
+  featured?: boolean;
 }) {
   return item.kind === 'paket' ? (
-    <PaketCard item={item} highlight={highlight} wide={wide} lcp={lcp} Name={heading} />
+    <PaketCard item={item} highlight={highlight} wide={wide || featured} featured={featured} lcp={lcp} Name={heading} />
   ) : (
     <ProdukCard item={item} lcp={lcp} Name={heading} />
   );
@@ -36,20 +39,22 @@ function PaketCard({
   item,
   highlight,
   wide,
+  featured,
   lcp,
   Name,
 }: {
   item: CatalogPaketItem;
   highlight: boolean;
   wide: boolean;
+  featured: boolean;
   lcp: boolean;
   Name: 'h3' | 'h4';
 }) {
   return (
     <article className="kss-depth-in kss-zoom kss-product-card relative flex h-full flex-col">
-      <Link transitionTypes={NAV_FORWARD} href={item.href} className="kss-focusable group flex h-full flex-col">
+      <Link transitionTypes={NAV_FORWARD} href={item.href} className={`kss-focusable group flex h-full flex-col ${featured ? 'sm:flex-row' : ''}`}>
         {/* Foto unit asli kecil (±240px): ditampilkan sebesar mungkin tanpa dibentangkan sampai buram. */}
-        <span className={`relative flex items-end justify-center overflow-hidden bg-paper-deep ${wide ? 'aspect-[4/3]' : 'aspect-square'}`}>
+        <span className={`relative flex items-end justify-center overflow-hidden bg-paper-deep ${wide ? 'aspect-[4/3]' : 'aspect-square'} ${featured ? 'sm:w-5/12 sm:shrink-0' : ''}`}>
           <span data-zoom className="absolute inset-0 flex items-end justify-center pt-6">
             {/* Nama memakai slug dari tautan agar sama dengan halaman detail. */}
             <Morph name={`paket-${item.href.split('/').pop()}`}>
@@ -63,7 +68,7 @@ function PaketCard({
             {highlight && <span className="kss-tag kss-tag-accent">Unggulan</span>}
           </span>
         </span>
-        <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'}`}>
+        <div className={`flex flex-1 flex-col ${wide ? 'p-4' : 'p-3'} ${featured ? 'sm:justify-center sm:p-6' : ''}`}>
           <Name className={`font-sans text-ink group-hover:underline ${wide ? 'text-title' : 'line-clamp-2 min-h-[2.9em] text-card-name font-medium'}`}>
             {item.name}
           </Name>
@@ -72,7 +77,7 @@ function PaketCard({
               <span key={spec} className="kss-spec-pill">{spec}</span>
             ))}
           </span>
-          <span className="mt-auto block pt-3">
+          <span className={`block pt-3 ${featured ? 'sm:mt-4 sm:max-w-[280px]' : 'mt-auto'}`}>
             <span className="block text-meta text-zinc-500">{item.priceLabel}</span>
             <Price value={item.priceIdr} className={`text-ink ${wide ? 'text-price-xl' : 'text-price'}`} />
             <span className={`kss-btn-dark w-full px-2 ${wide ? 'mt-3 h-11' : 'mt-2 h-10 text-meta'}`}>Lihat detail</span>

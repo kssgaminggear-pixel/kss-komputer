@@ -1,0 +1,19 @@
+﻿import { describe, expect, it } from 'vitest';
+import { balance, gridClass, isCompact } from '../catalog/result-layout';
+
+describe('result-layout', () => {
+  it('balance hanya mengizinkan 0, 1, 2, 3, 4, atau 6 kartu', () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 9].map(balance)).toEqual([0, 1, 2, 3, 4, 4, 6, 6, 6]);
+    expect(balance(-2)).toBe(0);
+  });
+  it('kolom tiap jumlah membagi habis sehingga baris selalu penuh', () => {
+    expect(gridClass(4)).toContain('grid-cols-2');
+    expect(gridClass(4)).toContain('lg:grid-cols-4');
+    expect(gridClass(6)).toContain('lg:grid-cols-3');
+    expect(gridClass(3)).toContain('md:grid-cols-3');
+    expect(gridClass(2)).toContain('sm:grid-cols-2');
+  });
+  it('kartu kompak hanya untuk 4 dan 6', () => {
+    expect([1, 2, 3, 4, 6].map((n) => isCompact(n as 1))).toEqual([false, false, false, true, true]);
+  });
+});

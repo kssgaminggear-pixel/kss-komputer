@@ -152,21 +152,6 @@ export function PaketFinderForm({
               Bisa ditulis 8jt atau 8.000.000. Harga total sudah termasuk perakitan dan instalasi.
             </p>
           )}
-          {jenis && (
-            <ul aria-label="Budget cepat" className="flex flex-wrap gap-2">
-              {USE_CASE_META[jenis].presets.map((value) => (
-                <li key={value}>
-                  <button
-                    type="button"
-                    onClick={() => pickBudget(value)}
-                    className="inline-flex h-11 items-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:border-ink"
-                  >
-                    {formatBudgetShort(value)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
           <button type="submit" className="kss-btn-primary mt-2 h-12 w-full sm:w-auto sm:self-start sm:px-8">
             Lihat rekomendasi
           </button>
