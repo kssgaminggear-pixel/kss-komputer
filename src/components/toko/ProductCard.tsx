@@ -78,7 +78,7 @@ export function ProductCardShell({
   );
   return (
     <article className="kss-depth-in kss-zoom kss-product-card group relative flex h-full min-w-0 flex-col">
-      <span className={`relative block overflow-hidden border-b border-line-soft bg-white ${wide ? 'aspect-[4/3]' : 'aspect-square'} ${soldOut ? 'opacity-60' : ''}`}>
+      <span className={`relative block overflow-hidden border-b border-line-soft bg-white ${wide ? 'aspect-square sm:aspect-[4/3]' : 'aspect-square'} ${soldOut ? 'opacity-60' : ''}`}>
         {media ? media(photo) : photo}
         {badge && <span className="kss-tag kss-tag-soft absolute left-2 top-2 z-[1]">{badge}</span>}
         {soldOut && <span className="kss-tag kss-tag-warn absolute left-1.5 top-1.5 z-[1]">Stok habis</span>}

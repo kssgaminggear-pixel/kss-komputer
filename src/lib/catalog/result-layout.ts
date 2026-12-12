@@ -16,7 +16,7 @@ export function gridClass(n: CardCount): string {
     case 1:
       return 'grid grid-cols-1';
     case 2:
-      return 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6';
+      return 'grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6';
     case 3:
       return 'grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6';
     case 4:

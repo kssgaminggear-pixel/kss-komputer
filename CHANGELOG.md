@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 Semua perubahan penting KSS Komputer dicatat di sini. Format mengikuti
 [Keep a Changelog 1.1.0](https://keepachangelog.com/id-ID/1.1.0/) dan
@@ -25,6 +25,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 > mewakili tag yang pernah dibuat. Tanggal = tanggal commit terakhir dalam kelompok.
 
 ## [Unreleased]
+
+### Changed
+- 'Alternatif dekat' di HP tampil 2 kolom: bingkai foto persegi dan teks kartu lebar mengecil di bawah layar sm, sehingga kartu lebih rapat.
 
 ### Changed
 - Hasil rekomendasi di /paket-rakitan memakai potongan foto unit PC (bukan spanduk templat Tokopedia) untuk 177 listing Toko; 26 spanduk yang tak cocok dipotong (all-in-one, mini PC bertabel) tetap utuh. Skrip: scripts/media/unit-photos.mjs; hasil di public/images/unit.
