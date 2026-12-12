@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { countByUseCase, recommend, type Candidate } from '../catalog/recommend';
 
 const c = (id: string, priceIdr: number, source: 'paket' | 'toko', useCases: Candidate<string>['useCases'] = ['gaming']): Candidate<string> => ({
@@ -41,7 +41,24 @@ describe('recommend', () => {
     const r = recommend(pool, 'gaming', 4_000_000);
     expect(r.empty).toBe(true);
     expect(r.best).toBeNull();
-    expect(r.nearest.map((e) => e.item)).toEqual(['toko-5', 'toko-7']);
+    expect(r.nearest.map((e) => e.item)).toEqual(['toko-5', 'toko-7', 'paket-8']);
+  });
+
+  it('alternatives: dua pendamping dari bawah budget, dilengkapi dari atas, kosong bila kurang', () => {
+    const r = recommend(pool, 'gaming', 8_000_000);
+    expect(r.alternatives.map((e) => e.item)).toEqual(['toko-8', 'toko-7']);
+    expect(r.alternatives).not.toContain(r.best);
+    const few = recommend([c('a', 7_000_000, 'toko'), c('b', 7_500_000, 'toko'), c('o', 8_500_000, 'toko')], 'gaming', 8_000_000);
+    expect(few.best?.item).toBe('b');
+    expect(few.alternatives.map((e) => e.item)).toEqual(['a', 'o']);
+    expect(recommend([c('a', 7_000_000, 'toko')], 'gaming', 8_000_000).alternatives).toEqual([]);
+  });
+
+  it('batas jumlah: bawah 6, atas 3, terdekat 3', () => {
+    const many = Array.from({ length: 10 }, (_, i) => c('u' + i, 1_000_000 + i * 100_000, 'toko'));
+    expect(recommend(many, 'gaming', 9_000_000).under.length).toBe(6);
+    const above = Array.from({ length: 6 }, (_, i) => c('o' + i, 8_100_000 + i * 100_000, 'toko'));
+    expect(recommend([c('x', 5_000_000, 'toko'), ...above], 'gaming', 8_000_000).over.length).toBe(3);
   });
 
   it('hanya jenis yang dipilih', () => {
