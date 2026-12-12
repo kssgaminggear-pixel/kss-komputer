@@ -1,6 +1,7 @@
 /** Jasa dan paket: berkas repo tetap dasarnya, baris database menimpa per slug. */
 import { eq } from 'drizzle-orm';
 import { mentionsPrice } from '@/lib/catalog/spec-fields';
+import { analyzeUseCases, isUseCase, specsToText, type UseCase } from '@/lib/catalog/use-case';
 import { sanitizeSpecRows } from '@/lib/sanitizer';
 import { getPublicPrebuilts, getPublicServices } from '@/lib/server-catalog';
 import type { ServicePackage } from '@/lib/types';
@@ -126,8 +127,19 @@ export function packageRepository(db: Db): PackageRepository {
               totalBundlePrice: overlay.priceOverrideIdr ?? pkg.totalBundlePrice,
               ...(gallery?.length ? { gallery } : {}),
             };
-        const input: PackageOverlayInput | null = overlay ? { ...overlay, gallery, specs } : null;
-        return { base: pkg, overlay: input, item, hidden: overlay?.hidden ?? false, sort: overlay?.sort ?? index };
+        const manual = (overlay?.useCases ?? []).filter(isUseCase);
+        const kind = manual.length ? { useCases: manual as UseCase[], aiStarter: false } : analyzeUseCases({ name: item.name, specText: specsToText(item.specs) });
+        const finalItem: PublicPackage = { ...item, useCases: kind.useCases, aiStarter: kind.aiStarter || undefined };
+        const input: PackageOverlayInput | null = overlay ? { ...overlay, gallery, specs, useCases: manual.length ? manual : null } : null;
+        return {
+          base: pkg,
+          overlay: input,
+          item: finalItem,
+          hidden: overlay?.hidden ?? false,
+          sort: overlay?.sort ?? index,
+          useCases: kind.useCases,
+          useCaseSource: manual.length ? ('admin' as const) : ('auto' as const),
+        };
       })
       .sort((a, b) => a.sort - b.sort);
   };
@@ -136,7 +148,7 @@ export function packageRepository(db: Db): PackageRepository {
     (await merged()).filter((entry) => !entry.hidden).map((entry) => entry.item);
 
   const listAdmin = async (): Promise<AdminPackage[]> =>
-    (await merged()).map(({ base, overlay }) => ({ base, overlay }));
+    (await merged()).map(({ base, overlay, useCases, useCaseSource }) => ({ base, overlay, useCases, useCaseSource }));
 
   return {
     listAdmin,
@@ -166,6 +178,9 @@ export function packageRepository(db: Db): PackageRepository {
       }
       if (input.specs?.some((row) => mentionsPrice(row.name) || mentionsPrice(row.label))) {
         throw new ConflictError('Spesifikasi paket tidak boleh memuat harga komponen.');
+      }
+      if (input.useCases && (input.useCases.length === 0 || !input.useCases.every(isUseCase))) {
+        throw new ConflictError('Jenis PC tidak valid.');
       }
       const specs = input.specs ? input.specs.map(({ category, label, name }) => ({ category, label, name })) : input.specs;
       await db.transaction(async (tx) => {

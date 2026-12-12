@@ -1,0 +1,1 @@
+ALTER TABLE "package_overlays" ADD COLUMN "use_cases" text[];

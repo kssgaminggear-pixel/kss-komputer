@@ -808,3 +808,12 @@ Per 2026-12-04 (setelah audit kode).
 | E. Web + aplikasi HP (M0–M3) | 11 | 0 |
 | F. Scale-up | 7 | 3 |
 | H. Backlog audit 2026-12-04 | 34 | 0 |
+
+## Pemandu jenis PC di /paket-rakitan (2026-12-12)
+
+Rancangan: `Claude outputs/rancangan-paket-pc-4-jenis.md`.
+
+- [x] PR-A `[A]` Jenis PC otomatis + timpaan admin (data, migrasi 0005, form dan daftar admin).
+- [ ] PR-B `[A]` Halaman publik: pilih jenis, isi budget, rekomendasi (gabungan paket dan PC Toko).
+- [ ] PR-C `[A]` Admin: timpa jenis listing Toko, matriks jenis x budget.
+- [ ] Pemilik: lengkapi paket (Gold, Platinum, 1 paket office) dan cek beda spek i7-12700F dan i7-14700KF.

@@ -27,6 +27,7 @@ const fields = (pkg: ReturnType<typeof getPublicPrebuilts>[number]) => ({
   featured: false,
   hidden: false,
   priceOverrideIdr: null,
+  useCases: null,
   specs: pkg.specs,
 });
 
@@ -80,6 +81,29 @@ describe('spesifikasi paket: simpan dan tayang', () => {
     const [pkg] = getPublicPrebuilts();
     const specs = [{ category: 'cpu' as const, label: 'Prosesor', name: 'Core i5 Rp 850.000' }];
     await expect(repos.packages.upsertOverlay({ slug: pkg.slug, specs }, admin)).rejects.toThrow();
+  });
+});
+
+describe('jenis PC paket', () => {
+  it('otomatis dari spesifikasi, timpaan admin menang, null kembali otomatis', async () => {
+    const [pkg] = getPublicPrebuilts();
+    const auto = (await repos.packages.getPublic(pkg.slug))?.useCases;
+    expect(auto).toEqual(pkg.useCases);
+    expect(auto?.length).toBeGreaterThan(0);
+
+    await repos.packages.upsertOverlay({ slug: pkg.slug, useCases: ['office'] }, admin);
+    expect((await repos.packages.getPublic(pkg.slug))?.useCases).toEqual(['office']);
+    const entry = (await repos.packages.listAdmin()).find((row) => row.base.slug === pkg.slug);
+    expect(entry).toMatchObject({ useCases: ['office'], useCaseSource: 'admin' });
+
+    await repos.packages.upsertOverlay({ slug: pkg.slug, useCases: null }, admin);
+    expect((await repos.packages.getPublic(pkg.slug))?.useCases).toEqual(auto);
+  });
+
+  it('menolak jenis kosong atau tidak dikenal', async () => {
+    const [pkg] = getPublicPrebuilts();
+    await expect(repos.packages.upsertOverlay({ slug: pkg.slug, useCases: [] }, admin)).rejects.toThrow();
+    await expect(repos.packages.upsertOverlay({ slug: pkg.slug, useCases: ['x' as never] }, admin)).rejects.toThrow();
   });
 });
 

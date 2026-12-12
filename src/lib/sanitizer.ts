@@ -2,6 +2,7 @@ import {
   HardwarePart,
   PublicHardwarePart,
 } from './types';
+import { analyzeUseCases, specsToText, type UseCase } from './catalog/use-case';
 import type { PackageSpec, StorePackage } from './store-packages';
 
 /**
@@ -26,6 +27,10 @@ export interface PublicPrebuiltPCDTO {
   featured?: boolean;
   /** Foto pilihan admin (yang pertama jadi sampul); kosong = foto bawaan. */
   gallery?: string[];
+  /** Jenis PC (otomatis dari spesifikasi atau timpaan admin); kosong = tidak tampil di pemandu. */
+  useCases: UseCase[];
+  /** AI dengan VRAM 8GB, tampil sebagai pil "AI pemula". */
+  aiStarter?: boolean;
 }
 
 /**
@@ -74,6 +79,7 @@ export function sanitizeStorePackageForPublic(
   pkg: StorePackage,
   listing: { priceIdr: number; tokopediaUrl: string }
 ): PublicPrebuiltPCDTO {
+  const kind = analyzeUseCases({ name: pkg.name, specText: specsToText(pkg.specs) });
   return {
     id: pkg.id,
     name: pkg.name,
@@ -85,6 +91,8 @@ export function sanitizeStorePackageForPublic(
     totalBundlePrice: listing.priceIdr,
     tokopediaUrl: listing.tokopediaUrl,
     featured: pkg.featured,
+    useCases: kind.useCases,
+    aiStarter: kind.aiStarter || undefined,
   };
 }
 

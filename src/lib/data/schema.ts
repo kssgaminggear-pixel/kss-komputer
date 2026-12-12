@@ -80,6 +80,8 @@ export const packageOverlays = pgTable('package_overlays', {
   hidden: boolean('hidden').notNull().default(false),
   sort: integer('sort'),
   priceOverrideIdr: integer('price_override_idr'),
+  /** Jenis PC timpaan admin (office, gaming, desain, ai); null = otomatis dari spesifikasi. */
+  useCases: text('use_cases').array(),
   updatedBy: text('updated_by'),
 });
 

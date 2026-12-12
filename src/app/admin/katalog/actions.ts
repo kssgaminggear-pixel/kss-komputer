@@ -94,6 +94,7 @@ export async function savePackageAction(slug: string, value: unknown): Promise<A
         featured: unlessSame(fields.featured, Boolean(base.featured)),
         hidden: fields.hidden,
         priceOverrideIdr: fields.priceOverrideIdr,
+        useCases: fields.useCases,
       },
       actor
     );

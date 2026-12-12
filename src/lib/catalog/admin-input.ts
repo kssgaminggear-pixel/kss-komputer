@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { mediaRefSchema } from '@/lib/content/schemas';
 import { mentionsPrice, SPEC_CATEGORIES } from './spec-fields';
+import { USE_CASES } from './use-case';
 
 const text = (max: number) => z.string().trim().min(1, 'Wajib diisi').max(max, `Maksimal ${max} karakter`);
 const price = z
@@ -53,6 +54,8 @@ export const packageInputSchema = z.object({
   hidden: z.boolean(),
   /** null = ikuti harga total Tokopedia. */
   priceOverrideIdr: price,
+  /** null = otomatis dari spesifikasi. */
+  useCases: z.array(z.enum(USE_CASES)).min(1, 'Pilih minimal 1 jenis PC').max(USE_CASES.length).nullable(),
 });
 export type PackageFields = z.infer<typeof packageInputSchema>;
 

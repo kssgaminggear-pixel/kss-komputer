@@ -1,5 +1,6 @@
 /** Kontrak repositori (docs/PLATFORM_PLAN.md §1.2). Izin diperiksa di DAL, bukan di sini. */
 import type { BankAccount, ContentKey, ContentMap, InvoiceSettings, MediaRef } from '@/lib/content/types';
+import type { UseCase } from '@/lib/catalog/use-case';
 import type { PublicPrebuiltPCDTO } from '@/lib/sanitizer';
 import type { PackageSpec } from '@/lib/store-packages';
 import type { ServicePackage } from '@/lib/types';
@@ -138,12 +139,17 @@ export interface PackageOverlayInput {
   hidden?: boolean;
   sort?: number | null;
   priceOverrideIdr?: number | null;
+  /** Jenis PC; null = otomatis dari spesifikasi. */
+  useCases?: UseCase[] | null;
 }
 
 export interface AdminPackage {
   /** Isi asli dari sinkron dan berkas, sebelum ditimpa. */
   base: PublicPackage;
   overlay: PackageOverlayInput | null;
+  /** Jenis hasil akhir (timpaan atau otomatis) dan asalnya. */
+  useCases: UseCase[];
+  useCaseSource: 'auto' | 'admin';
 }
 
 export interface PackageRepository {
