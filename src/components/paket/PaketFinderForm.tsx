@@ -93,7 +93,7 @@ export function PaketFinderForm({
                       ))}
                     </span>
                     <span className="mt-auto pt-2 text-meta text-zinc-500">
-                      {counts[id] > 0 ? `${counts[id]} pilihan` : 'Rakit custom'}
+                      {counts[id] > 0 ? `${counts[id]} pilihan` : 'Tanya teknisi'}
                     </span>
                   </span>
                 </span>

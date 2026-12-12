@@ -1,5 +1,5 @@
-﻿import { describe, expect, it } from 'vitest';
-import { balance, gridClass, isCompact } from '../catalog/result-layout';
+import { describe, expect, it } from 'vitest';
+import { allGridLayout, balance, gridClass, isCompact } from '../catalog/result-layout';
 
 describe('result-layout', () => {
   it('balance hanya mengizinkan 0, 1, 2, 3, 4, atau 6 kartu', () => {
@@ -15,5 +15,15 @@ describe('result-layout', () => {
   });
   it('kartu kompak hanya untuk 4 dan 6', () => {
     expect([1, 2, 3, 4, 6].map((n) => isCompact(n as 1))).toEqual([false, false, false, true, true]);
+  });
+
+  it('allGridLayout tidak menyisakan kartu yatim di md maupun lg', () => {
+    for (const n of [4, 5, 6, 7, 8, 9]) {
+      const { spanFirst, lgCols } = allGridLayout(n);
+      const slots = n + (spanFirst ? 1 : 0);
+      expect(slots % 2).toBe(0);
+      if (n !== 5 && n !== 9) expect(slots % lgCols).toBe(0);
+    }
+    expect(allGridLayout(7)).toEqual({ spanFirst: true, lgCols: 4 });
   });
 });

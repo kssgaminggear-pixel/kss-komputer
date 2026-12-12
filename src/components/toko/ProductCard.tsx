@@ -42,6 +42,8 @@ export function ProductCardShell({
   sizes = '(min-width:1280px) 220px, (min-width:1024px) 22vw, (min-width:640px) 30vw, 46vw',
   Name = 'h3',
   media,
+  frame = 'square',
+  badge,
 }: {
   href: string;
   name: string;
@@ -57,16 +59,28 @@ export function ProductCardShell({
   Name?: 'h3' | 'h4';
   /** Pembungkus foto opsional (mis. transisi Morph). */
   media?: (node: React.ReactNode) => React.ReactNode;
+  /** `wide`: bingkai 4:3 dengan foto persegi maksimal 300px di tengah (kartu lebar di hasil paket). */
+  frame?: 'square' | 'wide';
+  /** Tag kecil di kiri atas foto. */
+  badge?: string;
 }) {
-  const photo = (
+  const wide = frame === 'wide';
+  const photo = wide ? (
+    <span data-zoom className="absolute inset-0 flex items-center justify-center p-3">
+      <span className="relative block aspect-square h-full max-h-[300px]">
+        <MediaImage src={image} alt="" sizes="(min-width:640px) 300px, 90vw" className="object-contain" lcp={lcp} fallbackLabel="Foto menyusul" />
+      </span>
+    </span>
+  ) : (
     <span data-zoom className="absolute inset-0 block">
       <MediaImage src={image} alt="" sizes={sizes} className="object-contain" lcp={lcp} fallbackLabel="Foto menyusul" />
     </span>
   );
   return (
     <article className="kss-depth-in kss-zoom kss-product-card group relative flex h-full min-w-0 flex-col">
-      <span className={`relative block aspect-square overflow-hidden bg-white ${soldOut ? 'opacity-60' : ''}`}>
+      <span className={`relative block overflow-hidden bg-white ${wide ? 'aspect-[4/3]' : 'aspect-square'} ${soldOut ? 'opacity-60' : ''}`}>
         {media ? media(photo) : photo}
+        {badge && <span className="kss-tag kss-tag-soft absolute left-2 top-2 z-[1]">{badge}</span>}
         {soldOut && <span className="kss-tag kss-tag-warn absolute left-1.5 top-1.5 z-[1]">Stok habis</span>}
       </span>
       <div className="flex flex-1 flex-col px-2.5 pb-2 pt-2 sm:px-3">

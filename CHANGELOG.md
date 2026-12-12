@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Changed
+- Halaman /paket-rakitan dirapikan: tombol dan teks 'Rakit custom' dihapus; kartu produk Toko di hasil memakai bingkai 4:3 dengan foto maks 300px (tidak lagi dibentangkan 1:1); 'Semua paket KSS' memakai kartu pertama 2 kolom + kartu persegi agar baris penuh; foto PC Kantor diganti potongan unit tanpa teks; pesan WA hasil jadi konsultasi.
+
 ### Changed (redesign marketplace WP8: halaman pendukung)
 - Tentang kami: bila foto toko belum diunggah (D9), hero menampilkan foto unit paket asli, bukan ilustrasi 3D yang sama dengan halaman Paket.
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.

@@ -30,3 +30,13 @@ export function gridClass(n: CardCount): string {
 
 /** 4 dan 6 kartu memakai kartu kompak (foto persegi); lainnya kartu lebar. */
 export const isCompact = (n: CardCount) => n === 4 || n === 6;
+
+/**
+ * Susunan "Semua paket": kartu pertama melebar 2 kolom bila jumlah ganjil agar baris md (2 kolom)
+ * dan lg (3 atau 4 kolom) selalu penuh tanpa kartu yatim.
+ */
+export function allGridLayout(n: number): { spanFirst: boolean; lgCols: 3 | 4 } {
+  const spanFirst = n % 2 === 1;
+  const slots = n + (spanFirst ? 1 : 0);
+  return { spanFirst, lgCols: slots % 4 === 0 ? 4 : slots % 3 === 0 ? 3 : 4 };
+}
