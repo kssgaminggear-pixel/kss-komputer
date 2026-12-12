@@ -18,7 +18,11 @@ export interface UseCaseMeta {
   pills: [string, string];
   /** Chip budget cepat (rupiah). */
   presets: number[];
-  slot: string;
+  /** Gambar kartu pilihan; foto unit asli kecuali ditandai ilustrasi. */
+  image: string;
+  illustration?: boolean;
+  /** Etalase Toko yang paling mewakili jenis ini. */
+  etalaseSlug: string;
 }
 
 export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
@@ -27,28 +31,33 @@ export const USE_CASE_META: Record<UseCase, UseCaseMeta> = {
     blurb: 'Dokumen, Excel, Zoom, kasir, dan kerja harian.',
     pills: ['Excel · Zoom', 'Hemat listrik'],
     presets: [4_000_000, 6_000_000, 8_000_000, 12_000_000],
-    slot: 'paket.jenis.office',
+    image: '/images/ilustrasi/ilu-jasa-instalasi-warnet-kantor-lab-v1.webp',
+    illustration: true,
+    etalaseSlug: 'pc-kantor',
   },
   gaming: {
     label: 'PC gaming',
     blurb: 'Main game lancar, dari e-sports sampai AAA.',
     pills: ['Frame rate tinggi', 'VGA terpisah'],
     presets: [8_000_000, 12_000_000, 18_000_000, 30_000_000],
-    slot: 'paket.jenis.gaming',
+    image: '/images/tokopedia/pc-i5-12400f-unit.webp',
+    etalaseSlug: 'pc-game-dan-desain',
   },
   desain: {
     label: 'PC desain',
     blurb: 'Photoshop, video editing, 3D, dan render.',
     pills: ['Editing · Render', 'RAM besar'],
     presets: [12_000_000, 18_000_000, 30_000_000, 50_000_000],
-    slot: 'paket.jenis.desain',
+    image: '/images/tokopedia/pc-i7-12700f-unit.webp',
+    etalaseSlug: 'pc-game-dan-desain-expert',
   },
   ai: {
     label: 'PC AI',
     blurb: 'Menjalankan model AI lokal, Stable Diffusion, dan LLM.',
     pills: ['VGA NVIDIA RTX', 'VRAM besar'],
     presets: [20_000_000, 30_000_000, 50_000_000, 80_000_000],
-    slot: 'paket.jenis.ai',
+    image: '/images/tokopedia/pc-i9-14900k-unit.webp',
+    etalaseSlug: 'pc-game-dan-desain-profesional',
   },
 };
 

@@ -31,6 +31,13 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Changed (pemandu jenis PC, tahap 2: halaman Paket PC)
+
+- Halaman /paket-rakitan kini dimulai dari pilihan 4 jenis (PC office, gaming, desain, AI), lalu budget, lalu rekomendasi: paling pas, pilihan lain di bawah budget, dan sedikit di atas budget (maks 115%, tanpa menulis selisih).
+- Rekomendasi menggabungkan paket KSS (diutamakan) dan PC siap pakai dari etalase PC Toko; budget terlalu kecil menampilkan pilihan terdekat dan tombol WhatsApp.
+- Hasil tersimpan di URL (`?jenis=gaming&budget=8jt`) sehingga bisa dibagikan; daftar semua paket tetap ada di bagian bawah.
+- Filter chip budget dan urutan lama dihapus.
+
 ### Added (pemandu jenis PC, tahap 1: data dan admin)
 
 - Setiap paket PC kini punya jenis (office, gaming, desain, AI) yang dihitung otomatis dari CPU, VGA, dan RAM; satu paket boleh punya beberapa jenis.
