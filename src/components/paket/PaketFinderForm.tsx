@@ -66,12 +66,12 @@ export function PaketFinderForm({
                   onChange={() => setJenis(id)}
                   className="peer sr-only"
                 />
-                <span className="kss-card relative flex h-full flex-col overflow-hidden border-2 border-transparent transition-colors group-hover:border-zinc-300 peer-checked:border-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2">
-                  <span className="relative block aspect-[4/3] bg-paper-deep">
+                <span className="kss-card kss-zoom relative flex h-full flex-col overflow-hidden border border-line transition-colors hover:border-[#cbbfa9] peer-checked:border-ink peer-checked:ring-1 peer-checked:ring-ink peer-focus-visible:ring-2 peer-focus-visible:ring-ink peer-focus-visible:ring-offset-2">
+                  <span className="kss-photo-stage block aspect-[4/3] overflow-hidden">
                     {meta.illustration ? (
-                      <MediaImage src={meta.image} alt="" sizes="(min-width: 1024px) 280px, 45vw" className="object-cover" />
+                      <span data-zoom className="absolute inset-0 block"><MediaImage src={meta.image} alt="" sizes="(min-width: 1024px) 280px, 45vw" className="object-cover" /></span>
                     ) : (
-                      <span className="absolute inset-0 flex items-end justify-center pt-4">
+                      <span data-zoom className="absolute inset-0 flex items-end justify-center pt-4">
                         <span className="relative block aspect-[4/5] h-[92%]">
                           <MediaImage src={meta.image} alt="" sizes="(min-width: 1024px) 220px, 40vw" className="object-contain object-bottom" />
                         </span>
