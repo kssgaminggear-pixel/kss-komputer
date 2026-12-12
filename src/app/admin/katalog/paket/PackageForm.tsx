@@ -10,6 +10,7 @@ import { MediaImage } from '@/components/ui/MediaImage';
 import { Price } from '@/components/ui/Price';
 import { packageInputSchema, parsePrice } from '@/lib/catalog/admin-input';
 import { SPEC_CATEGORIES, SPEC_LABELS, type SpecCategoryId } from '@/lib/catalog/spec-fields';
+import { analyzeUseCases, specsToText, USE_CASES, USE_CASE_LABEL, type UseCase } from '@/lib/catalog/use-case';
 import type { AdminPackage } from '@/lib/data/repos/types';
 import type { MediaLibrary } from '@/lib/media/library';
 import type { PackageSpec } from '@/lib/store-packages';
@@ -39,6 +40,7 @@ export function PackageForm({
   const [featured, setFeatured] = useState(overlay?.featured ?? Boolean(base.featured));
   const [hidden, setHidden] = useState(overlay?.hidden ?? false);
   const [price, setPrice] = useState(overlay?.priceOverrideIdr?.toString() ?? '');
+  const [manualKinds, setManualKinds] = useState<UseCase[] | null>(overlay?.useCases ?? null);
 
   const value = {
     title,
@@ -49,7 +51,10 @@ export function PackageForm({
     featured,
     hidden,
     priceOverrideIdr: parsePrice(price),
+    useCases: manualKinds,
   };
+  const autoKinds = analyzeUseCases({ name: title, specText: specsToText(specs) });
+  const finalKinds = manualKinds ?? autoKinds.useCases;
   const parsed = packageInputSchema.safeParse(value);
   const errors = Object.fromEntries(
     (parsed.success ? [] : parsed.error.issues).map((issue) => [String(issue.path[0]), issue.message])
@@ -131,7 +136,51 @@ export function PackageForm({
             <p className={`mt-1 text-meta ${specListError ? 'font-semibold text-red-700' : 'text-zinc-500'}`}>
               {specListError ?? 'Tulis nama dan spesifikasi saja. Harga satuan komponen tidak ditampilkan di situs.'}
             </p>
-          </div>          <Field
+          </div>
+          <fieldset className="space-y-2 rounded-md border border-line p-3">
+            <legend className="kss-field-label px-1">Jenis PC (untuk pemandu di halaman Paket)</legend>
+            <p className="text-body-sm text-ink-soft">
+              Otomatis dari spesifikasi:{' '}
+              <strong className="text-ink">{autoKinds.useCases.length ? autoKinds.useCases.map(USE_CASE_LABEL).join(', ') : 'tidak ada yang cocok'}</strong>
+            </p>
+            <label className="flex min-h-11 items-center gap-3 text-body font-semibold text-ink">
+              <input
+                type="checkbox"
+                checked={manualKinds !== null}
+                onChange={(event) => {
+                  reset();
+                  setManualKinds(event.target.checked ? (autoKinds.useCases.length ? autoKinds.useCases : ['gaming']) : null);
+                }}
+                className="h-5 w-5 accent-ink"
+              />
+              Atur manual
+            </label>
+            {manualKinds && (
+              <ul className="grid grid-cols-2 gap-1" aria-label="Jenis PC manual">
+                {USE_CASES.map((id) => (
+                  <li key={id}>
+                    <label className="flex min-h-11 items-center gap-2 text-body-sm text-ink">
+                      <input
+                        type="checkbox"
+                        checked={manualKinds.includes(id)}
+                        onChange={(event) => {
+                          reset();
+                          setManualKinds(USE_CASES.filter((kind) => (kind === id ? event.target.checked : manualKinds.includes(kind))));
+                        }}
+                        className="h-5 w-5 accent-ink"
+                      />
+                      {USE_CASE_LABEL(id)}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {errors.useCases && <p className="text-meta font-semibold text-red-700">{errors.useCases}</p>}
+            {finalKinds.length === 0 && !errors.useCases && (
+              <p className="kss-tag kss-tag-warn">Paket ini tidak akan muncul di pemandu jenis PC</p>
+            )}
+          </fieldset>
+          <Field
             label="Harga total manual (opsional)"
             value={price}
             onChange={edit(setPrice)}
@@ -190,6 +239,15 @@ export function PackageForm({
             <p className="kss-label mt-3 text-zinc-500">Total paket</p>
             <Price value={value.priceOverrideIdr || base.totalBundlePrice} className="text-2xl text-ink" />
             {hidden && <p className="kss-tag kss-tag-warn mt-2">Disembunyikan</p>}
+            {finalKinds.length > 0 && (
+              <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Jenis PC">
+                {finalKinds.map((id) => (
+                  <li key={id} className="kss-tag">
+                    {USE_CASE_LABEL(id)}
+                  </li>
+                ))}
+              </ul>
+            )}
             <dl className="mt-3 divide-y divide-line rounded-md border border-line" aria-label="Komponen paket">
               {specs.map((row) => (
                 <div key={row.category} className="grid grid-cols-[110px_minmax(0,1fr)] gap-3 px-3 py-2">

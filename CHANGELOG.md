@@ -31,6 +31,12 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - Cek pesanan: ilustrasi berulang dan garis PCB diganti pratinjau tahapan servis (diterima, dicek, dikerjakan, diuji, siap diambil) dan letak kode servis; isian 4 digit memakai angka tabular, bukan mono.
 - Footer: baris "Pesan lewat" dengan tombol WhatsApp admin dan Tokopedia (hijau).
 
+### Added (pemandu jenis PC, tahap 1: data dan admin)
+
+- Setiap paket PC kini punya jenis (office, gaming, desain, AI) yang dihitung otomatis dari CPU, VGA, dan RAM; satu paket boleh punya beberapa jenis.
+- Admin › Paket: bagian "Jenis PC" menampilkan hasil otomatis dan bisa diatur manual; daftar paket menampilkan jenis dan tag "Tanpa jenis".
+- Kolom baru `use_cases` pada timpaan paket (migrasi `0005`, tanpa mengubah data lama).
+
 ### Added (diagnostik scraper Toko)
 - `collect-store.mjs` berhenti membuang galat baca respons, mencatat nama operasi, status, dan galat tiap respons GraphQL, lalu menyimpan bukti (visibilityState, frame render, judul, tangkapan layar) ke `scripts/sync/.out/empty/` saat daftar produk kosong. Mode `--diagnose`: 2 muat halaman saja, bukti di `.out/diagnose/`, tanpa snapshot. Halaman dibawa ke depan sebelum scroll.
 

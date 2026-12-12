@@ -37,7 +37,7 @@ export function createStaticRepos(): Repos {
       reorder: disabled,
     },
     packages: {
-      listAdmin: async () => getPublicPrebuilts().map((base) => ({ base, overlay: null })),
+      listAdmin: async () => getPublicPrebuilts().map((base) => ({ base, overlay: null, useCases: base.useCases, useCaseSource: 'auto' as const })),
       reorder: disabled,
       listPublic: async () => getPublicPrebuilts(),
       getPublic: async (slug) => getPublicPrebuiltBySlug(slug) ?? null,
