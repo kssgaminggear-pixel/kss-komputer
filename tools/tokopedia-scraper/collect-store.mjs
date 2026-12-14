@@ -139,10 +139,10 @@ async function main() {
     loads += 1;
     expected = want;
     let waited = await attempt(url);
-    if (!batch && !DIAGNOSE) {
-      // Sekali saja: muat ulang halaman kosong setelah jeda.
-      console.log('  kosong, memuat ulang setelah jeda');
-      await sleep(reloadGap());
+    // Halaman kosong dimuat ulang paling banyak 2 kali, dengan jeda yang makin panjang.
+    for (let retry = 1; !batch && !DIAGNOSE && retry <= 2; retry++) {
+      console.log(`  kosong, memuat ulang setelah jeda (${retry}/2)`);
+      await sleep(reloadGap() * retry);
       loads += 1;
       waited = await attempt(url);
     }

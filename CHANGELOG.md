@@ -30,7 +30,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - 'Alternatif dekat' di HP tampil 2 kolom: bingkai foto persegi dan teks kartu lebar mengecil di bawah layar sm, sehingga kartu lebih rapat.
 
 ### Fixed
-- Sinkron Tokopedia lebih tahan: menunggu daftar produk muncul (tidak lagi menggulir cepat ke footer), memuat ulang halaman kosong sekali, jeda antar-muat 4-8 detik, jeda dingin setelah 3 gagal beruntun lalu berhenti (exit 3) bila tetap gagal, dan putaran ulang etalase gagal di akhir run.
+- Sinkron Tokopedia lebih tahan: menunggu daftar produk muncul (tidak lagi menggulir cepat ke footer), memuat ulang halaman kosong hingga 2 kali, jeda antar-muat 4-8 detik, jeda dingin setelah 3 gagal beruntun lalu berhenti (exit 3) bila tetap gagal, dan putaran ulang etalase gagal di akhir run.
 - Sinkron boleh 'lanjut sebagian': hingga 3 etalase gagal dibaca memakai keanggotaan lama tanpa menaikkan hitungan produk hilang; lebih dari itu run dibatalkan. Opsi uji baru: `--limit-etalase N`.
 
 ### Changed
