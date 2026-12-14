@@ -81,6 +81,7 @@ function npm(...args) {
 function scraper(script, args) {
   const result = spawnSync(process.execPath, [script, ...args], { cwd: SCRAPER, stdio: 'inherit', timeout: 20 * 60_000 });
   if (result.status === 2) throw new Aborted('Tokopedia memblokir permintaan (403/429/captcha); run dihentikan');
+  if (result.status === 3) throw new Aborted('dugaan pembatasan laju: halaman gagal beruntun setelah jeda dingin; run dihentikan tanpa menimpa data');
   if (result.status !== 0) throw new Aborted(`${script} gagal (exit ${result.status})`);
 }
 

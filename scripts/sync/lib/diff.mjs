@@ -14,6 +14,7 @@ export const LIMITS = {
   newProducts: 50,
   rejectedShare: 0.1, // baris sumber tidak terbaca
   takedownRuns: 2,
+  failedEtalase: 3, // etalase gagal yang masih diterima (memakai keanggotaan lama)
 };
 
 export const sha1 = (value) => createHash('sha1').update(value).digest('hex');
@@ -40,12 +41,13 @@ export function imageHash(url) {
   }
 }
 
-function toProduct(row, old, shelfIds, now) {
+function toProduct(row, old, shelfIds, now, staleShelves = new Set()) {
   const next = {
     id: row.id,
     slug: old?.slug || `${kebab(row.name)}-${row.id.slice(-6)}`,
     name: row.name.replace(/\s+/g, ' ').trim(),
-    etalaseIds: row.etalaseIds.filter((id) => shelfIds.has(id)),
+    // Etalase yang gagal dibaca run ini memakai keanggotaan lama agar produk tidak keluar dari etalase.
+    etalaseIds: [...new Set([...row.etalaseIds, ...(old?.etalaseIds || []).filter((id) => staleShelves.has(id))])].filter((id) => shelfIds.has(id)),
     // Keputusan pemilik: situs memakai harga normal toko, bukan harga setelah diskon Tokopedia.
     priceIdr: Math.max(row.price, row.originalPrice || 0),
     rating: Math.round(row.rating * 10) / 10,
@@ -74,6 +76,10 @@ const comparable = (p) => [
 export function diffCatalog(oldProducts, oldEtalase, snapshot) {
   const abort = (reason) => ({ aborted: reason });
   if (snapshot.failures?.length) return abort(`pengumpulan tidak lengkap: ${snapshot.failures.join(', ')}`);
+  const staleShelves = new Set((snapshot.failedEtalase || []).map(String));
+  if (staleShelves.size > LIMITS.failedEtalase) {
+    return abort(`terlalu banyak etalase gagal dibaca (${staleShelves.size} > ${LIMITS.failedEtalase}): ${[...staleShelves].join(', ')}`);
+  }
   if (!snapshot.products?.length) return abort('snapshot tidak berisi produk');
   if (!snapshot.etalase?.length) return abort('snapshot tidak berisi etalase');
 
@@ -104,12 +110,12 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot) {
   const newlyMissing = present.filter((p) => !rows.has(p.id));
   const massMissing = present.length > 0 && newlyMissing.length / present.length > LIMITS.missingShare;
 
-  const summary = { added: [], priceChanges: [], newlyMissing: [], takenDown: [], returned: [], rejected };
+  const summary = { added: [], priceChanges: [], newlyMissing: [], takenDown: [], returned: [], rejected, staleEtalase: [...staleShelves] };
   const products = [];
 
   for (const row of rows.values()) {
     const old = previous.get(row.id);
-    const next = toProduct(row, old, shelfIds, now);
+    const next = toProduct(row, old, shelfIds, now, staleShelves);
     if (!old) summary.added.push(next);
     else {
       if (old.status === 'hidden') summary.returned.push(next);
@@ -171,6 +177,7 @@ export function renderReport(result, extra = []) {
   const lines = [
     `Tampil: ${counts.shownBefore} -> ${counts.shownAfter}. Total baris: ${counts.total}.`,
     `Baru ${summary.added.length}, harga berubah ${summary.priceChanges.length}, baru hilang ${summary.newlyMissing.length}, disembunyikan ${summary.takenDown.length}, kembali ${summary.returned.length}, baris ditolak ${summary.rejected}.`,
+    ...(summary.staleEtalase?.length ? [`Etalase memakai data lama (gagal dibaca run ini): ${summary.staleEtalase.join(', ')}.`] : []),
     ...extra,
   ];
   if (flags.length) lines.push('', '**Perlu tinjauan manusia (tidak di-merge otomatis):**', ...flags.map((f) => `- ${f}`));
