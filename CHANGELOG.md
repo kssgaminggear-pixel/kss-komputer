@@ -29,6 +29,10 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ### Changed
 - 'Alternatif dekat' di HP tampil 2 kolom: bingkai foto persegi dan teks kartu lebar mengecil di bawah layar sm, sehingga kartu lebih rapat.
 
+### Fixed
+- Sinkron Tokopedia lebih tahan: menunggu daftar produk muncul (tidak lagi menggulir cepat ke footer), memuat ulang halaman kosong sekali, jeda antar-muat 4-8 detik, jeda dingin setelah 3 gagal beruntun lalu berhenti (exit 3) bila tetap gagal, dan putaran ulang etalase gagal di akhir run.
+- Sinkron boleh 'lanjut sebagian': hingga 3 etalase gagal dibaca memakai keanggotaan lama tanpa menaikkan hitungan produk hilang; lebih dari itu run dibatalkan. Opsi uji baru: `--limit-etalase N`.
+
 ### Changed
 - Hasil rekomendasi di /paket-rakitan memakai potongan foto unit PC (bukan spanduk templat Tokopedia) untuk 177 listing Toko; 26 spanduk yang tak cocok dipotong (all-in-one, mini PC bertabel) tetap utuh. Skrip: scripts/media/unit-photos.mjs; hasil di public/images/unit.
 

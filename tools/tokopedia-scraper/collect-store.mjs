@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Mengumpulkan katalog toko KSS sendiri: semua produk lalu keanggotaan tiap etalase.
-// Hanya membaca respons yang memang dimuat halaman. Satu tab, jeda 2-4 detik.
+// Hanya membaca respons yang memang dimuat halaman. Satu tab, jeda 4-8 detik, menunggu daftar produk muncul,
+// satu kali muat ulang untuk halaman kosong, jeda dingin bila gagal beruntun, dan satu putaran ulang etalase gagal.
 // 403/429/captcha menghentikan run tanpa menulis snapshot (data lama tidak tertimpa).
-// Pakai: node collect-store.mjs [--max-loads 90] [--out out/store] [--diagnose]
+// Pakai: node collect-store.mjs [--max-loads 140] [--out out/store] [--diagnose] [--limit-etalase N]
+// Keluar 2 = terblokir (403/429/captcha); 3 = dugaan pembatasan laju (gagal beruntun setelah jeda dingin).
 // --diagnose: hanya 2 muat halaman, mencatat bukti render dan respons ke scripts/sync/.out/diagnose/<waktu>/, tanpa snapshot.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createPacer, isRateLimitMessage, loadGap, reloadGap } from './lib/pacing.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STORE = 'https://www.tokopedia.com/ksskomputer';
@@ -15,16 +18,18 @@ const STORE = 'https://www.tokopedia.com/ksskomputer';
 const argv = process.argv.slice(2);
 const option = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback);
 const DIAGNOSE = argv.includes('--diagnose');
-const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', 90));
+const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', 140));
+const LIMIT_ETALASE = Number(option('--limit-etalase', 0));
 const EVIDENCE = path.resolve(HERE, '../../scripts/sync/.out');
 const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, '-');
 const OUT = path.resolve(HERE, option('--out', 'out/store'));
 const PROFILE = path.join(HERE, '.profile');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const jitter = () => 2000 + Math.floor(Math.random() * 2000);
+const pacer = createPacer();
 
 class Blocked extends Error {}
+class RateLimited extends Error {}
 
 const digits = (value) => {
   const clean = String(value ?? '').replace(/[^\d]/g, '');
@@ -61,6 +66,7 @@ async function main() {
   let batch = null;
   let expected = null;
   let blockedStatus = 0;
+  let rateLimited = false;
   const pending = new Set();
 
   page.on('response', (response) => {
@@ -73,6 +79,7 @@ async function main() {
       const body = await response.json();
       entry.read = true;
       entry.hasErrors = [].concat(body).some((part) => Array.isArray(part?.errors) && part.errors.length > 0);
+      if ([].concat(body).some((part) => (part?.errors || []).some((e) => isRateLimitMessage(e?.message)))) rateLimited = true;
       entry.op = [].concat(sent).map((part) => part?.operationName).filter(Boolean).join(',') || entry.op;
       for (const [index, part] of [].concat(body).entries()) {
         const list = part?.data?.shopShowcasesByShopID?.result;
@@ -95,32 +102,60 @@ async function main() {
   });
 
   let loads = 0;
-  async function load(url, want) {
-    if (loads >= MAX_LOADS) throw new Error(`batas ${MAX_LOADS} halaman tercapai`);
-    if (loads > 0) await sleep(jitter());
-    loads += 1;
+
+  /** Satu percobaan memuat halaman: tunggu hidrasi, gulir hati-hati, tunggu respons produk yang cocok. */
+  async function attempt(url) {
     batch = null;
     gql = [];
-    expected = want;
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     const status = response?.status();
     const text = (await page.evaluate(() => `${document.title} ${document.body?.innerText?.slice(0, 600) || ''}`)).toLowerCase();
     if (status === 403 || status === 429 || /captcha|verifikasi bahwa anda|are you a robot|akses ditolak|access denied|too many requests|unusual traffic/.test(text)) {
       throw new Blocked(`terblokir di ${url} (status ${status})`);
     }
-    // Produk baru diminta setelah bagian daftar terlihat.
     await page.bringToFront().catch(() => {});
-    for (let i = 0; i < 60 && !batch; i++) {
-      await page.evaluate(() => window.scrollBy(0, 700));
-      await sleep(500);
+    await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
+    await sleep(2000); // beri waktu hidrasi sebelum menggulir
+    const started = Date.now();
+    for (let tick = 0; !batch && Date.now() - started < 25000; tick++) {
+      // Gulir bertahap dan tidak melewati 70% tinggi dokumen sebelum daftar produk datang.
+      const moved = await page.evaluate(() => {
+        const limit = document.documentElement.scrollHeight * 0.7 - window.innerHeight;
+        if (window.scrollY < limit) { window.scrollBy(0, 400); return true; }
+        return false;
+      });
+      if (!moved && tick % 5 === 4) await page.evaluate(() => window.scrollTo(0, 0));
+      await sleep(moved ? 700 : 1000);
       await Promise.all([...pending]);
       if (blockedStatus) throw new Blocked(`respons ${blockedStatus} di ${url}`);
+      if (rateLimited) throw new Blocked(`pembatasan laju dari server di ${url}`);
     }
-    if (DIAGNOSE || !batch) await recordEvidence(url, Boolean(batch));
-    return batch;
+    return Date.now() - started;
   }
 
-
+  async function load(url, want) {
+    if (loads >= MAX_LOADS) throw new Error(`batas ${MAX_LOADS} halaman tercapai`);
+    if (loads > 0) await sleep(loadGap());
+    loads += 1;
+    expected = want;
+    let waited = await attempt(url);
+    if (!batch && !DIAGNOSE) {
+      // Sekali saja: muat ulang halaman kosong setelah jeda.
+      console.log('  kosong, memuat ulang setelah jeda');
+      await sleep(reloadGap());
+      loads += 1;
+      waited = await attempt(url);
+    }
+    if (DIAGNOSE || !batch) await recordEvidence(url, Boolean(batch));
+    const verdict = pacer.afterLoad(Boolean(batch));
+    if (verdict.action === 'stop') throw new RateLimited('gagal beruntun setelah jeda dingin');
+    if (verdict.action === 'cooldown') {
+      console.log(`  gagal beruntun: jeda dingin ${Math.round(verdict.waitMs / 1000)} detik`);
+      await sleep(verdict.waitMs);
+    }
+    if (batch) console.log(`  (daftar produk muncul setelah ${Math.round(waited / 1000)} detik)`);
+    return batch;
+  }
   // Bukti render dan respons: kosong pada run normal, selalu pada --diagnose. Tidak di-commit (.out di-.gitignore).
   async function recordEvidence(url, ok) {
     const dir = path.join(EVIDENCE, DIAGNOSE ? 'diagnose' : 'empty', RUN_STAMP);
@@ -169,18 +204,34 @@ async function main() {
     if (!all.complete) failures.push('semua-produk');
 
     // type 1 = etalase buatan toko; sisanya etalase bawaan Tokopedia.
-    const etalase = showcases
+    let etalase = showcases
       .filter((item) => item.type === 1 && item.count > 0)
       .map((item, position) => ({ id: String(item.id), name: item.name || item.title, alias: item.alias, count: item.count, position }));
+    if (LIMIT_ETALASE > 0) etalase = etalase.slice(0, LIMIT_ETALASE);
     console.log(`Etalase buatan toko: ${etalase.length}`);
 
-    for (const shelf of etalase) {
-      console.log(`Etalase ${shelf.name} (${shelf.count})`);
-      const result = await collect(`${STORE}/etalase/${shelf.alias}`, shelf.id, (row) => {
+    const collectShelf = (shelf) =>
+      collect(`${STORE}/etalase/${shelf.alias}`, shelf.id, (row) => {
         const product = products.get(row.id);
         if (product && !product.etalaseIds.includes(shelf.id)) product.etalaseIds.push(shelf.id);
       });
-      if (!result.complete) failures.push(shelf.alias);
+    let failedShelves = [];
+    for (const shelf of etalase) {
+      console.log(`Etalase ${shelf.name} (${shelf.count})`);
+      const result = await collectShelf(shelf);
+      if (!result.complete) failedShelves.push(shelf);
+    }
+    // Satu putaran ulang untuk etalase gagal, setelah jeda 60 detik.
+    if (failedShelves.length && !DIAGNOSE) {
+      console.log(`\nPutaran ulang ${failedShelves.length} etalase gagal (jeda 60 detik)`);
+      await sleep(60000);
+      const again = [];
+      for (const shelf of failedShelves) {
+        console.log(`Etalase ${shelf.name} (ulang)`);
+        const result = await collectShelf(shelf);
+        if (!result.complete) again.push(shelf);
+      }
+      failedShelves = again;
     }
 
     if (DIAGNOSE) {
@@ -189,14 +240,20 @@ async function main() {
     }
     fs.mkdirSync(OUT, { recursive: true });
     const file = path.join(OUT, 'snapshot.json');
-    fs.writeFileSync(file, JSON.stringify({ fetchedAt: new Date().toISOString(), loads, failures, etalase, products: [...products.values()] }, null, 1));
-    console.log(`\nSelesai: ${products.size} produk, ${etalase.length} etalase, ${loads} halaman, gagal: ${failures.length}\n  ${file}`);
+    fs.writeFileSync(file, JSON.stringify({ fetchedAt: new Date().toISOString(), loads, failures, failedEtalase: failedShelves.map((shelf) => shelf.id), etalase, products: [...products.values()] }, null, 1));
+    console.log(`\nSelesai: ${products.size} produk, ${etalase.length} etalase, ${loads} halaman, gagal: ${failures.length + failedShelves.length}`);
+    if (failedShelves.length) console.log(`  etalase gagal: ${failedShelves.map((shelf) => shelf.alias).join(', ')}`);
+    console.log(`  ${file}`);
   } finally {
     await context.close().catch(() => {});
   }
 }
 
 main().catch((error) => {
+  if (error instanceof RateLimited) {
+    console.error(`BERHENTI: dugaan pembatasan laju (${error.message}). Snapshot tidak ditulis.`);
+    process.exit(3);
+  }
   console.error(error instanceof Blocked ? `BERHENTI: ${error.message}. Snapshot tidak ditulis.` : error);
   process.exit(error instanceof Blocked ? 2 : 1);
 });

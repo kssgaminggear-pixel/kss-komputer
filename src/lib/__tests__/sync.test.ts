@@ -95,4 +95,22 @@ describe('pembersihan deskripsi', () => {
     expect(isFaithful('Spesifikasi:\n- RAM 32GB\nGaransi 1 tahun resmi', source)).toBe(false);
     expect(isFaithful('Laptop premium dengan layar jernih, baterai awet, bonus tas eksklusif', source)).toBe(false);
   });
-});
+
+  it('etalase yang gagal dibaca memakai keanggotaan lama dan tidak menaikkan missingRuns', () => {
+    const withTwo = { ...snapshot(rows), etalase: [{ id: '1', name: 'Kabel', position: 0 }, { id: '2', name: 'Monitor', position: 1 }] };
+    const base = diffCatalog([], [], { ...withTwo, products: rows.map((r) => ({ ...r, etalaseIds: ['1', '2'] })) });
+    // Run berikutnya: etalase 2 gagal, produk hanya terbaca di etalase 1.
+    const next = diffCatalog(base.products, base.etalase, { ...withTwo, fetchedAt: '2026-01-02T00:00:00.000Z', failedEtalase: ['2'], products: rows.map((r) => ({ ...r, etalaseIds: ['1'] })) });
+    expect(next.aborted).toBeUndefined();
+    expect((find(next, 0) as unknown as { etalaseIds: string[] }).etalaseIds.sort()).toEqual(['1', '2']);
+    expect(find(next, 0)).toMatchObject({ status: 'active', missingRuns: 0 });
+    // Tanpa penanda gagal, keanggotaan etalase 2 hilang.
+    const lost = diffCatalog(base.products, base.etalase, { ...withTwo, fetchedAt: '2026-01-02T00:00:00.000Z', products: rows.map((r) => ({ ...r, etalaseIds: ['1'] })) });
+    expect((find(lost, 0) as unknown as { etalaseIds: string[] }).etalaseIds).toEqual(['1']);
+  });
+
+  it('membatalkan bila etalase gagal lebih dari batas', () => {
+    const shelves = ['1', '2', '3', '4', '5'].map((id, position) => ({ id, name: `E${id}`, position }));
+    const result = diffCatalog([], [], { ...snapshot(rows), etalase: shelves, failedEtalase: ['2', '3', '4', '5'] });
+    expect(result.aborted).toMatch(/terlalu banyak etalase gagal/);
+  });});
