@@ -78,6 +78,13 @@ function npm(...args) {
   }
 }
 
+// Listing yang dipakai paket toko (src/lib/store-packages.ts) + paket yang baru disiapkan.
+const EXTRA_PACKAGE_LISTINGS = ['102553562141', '100839587531']; // Gold, Platinum
+function packageListingIds() {
+  const source = fs.readFileSync(path.join(ROOT, 'src/lib/store-packages.ts'), 'utf8');
+  return [...new Set([...source.matchAll(/listingId:\s*'(\d+)'/g)].map((m) => m[1]).concat(EXTRA_PACKAGE_LISTINGS))];
+}
+
 function scraper(script, args) {
   const result = spawnSync(process.execPath, [script, ...args], { cwd: SCRAPER, stdio: 'inherit', timeout: 60 * 60_000 });
   if (result.status === 2) throw new Aborted('Tokopedia memblokir permintaan (403/429/captcha); run dihentikan');
@@ -258,7 +265,7 @@ async function main() {
   const descriptions = await syncDescriptions(result.products);
   const stagingDir = path.join(OUT, 'images');
   fs.rmSync(stagingDir, { recursive: true, force: true });
-  const images = DRY ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir });
+  const images = DRY ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir, alwaysIds: packageListingIds() });
 
   const report = renderReport(result, [
     `Deskripsi: ${descriptions.checked} diperiksa, ${descriptions.changed} diperbarui. AI deskripsi: ${descriptions.llm}.`,

@@ -31,6 +31,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ### Fixed
 - Sinkron Tokopedia lebih tahan: menunggu daftar produk muncul (tidak lagi menggulir cepat ke footer), memuat ulang halaman kosong hingga 2 kali, jeda antar-muat 4-8 detik, jeda dingin setelah 3 gagal beruntun lalu berhenti (exit 3) bila tetap gagal, dan putaran ulang etalase gagal di akhir run.
+- Sinkron kini mengunduh foto listing yang dipakai paket toko walau belum tampil (rating 0), agar paket baru seperti Gold dan Platinum punya foto dari katalog.
 - Batas waktu scraper dalam sinkron naik dari 20 ke 60 menit, karena jeda yang lebih sabar membuat run penuh lebih lama (run penuh terpotong di etalase ke-46).
 - Sinkron boleh 'lanjut sebagian': hingga 3 etalase gagal dibaca memakai keanggotaan lama tanpa menaikkan hitungan produk hilang; lebih dari itu run dibatalkan. Opsi uji baru: `--limit-etalase N`.
 
