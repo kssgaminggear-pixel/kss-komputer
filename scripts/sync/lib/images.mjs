@@ -8,15 +8,17 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 export class Blocked extends Error {}
 
 /**
- * Mengunduh gambar produk tampil yang baru atau berganti ke folder sementara.
+ * Mengunduh gambar produk tampil (dan listing paket di alwaysIds) yang baru atau berganti ke folder sementara.
  * Produk diperbarui di tempat; gambar lama dipertahankan bila unduhan gagal.
  */
-export async function syncImages(products, rows, { publicDir, stagingDir }) {
+export async function syncImages(products, rows, { publicDir, stagingDir, alwaysIds = [] }) {
+  const always = new Set(alwaysIds);
   const sources = new Map(rows.map((row) => [row.id, row.image]));
   let downloaded = 0;
   let failed = 0;
 
-  for (const product of products.filter(isShown)) {
+  // Listing yang dipakai paket toko tetap diunduh fotonya walau belum tampil (rating/terjual 0).
+  for (const product of products.filter((p) => isShown(p) || (always.has(p.id) && p.status === 'active'))) {
     const url = sources.get(product.id);
     if (!url) continue;
     const hash = imageHash(url);
