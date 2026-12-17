@@ -198,9 +198,17 @@ async function main() {
   const failures = [];
   try {
     console.log('Semua produk');
-    const all = await collect(`${STORE}/product`, 'etalase', (row) => {
-      if (row.id) products.set(row.id, { ...row, etalaseIds: [] });
-    });
+    const collectAll = () =>
+      collect(`${STORE}/product`, 'etalase', (row) => {
+        if (row.id) products.set(row.id, { ...row, etalaseIds: [] });
+      });
+    let all = await collectAll();
+    if (!all.complete && !DIAGNOSE) {
+      // Daftar utama sangat penting: ulang sekali dari awal setelah jeda 60 detik.
+      console.log('Semua produk belum lengkap; mengulang setelah jeda 60 detik');
+      await sleep(60000);
+      all = await collectAll();
+    }
     if (!all.complete) failures.push('semua-produk');
 
     // type 1 = etalase buatan toko; sisanya etalase bawaan Tokopedia.
