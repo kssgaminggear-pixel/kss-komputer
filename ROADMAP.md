@@ -81,7 +81,7 @@ Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
 - [x] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)
 - [x] CS web memakai Antigravity (gerbang agy + cadangan 9router); sisa: pasang gerbang di PC toko dan uji 20 pertanyaan (langkah pemilik)
 - [x] Sinkron Toko memakai Antigravity untuk deskripsi (cadangan 9router); sisa: jadwal andal (worktree khusus, setelan task), pemeriksa sinkron 2 hari, ketahanan scraper
-- [x] Diagnostik scraper Toko (`collect-store.mjs --diagnose`); diagnostik sudah dijalankan (2026-12-14, 2 halaman sukses); ketahanan scraper dan kebijakan lanjut sebagian sudah dikode (menunggu uji run di PC pemilik)
+- [x] Diagnostik scraper Toko (`collect-store.mjs --diagnose`); diagnostik sudah dijalankan (2026-12-14, 2 halaman sukses); ketahanan scraper, lanjut sebagian, dan mode harian ringan + mingguan penuh sudah dikode (menunggu uji run di PC pemilik dan jadwal 1x/hari)
 
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
 baru tetap berjalan (mode `off`) · `check:price` lulus.

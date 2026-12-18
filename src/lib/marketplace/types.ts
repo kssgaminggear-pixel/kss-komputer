@@ -42,6 +42,8 @@ export interface MarketplaceEtalase {
 export interface MarketplaceMeta {
   schemaVersion: 1;
   lastSuccessAt: string;
+  /** Run penuh terakhir yang lengkap (keanggotaan etalase segar). */
+  lastFullAt?: string;
 }
 
 /** DTO daftar produk: tanpa deskripsi agar payload kecil. */

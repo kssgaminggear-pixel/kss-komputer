@@ -4,13 +4,14 @@
 // satu kali muat ulang untuk halaman kosong, jeda dingin bila gagal beruntun, dan satu putaran ulang etalase gagal.
 // 403/429/captcha menghentikan run tanpa menulis snapshot (data lama tidak tertimpa).
 // Pakai: node collect-store.mjs [--max-loads 140] [--out out/store] [--diagnose] [--limit-etalase N]
-// Keluar 2 = terblokir (403/429/captcha); 3 = dugaan pembatasan laju (gagal beruntun setelah jeda dingin).
+// --skip-etalase: mode ringan, hanya 'Semua produk' (batas muat bawaan 30); tanpa itu mode penuh (bawaan 80).
+// Keluar 2 = terblokir (403/429/captcha); 3 = dugaan pembatasan laju; 4 = 'Semua produk' tidak lengkap (snapshot ditulis dengan failures).
 // --diagnose: hanya 2 muat halaman, mencatat bukti render dan respons ke scripts/sync/.out/diagnose/<waktu>/, tanpa snapshot.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createPacer, isRateLimitMessage, loadGap, reloadGap } from './lib/pacing.mjs';
+import { coolDown, createPacer, isRateLimitMessage, loadGap, reloadGap } from './lib/pacing.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STORE = 'https://www.tokopedia.com/ksskomputer';
@@ -18,7 +19,9 @@ const STORE = 'https://www.tokopedia.com/ksskomputer';
 const argv = process.argv.slice(2);
 const option = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : fallback);
 const DIAGNOSE = argv.includes('--diagnose');
-const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', 140));
+const SKIP_ETALASE = argv.includes('--skip-etalase');
+const MODE = SKIP_ETALASE ? 'light' : 'full';
+const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', SKIP_ETALASE ? 30 : 80));
 const LIMIT_ETALASE = Number(option('--limit-etalase', 0));
 const EVIDENCE = path.resolve(HERE, '../../scripts/sync/.out');
 const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, '-');
@@ -30,6 +33,7 @@ const pacer = createPacer();
 
 class Blocked extends Error {}
 class RateLimited extends Error {}
+class LoadLimit extends Error {}
 
 const digits = (value) => {
   const clean = String(value ?? '').replace(/[^\d]/g, '');
@@ -133,15 +137,15 @@ async function main() {
     return Date.now() - started;
   }
 
-  async function load(url, want) {
-    if (loads >= MAX_LOADS) throw new Error(`batas ${MAX_LOADS} halaman tercapai`);
+  async function load(url, want, maxRetry = 1) {
+    if (loads >= MAX_LOADS) throw new LoadLimit(`batas ${MAX_LOADS} muat tercapai`);
     if (loads > 0) await sleep(loadGap());
     loads += 1;
     expected = want;
     let waited = await attempt(url);
-    // Halaman kosong dimuat ulang paling banyak 2 kali, dengan jeda yang makin panjang.
-    for (let retry = 1; !batch && !DIAGNOSE && retry <= 2; retry++) {
-      console.log(`  kosong, memuat ulang setelah jeda (${retry}/2)`);
+    // Halaman kosong dimuat ulang (2x untuk 'Semua produk', 1x untuk etalase), jeda makin panjang.
+    for (let retry = 1; !batch && !DIAGNOSE && retry <= maxRetry && loads < MAX_LOADS; retry++) {
+      console.log(`  kosong, memuat ulang setelah jeda (${retry}/${maxRetry})`);
       await sleep(reloadGap() * retry);
       loads += 1;
       waited = await attempt(url);
@@ -178,78 +182,104 @@ async function main() {
       console.log(`  kosong: vis=${probe.vis} raf=${probe.raf} ops=[${ops}] galat=${gql.filter((entry) => entry.error).length} judul="${probe.title.slice(0, 60)}"`);
     }
   }
-  async function collect(firstUrl, etalaseId, onRow) {
+  /** Mengumpulkan semua halaman satu daftar; bila gagal, nextPage menunjukkan halaman untuk dilanjutkan. */
+  async function collect(firstUrl, etalaseId, onRow, { startPage = 1, maxRetry = 1 } = {}) {
     let count = 0;
-    for (let number = 1; ; number++) {
+    for (let number = startPage; ; number++) {
       const url = number === 1 ? firstUrl : `${firstUrl}/page/${number}`;
-      const result = await load(url, { etalaseId, page: number });
+      let result;
+      try {
+        result = await load(url, { etalaseId, page: number }, maxRetry);
+      } catch (error) {
+        if (!(error instanceof LoadLimit)) throw error;
+        console.log(`  ! ${error.message}`);
+        return { count, complete: false, nextPage: number };
+      }
       if (!result) {
         console.log(`  ! tidak ada respons produk di halaman ${number}`);
-        return { count, complete: false };
+        return { count, complete: false, nextPage: number };
       }
       result.rows.forEach(onRow);
       count += result.rows.length;
       console.log(`  halaman ${number}: ${result.rows.length} produk (muat ke-${loads})`);
-      if (!result.hasNext || result.rows.length === 0) return { count, complete: true };
+      if (!result.hasNext || result.rows.length === 0) return { count, complete: true, nextPage: number + 1 };
     }
   }
-
   const products = new Map();
   const failures = [];
+  const writeSnapshot = (extra) => {
+    fs.mkdirSync(OUT, { recursive: true });
+    const file = path.join(OUT, 'snapshot.json');
+    fs.writeFileSync(file, JSON.stringify({ fetchedAt: new Date().toISOString(), mode: MODE, loads, failures, failedEtalase: [], etalase: [], products: [...products.values()], ...extra }, null, 1));
+    return file;
+  };
   try {
     console.log('Semua produk');
-    const collectAll = () =>
-      collect(`${STORE}/product`, 'etalase', (row) => {
-        if (row.id) products.set(row.id, { ...row, etalaseIds: [] });
-      });
-    let all = await collectAll();
+    const addRow = (row) => {
+      if (row.id) products.set(row.id, { ...row, etalaseIds: [] });
+    };
+    const base = `${STORE}/product`;
+    let all = await collect(base, 'etalase', addRow, { maxRetry: 2 });
     if (!all.complete && !DIAGNOSE) {
-      // Daftar utama sangat penting: ulang sekali dari awal setelah jeda 60 detik.
-      console.log('Semua produk belum lengkap; mengulang setelah jeda 60 detik');
-      await sleep(60000);
-      all = await collectAll();
+      // Lanjut dari halaman yang gagal (bukan dari awal) setelah jeda dingin, sekali saja.
+      const wait = coolDown();
+      console.log(`Semua produk belum lengkap; lanjut dari halaman ${all.nextPage} setelah jeda ${Math.round(wait / 1000)} detik`);
+      await sleep(wait);
+      all = await collect(base, 'etalase', addRow, { startPage: all.nextPage, maxRetry: 2 });
     }
-    if (!all.complete) failures.push('semua-produk');
+    if (!all.complete) {
+      // Tanpa daftar utama lengkap data tidak boleh diterapkan, jadi etalase tidak perlu dikumpulkan.
+      failures.push('semua-produk');
+      if (!DIAGNOSE) {
+        const file = writeSnapshot({});
+        console.log(`\nBERHENTI: 'Semua produk' tidak lengkap setelah satu kali lanjut. Snapshot gagal dicatat: ${file}`);
+        process.exitCode = 4;
+        return;
+      }
+    }
 
     // type 1 = etalase buatan toko; sisanya etalase bawaan Tokopedia.
     let etalase = showcases
       .filter((item) => item.type === 1 && item.count > 0)
       .map((item, position) => ({ id: String(item.id), name: item.name || item.title, alias: item.alias, count: item.count, position }));
     if (LIMIT_ETALASE > 0) etalase = etalase.slice(0, LIMIT_ETALASE);
-    console.log(`Etalase buatan toko: ${etalase.length}`);
 
-    const collectShelf = (shelf) =>
-      collect(`${STORE}/etalase/${shelf.alias}`, shelf.id, (row) => {
-        const product = products.get(row.id);
-        if (product && !product.etalaseIds.includes(shelf.id)) product.etalaseIds.push(shelf.id);
-      });
     let failedShelves = [];
-    for (const shelf of etalase) {
-      console.log(`Etalase ${shelf.name} (${shelf.count})`);
-      const result = await collectShelf(shelf);
-      if (!result.complete) failedShelves.push(shelf);
-    }
-    // Satu putaran ulang untuk etalase gagal, setelah jeda 60 detik.
-    if (failedShelves.length && !DIAGNOSE) {
-      console.log(`\nPutaran ulang ${failedShelves.length} etalase gagal (jeda 60 detik)`);
-      await sleep(60000);
-      const again = [];
-      for (const shelf of failedShelves) {
-        console.log(`Etalase ${shelf.name} (ulang)`);
+    if (!SKIP_ETALASE) {
+      console.log(`Etalase buatan toko: ${etalase.length}`);
+      const collectShelf = (shelf) =>
+        collect(`${STORE}/etalase/${shelf.alias}`, shelf.id, (row) => {
+          const product = products.get(row.id);
+          if (product && !product.etalaseIds.includes(shelf.id)) product.etalaseIds.push(shelf.id);
+        });
+      for (const shelf of etalase) {
+        console.log(`Etalase ${shelf.name} (${shelf.count})`);
         const result = await collectShelf(shelf);
-        if (!result.complete) again.push(shelf);
+        if (!result.complete) failedShelves.push(shelf);
       }
-      failedShelves = again;
+      // Satu putaran ulang untuk etalase gagal, setelah jeda dingin.
+      if (failedShelves.length && !DIAGNOSE && loads < MAX_LOADS) {
+        const wait = coolDown();
+        console.log(`\nPutaran ulang ${failedShelves.length} etalase gagal (jeda ${Math.round(wait / 1000)} detik)`);
+        await sleep(wait);
+        const again = [];
+        for (const shelf of failedShelves) {
+          console.log(`Etalase ${shelf.name} (ulang)`);
+          const result = await collectShelf(shelf);
+          if (!result.complete) again.push(shelf);
+        }
+        failedShelves = again;
+      }
+    } else {
+      console.log('Mode ringan: etalase dilewati (keanggotaan etalase memakai data lama).');
     }
 
     if (DIAGNOSE) {
       console.log(`nDiagnosa selesai: ${evidence.length} muat dicatat di ${path.join(EVIDENCE, 'diagnose', RUN_STAMP)}`);
       return;
     }
-    fs.mkdirSync(OUT, { recursive: true });
-    const file = path.join(OUT, 'snapshot.json');
-    fs.writeFileSync(file, JSON.stringify({ fetchedAt: new Date().toISOString(), loads, failures, failedEtalase: failedShelves.map((shelf) => shelf.id), etalase, products: [...products.values()] }, null, 1));
-    console.log(`\nSelesai: ${products.size} produk, ${etalase.length} etalase, ${loads} halaman, gagal: ${failures.length + failedShelves.length}`);
+    const file = writeSnapshot({ failedEtalase: failedShelves.map((shelf) => shelf.id), etalase: SKIP_ETALASE ? [] : etalase });
+    console.log(`\nSelesai (${MODE}): ${products.size} produk, ${SKIP_ETALASE ? 0 : etalase.length} etalase, ${loads} muat, gagal: ${failures.length + failedShelves.length}`);
     if (failedShelves.length) console.log(`  etalase gagal: ${failedShelves.map((shelf) => shelf.alias).join(', ')}`);
     console.log(`  ${file}`);
   } finally {

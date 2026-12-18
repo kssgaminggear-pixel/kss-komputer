@@ -4,7 +4,9 @@
  *   node scripts/sync/run.mjs                 kumpulkan, terapkan, buka PR, merge bila aman
  *   node scripts/sync/run.mjs --no-publish    kumpulkan dan terapkan tanpa git
  *   node scripts/sync/run.mjs --dry-run       hanya laporan dari snapshot yang ada, tanpa jaringan
- * Opsi: --details N (halaman produk per run, bawaan 30), --snapshot <path>
+ * Opsi: --mode auto|light|full (bawaan auto: penuh hari Minggu atau bila run penuh terakhir >= 7 hari, selain itu ringan),
+ *   --force (abaikan "sudah selesai hari ini" dan batas percobaan; blokir/laju dan anggaran 100 muat/hari tetap berlaku),
+ *   --details N (halaman produk per run; bawaan ringan 10, penuh 0), --snapshot <path>
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,6 +16,7 @@ import { diffCatalog, isShown, renderReport, sha1 } from './lib/diff.mjs';
 import { cleanDescription } from './lib/describe.mjs';
 import { BATAS_AGY_PER_RUN, createPolisher, ringkasAi } from './lib/ai-penyedia.mjs';
 import { syncImages } from './lib/images.mjs';
+import { BUDGET, freshState, planRun, rollState } from './lib/plan.mjs';
 
 const ROOT = process.cwd();
 const HOME = path.join(os.homedir(), '.kss-sync');
@@ -29,7 +32,12 @@ const has = (flag) => argv.includes(flag);
 const option = (name, fallback) => (has(name) ? argv[argv.indexOf(name) + 1] : fallback);
 const DRY = has('--dry-run');
 const PUBLISH = !DRY && !has('--no-publish');
-const DETAILS = Math.max(0, Math.min(100, Number(option('--details', 30))));
+const MODE_ARG = option('--mode', 'auto'); // auto | light | full
+const FORCE = has('--force');
+// Jumlah halaman produk (deskripsi) per run mengikuti mode: ringan 10, penuh 0; --details menimpa.
+let DETAILS = Math.max(0, Math.min(100, Number(option('--details', BUDGET.light.details))));
+let runMode = 'full';
+const STATE_FILE = path.join(HOME, 'run-state.json');
 const SNAPSHOT = path.resolve(option('--snapshot', path.join(SCRAPER, 'out', 'store', 'snapshot.json')));
 // Dengan --snapshot tidak ada pengumpulan ulang dari Tokopedia.
 const COLLECT = !DRY && !has('--snapshot');
@@ -85,11 +93,21 @@ function packageListingIds() {
   return [...new Set([...source.matchAll(/listingId:\s*'(\d+)'/g)].map((m) => m[1]).concat(EXTRA_PACKAGE_LISTINGS))];
 }
 
-function scraper(script, args) {
-  const result = spawnSync(process.execPath, [script, ...args], { cwd: SCRAPER, stdio: 'inherit', timeout: 60 * 60_000 });
-  if (result.status === 2) throw new Aborted('Tokopedia memblokir permintaan (403/429/captcha); run dihentikan');
-  if (result.status === 3) throw new Aborted('dugaan pembatasan laju: halaman gagal beruntun setelah jeda dingin; run dihentikan tanpa menimpa data');
-  if (result.status !== 0) throw new Aborted(`${script} gagal (exit ${result.status})`);
+/** Status penjaga harian; hanya run yang mengumpulkan dari Tokopedia yang memakainya. */
+let runState = null;
+const saveState = () => runState && writeJson(STATE_FILE, runState);
+
+function scraper(script, args, timeoutMin = 60) {
+  const result = spawnSync(process.execPath, [script, ...args], { cwd: SCRAPER, stdio: 'inherit', timeout: timeoutMin * 60_000 });
+  if (result.status === 2) {
+    if (runState) runState.stop = 'blocked';
+    throw new Aborted('Tokopedia memblokir permintaan (403/429/captcha); run dihentikan untuk hari ini');
+  }
+  if (result.status === 3) {
+    if (runState) runState.stop = 'ratelimit';
+    throw new Aborted('dugaan pembatasan laju: halaman gagal beruntun setelah jeda dingin; run dihentikan untuk hari ini tanpa menimpa data');
+  }
+  return result.status;
 }
 
 function ensureReadyToPublish() {
@@ -127,7 +145,10 @@ async function syncDescriptions(products) {
     writeJson(path.join(OUT, 'targets.json'), targets.map((p) => ({ id: p.id, url: p.tokopediaUrl })));
     const resultFile = path.join(OUT, 'details.json');
     fs.rmSync(resultFile, { force: true });
-    scraper('collect-details.mjs', [path.join(OUT, 'targets.json'), resultFile]);
+    if (runState) runState.loads += targets.length;
+    saveState();
+    const detailsStatus = scraper('collect-details.mjs', [path.join(OUT, 'targets.json'), resultFile], 15);
+    if (detailsStatus !== 0) log(`pengambilan deskripsi gagal (exit ${detailsStatus}); sinkron harga tetap dilanjutkan`);
     const now = new Date().toISOString();
     for (const [id, raw] of Object.entries(readJson(resultFile, {}))) {
       raws[id] = raw;
@@ -249,8 +270,30 @@ async function main() {
   if (!DRY) lock();
   if (PUBLISH) ensureReadyToPublish();
   if (COLLECT) {
+    // Penjaga harian: mode ringan/penuh, anggaran muat, dan berhenti sehari setelah blokir atau pembatasan laju.
+    const now = new Date();
+    const oldMeta = readJson(path.join(DATA, 'meta.json'), {});
+    runState = rollState(readJson(STATE_FILE, freshState(now)), now);
+    const lastFullAt = [runState.lastFullAt, oldMeta.lastFullAt].filter(Boolean).sort().pop();
+    const plan = planRun(runState, now, { force: FORCE, mode: MODE_ARG, lastFullAt });
+    log(`rencana: ${plan.action} (${plan.reason}); percobaan ${runState.attempts}, muat ${runState.loads}`);
+    if (plan.action === 'skip') {
+      saveState();
+      process.exitCode = 0;
+      return;
+    }
+    runMode = plan.action;
+    if (!has('--details')) DETAILS = BUDGET[runMode].details;
+    runState.attempts += 1;
+    saveState();
+
     fs.rmSync(SNAPSHOT, { force: true }); // jangan pernah memakai snapshot basi
-    scraper('collect-store.mjs', []);
+    const status = scraper('collect-store.mjs', runMode === 'light' ? ['--skip-etalase'] : [], BUDGET[runMode].timeoutMin);
+    const partial = readJson(SNAPSHOT, null);
+    if (partial?.loads) runState.loads += partial.loads;
+    saveState();
+    if (status === 4) throw new Aborted("'Semua produk' tidak lengkap; data tidak diterapkan, percobaan berikutnya di slot jadwal selanjutnya");
+    if (status !== 0) throw new Aborted(`collect-store.mjs gagal (exit ${status})`);
   }
   const snapshot = readJson(SNAPSHOT, null);
   if (!snapshot) throw new Aborted('snapshot tidak ditemukan');
@@ -258,9 +301,16 @@ async function main() {
   const result = diffCatalog(
     readJson(path.join(DATA, 'products.json'), []),
     readJson(path.join(DATA, 'etalase.json'), []),
-    snapshot
+    snapshot,
+    readJson(path.join(DATA, 'meta.json'), {})
   );
   if (result.aborted) throw new Aborted(result.aborted);
+  // Data terkumpul dan sah: dianggap selesai hari ini (apa pun hasil PR) agar jadwal susulan tidak mengulang.
+  if (runState && PUBLISH) {
+    runState.done = true;
+    if (result.meta.lastFullAt) runState.lastFullAt = result.meta.lastFullAt;
+    saveState();
+  }
 
   const descriptions = await syncDescriptions(result.products);
   const stagingDir = path.join(OUT, 'images');
@@ -299,6 +349,7 @@ main().catch((error) => {
   const aborted = error instanceof Aborted || error.name === 'Blocked';
   const message = String(error.stderr || error.message || error);
   log(`${aborted ? 'dibatalkan' : 'gagal'}: ${message}`);
+  saveState();
   writeJson(path.join(OUT, 'run-result.json'), { status: aborted ? 'aborted' : 'failed', flags: [message], dryRun: DRY });
   if (PUBLISH) notify(`Sinkron Toko ${aborted ? 'dibatalkan' : 'gagal'}`, message);
   process.exitCode = 1;

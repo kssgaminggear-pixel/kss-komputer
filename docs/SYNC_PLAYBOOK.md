@@ -22,7 +22,7 @@ dan `tools/tokopedia-scraper` sudah `npm install`. Hasil: `scripts/sync/.out/rep
 schtasks /Create /TN "KSS Toko Sync" /SC DAILY /ST 10:17 /TR "powershell -NoProfile -ExecutionPolicy Bypass -File \"<folder repo>\scripts\sync\run-daily.ps1\""
 ```
 
-Pilih jam saat PC menyala dan sudah login: jendela Chrome terbuka selama beberapa menit.
+Pilih jam saat PC menyala dan sudah login: jendela Chrome terbuka (ringan ±8 menit, penuh ±17 menit) dan tab ditarik ke depan, karena daftar produk Tokopedia tidak termuat bila tab di belakang atau headless.
 Selama run berjalan jangan bekerja di folder repo (branch berpindah dan `npm run build` dijalankan).
 Log: `%USERPROFILE%\.kss-sync\logs`, disimpan 30 hari. Hapus jadwal: `schtasks /Delete /TN "KSS Toko Sync"`.
 
@@ -41,7 +41,15 @@ Log: `%USERPROFILE%\.kss-sync\logs`, disimpan 30 hari. Hapus jadwal: `schtasks /
 - Merge hanya setelah tes lokal dan semua check CI hijau. Merge berarti deploy produksi.
 - Batal, gagal, atau perlu tinjauan: issue GitHub berlabel `sync-failed`.
 - PR `data-sync` yang masih terbuka menahan run berikutnya; setelah 3 hari ditutup dan diganti.
-- Deskripsi diambil bertahap (30 halaman produk per run, `--details N`, maksimal 100).
+- Deskripsi diambil bertahap (mode ringan 10 halaman produk per run, penuh 0; `--details N` menimpa, maksimal 100).
+
+## Mode ringan dan penuh (hemat muat ke Tokopedia)
+
+- **Ringan (harian):** hanya 'Semua produk' (±15 muat, batas 30): harga, stok, rating, terjual, produk baru atau hilang. Etalase dan keanggotaannya memakai data lama; produk baru belum beretalase sampai run penuh.
+- **Penuh (hari Minggu, atau bila run penuh terakhir >= 7 hari):** ditambah 31 etalase (batas 80 muat). Etalase gagal tetap terbit dengan keanggotaan lama (flag tinjauan bila > 3, batal bila > 50%). Run penuh lengkap mencatat `lastFullAt` di `meta.json`; flag bila > 10 hari.
+- **Penjaga harian** (`%USERPROFILE%\.kss-sync\run-state.json`, hari WIB): maksimal 3 percobaan, anggaran 100 muat/hari, selesai sekali per hari (apa pun hasil PR), dan blokir atau pembatasan laju menghentikan sisa hari itu. `--mode auto|light|full` dan `--force` untuk uji manual (force tidak melewati berhenti dan anggaran).
+- **Jeda:** antar-muat 8–14 dtk, muat ulang halaman kosong 20–40 dtk × percobaan (2x 'Semua produk', 1x etalase), jeda dingin 180–300 dtk. 'Semua produk' yang gagal dilanjutkan dari halaman gagal sekali; tetap gagal = exit 4, data tidak diterapkan.
+- Jadwal: 10:17, 14:17, 18:17 (percobaan ulang hanya bila belum selesai), tanpa pemicu saat login.
 
 ## Menangani `needs-review`
 

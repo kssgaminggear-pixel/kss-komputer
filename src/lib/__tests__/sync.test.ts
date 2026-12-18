@@ -5,7 +5,7 @@ import { cleanDescription, isFaithful } from '../../../scripts/sync/lib/describe
 type Row = Record<string, unknown> & { id: string };
 type Product = { id: string; slug: string; status: string; missingRuns: number };
 type DiffResult = { aborted?: string; products: Product[]; etalase: object[]; flags: string[] };
-const diffCatalog = diffUntyped as unknown as (products: Product[], etalase: object[], source: object) => DiffResult;
+const diffCatalog = diffUntyped as unknown as (products: Product[], etalase: object[], source: object, meta?: object) => DiffResult;
 
 const row = (id: number, price = 100_000): Row => ({
   id: String(1_000_000 + id),
@@ -113,4 +113,40 @@ describe('pembersihan deskripsi', () => {
     const shelves = ['1', '2', '3', '4', '5'].map((id, position) => ({ id, name: `E${id}`, position }));
     const result = diffCatalog([], [], { ...snapshot(rows), etalase: shelves, failedEtalase: ['2', '3', '4', '5'] });
     expect(result.aborted).toMatch(/terlalu banyak etalase gagal/);
+  });
+  it('mode ringan memakai etalase dan keanggotaan lama, produk baru tanpa etalase', () => {
+    const withTwo = { ...snapshot(rows), etalase: [{ id: '1', name: 'Kabel', position: 0 }, { id: '2', name: 'Monitor', position: 1 }] };
+    const base = diffCatalog([], [], { ...withTwo, products: rows.map((r) => ({ ...r, etalaseIds: ['1', '2'] })) });
+    const light = { fetchedAt: '2026-01-02T00:00:00.000Z', mode: 'light', failures: [], etalase: [], products: [...rows, row(99)].map((r) => ({ ...r, etalaseIds: [] })) };
+    const next = diffCatalog(base.products, base.etalase, light);
+    expect(next.aborted).toBeUndefined();
+    expect(next.etalase).toHaveLength(2);
+    expect((find(next, 0) as unknown as { etalaseIds: string[] }).etalaseIds.sort()).toEqual(['1', '2']);
+    expect((find(next, 99) as unknown as { etalaseIds: string[] }).etalaseIds).toEqual([]);
+    expect(find(next, 0)).toMatchObject({ status: 'active', missingRuns: 0 });
+  });
+
+  it('mode ringan tanpa etalase lama dibatalkan; run penuh dengan etalase gagal <= 50% terbit', () => {
+    const light = { fetchedAt: '2026-01-02T00:00:00.000Z', mode: 'light', failures: [], etalase: [], products: rows };
+    expect(diffCatalog([], [], light).aborted).toMatch(/tidak ada etalase/);
+    const shelves = ['1', '2', '3', '4', '5', '6'].map((id, position) => ({ id, name: `E${id}`, position }));
+    const full = diffCatalog([], [], { ...snapshot(rows), etalase: shelves, failedEtalase: ['2', '3', '4'] });
+    expect(full.aborted).toBeUndefined();
+    expect(full.flags).toEqual([]); // 3 gagal masih di batas flag
+    const eight = ['1', '2', '3', '4', '5', '6', '7', '8'].map((id, position) => ({ id, name: `E${id}`, position }));
+    const four = diffCatalog([], [], { ...snapshot(rows), etalase: eight, failedEtalase: ['1', '2', '3', '4'] });
+    expect(four.aborted).toBeUndefined();
+    expect(four.flags.join(' ')).toMatch(/4 etalase gagal/);
+  });
+
+  it('lastFullAt: run penuh lengkap memajukan, ringan membawa, basi > 10 hari diberi flag', () => {
+    const full = diffCatalog([], [], snapshot(rows)) as unknown as { meta: { lastFullAt?: string } };
+    expect(full.meta.lastFullAt).toBe('2026-01-01T00:00:00.000Z');
+    const oldMeta = { lastFullAt: '2026-01-01T00:00:00.000Z' };
+    const lightSnap = { fetchedAt: '2026-01-05T00:00:00.000Z', mode: 'light', failures: [], etalase: [], products: rows };
+    const lightRun = diffCatalog(first.products, first.etalase, lightSnap, oldMeta) as unknown as { meta: { lastFullAt?: string }; flags: string[] };
+    expect(lightRun.meta.lastFullAt).toBe(oldMeta.lastFullAt);
+    expect(lightRun.flags.join(' ')).not.toMatch(/basi/);
+    const stale = diffCatalog(first.products, first.etalase, { ...lightSnap, fetchedAt: '2026-01-12T00:00:00.000Z' }, oldMeta) as unknown as { flags: string[] };
+    expect(stale.flags.join(' ')).toMatch(/etalase basi/);
   });});
