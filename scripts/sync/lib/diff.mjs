@@ -14,7 +14,9 @@ export const LIMITS = {
   newProducts: 50,
   rejectedShare: 0.1, // baris sumber tidak terbaca
   takedownRuns: 2,
-  failedEtalase: 3, // etalase gagal yang masih diterima (memakai keanggotaan lama)
+  failedEtalase: 3, // etalase gagal di atas ini diberi flag tinjauan (memakai keanggotaan lama)
+  failedShare: 0.5, // etalase gagal di atas ini membatalkan run
+  fullStaleDays: 10, // run penuh terakhir lebih lama dari ini = flag
 };
 
 export const sha1 = (value) => createHash('sha1').update(value).digest('hex');
@@ -73,15 +75,18 @@ const comparable = (p) => [
   p.name, p.etalaseIds, p.priceIdr, p.rating, p.sold, p.soldLabel, p.stock, p.tokopediaUrl, p.status,
 ];
 
-export function diffCatalog(oldProducts, oldEtalase, snapshot) {
+export function diffCatalog(oldProducts, oldEtalase, snapshot, oldMeta = {}) {
   const abort = (reason) => ({ aborted: reason });
   if (snapshot.failures?.length) return abort(`pengumpulan tidak lengkap: ${snapshot.failures.join(', ')}`);
-  const staleShelves = new Set((snapshot.failedEtalase || []).map(String));
-  if (staleShelves.size > LIMITS.failedEtalase) {
-    return abort(`terlalu banyak etalase gagal dibaca (${staleShelves.size} > ${LIMITS.failedEtalase}): ${[...staleShelves].join(', ')}`);
-  }
+  // Mode ringan: hanya 'Semua produk'. Etalase dan keanggotaannya memakai data lama.
+  const light = snapshot.mode === 'light';
+  const sourceEtalase = light ? oldEtalase : snapshot.etalase || [];
+  const staleShelves = new Set(light ? oldEtalase.map((shelf) => shelf.id) : (snapshot.failedEtalase || []).map(String));
   if (!snapshot.products?.length) return abort('snapshot tidak berisi produk');
-  if (!snapshot.etalase?.length) return abort('snapshot tidak berisi etalase');
+  if (!sourceEtalase.length) return abort('tidak ada etalase (snapshot kosong dan data lama kosong)');
+  if (!light && staleShelves.size / sourceEtalase.length > LIMITS.failedShare) {
+    return abort(`terlalu banyak etalase gagal dibaca (${staleShelves.size} dari ${sourceEtalase.length}): ${[...staleShelves].join(', ')}`);
+  }
 
   const now = snapshot.fetchedAt;
   const rows = new Map();
@@ -96,7 +101,7 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot) {
 
   const oldShelves = new Map(oldEtalase.map((shelf) => [shelf.id, shelf]));
   const usedSlugs = new Set();
-  const etalase = snapshot.etalase.map((shelf) => {
+  const etalase = sourceEtalase.map((shelf) => {
     let slug = oldShelves.get(shelf.id)?.slug || kebab(shelf.name);
     if (!slug || usedSlugs.has(slug)) slug = `${slug || 'etalase'}-${shelf.id}`;
     usedSlugs.add(slug);
@@ -110,7 +115,7 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot) {
   const newlyMissing = present.filter((p) => !rows.has(p.id));
   const massMissing = present.length > 0 && newlyMissing.length / present.length > LIMITS.missingShare;
 
-  const summary = { added: [], priceChanges: [], newlyMissing: [], takenDown: [], returned: [], rejected, staleEtalase: [...staleShelves] };
+  const summary = { added: [], priceChanges: [], newlyMissing: [], takenDown: [], returned: [], rejected, staleEtalase: light ? [] : [...staleShelves], mode: light ? 'light' : 'full' };
   const products = [];
 
   for (const row of rows.values()) {
@@ -158,11 +163,23 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot) {
     flags.push(`produk tampil turun dari ${shownBefore} ke ${shownAfter}`);
   }
   if (oldProducts.length && summary.added.length > LIMITS.newProducts) flags.push(`${summary.added.length} produk baru dalam satu run`);
+  if (!light && staleShelves.size > LIMITS.failedEtalase) {
+    flags.push(`${staleShelves.size} etalase gagal dibaca dan memakai keanggotaan lama`);
+  }
+
+  // Run penuh yang lengkap menyegarkan keanggotaan etalase; selain itu tanggal lama dibawa.
+  const fullComplete = !light && staleShelves.size === 0;
+  const lastFullAt = fullComplete ? now : oldMeta?.lastFullAt;
+  if (lastFullAt && (Date.parse(now) - Date.parse(lastFullAt)) / 864e5 > LIMITS.fullStaleDays) {
+    flags.push(`keanggotaan etalase basi: run penuh terakhir ${lastFullAt.slice(0, 10)}`);
+  }
+  summary.lastFullAt = lastFullAt || null;
+  summary.newWithoutEtalase = light ? summary.added.filter((p) => p.etalaseIds.length === 0).length : 0;
 
   return {
     products,
     etalase,
-    meta: { schemaVersion: 1, lastSuccessAt: now },
+    meta: { schemaVersion: 1, lastSuccessAt: now, ...(lastFullAt ? { lastFullAt } : {}) },
     summary,
     flags,
     counts: { total: products.length, shownBefore, shownAfter },
@@ -178,6 +195,9 @@ export function renderReport(result, extra = []) {
     `Tampil: ${counts.shownBefore} -> ${counts.shownAfter}. Total baris: ${counts.total}.`,
     `Baru ${summary.added.length}, harga berubah ${summary.priceChanges.length}, baru hilang ${summary.newlyMissing.length}, disembunyikan ${summary.takenDown.length}, kembali ${summary.returned.length}, baris ditolak ${summary.rejected}.`,
     ...(summary.staleEtalase?.length ? [`Etalase memakai data lama (gagal dibaca run ini): ${summary.staleEtalase.join(', ')}.`] : []),
+    ...(summary.mode === 'light'
+      ? [`Mode ringan: etalase dari run penuh ${summary.lastFullAt?.slice(0, 10) || '(belum ada)'}; ${summary.newWithoutEtalase} produk baru belum beretalase.`]
+      : []),
     ...extra,
   ];
   if (flags.length) lines.push('', '**Perlu tinjauan manusia (tidak di-merge otomatis):**', ...flags.map((f) => `- ${f}`));

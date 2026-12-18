@@ -3,12 +3,12 @@
 
 export const between = (min, max, rnd = Math.random) => min + Math.floor(rnd() * (max - min + 1));
 
-/** Jeda antar-muat halaman: 4-8 detik. */
-export const loadGap = (rnd = Math.random) => between(4000, 8000, rnd);
-/** Jeda sebelum memuat ulang halaman kosong: 5-15 detik. */
-export const reloadGap = (rnd = Math.random) => between(5000, 15000, rnd);
-/** Jeda dingin setelah beberapa kegagalan beruntun: 90-150 detik. */
-export const coolDown = (rnd = Math.random) => between(90000, 150000, rnd);
+/** Jeda antar-muat halaman: 8-14 detik. */
+export const loadGap = (rnd = Math.random) => between(8000, 14000, rnd);
+/** Jeda dasar sebelum memuat ulang halaman kosong: 20-40 detik (dikali urutan percobaan). */
+export const reloadGap = (rnd = Math.random) => between(20000, 40000, rnd);
+/** Jeda dingin setelah beberapa kegagalan beruntun: 180-300 detik. */
+export const coolDown = (rnd = Math.random) => between(180000, 300000, rnd);
 
 /** Galat GraphQL yang menandakan pembatasan laju diperlakukan seperti 429. */
 export const isRateLimitMessage = (text) => /too many|rate.?limit|throttl/i.test(String(text ?? ''));

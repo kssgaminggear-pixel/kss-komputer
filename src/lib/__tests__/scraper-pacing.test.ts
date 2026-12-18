@@ -1,19 +1,19 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { between, createPacer, isRateLimitMessage, loadGap, reloadGap } from '../../../tools/tokopedia-scraper/lib/pacing.mjs';
 
 describe('laju scraper', () => {
   it('jeda berada dalam rentang yang ditetapkan', () => {
-    expect(loadGap(() => 0)).toBe(4000);
-    expect(loadGap(() => 0.999999)).toBeLessThanOrEqual(8000);
-    expect(reloadGap(() => 0)).toBe(5000);
-    expect(between(90000, 150000, () => 0.5)).toBeGreaterThanOrEqual(90000);
+    expect(loadGap(() => 0)).toBe(8000);
+    expect(loadGap(() => 0.999999)).toBeLessThanOrEqual(14000);
+    expect(reloadGap(() => 0)).toBe(20000);
+    expect(between(180000, 300000, () => 0.5)).toBeGreaterThanOrEqual(180000);
   });
 
   it('3 gagal beruntun memicu jeda dingin, lalu 2 gagal lagi menghentikan run', () => {
     const pacer = createPacer(() => 0);
     expect(pacer.afterLoad(false).action).toBe('continue');
     expect(pacer.afterLoad(false).action).toBe('continue');
-    expect(pacer.afterLoad(false)).toEqual({ action: 'cooldown', waitMs: 90000 });
+    expect(pacer.afterLoad(false)).toEqual({ action: 'cooldown', waitMs: 180000 });
     expect(pacer.afterLoad(false).action).toBe('continue');
     expect(pacer.afterLoad(false).action).toBe('stop');
   });
