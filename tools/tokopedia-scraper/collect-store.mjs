@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { coolDown, createPacer, isRateLimitMessage, loadGap, reloadGap } from './lib/pacing.mjs';
+import { coolDown, createPacer, isRateLimitMessage, loadGap, reloadGap } from '../../scripts/sync/lib/pacing.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STORE = 'https://www.tokopedia.com/ksskomputer';
