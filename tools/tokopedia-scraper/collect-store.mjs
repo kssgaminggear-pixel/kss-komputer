@@ -109,6 +109,45 @@ async function main() {
 
   let loads = 0;
 
+  /** Membaca daftar produk dan etalase dari cache Apollo yang tertanam di halaman (window.__cache). */
+  const readEmbedded = (want) =>
+    page.evaluate((target) => {
+      const cache = window.__cache;
+      const root = cache?.ROOT_QUERY;
+      if (!root) return null;
+      const resolve = (value, depth = 0) => {
+        if (depth > 6) return null;
+        if (Array.isArray(value)) return value.map((item) => resolve(item, depth + 1));
+        if (value && typeof value === 'object') {
+          if (value.type === 'id' && typeof value.id === 'string' && cache[value.id] !== undefined) return resolve(cache[value.id], depth + 1);
+          const out = {};
+          for (const key of Object.keys(value)) out[key] = resolve(value[key], depth + 1);
+          return out;
+        }
+        return value;
+      };
+      let items = null;
+      let hasNext = false;
+      for (const key of Object.keys(root)) {
+        if (!key.startsWith('GetShopProduct(')) continue;
+        let args;
+        try { args = JSON.parse(key.slice('GetShopProduct('.length, -1)); } catch { continue; }
+        const filter = args?.filter || {};
+        const isAll = target.etalaseId === 'etalase';
+        const same = isAll ? !filter.etalaseId : String(filter.etalaseId || '') === target.etalaseId || String(filter.fmenu || '') === target.etalaseId;
+        if (Number(filter.page) !== target.page || !same) continue;
+        const node = resolve(root[key]);
+        if (Array.isArray(node?.data)) {
+          items = node.data;
+          hasNext = Boolean(node.links?.next);
+          break;
+        }
+      }
+      const showcaseKey = Object.keys(root).find((key) => key.startsWith('shopShowcasesByShopID('));
+      const showcases = showcaseKey ? resolve(root[showcaseKey])?.result : null;
+      return { items, hasNext, showcases: Array.isArray(showcases) ? showcases : null };
+    }, want);
+
   /** Satu percobaan memuat halaman: tunggu hidrasi, gulir hati-hati, tunggu respons produk yang cocok. */
   async function attempt(url) {
     batch = null;
@@ -129,6 +168,15 @@ async function main() {
     await page.bringToFront().catch(() => {});
     await page.waitForLoadState('load', { timeout: 20000 }).catch(() => {});
     await sleep(2000); // beri waktu hidrasi sebelum menggulir
+    // Halaman yang dilayani dari cache/SSR tidak mengirim permintaan ShopProducts; datanya sudah ada di window.__cache.
+    if (!batch) {
+      const embedded = await readEmbedded(expected).catch(() => null);
+      if (embedded?.items?.length) {
+        batch = { rows: embedded.items.map(toRow), hasNext: embedded.hasNext };
+        if (embedded.showcases?.length) showcases = embedded.showcases;
+        console.log('  (data dibaca dari state halaman)');
+      }
+    }
     const started = Date.now();
     for (let tick = 0; !batch && Date.now() - started < 25000; tick++) {
       // Gulir bertahap dan tidak melewati 70% tinggi dokumen sebelum daftar produk datang.
@@ -194,6 +242,7 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'summary.json'), JSON.stringify({ chrome: context.browser()?.version?.() ?? '', loads: evidence }, null, 1));
     await page.screenshot({ path: path.join(dir, `muat-${loads}.png`), timeout: 5000 }).catch(() => {});
+    if (DIAGNOSE) await page.content().then((html) => fs.writeFileSync(path.join(dir, `muat-${loads}.html`), html)).catch(() => {});
     if (DIAGNOSE) console.log(`  bukti: ok=${ok} sw=${probe.sw} transfer=${probe.transfer} kartu=${probe.cards} tautan=${probe.productLinks} tertanam=${JSON.stringify(probe.embedded)}`);
     if (!ok) {
       const ops = [...new Set(gql.map((entry) => entry.op))].join(',');
