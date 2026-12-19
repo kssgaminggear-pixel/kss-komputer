@@ -6,7 +6,7 @@
 // Pakai: node collect-store.mjs [--max-loads 140] [--out out/store] [--diagnose] [--limit-etalase N]
 // --skip-etalase: mode ringan, hanya 'Semua produk' (batas muat bawaan 30); tanpa itu mode penuh (bawaan 80).
 // Keluar 2 = terblokir (403/429/captcha); 3 = dugaan pembatasan laju; 4 = 'Semua produk' tidak lengkap (snapshot ditulis dengan failures).
-// --diagnose: hanya 2 muat halaman, mencatat bukti render dan respons ke scripts/sync/.out/diagnose/<waktu>/, tanpa snapshot.
+// --diagnose: hanya 5 muat halaman, mencatat bukti render dan respons ke scripts/sync/.out/diagnose/<waktu>/, tanpa snapshot.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ const option = (name, fallback) => (argv.includes(name) ? argv[argv.indexOf(name
 const DIAGNOSE = argv.includes('--diagnose');
 const SKIP_ETALASE = argv.includes('--skip-etalase');
 const MODE = SKIP_ETALASE ? 'light' : 'full';
-const MAX_LOADS = DIAGNOSE ? 2 : Number(option('--max-loads', SKIP_ETALASE ? 30 : 80));
+const MAX_LOADS = DIAGNOSE ? 5 : Number(option('--max-loads', SKIP_ETALASE ? 30 : 80));
 const LIMIT_ETALASE = Number(option('--limit-etalase', 0));
 const EVIDENCE = path.resolve(HERE, '../../scripts/sync/.out');
 const RUN_STAMP = new Date().toISOString().replace(/[:.]/g, '-');
@@ -61,6 +61,8 @@ function toRow(item) {
 async function main() {
   const context = await chromium.launchPersistentContext(PROFILE, {
     channel: 'chrome', headless: false, viewport: null, locale: 'id-ID', timezoneId: 'Asia/Jakarta',
+    // Opsi uji: nonaktifkan service worker (cache GraphQL Tokopedia) agar halaman selalu meminta data dari jaringan.
+    ...(argv.includes('--block-sw') ? { serviceWorkers: 'block' } : {}),
   });
   const evidence = []; // ringkasan per muat, untuk --diagnose dan log
   let gql = [];
@@ -177,13 +179,22 @@ async function main() {
         requestAnimationFrame(step);
         setTimeout(() => resolve(n), 1500);
       });
-      return { vis: document.visibilityState, focus: document.hasFocus(), raf: ticks, title: document.title, text: (document.body?.innerText || '').slice(0, 300) };
+      const nav = performance.getEntriesByType('navigation')[0];
+      const html = document.documentElement.outerHTML;
+      return {
+        vis: document.visibilityState, focus: document.hasFocus(), raf: ticks, title: document.title, text: (document.body?.innerText || '').slice(0, 300),
+        // Bukti untuk membedakan SSR/cache service worker dari XHR: apakah dokumen dilayani SW, ukuran transfer, kartu produk, data tertanam.
+        sw: Boolean(navigator.serviceWorker?.controller), transfer: nav?.transferSize ?? -1, cards: document.querySelectorAll('[data-testid=\"master-product-card\"], [data-testid=\"divProductWrapper\"], a[data-testid=\"lnkProductContainer\"]').length,
+        productLinks: [...document.querySelectorAll('a[href*=\"/ksskomputer/\"]')].filter((a) => /ksskomputer\/[^/?]+(\?|$)/.test(a.href) && !/\/(product|etalase|review|info)/.test(a.href)).length,
+        embedded: { getShopProduct: html.includes('GetShopProduct'), productId: (html.match(/product_id/g) || []).length, nextData: Boolean(document.getElementById('__NEXT_DATA__')), htmlKb: Math.round(html.length / 1024) },
+      };
     }).catch((error) => ({ vis: 'galat', focus: false, raf: -1, title: '', text: String(error?.message || error).slice(0, 120) }));
     const item = { url, ok, ...probe, gql: gql.slice(0, 20), at: new Date().toISOString() };
     evidence.push(item);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'summary.json'), JSON.stringify({ chrome: context.browser()?.version?.() ?? '', loads: evidence }, null, 1));
     await page.screenshot({ path: path.join(dir, `muat-${loads}.png`), timeout: 5000 }).catch(() => {});
+    if (DIAGNOSE) console.log(`  bukti: ok=${ok} sw=${probe.sw} transfer=${probe.transfer} kartu=${probe.cards} tautan=${probe.productLinks} tertanam=${JSON.stringify(probe.embedded)}`);
     if (!ok) {
       const ops = [...new Set(gql.map((entry) => entry.op))].join(',');
       console.log(`  kosong: vis=${probe.vis} raf=${probe.raf} ops=[${ops}] galat=${gql.filter((entry) => entry.error).length} judul="${probe.title.slice(0, 60)}"`);
