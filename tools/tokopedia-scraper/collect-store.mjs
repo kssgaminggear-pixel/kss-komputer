@@ -116,7 +116,7 @@ async function main() {
       const root = cache?.ROOT_QUERY;
       if (!root) return null;
       const resolve = (value, depth = 0) => {
-        if (depth > 6) return null;
+        if (depth > 14) return null;
         if (Array.isArray(value)) return value.map((item) => resolve(item, depth + 1));
         if (value && typeof value === 'object') {
           if (value.type === 'id' && typeof value.id === 'string' && cache[value.id] !== undefined) return resolve(cache[value.id], depth + 1);
