@@ -111,7 +111,14 @@ async function main() {
   async function attempt(url) {
     batch = null;
     gql = [];
-    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    let response;
+    try {
+      response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    } catch (error) {
+      // Navigasi gagal/dibatalkan (ERR_ABORTED, timeout, dll.): perlakukan seperti halaman kosong agar bisa diulang.
+      console.log(`  navigasi gagal: ${String(error?.message || error).split('\n')[0].slice(0, 120)}`);
+      return 0;
+    }
     const status = response?.status();
     const text = (await page.evaluate(() => `${document.title} ${document.body?.innerText?.slice(0, 600) || ''}`)).toLowerCase();
     if (status === 403 || status === 429 || /captcha|verifikasi bahwa anda|are you a robot|akses ditolak|access denied|too many requests|unusual traffic/.test(text)) {
