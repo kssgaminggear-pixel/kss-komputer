@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { between, createPacer, isRateLimitMessage, loadGap, reloadGap } from '../../../tools/tokopedia-scraper/lib/pacing.mjs';
+import { between, createPacer, isRateLimitMessage, loadGap, reloadGap } from '../../../scripts/sync/lib/pacing.mjs';
 
 describe('laju scraper', () => {
   it('jeda berada dalam rentang yang ditetapkan', () => {
