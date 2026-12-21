@@ -80,7 +80,7 @@ const nextConfig: NextConfig = {
       // Paket contoh dan paket tanpa foto yang sudah diganti.
       {
         source:
-          '/paket-rakitan/:lama(kss-office-cashier-hemat|kss-esports-champion-1080p|kss-apex-am5-gaming-1080p-ultra|kss-studio-pro-1440p-creator|kss-titan-ai-workstation-3d|kss-valhalla-ultimate-4k-sultan|kss-paket-gold|kss-paket-platinum)',
+          '/paket-rakitan/:lama(kss-office-cashier-hemat|kss-esports-champion-1080p|kss-apex-am5-gaming-1080p-ultra|kss-studio-pro-1440p-creator|kss-titan-ai-workstation-3d|kss-valhalla-ultimate-4k-sultan)',
         destination: '/paket-rakitan',
         permanent: false,
       },
