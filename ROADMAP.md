@@ -81,7 +81,7 @@ Rencana: `Claude outputs/ui-review-2026-12-08.md` (lokal). Satu WP = satu PR.
 - [x] UI-WP8 Kepercayaan dan halaman pendukung (foto asli menunggu pemilik, D9)
 - [x] CS web memakai Antigravity (gerbang agy + cadangan 9router); sisa: pasang gerbang di PC toko dan uji 20 pertanyaan (langkah pemilik)
 - [x] Sinkron Toko memakai Antigravity untuk deskripsi (cadangan 9router); sisa: jadwal andal (worktree khusus, setelan task), pemeriksa sinkron 2 hari, ketahanan scraper
-- [x] Diagnostik scraper Toko (`collect-store.mjs --diagnose`); diagnostik sudah dijalankan (2026-12-14, 2 halaman sukses); ketahanan scraper, lanjut sebagian, dan mode harian ringan + mingguan penuh sudah dikode (menunggu uji run di PC pemilik dan jadwal 1x/hari)
+- [x] Diagnostik scraper Toko (`collect-store.mjs --diagnose`); diagnostik sudah dijalankan (2026-12-14, 2 halaman sukses); scraper membaca state halaman (penyebab gagal sejak 6 Des: halaman dilayani cache tanpa XHR), mode harian ringan + mingguan penuh, jadwal 10:17/14:17/18:17 dan penjaga harian sudah jalan (sinkron 2026-12-19 tayang)
 
 **Quality Gate tiap WP:** QG-W · Playwright desktop dan HP untuk layar baru · produksi tanpa env
 baru tetap berjalan (mode `off`) · `check:price` lulus.
@@ -240,6 +240,7 @@ Detail per commit: `CHANGELOG.md`.
 
 ### FASE 11 — Toko (marketplace sendiri) & sinkron harian ✅ (PR #4–#9)
 
+- [x] Paket Gold dan Platinum (listing Toko 102553562141 dan 100839587531) di halaman Paket PC dengan foto unit dari katalog sinkron; menunggu update server lokal
 - [x] 11.1 Scraper katalog toko sendiri (`tools/tokopedia-scraper`), dijalankan pemilik.
 - [x] 11.2 Harga satuan komponen dihapus dari seluruh data publik; `/komponen` &
   `/aksesoris` diganti `/toko` (redirect permanen).

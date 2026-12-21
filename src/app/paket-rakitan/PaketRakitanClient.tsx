@@ -57,7 +57,7 @@ export function PaketAllGrid({ packages }: Pick<PaketRakitanClientProps, 'packag
       <div className="kss-container py-8 lg:py-12">
         <h2 id="semua-paket" className="text-h2 text-ink">Semua paket KSS</h2>
         <p className="mt-1 text-body-sm text-ink-soft">PC siap pakai dengan satu harga total.</p>
-        <div className={`mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 ${lgCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+        <div className={`mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 ${lgCols === 5 ? 'lg:grid-cols-5' : lgCols === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {packages.map(({ card, totalBundlePrice }, index) => {
             const first = index === 0 && spanFirst;
             return (

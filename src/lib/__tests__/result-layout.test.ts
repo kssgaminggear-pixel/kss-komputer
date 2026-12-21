@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { allGridLayout, balance, gridClass, isCompact } from '../catalog/result-layout';
 
 describe('result-layout', () => {
@@ -22,8 +22,9 @@ describe('result-layout', () => {
       const { spanFirst, lgCols } = allGridLayout(n);
       const slots = n + (spanFirst ? 1 : 0);
       expect(slots % 2).toBe(0);
-      if (n !== 5 && n !== 9) expect(slots % lgCols).toBe(0);
+      if (n !== 5) expect(slots % lgCols).toBe(0);
     }
     expect(allGridLayout(7)).toEqual({ spanFirst: true, lgCols: 4 });
+    expect(allGridLayout(9)).toEqual({ spanFirst: true, lgCols: 5 });
   });
 });
