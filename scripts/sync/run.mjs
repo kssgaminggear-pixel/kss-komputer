@@ -305,13 +305,6 @@ async function main() {
     readJson(path.join(DATA, 'meta.json'), {})
   );
   if (result.aborted) throw new Aborted(result.aborted);
-  // Data terkumpul dan sah: dianggap selesai hari ini (apa pun hasil PR) agar jadwal susulan tidak mengulang.
-  if (runState && PUBLISH) {
-    runState.done = true;
-    if (result.meta.lastFullAt) runState.lastFullAt = result.meta.lastFullAt;
-    saveState();
-  }
-
   const descriptions = await syncDescriptions(result.products);
   const stagingDir = path.join(OUT, 'images');
   fs.rmSync(stagingDir, { recursive: true, force: true });
@@ -335,7 +328,14 @@ async function main() {
       revertData();
       throw new Aborted(`data hasil sinkron tidak lolos validator: ${error.stderr || error.message}`);
     }
-    if (PUBLISH) outcome = await publish(result, reportFile);
+    if (PUBLISH) {
+      outcome = await publish(result, reportFile);
+      if (runState) {
+        if (result.meta.lastFullAt) runState.lastFullAt = result.meta.lastFullAt;
+        runState.done = true; // 'selesai' hanya setelah publikasi; gagal di pemeriksaan lokal/CI melempar sebelum sini, jadi slot berikutnya mencoba lagi
+        saveState();
+      }
+    }
   }
 
   writeJson(path.join(OUT, 'run-result.json'), { ...outcome, flags: result.flags, counts: result.counts, descriptions, images, dryRun: DRY });

@@ -9,6 +9,8 @@ beforeEach(() => {
   delete process.env.ANTHROPIC_API_KEY;
   delete process.env.CS_AI_PROVIDER;
   delete process.env.CS_AGY_GATEWAY_URL;
+  // Hermetik: sinkron memuat ~/.kss-sync/.env (NINEROUTER_BASE_URL) ke lingkungan yang diwarisi npm test.
+  delete process.env.NINEROUTER_BASE_URL;
   delete process.env.VERCEL;
 });
 
