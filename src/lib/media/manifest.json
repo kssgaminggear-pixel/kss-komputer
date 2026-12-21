@@ -367,6 +367,14 @@
     "alt": "",
     "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoNABAAA4BaJaQAAucIrTsrLQAA/t7e6N+ya1LFo8jegWgC7Ax+Z2mT3FuBZIxZgBtwYQocQYtE55ifcMfh61ywJCZp1pgQAAA="
   },
+  "/images/tokopedia/pc-gold-unit.webp": {
+    "width": 300,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQAgCdASoQABAAA4BaJbACdAYvM/FLqGhxNAAA6V3B+tV2pS0o6E/sbR/1oXaowZhuXGkbbrJUxzXwcKn9yjaOb6dG9GEuXCxDfXRhDdtim1yQzCdV7e+lST/e4jRUPMFzAV5bv4BlsGSx039a5rAA"
+  },
   "/images/tokopedia/pc-i5-12400f-unit.webp": {
     "width": 240,
     "height": 300,
@@ -406,6 +414,14 @@
     "source": "katalog-toko-kss",
     "alt": "",
     "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAQCdASoNABAAA4BaJaQAD5VnekEAAP7JQx3MuW7S2rw0VicGeYy/mBjVlnpWx3FojHux1yl9m/+chZ4gzC6ESGg18o7/5BLyP/ZN4Rot5wckTGI6NYAA"
+  },
+  "/images/tokopedia/pc-platinum-unit.webp": {
+    "width": 300,
+    "height": 300,
+    "kind": "photo",
+    "source": "katalog-toko-kss",
+    "alt": "",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQABAAA4BaJZwAAtrjp+YYMQAA/vDLziImtVz7zo6Y4TjkSMvv9bUoaaWK4VZj9jIuwdMmcXsG08/OH2HgjpN99l0acAAA"
   },
   "/images/unit/100000339471.webp": {
     "width": 360,

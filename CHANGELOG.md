@@ -26,6 +26,9 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 
 ## [Unreleased]
 
+### Added
+- Paket Gold (Core Ultra 7 265K, RTX 3050 6GB, 16GB DDR5) dan Paket Platinum (Core i9-14900K, RX 9060 XT 16GB, 32GB DDR4) di halaman Paket PC, harga mengikuti listing Toko; grid daftar paket mendukung 5 kolom.
+
 ### Changed
 - 'Alternatif dekat' di HP tampil 2 kolom: bingkai foto persegi dan teks kartu lebar mengecil di bawah layar sm, sehingga kartu lebih rapat.
 
