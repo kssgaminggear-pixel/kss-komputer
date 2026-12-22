@@ -51,6 +51,10 @@ Log: `%USERPROFILE%\.kss-sync\logs`, disimpan 30 hari. Hapus jadwal: `schtasks /
 - **Jeda:** antar-muat 8–14 dtk, muat ulang halaman kosong 20–40 dtk × percobaan (2x 'Semua produk', 1x etalase), jeda dingin 180–300 dtk. 'Semua produk' yang gagal dilanjutkan dari halaman gagal sekali; tetap gagal = exit 4, data tidak diterapkan.
 - Jadwal: 10:17, 14:17, 18:17 (percobaan ulang hanya bila belum selesai), tanpa pemicu saat login.
 
+## Pemeriksaan spesifikasi paket
+
+Harga, foto, dan status paket ikut Tokopedia otomatis; teks spesifikasi tidak (tetap di `src/lib/store-packages.ts`). Tiap run membandingkan CPU, RAM, SSD, dan VGA paket dengan bagian "Spesifikasi" di deskripsi listing (`scripts/sync/lib/spec-check.mjs`). Perbedaan masuk laporan PR dan notifikasi, tidak memblokir terbit dan tidak menimpa. Jenis DDR hanya dibandingkan bila kedua sisi menyebutnya. Bila beda: ubah spesifikasi di `store-packages.ts` atau perbaiki listingnya di Tokopedia.
+
 ## Menangani `needs-review`
 
 Baca laporan di PR, cek listing di Tokopedia. Benar: merge setelah check hijau.

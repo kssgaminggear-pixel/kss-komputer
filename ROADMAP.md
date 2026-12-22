@@ -241,6 +241,7 @@ Detail per commit: `CHANGELOG.md`.
 ### FASE 11 — Toko (marketplace sendiri) & sinkron harian ✅ (PR #4–#9)
 
 - [x] Paket Gold dan Platinum (listing Toko 102553562141 dan 100839587531) di halaman Paket PC dengan foto unit dari katalog sinkron; menunggu update server lokal
+- [x] Pemeriksaan spesifikasi paket terhadap deskripsi listing di sinkron harian (laporan dan notifikasi saja); belum teruji di run nyata
 - [x] 11.1 Scraper katalog toko sendiri (`tools/tokopedia-scraper`), dijalankan pemilik.
 - [x] 11.2 Harga satuan komponen dihapus dari seluruh data publik; `/komponen` &
   `/aksesoris` diganti `/toko` (redirect permanen).

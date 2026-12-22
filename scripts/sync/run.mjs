@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { diffCatalog, isShown, renderReport, sha1 } from './lib/diff.mjs';
+import { compareSpecs, parseStorePackages } from './lib/spec-check.mjs';
 import { cleanDescription } from './lib/describe.mjs';
 import { BATAS_AGY_PER_RUN, createPolisher, ringkasAi } from './lib/ai-penyedia.mjs';
 import { syncImages } from './lib/images.mjs';
@@ -93,6 +94,13 @@ function packageListingIds() {
   return [...new Set([...source.matchAll(/listingId:\s*'(\d+)'/g)].map((m) => m[1]).concat(EXTRA_PACKAGE_LISTINGS))];
 }
 
+/** Bandingkan spesifikasi tetap paket (store-packages.ts) dengan deskripsi listing hasil sinkron. */
+function checkPackageSpecs(products) {
+  const packages = parseStorePackages(fs.readFileSync(path.join(ROOT, 'src/lib/store-packages.ts'), 'utf8'));
+  const byId = new Map(products.map((p) => [p.id, p]));
+  return compareSpecs(packages, (id) => byId.get(id)?.description);
+}
+
 /** Status penjaga harian; hanya run yang mengumpulkan dari Tokopedia yang memakainya. */
 let runState = null;
 const saveState = () => runState && writeJson(STATE_FILE, runState);
@@ -134,8 +142,9 @@ async function syncDescriptions(products) {
   const raws = readJson(rawFile, {});
 
   if (COLLECT && DETAILS > 0) {
+    const packageIds = new Set(packageListingIds());
     const targets = products
-      .filter(isShown)
+      .filter((p) => isShown(p) || (packageIds.has(p.id) && p.status === 'active'))
       .sort((a, b) =>
         Number(Boolean(a.description)) - Number(Boolean(b.description)) ||
         (checked[a.id] || '').localeCompare(checked[b.id] || '') ||
@@ -310,9 +319,12 @@ async function main() {
   fs.rmSync(stagingDir, { recursive: true, force: true });
   const images = DRY ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir, alwaysIds: packageListingIds() });
 
+  const specs = checkPackageSpecs(result.products);
   const report = renderReport(result, [
     `Deskripsi: ${descriptions.checked} diperiksa, ${descriptions.changed} diperbarui. AI deskripsi: ${descriptions.llm}.`,
     `Gambar: ${images.downloaded} diunduh, ${images.failed} gagal.`,
+    `Spesifikasi paket: ${specs.checked} dibandingkan dengan listing, ${specs.mismatches.length} berbeda, ${specs.unreadable.length} belum bisa dibaca.`,
+    ...specs.mismatches.map((m) => `- Beda spesifikasi: ${m}`),
   ]);
   const reportFile = path.join(OUT, 'report.md');
   fs.mkdirSync(OUT, { recursive: true });
@@ -338,8 +350,12 @@ async function main() {
     }
   }
 
-  writeJson(path.join(OUT, 'run-result.json'), { ...outcome, flags: result.flags, counts: result.counts, descriptions, images, dryRun: DRY });
+  writeJson(path.join(OUT, 'run-result.json'), { ...outcome, flags: result.flags, counts: result.counts, descriptions, images, specs, dryRun: DRY });
   log(`selesai: ${outcome.status}`);
+  if (PUBLISH && specs.mismatches.length) {
+    // Tidak memblokir terbit: spesifikasi di situs tidak ikut tertimpa, hanya perlu ditinjau pemilik.
+    notify('Spesifikasi paket berbeda dari listing Tokopedia', specs.mismatches.map((m) => `- ${m}`).join('\n'));
+  }
   if (PUBLISH && outcome.status === 'needs_review') {
     notify('Sinkron Toko perlu ditinjau', `PR: ${outcome.url}\n\n${result.flags.map((f) => `- ${f}`).join('\n')}`);
   }
