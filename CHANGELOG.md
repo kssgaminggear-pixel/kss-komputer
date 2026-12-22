@@ -27,6 +27,7 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 ## [Unreleased]
 
 ### Added
+- Sinkron Toko membandingkan bagian "Spesifikasi" di deskripsi listing dengan spesifikasi tetap tiap paket (CPU, RAM, SSD, VGA); perbedaan masuk laporan PR dan notifikasi tanpa memblokir terbit dan tanpa menimpa spesifikasi. Deskripsi listing paket ikut diambil di run ringan.
 - Paket Gold (Core Ultra 7 265K, RTX 3050 6GB, 16GB DDR5) dan Paket Platinum (Core i9-14900K, RX 9060 XT 16GB, 32GB DDR4) di halaman Paket PC, harga mengikuti listing Toko; grid daftar paket mendukung 5 kolom.
 
 ### Changed
