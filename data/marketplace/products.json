@@ -1098,6 +1098,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Ready Stok\n- 100% Baru & Original Gigabyte\n- Garansi 3 Tahun Resmi Gigabyte\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi:\nPanel Size (diagonal)\n27\" SS IPS\nDisplay Viewing Area (HxV)\n596.74 x 335.66 (mm)\nPanel Backlight/ Type\nEdge\nDisplay Surface(non-glare/ glare)\nNon-glare\nColor Saturation\n110% sRGB\nTrue Resolution\n1920 x 1080(FHD)\nPixel Pitch\n0.3108*0.3108\nBrightness\n300 cd/m2 (TYP)\nContrast Ratio\n1000:1\nViewing Angle\n178°(H)/178°(V)\nDisplay Colors\n16.7M\nResponse Time\n1ms (MPRT)\nRefresh Rate\n180Hz\nHDR\nHDR Ready\nFlicker-free\nYes\nHBR3\nN/A\nConnectivity\n2 x HDMI 2.0\n1 x Displayport 1.4\n1 x Earphone Jack\nEarphone Jack\nYes\nSpeaker\nN/A\nUnique Features\nOSD Sidekick *\nAim Stabilizer\nBlack Equalizer\nCrosshair\nTimer\nPower Type\nPower Board Build-in\nPower Consumption\n23W **\nPower Saving Mode\n0.5W\nPower Off Mode\n0.3W\nVoltage\nAC 100-240V ~ 50/60Hz\nTilt(angle)\n-5°~+20°\nSwivel(angle)\nN/A\nPivot(angle/direction)\nN/A\nHeight Adjustment (mm)\nN/A\nVESA Wall Mounting(mm)\n100*100mm\nKensington lock\nYes\nPhys. Dimension with Stand(WxHxD)\n619*447*172 mm\nPhys. Dimension w/o stand (WxHxD)\n619*365.5*50.2 mm\nBox Dimension (WxHxD)\n740*156*500 mm\nNet Weight with stand (Esti.)\n5.02 kg\nNet Weight without stand (Esti.)\n4.1 kg\nGross Weight (Esti.)\n6.91 kg\nAccessories\nPower cable/HDMI cable/QSG/Warranty card",
+  "descriptionHash": "2ecb66ff128c025d7f39dbd6ebfe0ec2919e5f7a",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/100524721584.webp",
   "imageSourceHash": "0cffcd4e59b3950d3dd8eb26d164e48aaac91c7d",
   "imageWidth": 600,
@@ -1106,9 +1108,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "2ecb66ff128c025d7f39dbd6ebfe0ec2919e5f7a",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "100524817999",
@@ -1523,6 +1523,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Produk ready stock, 100% baru dan original resmi Indonesia, sudah termasuk perakitan dan instalasi. Garansi servis 3 tahun dan sparepart 1-3 tahun tergantung part. Box kelengkapan part ikut dikirim.\n\nCocok untuk kebutuhan:\n- Desain render (editing foto, video, audio)\n- Game berat (high grafis, multi emulator)\n- Kantor (aktivitas harian, multitasking)\n- Multimedia (browsing, Zoom, dll.)\n\nSpesifikasi:\n- Ryzen 5 8400F (6Core, 12Thread, up 4.7G)\n- CPU Cooler Alseye Neo N120 RGB White\n- Motherboard Colorful B650M-PLUS WIFI\n- VGA Nvidia Geforce RTX 3050 6GB DDR6\n- RAM Heatsink Single 8GB DDR5 6000Mhz\n- SSD NVME Team Force G50 512GB PCIE 4.0\n- Casing DST 201 White + 3 FAN LED RGB\n- PSU RUIX Titan 600 Watt 80 Plus Efficiency\n- Keyboard & Mouse ACER OCC307\n- Wireless M.2 Wi-Fi 6E + Bluetooth 5.3 (Free)\n\nGratis:\n- Windows 10/11 Pro 64Bit aktivasi permanen\n- Software kantor (Microsoft Office, Adobe Reader, browser, dll.)\n- Aplikasi desain by request (Adobe, Corel, 3D, Filmora)\n- Rekomendasi dan daftar game by request\n- Fan case RGB dan mousepad gaming\n\nOpsi upgrade: keyboard dan mouse wireless/gaming Logitech, monitor multimedia 22 inch ke atas, speaker multimedia, DVD external, dan webcam.\n\nProses dan pengiriman:\n- Pengerjaan 2-4 jam; transaksi sebelum jam 15.00 dikirim di hari yang sama (esok hari jika request aplikasi belum memungkinkan)\n- JADETABEK disarankan Gojek/Grab\n- Luar JADETABEK via ekspedisi yang tersedia, termasuk bubble wrap dan karton tebal",
+  "descriptionHash": "9779d7e9efe3df82b43a6f1893244d1217767a12",
+  "descriptionBy": "model",
   "image": "/images/marketplace/100761685428.webp",
   "imageSourceHash": "a7ec22a66e5ba7757c051d33f3da0ded0e497ddf",
   "imageWidth": 600,
@@ -1531,9 +1533,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "9779d7e9efe3df82b43a6f1893244d1217767a12",
-  "descriptionBy": "model"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "100761699237",
@@ -1596,6 +1596,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "PC rakitan siap pakai, 100% baru dan original resmi Indonesia. Sudah termasuk perakitan, instalasi, serta boks kelengkapan komponen. Garansi servis 3 tahun dan sparepart 1-3 tahun tergantung part.\n\nCocok untuk desain dan render (foto, video, audio), game berat (grafis tinggi atau multi emulator), kantor, multitasking, dan multimedia (browsing, Zoom).\n\nSpesifikasi:\n- Ryzen 7 7700X (32M Cache, 8 Core, 5.4GHz)\n- Fan Deepcool AG300 Single Tower Cooler\n- Motherboard COLORFUL B650M-PLUS WiFi\n- VGA Nvidia RTX 3060 12GB Dual Fan GDDR6\n- RAM 16GB DDR5 4800MHz PC38400\n- SSD NVMe ADATA LEGEND 860 500GB Gen4\n- Casing TECWARE Fusion 3 Mini ITX + 3 Fan\n- PSU ACER AC550W 80+ Bronze Full Modular\n- Keyboard dan Mouse ACER OCC307 Wired\n- Wireless M.2 Wi-Fi 6E + Bluetooth 5.3\n\nBonus:\n- Windows 10/11 Pro Activated Lifetime\n- Built-in WiFi Dual Band dan Bluetooth\n- Software kantor (Microsoft Office, Adobe Reader, Browser)\n- Aplikasi desain (Photoshop, CorelDraw, lainnya) dan game sesuai permintaan\n- Fan case dan mousepad gaming\n\nOpsi tambahan tersedia untuk keyboard dan mouse wireless/gaming Logitech, monitor multimedia 22 inci ke atas, speaker multimedia, DVD eksternal, dan webcam.\n\nPengerjaan 2-4 jam. Transaksi sebelum jam 15.00 dikirim di hari yang sama, atau esok hari tergantung permintaan aplikasi. Pengiriman JADETABEK disarankan via Gojek/Grab; luar JADETABEK menggunakan ekspedisi toko dengan bubble wrap dan karton tebal.",
+  "descriptionHash": "967c923c2b8e5c93b739a4fcdfcfeee631f435ad",
+  "descriptionBy": "model",
   "image": "/images/marketplace/100792682125.webp",
   "imageSourceHash": "2570f27771a6bffdde1b3eb263947a6916894b0e",
   "imageWidth": 600,
@@ -1604,9 +1606,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-12-19T05:58:47.033Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z",
-  "descriptionHash": "967c923c2b8e5c93b739a4fcdfcfeee631f435ad",
-  "descriptionBy": "model"
+  "syncedAt": "2026-12-22T03:37:58.420Z"
  },
  {
   "id": "100803607852",
@@ -1780,9 +1780,9 @@
   "sold": 19,
   "soldLabel": "19",
   "stock": "ready",
-  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun tergantung Part)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Desain Render (Editing Foto, Video or Audio)\n2. Game Berat (High Grafis or Multi Emulator)\n3. Kantor (Aktivitas Harian, Multitasking)\n4. Multimedia (Browsing, Zoom, dan lain-lain)\n\nSpesifikasi :\n- Ryzen 7 8700F (8Core, 16Threads, up 5G)\n- Cooler Liquid EINAREX FLUX 120mm ARGB\n- Motherboard Colorful B650M-PLUS WIFI\n- VGA Nvidia RTX 5060 8GB Dual Fan DDR7\n- Memory 16GB DDR5 5600Mhz PC44800\n- SSD NVME Adata Legend 860 1TB PCIE 4.0\n- CASE TECWARE VX Trinity + 3 Fan ARGB\n- PSU darkFlash EMT650 650W 80+ Bronze\n- Keyboard & Mouse ACER OCC307 Wired\n- Wireless M.2 Wi-Fi 6E + Bluetooth 5.3 (Free)\n[Opsional]\n\nFree :\n- Windows 10/11 Pro Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser\n- By Request Aplikasi Desain Adobe, Corel, 3D, Filmora\n- By Request Recommend List Game\n- FAN CASE RGB dan Mousepad GAMING\n\n[Opsi Upgrade]\nKey dan Mouse Wireless/Gaming Logitech Ketik Keyword Etalase Kami :\n\"Upgrade Keyboard Mouse Bundle Rakitan\"\n\n- Monitor Multimedia 22 Inch Keatas\n- Speaker Multimedia\n- DVD External\n- Webcam\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan diinformasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah Jadetabek disarankan pakai Gojek/Grab\n- Diluar Jadetabek bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp & Bungkus Karton Tebal)",
+  "description": "Unit ready stock, 100% baru, original resmi Indonesia. Bisa request penambahan atau spesifikasi sendiri. Termasuk perakitan, instalasi, garansi service 3 tahun (sparepart 1-3 tahun tergantung part), dan box kelengkapan part yang tersedia.\n\nCocok untuk kebutuhan:\n- Desain render (foto, video, audio)\n- Game berat (high grafis, multi emulator)\n- Kantor (harian, multitasking)\n- Multimedia (browsing, Zoom, dll)\n\nSpesifikasi:\n- Ryzen 7 8700F (8Core, 16Threads, up 5G)\n- Cooler Liquid EINAREX FLUX 120mm ARGB\n- Motherboard Colorful B650M-PLUS WIFI\n- VGA Nvidia RTX 5060 8GB Dual Fan DDR7\n- Memory 16GB DDR5 5600Mhz PC44800\n- SSD NVME Adata Legend 860 1TB PCIE 4.0\n- Case TECWARE VX Trinity + 3 Fan ARGB\n- PSU darkFlash EMT650 650W 80+ Bronze\n- Keyboard & Mouse ACER OCC307 Wired\n- Wireless M.2 Wi-Fi 6E + Bluetooth 5.3 (Free)\n\nGratis:\n- Windows 10/11 Pro Permanent Aktivasi\n- Microsoft Office, Adobe Reader, browser\n- Request aplikasi desain (Adobe, Corel, 3D, Filmora) & list game\n- Fan case RGB dan mousepad gaming\n\nOpsi upgrade/tambahan:\n- Keyboard & mouse wireless/gaming Logitech\n- Monitor 22 inch ke atas, speaker multimedia, DVD external, webcam\n\nPengerjaan 2-4 jam; transaksi sebelum 15.00 dikirim hari yang sama (menyesuaikan request aplikasi, jika belum memungkinkan diinformasikan untuk kirim esok hari). Jadetabek disarankan Gojek/Grab; luar Jadetabek via ekspedisi toko dengan bubble wrap dan karton tebal.",
   "descriptionHash": "fd3494226618425368c6da2aa4b5210a4c865a2e",
-  "descriptionBy": "aturan",
+  "descriptionBy": "model",
   "image": "/images/marketplace/102039269079.webp",
   "imageSourceHash": "491aa6e40f6364b8b1aa1eb27f01118db52c0f9a",
   "imageWidth": 600,
@@ -1812,7 +1812,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pc-mini-itx-ryzen-7-7700-rtx-5050-8gb-ram-16gb-ddr5-ssd-nvme-gaming-1732154147563734398",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -2290,6 +2290,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Komputer rakitan kondisi 100% baru, original resmi Indonesia, dan ready stock. Sudah termasuk perakitan, instalasi, serta pengiriman ke seluruh Indonesia lengkap dengan box komponen yang tersedia. Garansi servis 3 tahun dan garansi sparepart 1-3 tahun.\n\nCocok untuk kebutuhan:\n- Kantor (aktivitas harian, Office, akunting)\n- Multimedia (browsing, menonton, dan lainnya)\n- Desain (editing foto dan video)\n- Emulator dan VirtualBox\n\nSpesifikasi:\n- Core i3-7100 (3M Cache, 3.90 GHz)\n- CPU FAN Cooler Deepcool CK11509\n- Motherboard Chipset H110 DDR4\n- VGA Intel HD Graphics 530 (Board)\n- Memory RAM 8GB DDR4 2666Mhz\n- SSD NVMe 256GB m.2 SATA PCIe 3.0\n- CASE Hose Lyne ITX + PSU 380 Watt\n- Keyboard & Mouse ACER OCC307\n\nGratis:\n- Windows Professional 10/11 64Bit Permanent Aktivasi\n- Software kantor (Microsoft Office, Adobe Reader, browser, dll.)\n- Aplikasi desain sesuai permintaan (Photoshop, Corel Draw, emulator Nox/Bluestack)\n- Mousepad, Wireless Adapter, dan Bluetooth 4.0\n\nOpsi upgrade:\n- Keyboard & Mouse Wireless/Gaming Logitech\n- Speaker Multimedia, DVD Internal, dan Webcam\n\nKetentuan proses dan pengiriman:\n- Waktu pengerjaan 2-4 jam untuk standar instalasi.\n- Transaksi sebelum jam 15.00 dikirim di hari yang sama; jika permintaan aplikasi tidak memungkinkan, akan diinformasikan dan dikirim esok hari.\n- Area JADETABEK disarankan memakai Gojek/Grab, sedangkan luar JADETABEK menggunakan ekspedisi toko dengan bubble wrap dan bungkus karton tebal.",
+  "descriptionHash": "5af1ff2804d6fae4d4491fbb32212c1772c797bc",
+  "descriptionBy": "model",
   "image": "/images/marketplace/102165835837.webp",
   "imageSourceHash": "5f2120bb29577dc388a7d0262114a6babbc2dc49",
   "imageWidth": 600,
@@ -2298,9 +2300,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z",
-  "descriptionHash": "5af1ff2804d6fae4d4491fbb32212c1772c797bc",
-  "descriptionBy": "model"
+  "syncedAt": "2026-12-19T05:58:47.033Z"
  },
  {
   "id": "102165872884",
@@ -2417,7 +2417,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Produk 100% baru dan original resmi Indonesia, sudah termasuk perakitan dan instalasi. Semua boks kelengkapan komponen ikut dikirim, dengan garansi servis 3 tahun dan sparepart 1-3 tahun.\n\nKegunaan:\n- Kantor (aktivitas harian, Office, akunting)\n- Multimedia (browsing, menonton, dan lainnya)\n- Desain (editing foto dan video)\n- Emulator dan VirtualBox\n- Mendukung hingga 3 monitor (onboard) atau 7 monitor (dengan RX 550 4GB)\n\nSpesifikasi:\n- Core i5-14400 (Cache 20MB, up 4,6G)\n- Fan Cooler Processor DeepCool Alta\n- Mainboard ASUS Prime B760M Wifi D4\n- VGA Intel UHD Graphics 730 (Board)\n- Memory RAM 16GB DDR4 2666Mhz\n- SSD NVME TEAM T-FORCE G50 512GB\n- Casing E-Machines ACER L6 Black\n- PSU AIGO SU550 500 Watt SU Series\n- Keyboard dan Mouse ACER OCC307\n- Wireless M.2 Wi-Fi 6E + Bluetooth 5.3\n\nKelengkapan gratis:\n- Windows Professional 10/11 64Bit aktivasi permanen\n- Software kantor (Microsoft Office, Adobe Reader, browser, dll.)\n- Aplikasi by request (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Fan cooler casing dan mousepad\n- Wireless adapter\n\nOpsi upgrade:\n- Keyboard dan mouse wireless/gaming Logitech\n- Tambahan HDD internal (500GB, 1TB, 2TB, 4TB, 6TB)\n- Monitor multimedia 22 inci ke atas\n- Speaker multimedia\n- DVD external\n- Webcam\n\nProses dan pengiriman:\n- Pengerjaan 2-4 jam; jika request aplikasi tidak memungkinkan, akan diinformasikan dan dikirim esok hari\n- Transaksi sebelum jam 15.00 dikirim di hari yang sama\n- Area JADETABEK disarankan memakai Gojek/Grab\n- Luar JADETABEK pakai ekspedisi tersedia dengan bubble wrap dan karton tebal",
   "image": "/images/marketplace/102189646028.webp",
   "imageSourceHash": "5839c08f3da1ccae89dc8c7e1d695589e7d4cbae",
   "imageWidth": 600,
@@ -2426,7 +2426,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "46116d54af1560ec281e98cf3a9b0fca39caa8a2",
+  "descriptionBy": "model"
  },
  {
   "id": "102196037984",
@@ -2438,7 +2440,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "PC rakitan ready stock dengan produk 100% baru dan original QWERTY. Sudah termasuk perakitan, instalasi, serta pengemasan aman untuk pengiriman ke seluruh Indonesia. Garansi servis 3 tahun dan sparepart 1-3 tahun tergantung part.\n\nCocok untuk kebutuhan:\n- Kantor (aktivitas harian, Office, akunting)\n- Multimedia (browsing, menonton, dan lain-lain)\n- Desain (editing foto dan video)\n- Emulator dan VirtualBox\n\nSpesifikasi:\n- Core i3-4170 (3M Cache, 3.70 GHz)\n- CPU Fan Cooler Intel LGA 1150\n- Motherboard QWERTY Chipset H61\n- VGA Intel HD Graphic 2500 (board)\n- Memory QWERTY 16GB (8x2) DDR3\n- SSD QWERTY 256GB (Speed 530Mb)\n- Case QWERTY USB 3.0 + PSU 450W\n- Keyboard dan Mouse QWERTY USB\n- Wireless & Bluetooth 4.0 Adapter (Free)\n\nFree:\n- Windows Professional 10/11 Permanent Aktivasi\n- Software kantor (Microsoft Office, Adobe Reader, browser, dll.)\n- Aplikasi desain by request (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Fan Cooler Casing dan Mousepad\n\nOpsional:\n- Speaker Multimedia\n- DVD External\n- Webcam\n\nKetentuan proses dan pengiriman:\n- Waktu pengerjaan 2-4 jam, tergantung request aplikasi (jika tidak memungkinkan akan diinformasikan dan dikirim esok hari)\n- Transaksi sebelum jam 15.00 dikirim di hari yang sama\n- Daerah JADETABEK disarankan menggunakan Gojek/Grab\n- Luar JADETABEK menggunakan ekspedisi yang tersedia di toko, sudah termasuk bubble wrap dan bungkus karton tebal",
   "image": "/images/marketplace/102196037984.webp",
   "imageSourceHash": "1cde6bddec5da2099522f1199329a34e78bbf4e6",
   "imageWidth": 600,
@@ -2447,7 +2449,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "b3117b6b619095691facf768e66d9759ef065205",
+  "descriptionBy": "model"
  },
  {
   "id": "102201722733",
@@ -3167,7 +3171,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1 Tahun)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Kantor\n2. Customer Service\n3. Sekolah\n4. Operator\n5. Monitoring\n6. Receptionist\n7. Dan Lain-lain\n\nAIO SIU Z2 Spesifikasi :\n- Intel Core i3-10100\n- RAM 8GB DDR4 / 16GB DDR4\n- SSD 256GB m.2 Sata / 512GB\n- Layar 22\" inch / 24\" inch\n- Power Adapter dan Kabel CPU\n- Keyboard dan Mouse Wired (Free)\n\n[Optional]\n\nInclude :\n- Featured Bluetooth 5.0 & 150M Wireless Wifi\n- High Definition Audio Codec Stereo Speaker\n- Camera upto 8.0MP With Mic\n- AC power input 100-240v, 50/60Hz universal\n\nInput / Output :\n1x Power Port, HDMI Out, VGA Out\n1x LAN, Mic In, Audio Out\n6x USB Type A\n\nFree :\n- Windows Professional 11 Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser dll\n- By Request Aplikasi Desain (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Keyboard, Mouse dan Mousepad\n\nTambahan Upgrade HDD Search di Etalase Kami:\n\"[Upgrade] HDD Internal Variant HDD 500GB 1TB 2TB 4TB\"\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses (Standart Install)\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah Jadetabek disarankan pakai Gojek/Grab\n- Diluar Jadetabek bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp dan Bungkus Karton Tebal)\n\nTambahan Packing Kayu Search di Etalase Kami :\n\"[OPTIONAL] PACKING KAYU / PETI\"",
   "image": "/images/marketplace/102597370407.webp",
   "imageSourceHash": "ee274d8c1e58de514f2de4220d71cdde950936df",
   "imageWidth": 600,
@@ -3176,7 +3180,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-22T03:37:58.420Z",
+  "descriptionHash": "95d4cb90563663dd672f6e2aadf1f5538259637f",
+  "descriptionBy": "aturan"
  },
  {
   "id": "102598704727",
@@ -3892,8 +3898,8 @@
   "etalaseIds": [],
   "priceIdr": 16105000,
   "rating": 5,
-  "sold": 19,
-  "soldLabel": "19",
+  "sold": 20,
+  "soldLabel": "20",
   "stock": "ready",
   "description": "PC Server 24 jam, bergaransi, dan siap pakai untuk kantor maupun sekolah. Produk 100% baru, original, resmi Indonesia, sudah termasuk perakitan dan instalasi.\n\nPilihan Grafis:\n- GT 610 2GB (Dasar): Server Management/Backup/File Server/Monitoring & Network\n- GTX 750 TI 4GB (Entry): fitur di atas + Media Server/Virtualisasi/Server Grafis\n- RTX 3050 6GB (Mid): fitur di atas + AI/Machine/Game Streaming/Rendering & Creative Server\n\nSpesifikasi:\n- Xeon E5-2699v4 (22 Core, Cache 55MB)\n- Fan Deepcool AG400 G2 Plus Dual Tower\n- Mainboard Real Chipset X99Z (5 PCIE)\n- RAM ECC 32GB DDR4 2133Mhz\n- VGA Nvidia Geforce GT610 2GB DDR3\n- SSD Kingston NVME 1TB SNV3S PCIe 4.0\n- Case Gamemax Rackmount 4U Server\n- PSU Aigo darkFlash EMT850W 80+ Bronze\n- Keyboard & Mouse ACER OCC307 Wired\n- LAN Card Gigabit PCIe (Total 2 LAN)\n- Wireless Adapter USB & Bluetooth 4.0 (Free)\n\nGratis & Instalasi:\n- Windows Professional 10/11/Server/Linux/Proxmox (aktivasi permanen)\n- Microsoft Office, Adobe Reader, Browser\n- 3 Fan Case 12cm dan Mousepad\n\nOpsi Tambahan:\n- Upgrade Keyboard & Mouse Wireless/Gaming Logitech\n- Monitor Kantor 16-20 Inch, Speaker Multimedia, DVD External, Webcam\n\nKetentuan:\n- Ready stock, garansi servis 3 tahun (sparepart 1-3 tahun tergantung part).\n- Pengerjaan 2-4 jam. Transaksi sebelum jam 15.00 dikirim di hari yang sama (tergantung request aplikasi; jika tidak memungkinkan akan diinformasikan dan dikirim esok hari).\n- JADETABEK disarankan Gojek/Grab; luar JADETABEK via ekspedisi toko (termasuk bubble wrap dan karton tebal).",
   "descriptionHash": "b06d40b48d2e8b665b8dd27670ee068f612be9e1",
@@ -3906,7 +3912,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "102829643796",
@@ -4090,7 +4096,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/baru-komputer-pc-rakitan-i7-10700-intel-gen-10th-ssd-nvme-siap-pakai-1734104398074381694",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -4296,8 +4302,8 @@
   "etalaseIds": [],
   "priceIdr": 160000,
   "rating": 0,
-  "sold": 0,
-  "soldLabel": "",
+  "sold": 1,
+  "soldLabel": "1",
   "stock": "ready",
   "description": "",
   "image": "",
@@ -4305,7 +4311,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "103024266190",
@@ -4416,7 +4422,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/brateck-ldt69-c012-black-fabulous-desk-mounted-heavy-duty-gas-spring-monitor-arm-supports-monitors-up-to-17-49-1734381656777196926",
   "status": "active",
-  "missingRuns": 0,
+  "missingRuns": 1,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-27T12:36:57.421Z"
  },
@@ -4602,7 +4608,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Custom RAM",
   "image": "/images/marketplace/103094793003.webp",
   "imageSourceHash": "1ffb58976d340678480be35b18c5cb5f30248624",
   "imageWidth": 600,
@@ -4611,7 +4617,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "5f4e870900a50018441636f41efd29f5683ae8b5",
+  "descriptionBy": "aturan"
  },
  {
   "id": "103175379980",
@@ -4837,7 +4845,9 @@
   "sold": 15,
   "soldLabel": "15",
   "stock": "ready",
-  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- Ready Stock\n- 100% Baru dan Original Product Resmi Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun)\n- Packaging Aman siap Kirim seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Kantor (Aktivitas Harian, Office, Akunting)\n2. Multimedia (Browsing, Watching, dan lain-lain)\n3. Desain (Editing Foto dan Video)\n4. Emulator dan VirtualBox\n\nSpesifikasi :\n- Core i3-10100(Cache 6 MB, up 4,30G)\n- CPU FAN Cooler Deepcool CK11509\n- Mainboard Intel ASUS H410M-C DDR4\n- VGA Intel UHD Graphics 630 (board)\n- Memory RAM 8GB PC21300 2666Mhz\n- SSD 256GB SATA3 (Speed 550Mbps)\n- CASE PowerUP SLIM 06 + PSU 300w\n- Keyboard dan Mouse ACER OCC307\n- Wireless Adapter USB & Bluetooth 4.0 (Free)\n[Optional]\n\nFree :\n- Windows Professional 10/11 64Bit Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser dll\n- By Request Aplikasi Desain (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Fan Cooler Casing dan Mousepad\n- Termasuk Wireless Adapter\n\n[Opsi Upgrade]\nKey dan Mouse Wireless/Gaming Logitech Ketik Keyword Etalase Kami :\n\"Upgrade Keyboard Mouse Bundle Rakitan\"\n\n- Monitor Kantor 16 sd 20 Inch\n- Speaker Multimedia\n- DVD Internal\n- Webcam\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah Jadetabek disarankan pakai Gojek/Grab\n- Diluar Jadetabek bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp dan Bungkus Karton Tebal )",
+  "description": "PC rakitan ready stock, 100% baru dan original resmi Indonesia, sudah termasuk perakitan dan instalasi. Dilengkapi garansi servis 3 tahun (sparepart 1-3 tahun) serta box kelengkapan komponen yang ikut dikirimkan.\n\nCocok untuk kebutuhan:\n- Kantor (aktivitas harian, Office, akunting)\n- Multimedia (browsing, menonton, dan lainnya)\n- Desain (editing foto dan video)\n- Emulator dan VirtualBox\n\nSpesifikasi:\n- Core i3-10100 (Cache 6 MB, up 4,30G)\n- CPU Fan Cooler Deepcool CK11509\n- Mainboard Intel ASUS H410M-C DDR4\n- VGA Intel UHD Graphics 630 (board)\n- RAM 8GB PC21300 2666MHz\n- SSD 256GB SATA3 (Speed 550Mbps)\n- Case PowerUP SLIM 06 + PSU 300W\n- Keyboard dan Mouse ACER OCC307\n- Wireless Adapter USB & Bluetooth 4.0\n\nBonus termasuk:\n- Windows Professional 10/11 64Bit aktivasi permanen\n- Software kantor (Microsoft Office, Adobe Reader, browser, dll.)\n- Aplikasi desain by request (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Fan cooler casing dan mousepad\n\nOpsi upgrade tersedia:\n- Keyboard dan mouse wireless/gaming Logitech\n- Monitor kantor 16 s.d. 20 inci\n- Speaker multimedia\n- DVD internal\n- Webcam\n\nKetentuan proses dan pengiriman:\n- Waktu pengerjaan 2-4 jam, tergantung request aplikasi (jika tidak memungkinkan akan diinformasikan dan dikirim esok hari)\n- Transaksi sebelum jam 15.00 dikirim di hari yang sama\n- Area Jadetabek disarankan Gojek/Grab; luar Jadetabek melalui ekspedisi tersedia dengan bubble wrap dan karton tebal",
+  "descriptionHash": "6da132008c756242b696fd1fdd04724906d98df8",
+  "descriptionBy": "model",
   "image": "/images/marketplace/103305147817.webp",
   "imageSourceHash": "8189480ece81a3a408fd9e5e55015596350e7ae0",
   "imageWidth": 600,
@@ -4846,9 +4856,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "6da132008c756242b696fd1fdd04724906d98df8",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "103306402108",
@@ -5433,7 +5441,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/netline-extender-hdmi-over-fo-fiber-optic-20km-hk-20-1736268513230816638",
   "status": "hidden",
-  "missingRuns": 7,
+  "missingRuns": 8,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -5496,7 +5504,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdmi-spliter-4-port-gaintech-1736269440278824318",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -6486,7 +6494,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/crayon-logitech-crayon-for-ipads-with-usb-c-1736367027278087550",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7291,7 +7299,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-external-seagate-expansion-500gb-1731250237733766526",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7633,7 +7641,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/simbadda-cst-2000n-plus-2-1-multimedia-speaker-1736502527631197566",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -7697,7 +7705,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wireless-mouse-altec-lansing-albm7222-1736536946566595966",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7893,7 +7901,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wd-my-passport-external-hdd-portable-2tb-eksternal-hard-disk-1736706920704935294",
   "status": "active",
-  "missingRuns": 0,
+  "missingRuns": 1,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-27T12:36:57.421Z"
  },
@@ -8062,7 +8070,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-mechanical-keyboard-gaming-puri-k100-red-blue-with-numeric-1736875523257107838",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8082,7 +8090,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-aorus-k7-gigabyte-mechanical-gaming-keyboard-1736876191053415806",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8174,7 +8182,7 @@
   "imageHeight": 515,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-headset-immersa-pro-rgb-7-1-virtual-surround-1736936304796337534",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8320,14 +8328,14 @@
   "stock": "ready",
   "description": "",
   "image": "/images/marketplace/103715858398.webp",
+  "imageSourceHash": "42fdc037aed2f83f51db7cbe139dc82825d93559",
+  "imageWidth": 477,
+  "imageHeight": 432,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/adaptor-cctv-12v-2a-ac-dc-1736980017506649470",
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z",
-  "imageWidth": 477,
-  "imageHeight": 432,
-  "imageSourceHash": "42fdc037aed2f83f51db7cbe139dc82825d93559"
+  "syncedAt": "2026-12-22T03:37:58.420Z"
  },
  {
   "id": "103716074570",
@@ -8531,7 +8539,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kabel-converter-hdmi-to-vga-1737184936282981758",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8570,9 +8578,9 @@
   "sold": 18,
   "soldLabel": "18",
   "stock": "ready",
-  "description": "USB 3.0 to HDMI Adapter ini berfungsi untuk menampilkan video tambahan keluaran dari komputer sehingga dapat dipasangkan ke 2 buah layar monitor seperti LCD TV atau HDTV sekaligus yang tentunya sudah mendukung koneksi HDMI dan dapat menambahkan Port HDMI pada PC/Laptop yg belum di dukung oleh port HDMI. Alat ini memiliki 3 fungsi utama jenis tampilan monitor yang dapat dipilih yaitu primary (tampilan sama dengan monitor utama), mirror (mengganti tampilan dari monitor utama) dan extended (perluasan dari monitor utama). Dengan menggunakan koneksi port USB 3.0 atau versi USB 2.0, adapter ini juga memungkinkan dapat digunakan pada komputer PC atau Notebook. Support usb 2.0",
+  "description": "USB 3.0 to HDMI Adapter ini berfungsi untuk menampilkan keluaran video tambahan dari komputer ke 2 layar monitor sekaligus, seperti LCD TV atau HDTV yang mendukung koneksi HDMI. Adapter ini juga dapat menambahkan port HDMI pada PC atau laptop yang belum memiliki port HDMI.\n\nFitur dan kompatibilitas:\n- Mendukung 3 jenis tampilan monitor: primary (tampilan sama dengan monitor utama), mirror (mengganti tampilan dari monitor utama), dan extended (perluasan dari monitor utama)\n- Menggunakan koneksi port USB 3.0 dan mendukung USB 2.0\n- Dapat digunakan pada komputer PC, laptop, atau notebook",
   "descriptionHash": "9f5e6f7905a01bb9edb0545488d15ea44908e469",
-  "descriptionBy": "aturan",
+  "descriptionBy": "model",
   "image": "/images/marketplace/1038307296.webp",
   "imageSourceHash": "4b595260422c97cc81c48800344423b716b1e225",
   "imageWidth": 600,
@@ -8627,7 +8635,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/komputer-slim-thin-mini-pc-core-i5-ssd-1tb-siap-pakai-bergaransi-1737420748113872254",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8670,7 +8678,7 @@
   "imageHeight": 335,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-cougar-vantar-scissor-switches-8-effect-backlight-1737428990649337214",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8777,7 +8785,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- READY STOCK\n- 100% Baru dan Original RESMI ZOAN\n- Garansi Service 3 tahun RESMI ZOAN\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Kantor (Aktivitas Harian, Office, Akunting)\n2. MBG CCTV, NETWORKING\n3. PROJECT AI, EMULATOR\n4. Desain (Editing Foto dan Video)\n\nMINI PC ZOAN P200X-C0B R5 3500U DDR4 :\n- Ryzen 5 3500U (4 Core, 8 Threads, 3.7Ghz)\n- VGA AMD Radeon Vega 8, 1200Mhz\n- Memory RAM 8GB DDR4 SO-DIMM\n- SSD NVMe 256GB m.2 SATA PCIe 3.0\n- LAN Network Gigabit Ethernet\n- Wireless Built-in Wi-Fi and Bluetooth\n- Size MINI PC 137.7mm x 126.2mm x 47mm\n- Keyboard dan Mouse DST Wireless (Free)\n\nVariant Ram :\nVariant SSD :\n\nSpesifikasi Lengkap :\nKonektivitas;\n- WiFi + Bluetooth 4.2 Series\nColokan I/O;\n2x USB 3.0 Type-A (5Gbps)\n1x DC Jack\n2x USB 2.0 Type-A\n2x RJ45\n1x 3.5mm Audio Jack\n1x HDMI\n1x DisplayPort\n\nFeatured :\nOS Windows 10 & Windows 11\nVESA Supports 75mm / 100mm\nAC Adapter DC 19V / 3.42A\nIntel WLAN & Bluetooth\n\nUkuran :\nDimension (WxDxH) 137.7mm x 126.2mm x 47mm\n\nKelengkapan :\n1 x Power adapter\n1 x HDMI Cable\n1 x VESA Bracket\n6 x VESA Mount Screws\nQuick Guide\n\nFree :\n- Windows Professional 11 Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser dll\n- By Request Aplikasi Desain (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Keyboard dan Mouse ACER Wireless\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah JADETABEK disarankan pakai Gojek/Grab\n- Diluar JADETABEK bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble WARP & Bungkus Karton TEBAL)",
   "image": "/images/marketplace/103987196226.webp",
   "imageSourceHash": "9e1f2b740c29f4a1735248fd731a8ee695d27d73",
   "imageWidth": 600,
@@ -8786,7 +8794,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z"
+  "syncedAt": "2026-12-19T05:58:47.033Z",
+  "descriptionHash": "a433577530c3fc1d6b42d4642f6dd3831cf27d0c",
+  "descriptionBy": "aturan"
  },
  {
   "id": "103996527176",
@@ -8914,6 +8924,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun tergantung Part)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Gaming (Online, Berat / Emulator)\n2. Desain (Editing Foto, Video Graphic / Audio)\n3. Kantor (Aktivitas Harian, Multitasking)\n4. Multimedia (Browsing, Zoom dll)\n\nSpesifikasi :\n- Ryzen 3 3200G(4Core, 4Thread, up 4.0Ghz)\n- Motherboard AMD X300 Socket Ryzen AM4\n- VGA Radeon Graphic VEGA 8 1250Mhz\n- Memory RAM Sodimm 8GB DDR4 2666Mhz\n- SSD NVMe 256GB m.2 SATA PCIe 3.0\n- CASING Asrock AMD DeskMini Socket X300\n- Power CPU Adapter 120W / 19V\n- Keyboard dan Mouse ACER OCC307 Wired\n- Wireless Adapter Dual Band AC600 (FREE)\n[Optional]\n\n[Opsi Upgrade]\nKey dan Mouse Wireless/Gaming Logitech Ketik Keyword Etalase Kami :\n\"Upgrade Keyboard Mouse Bundle Rakitan\"\n\n- Monitor Multimedia 22 Inch Keatas\n- Speaker Multimedia\n- DVDExternal\n- Webcam\n\nFree :\n- Windows 10/11 Pro 64Bit Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser\n- By Request Aplikasi Desain Adobe, Corel, 3D, Filmora\n- By Request Recommend di List Game\n- Wireless Adapter AC + BT & Mousepad Gaming\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah JADETABEK disarankan pakai Gojek/Grab\n- Diluar JADETABEK bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble WARP & Bungkus Karton TEBAL)",
+  "descriptionHash": "385bad42d7cf940876ad221d6cdd4c2fee263808",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/10421275287.webp",
   "imageSourceHash": "200a1fbd417d638b07c26b6e3b246fc2d518137b",
   "imageWidth": 600,
@@ -8922,9 +8934,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z",
-  "descriptionHash": "385bad42d7cf940876ad221d6cdd4c2fee263808",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-19T05:58:47.033Z"
  },
  {
   "id": "10425942525",
@@ -9273,10 +9283,10 @@
   "imageWidth": 600,
   "imageHeight": 480,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/msi-pro-mp225v-22-inch-fhd-va-100hz-1ms-home-office-gaming-monitor-1730806172212102526",
-  "status": "active",
-  "missingRuns": 1,
+  "status": "hidden",
+  "missingRuns": 2,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "1067888936",
@@ -9492,7 +9502,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-asus-rog-claymore-ii-mechanical-gaming-keyboard-with-rog-red-switch",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -10357,7 +10367,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ups-3power-up-with-baterai-avr-stabilizer-700-12-00va-1200va-c7afc",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -10512,7 +10522,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/aceraltos-city650-650va-365w-line-interactive-ups-series-avr",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11034,7 +11044,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pci-gaming-card-elgato-hd60-s-game-capture-streaming-onlinee",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-01T03:21:01.244Z"
  },
@@ -11120,7 +11130,7 @@
   "imageHeight": 599,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-dan-mouse-lecoo-cm103-cm-103-silent-by-lenovo",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11623,7 +11633,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/rexus-gladius-gx1-pro-stick-gaming-gamepad-controler-usb-pc-joystick",
   "status": "active",
-  "missingRuns": 0,
+  "missingRuns": 1,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-27T12:36:57.421Z"
  },
@@ -11715,7 +11725,7 @@
   "imageHeight": 447,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-led-aoc-24g15n-24-1080p-fhd-180hz-hdmi-dp-tilt-vesa-100x100mm",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11896,7 +11906,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ezviz-ty1-pro-2m-4mp-2k-smart-home-wifi-pan-tilt-ip-camera-cctv-2mp-ee530",
   "status": "hidden",
-  "missingRuns": 7,
+  "missingRuns": 8,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -11955,7 +11965,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/mesin-crypto-rig-mining-gtx-1660-super-gtx1660-super-6gb-paket-6-vga-1-vga-gtx-1660s-8d3ee",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12195,7 +12205,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/webcam-m-tech-hd-wb-350-with-microphone-1080p-full-hd",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12421,7 +12431,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- 100% Baru & Original\n- Garansi 1 Tahun Resmi\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Stok Barang Ready\n\nMonitor Led 24D300 24\" FHD IPS 100Hz FreeSync\n\nLayar IPS memberikan pengalaman menonton yang diperkaya.\nPengalaman bermain game yang mulus dengan AMD FreeSync, kecepatan refresh 100Hz, dan Mode Game.\nPerawatan Mata Nyaman dengan mode Eye Saver dan lebih sedikit layar berkedip.\n\nDisplay :\nScreen Size (Class): 24\nFlat / Curved: Flat\nActive Display Size (HxV) (mm): 527.04 x 296.46\nScreen Curvature: N/A\nAspect Ratio: 16:9\nPanel Type: IPS\nBrightness (Typical): 250 cd/㎡\nBrightness (Min): 200 cd/㎡\nContrast Ratio Static: 1000:1(Typical)\nContrast Ratio (Dynamic): N/A\nHDR(High Dynamic Range): N/A\nHDR10+: N/A\nMini LED Local Dimming: N/A\nResolution: 1,920 x 1,080\nResponse Time: 4 (GTG)\nViewing Angle (H/V): 178°/178°\nColor Support: Max 16.7M\nColor Gamut (NTSC 1976): 72% (CIE 1931)\nColor Gamut (DCI Coverage): N/A\nsRGB Coverage: 0.95\nAdobe RGB Coverage: N/A\nRefresh Rate: Max 100Hz\nGeneral Feature\nEco Saving Plus: Yes\nEye Saver Mode: Yes\nFlicker Free: Yes\nGame Mode: Yes\nImage Size: Yes\nWindows Certification: Windows 10\nFreeSync: Yes\nAuto Source Switch: Yes\n\nInterface :\nDisplay Port: 1 EA\nDisplay Port Version: 1.2\nHDCP Version (DP): 1.2\nDisplay Port Out: N/A\nDisplay Port Out Version: No\nHDMI: 1 EA\nHDMI Version: 1.4\nHDCP Version (HDMI): 1.4\nUSB Hub Version: No\nUSB-C: N/A\nUSB-C Charging Power: No\n\nAudio :\nSpeaker: N/A\nSpeaker Output: N/A\nAdaptive Sound: N/A\nOperation Conditions\nTemperature: 0 ~ 40 ℃\nHumidity: 10~80, Non-condensing: Calibration\nFactory Tunning: N/A\nBuilt in Calibration Engine: N/A\nLUT(Look-up Table) Bit Depth: N/A\nGray Balance: N/A\nUniformity Correction: :N/A\nColor Mode: N/A\nCMS(Color Management Software): N/A\nFactory Calibration Report: N/A\n\nDesign :\nFront Color: BLACK\nRear Color: BLACK\nStand Color: Black\nStand Type: SIMPLE\nHAS(Height Adjustable Stand): N/A\nTilt: -2.0°(±2.0°)~22.0°(±2.0°)\nSwivel: N/A\nPivot: N/A\nWall Mount: 75.0 x 75.0\n\nEco :\nEnergy Efficiency Class: N/A\nRecycled Plastic: 20.62 %\n\nPower :\nPower Supply: AC100~240V\nPower Consumption (Max): 25W\nPower Consumption (Typ): N/A\nPower Consumption (DPMS): N/A\nPower Consumption (Off Mode): N/A\nPower Consumption (Yearly): N/A\n\n\"Barang elektronik/pecah belah wajib menggunakan packing kayu. Silakan tambahkan produk packing kayu di etalase kami sebelum checkout.\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\nKSS Komputer",
   "image": "/images/marketplace/13069285116.webp",
   "imageSourceHash": "7cb4e6505c26c29291258125a9731a628c78f30e",
   "imageWidth": 600,
@@ -12430,7 +12440,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z"
+  "syncedAt": "2026-12-19T05:58:47.033Z",
+  "descriptionHash": "4d75e069673ea14522dbb5257252582d0fd4e5d6",
+  "descriptionBy": "aturan"
  },
  {
   "id": "1308010547",
@@ -12629,7 +12641,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-benq-gw2490-1080p-fhd-100hz-eye-care-monitor",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -13152,7 +13164,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-samsung-flat-24-inch-ips-75hz-frameless",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -13975,7 +13987,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-multimedia-mechanical-aula-f2088-red-switch-hitam-32083",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -14158,7 +14170,7 @@
   "sold": 14,
   "soldLabel": "14",
   "stock": "ready",
-  "description": "",
+  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- Ready Stock\n- 100% Baru dan Original Product Resmi Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun tergantung Part)\n- Packaging Aman siap Kirim seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Desain Berat (Rendering, 3D Editing, 4K Video, or Live Streaming)\n2. Game Berat (Rata Kanan dan Multi Emulator)\n3. Kantor (Aktivitas Harian, Multitasking)\n4. Multimedia (Browsing, Zoom, dan lain-lain)\n\nSpesifikasi :\n- Ryzen 9 9900X(64M Cache, 12 Core, up 5.6Ghz)\n- Liquid Enlight AVA2 240MM ARGB Display White\n- Motherboard MSI B650M GAMING PLUS WIFI\n- VGA Nvidia RTX 5060 TI 16GB Triple FAN GDDR7\n- Memory Kingston 32GB(16X2) 5600Mhz DDR5\n- SSD ADATA NVME LEGEND 860 1TB PCIE 4.0\n- CASING Tecware Timber L TG Panel Wood White\n- PSU SEGOTEP BN750 750W 80+ Bronze PCIe 5.1\n- Rapoo Mecha Keyboard V500 & Mouse V16RGB\n\n[Opsional]\nStorage :\n\nKapasitas Memory :\n\nFree :\n- Windows 10/11 Pro 64Bit Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser\n- By Request Aplikasi Desain Adobe, Corel, 3D, Filmora\n- By Request Recommend Game dan List Game\n- Secure Frame Bracket, Speaker Gaming RGB\n- FAN Casing Rgb dan Mousepad Gaming\n- Built In Intel Wi-Fi 6E dan Bluetooth 5.3\n\n- Monitor Multimedia 22 Inch Keatas\n- DVD External\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah Jadetabek disarankan pakai Gojek/Grab\n- Diluar Jadetabek bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp & Bungkus Karton Tebal)",
   "image": "/images/marketplace/15330238275.webp",
   "imageSourceHash": "df584cc9bb1e042de11d8b8018526207faf5a0ab",
   "imageWidth": 600,
@@ -14167,7 +14179,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "ef9492b5f0ddcdeecb475a0f5474c08594c3dadb",
+  "descriptionBy": "aturan"
  },
  {
   "id": "15330287438",
@@ -14922,7 +14936,7 @@
   "imageHeight": 551,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/steelseries-apex-pro-mechanical-gaming-keyboard-adjustable-actuation",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -15586,10 +15600,10 @@
   "imageWidth": 600,
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-my-password-wd-4tb-hardisk-external",
-  "status": "active",
-  "missingRuns": 1,
+  "status": "hidden",
+  "missingRuns": 2,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "1614633564",
@@ -15679,7 +15693,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/upgrade-ram-ram-ecc-16gb-ddr4-1730806172155676030",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -16450,7 +16464,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-geforce-gtx-1660-super-6gb-gddr6-192bit-non-lhr-mining",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -16490,7 +16504,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/fantech-gaming-gear-set-5-in-1-keyboard-mouse-headset-mousepad",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -18396,7 +18410,7 @@
   "imageHeight": 413,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kursi-cougar-gaming-chair-fusion-fusion-black-high-comfort-swiveling-hitam",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-02T03:21:01.356Z"
  },
@@ -19421,7 +19435,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/combo-aula-gaming-keyboard-s2056-square-dan-mouse-aula-s20-led-rgb",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -19681,6 +19695,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- ALWAYS READY STOCK\n- 100% Baru & Original BAFO\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nProducts Specifications:\nRated for: Super Speed Version 2.0\nCable Type: Double Shielding\nSignal Type: Transition Minimized Differential / Signaling (TMDS)\nConnector Type: Gold Plated\nCable Connections: HDMI Type A Male to HDMI Type A Male\nConnect HDMI to your Blu-rays, Home Theater, Game Consoles, Cable or Satellite boxes and Projectors\n\nBafo HDMI Cable :\n- HDMI Cables constructed with multiple layers of shielding durable a black PVC outer layer, shielded twisted pair wires for unsurpassed and uncompressed video signal.\n- 24K Gold Plated Connector Oxygen free copper 3D HDMI v2.0\n- HDMI Cables provides the most reliable digital signal transfer and the purest picture\n- Support 4K, 2K, 2160P, 1440P, 1080P, 720P and 480 Resolution\n- Corrosion-resistant, high quality, Gold Plated Connector for optimal signal transfer\n- Support 3D Content, Audio return channel, true HD dolby 7.1 and DTS-HD Master Audio\n- Support upto\n2K 2560 × 1440 upto 240Hz\n4K 3840 x 2160 upto 60Hz\n5K 5120 x 2880 upto 30Hz\n\nPilihan :\n2M Tebal Pipih\n3M Tebal Pipih\n5M Tebal Pipih\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "475c23073369fff512636c670a9d5a5d1d16ae66",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/4784420605.webp",
   "imageSourceHash": "1b7051a919064197a68658e3b365ace483b84909",
   "imageWidth": 600,
@@ -19689,9 +19705,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "475c23073369fff512636c670a9d5a5d1d16ae66",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "4787204664",
@@ -20582,7 +20596,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/acer-a515-45-r0j0-r3-5300u-8gb-ssd-512gb-w11-15-6-fhd-ips-silver",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -20871,7 +20885,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-acer-a314-35-p5n3-ips-4600-4gb-256gb-14-w11-fhd-silver",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21322,7 +21336,7 @@
   "imageHeight": 554,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-marvo-scorpion-kg909-en-gaming-keyboard-mechanical",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21379,6 +21393,8 @@
   "soldLabel": "15",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- 100% Baru & Original DST\n- Garansi 1 Tahun Resmi DST\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDST LED Monitor 21.5 Inch Full HD – Visual Tajam, Performa Mulus untuk Segala Kebutuhan!\nNikmati pengalaman visual yang memukau dengan Monitor LED DST 21.5\" Full HD. Dirancang khusus untuk memenuhi kebutuhan kerja, belajar, hiburan, hingga casual gaming, monitor ini menghadirkan perpaduan sempurna antara performa andal, konektivitas fleksibel, dan efisiensi energi. Dengan desain bingkai yang modern dan ramping, monitor ini sangat ideal untuk mempercantik meja kerja Anda.\n\nFitur Utama:\nVisual Tajam & Jernih: Resolusi Full HD (1920x1080) dengan kedalaman warna 16.7M menghasilkan gambar yang detail, hidup, dan warna yang akurat untuk menonton film maupun bekerja.\nPerforma Mulus & Responsif: Didukung Refresh Rate 60Hz / 75Hz serta Response Time cepat 5ms, meminimalisir ghosting dan memberikan transisi gambar yang lebih halus.\nSudut Pandang Luas: Panel dengan Viewing Angle hingga 178° (Horizontal & Vertikal), memastikan tampilan tetap konsisten, jelas, dan tidak mengalami distorsi warna dari berbagai sudut.\nKonektivitas Fleksibel: Dilengkapi port HDMI dan VGA standar, memudahkan Anda untuk menghubungkannya ke PC, laptop, proyektor, maupun konsol game.\nHemat Energi: Konsumsi daya super irit (kurang dari 35 Watt), menjaga tagihan listrik tetap aman meskipun digunakan dalam jangka waktu lama.\n\nSpesifikasi Teknis Lengkap:\nUkuran Layar: 21.5 Inch\nTeknologi Layar: Full HD LED Monitor\nResolusi: 1920 × 1080\nPixel Pitch: 0.24825(H) × 0.24825(V) mm\nRefresh Rate: 60Hz / 75Hz\nResponse Time: 5ms\nContrast Ratio: 1000:1\nKecerahan (Brightness): 250cd/m²\nDisplay Color: 16.7 Juta Warna\nSudut Pandang (Viewing Angle): H:178° / V:178°\nPilihan Bahasa Menu: Inggris, Prancis, Jerman, Rusia, Portugis, Italia, Spanyol\nKonektor Input: 1x HDMI, 1x VGA, 1x DC\nKonsumsi Daya: < 35W\nBerat Produk: Bersih (N.W) 3 Kg / Kotor dengan Dus (G.W) 3.8 Kg\nDimensi Karton/Dus: 520 × 360 × 85mm\n\nIsi Dalam Kemasan (Package Includes):\n1x LED Monitor DST 21.5 Inch\n1x Kabel HDMI\n1x Kabel Daya (Power Cable / Adapter)\n1x Buku Panduan Pengguna (User Manual)",
+  "descriptionHash": "9b0ee9c0e6a321641ada71887afa635e88204aec",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/543605325.webp",
   "imageSourceHash": "b68d2f64022568ed3a5170cb14156734360b6542",
   "imageWidth": 600,
@@ -21387,9 +21403,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z",
-  "descriptionHash": "9b0ee9c0e6a321641ada71887afa635e88204aec",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-19T05:58:47.033Z"
  },
  {
   "id": "543714691",
@@ -21726,7 +21740,7 @@
   "etalaseIds": [
    "20199722"
   ],
-  "priceIdr": 21500000,
+  "priceIdr": 7600000,
   "rating": 5,
   "sold": 750,
   "soldLabel": "750+",
@@ -21742,7 +21756,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "5510831882",
@@ -21778,7 +21792,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-lenovo-ip3-core-i3-1115g4-8gb-256gbnvme-uhd-14-win11-office-blue",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21799,7 +21813,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/linksys-lgs124-ap-24-port-busines-dekstop-gigabit-switch-hub",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -22006,6 +22020,8 @@
   "soldLabel": "16",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSimbadda Music Player CST 2000+ merupakan speaker yang sangat cocok untuk Anda karena subwoofer nya yang berkualitas tinggi dan dapat dipakai untuk berbagai keperluan dirumah Anda.\n\nSpeaker Simbadda Music Player CST 2000+ merupakan pilihan sempurna sebagai pelengkap untuk menonton film, mendengarkan musik dan game. Suara bass yang dihasilkan cukup menggelegar, sehingga pas di telinga Anda. Speaker ini dilengkapi dengan fitur USB Media, SD Card, dan FM Radio. Speaker ini juga dapat disambungkan pada Komputer, TV, DVD player, Ponsel dan lain sebagainya.\n\nSpecification :\n1. Material: Plastic ABS + Wood\n2. Loudspeaker output: 24 W\n3. Function : Line in + FM + SD card + USB + Bluetooth)\n4. Dimension (WxHxD) mm : W 150 x H 218 x D 200 mm\n5. Color: Hitam\n\nPacking termasuk :\n1 x Unit Speaker\n2 x Speaker Satellite\n1 x Kabel AUX RCA\n1 x User Manual\n1x Remote\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8",
+  "descriptionHash": "62f472712c965e3db8be94ef06ae06d5e34a8f00",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/5681257568.webp",
   "imageSourceHash": "6865597c486dbe0f1d8c1d775df992fb8b8bea00",
   "imageWidth": 600,
@@ -22014,9 +22030,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z",
-  "descriptionHash": "62f472712c965e3db8be94ef06ae06d5e34a8f00",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-19T05:58:47.033Z"
  },
  {
   "id": "568350271",
@@ -22263,7 +22277,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/lenovo-ideapad-slim-3i-14igl05-intel-celeron-n4020-4gb-256gb-w11-ohs21-7bid-abyss-blue",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -22646,9 +22660,9 @@
  {
   "id": "606557743",
   "slug": "monitor-led-bulldozer-sonic-sc-16hv-15-6-vga-hdmi-monitor-bulldozer-16-557743",
-  "name": "MONITOR LED BULLDOZER SONIC SC-16HV 15,6\" VGA & HDMI | MONITOR BULLDOZER 16 INCH",
+  "name": "MONITOR INFORCE 15.6 inch VGA / VGA + HDMI",
   "etalaseIds": [],
-  "priceIdr": 575000,
+  "priceIdr": 580000,
   "rating": 4.8,
   "sold": 100,
   "soldLabel": "100+",
@@ -22657,14 +22671,14 @@
   "descriptionHash": "02555748e99609fd2627c98683347f81c58700a6",
   "descriptionBy": "aturan",
   "image": "/images/marketplace/606557743.webp",
-  "imageSourceHash": "c9803880bea43eece9f46c6eb7c7b69ce8167b03",
-  "imageWidth": 447,
-  "imageHeight": 447,
+  "imageSourceHash": "4250e9e357b2ab402de34ed8d05c29cd5b5ce858",
+  "imageWidth": 600,
+  "imageHeight": 481,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-led-16-inc-magix-varro-sunbio-warranty-1-tahun",
   "status": "active",
-  "missingRuns": 1,
+  "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "606585896",
@@ -23157,7 +23171,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-lenovo-e20-30-19-5-inch-20-inch-led-hd-1730806173547791742",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -23467,7 +23481,7 @@
   "sold": 15,
   "soldLabel": "15",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 1 Tahun Resmi BAFO\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nFitur :\nMendukung SVGA, VGA, XGA, QXGA dan Multi-sync monitor compliant.\nDaisy-dirantai dengan beberapa unit menghasilkan lebih output.\nMendukung video bandwidth 250 MHz.\nMendukung resolusi video 1920 x 1440P.\nAdaptor DC 9V 300mA Daya Linear.\n\nSpesifikasi :\nMaximum Single Link Range: 1920 x 1200 - 1080p.\nSupports 8bit per channel (24bit all channel) deep color.\nSupports compressed audio such as DTS Digital, Dolby Digital, DTS HD & Dolby True HD.\n3D 1.4 compliant\nVideo formats supported VGA: 640x480, 800x600, 1024x768, 1280x1024\nVideo formats supported - DTV/HDTV: 480i, 480p, 576i, 576p, 720p, 1080i, 1080p\nSupports 8bit per channel (24bit all channel) deep color\nSupports compressed audio such as DTS Digital, Dolby Digital, DTS HD & Dolby True HD\nInput Video Signal:0.5 -1.0 volts p-p\nInput DDC Signal:5 volts p-p (TTL)\nBandwidth:Up to 225MHz\nEDID Duration:6 seconds\nPower supply :DC 5V@2A US Standard\nPower input :100-240V AC 50/60Hz 0.3A\nPlug Type: EU and US PLUG\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
   "image": "/images/marketplace/6843722171.webp",
   "imageSourceHash": "87ca8fad019081570c45ba023a56462902015339",
   "imageWidth": 600,
@@ -23476,7 +23490,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "f19cc01b2d543937031d502f6bda3c4b59c80c90",
+  "descriptionBy": "aturan"
  },
  {
   "id": "6844652058",
@@ -23955,10 +23971,10 @@
   "description": "",
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/razer-raiju-tournament-edition-wireless-and-wired-gaming-for-ps4",
-  "status": "active",
-  "missingRuns": 1,
+  "status": "hidden",
+  "missingRuns": 2,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-23T03:24:20.374Z"
  },
  {
   "id": "699192606",
@@ -24164,7 +24180,7 @@
   "sold": 15,
   "soldLabel": "15",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- READY STOCK\n- 100% Baru & Original ACER\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN siap KIRIM seluruh Indonesia\n\nFeature :\n- Durable, Reliable and Exceptional Durability Keyboad with 8 Million and Mouse with 3 Million Key Lifespan\n- Plug and Play\n- Comfortable Key Travel with 3.6±0.2 mm Total Key Travel, 2.55±0.2mm Trigger Travel That Make Typing Feel Smoothly\n- Space-saving Design, Compact Size Keyboard and Mouse That Saving Your Desktop Space\n- Indicator Lights\n\nSpesification :\nKeyboard :\n- Number of Keys : 104 Keys\n- Key Lifespan : 8 Million\n- Total Key Stroke : 3.6±0.2mm\n- Lead Stroke : 2.55±0.2mm\n- Working Pressure : 55±7g\n- Keyboard Size : 450*158*23mm\n- Keyboard Weight : 430+10g\n\nMouse :\n- Number of Keys : 3 Keys\n- Key Lifespan : 3 Million\n- Cable Length : 1.5m (usb)\n- Mouse Size : 116*63*39mm\n- Mouse Weight : 90+5g\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nTelp :\nWA :",
   "image": "/images/marketplace/7062342463.webp",
   "imageSourceHash": "ca119edd3d7a6c72225aa480da282460452f3d97",
   "imageWidth": 600,
@@ -24173,7 +24189,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "d5e8588b58af9f0e20daaf86295e8d9868598f0c",
+  "descriptionBy": "aturan"
  },
  {
   "id": "7063290901",
@@ -24658,7 +24676,7 @@
   "sold": 15,
   "soldLabel": "15",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Ready Stock\n- 100% Baru & Original LOGITECH\n- Garansi 3 Tahun Resmi LOGITECH\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nStandard Keyboard\nSpill-resistant\nPort : USB\nDimensi 46.83 (P) x 2.86 (L) x 18.42 (T) cm\n\n1 Tahun(Garansi resmi Logitech Indonesia)",
   "image": "/images/marketplace/750585063.webp",
   "imageSourceHash": "be2ecff2b784036a70d3ce259ee399382ed31bf3",
   "imageWidth": 543,
@@ -24667,7 +24685,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "8f6fa363769a6e89bc2d2e43232fc24a2492ae37",
+  "descriptionBy": "aturan"
  },
  {
   "id": "7511101855",
@@ -24690,7 +24710,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-igame-rtx-3060-ti-8gb-256bit-ddr6-bergaransi-harga-miring-1730806169154651518",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -24982,6 +25002,8 @@
   "soldLabel": "16",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- 100% Baru & Original LOGITECH\n- Garansi 1 Tahun\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Stok Barang READY\n\nKeyboard\nDesain anti tumpahan cairan 1Diuji dalam kondisi terbatas (maksimum tumpahan cairan sebanyak 60 ml). Jangan benamkan keyboard ke dalam cairan.\nKaki penopang\nNumber pad 10 tombol\nTombol Khusus: 15 tombol fungsi\nMaksimal 5 juta keystroke\n2 baterai AAA\nDaya tahan baterai: 36 bulan 2Perhitungan daya tahan baterai keyboard berdasarkan estimasi dua juta kali ketukan/tahun di lingkungan kantor. Pengalaman pengguna dapat bervariasi. Daya tahan baterai mouse dapat bervariasi tergantung pola penggunaan pengguna dan kondisi komputasi.\n\nMouse\nTeknologi sensor: Penelusuran Optik yang mulus\nJumlah tombol: 3 (Klik Kiri/Kanan, Klik Tengah)\nScrolling: line-by-line\nScroll Wheel: Ya, 2D, optik\nKoneksi/Daya: Tombol daya On/Off\n1 baterai AA\nDaya tahan baterai: 12 bulan 3Perhitungan daya tahan baterai keyboard berdasarkan estimasi dua juta kali ketukan/tahun di lingkungan kantor. Pengalaman pengguna dapat bervariasi. Daya tahan baterai mouse dapat bervariasi tergantung pola penggunaan pengguna dan kondisi komputasi.\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "808ce83223930b245ea33acb405bf238f6732c11",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/8178626193.webp",
   "imageSourceHash": "ba01bc0024b312e194d20f105552a7a67609eeb2",
   "imageWidth": 600,
@@ -24990,9 +25012,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "808ce83223930b245ea33acb405bf238f6732c11",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "8219395225",
