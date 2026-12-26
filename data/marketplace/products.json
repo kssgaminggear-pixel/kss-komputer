@@ -874,7 +874,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/fantech-workstation-ws414-electric-desk-adjustable-office-1731285575247627646",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -1814,7 +1814,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pc-mini-itx-ryzen-7-7700-rtx-5050-8gb-ram-16gb-ddr5-ssd-nvme-gaming-1732154147563734398",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -4108,7 +4108,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/baru-komputer-pc-rakitan-i7-10700-intel-gen-10th-ssd-nvme-siap-pakai-1734104398074381694",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -4321,7 +4321,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/brateck-bracket-tv-mounting-lpa68-223-23-43-full-motion-tv-wall-mounts-1734379312267691390",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -4434,7 +4434,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/brateck-ldt69-c012-black-fabulous-desk-mounted-heavy-duty-gas-spring-monitor-arm-supports-monitors-up-to-17-49-1734381656777196926",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -4692,14 +4692,14 @@
   "stock": "ready",
   "description": "",
   "image": "/images/marketplace/103277375874.webp",
+  "imageSourceHash": "a21962a33862ab63677acf5ddcc49af61cfa1493",
+  "imageWidth": 600,
+  "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/mini-desktop-msi-cubi-core-i7-ssd-1tb-ram-32gb-siap-pakai-garansi-1735186568786576766",
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-25T03:22:48.366Z",
-  "imageWidth": 600,
-  "imageHeight": 600,
-  "imageSourceHash": "a21962a33862ab63677acf5ddcc49af61cfa1493"
+  "syncedAt": "2026-12-25T03:22:48.366Z"
  },
  {
   "id": "103288861600",
@@ -5456,7 +5456,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/netline-extender-hdmi-over-fo-fiber-optic-20km-hk-20-1736268513230816638",
   "status": "hidden",
-  "missingRuns": 10,
+  "missingRuns": 11,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -5519,7 +5519,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdmi-spliter-4-port-gaintech-1736269440278824318",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -5857,8 +5857,8 @@
   ],
   "priceIdr": 1100000,
   "rating": 0,
-  "sold": 0,
-  "soldLabel": "",
+  "sold": 1,
+  "soldLabel": "1",
   "stock": "ready",
   "description": "",
   "image": "",
@@ -5866,7 +5866,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-26T03:23:29.350Z"
  },
  {
   "id": "103544364794",
@@ -6509,7 +6509,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/crayon-logitech-crayon-for-ipads-with-usb-c-1736367027278087550",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -6929,8 +6929,8 @@
   "etalaseIds": [],
   "priceIdr": 4529000,
   "rating": 5,
-  "sold": 7,
-  "soldLabel": "7",
+  "sold": 9,
+  "soldLabel": "9",
   "stock": "ready",
   "description": "",
   "image": "/images/marketplace/103564578122.webp",
@@ -6941,7 +6941,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z"
+  "syncedAt": "2026-12-26T03:23:29.350Z"
  },
  {
   "id": "103564584907",
@@ -7314,7 +7314,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-external-seagate-expansion-500gb-1731250237733766526",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7656,7 +7656,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/simbadda-cst-2000n-plus-2-1-multimedia-speaker-1736502527631197566",
   "status": "hidden",
-  "missingRuns": 7,
+  "missingRuns": 8,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -7720,7 +7720,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wireless-mouse-altec-lansing-albm7222-1736536946566595966",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7916,7 +7916,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wd-my-passport-external-hdd-portable-2tb-eksternal-hard-disk-1736706920704935294",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -8085,7 +8085,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-mechanical-keyboard-gaming-puri-k100-red-blue-with-numeric-1736875523257107838",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8105,7 +8105,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-aorus-k7-gigabyte-mechanical-gaming-keyboard-1736876191053415806",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8199,7 +8199,7 @@
   "imageHeight": 515,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-headset-immersa-pro-rgb-7-1-virtual-surround-1736936304796337534",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8261,6 +8261,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ceiling Access Point Ruijie Reyee tersedia dalam seri RG-RAP2200 (Wi-Fi 5) dan RG-RAP2260 (Wi-Fi 6) untuk area indoor yang luas maupun area dengan kepadatan pengguna tinggi seperti perkantoran, penginapan, sekolah, instansi pemerintahan, dan toko ritel. Garansi 1 tahun resmi.\n\nPerbedaan Seri E dan F:\n- RG-RAP2200(F) memakai port Fast Ethernet (10/100 Mbps), sehingga paket internet di atas 100 Mbps akan tertahan di batas maksimal 100 Mbps.\n- RG-RAP2200(E) memakai port Gigabit Ethernet (10/100/1000 Mbps) agar kecepatan internet di atas 100 Mbps tersalurkan penuh.\n\nSpesifikasi RG-RAP2200(E) dan RG-RAP2200(F):\n- Wi-Fi 5 (IEEE 802.11a/b/g/n/ac Wave 2), total hingga 1267 Mbps (400 Mbps 2.4 GHz + 867 Mbps 5 GHz)\n- 2x Port 10/100 Mbps (Fast Ethernet), port LAN1 mendukung input PoE\n- Antena built-in omni-directional 2 dBi (2.4 GHz & 5 GHz), 2x2 MU-MIMO\n- Kapasitas maks. 110 pengguna (rekomendasi stabil: 48 pengguna)\n- Daya: PoE 802.3af/at atau adaptor DC 12V/1.5A, di bawah 12.95 Watt\n\nSpesifikasi RG-RAP2200(G):\n- Wi-Fi 6 (IEEE 802.11ax), total 1775 Mbps (574 Mbps 2.4 GHz + 1201 Mbps 5 GHz)\n- 2x Port Gigabit Ethernet, port LAN1 mendukung PoE+ input\n- 2x2 MU-MIMO (2.4 GHz & 5 GHz)\n- Kapasitas asosiasi maks. 512 pengguna (rekomendasi optimal: 100)\n- Daya: PoE+ 802.3at atau adaptor DC 12V/1.5A, maks. 15.3 Watt\n\nRingkasan varian:\n- RG-RAP2200(E): 2 Band, hingga 80 klien\n- RG-RAP2200(F): 2 Band, hingga 48 klien\n- RG-RAP2260(G): 6 Band, hingga 500 klien\n\nIsi kemasan:\n- 1x Unit Access Point Ruijie Reyee\n- 1x Mounting Bracket\n- 1x Buku Panduan",
+  "descriptionHash": "28753e3fe58f87e3a8425aeb50370b5320bf787b",
+  "descriptionBy": "model",
   "image": "/images/marketplace/103709069615.webp",
   "imageSourceHash": "3e2b69306427b881b806d3ed562d39c0995e36b6",
   "imageWidth": 600,
@@ -8269,9 +8271,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "28753e3fe58f87e3a8425aeb50370b5320bf787b",
-  "descriptionBy": "model"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "103715124421",
@@ -8558,7 +8558,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kabel-converter-hdmi-to-vga-1737184936282981758",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8654,7 +8654,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/komputer-slim-thin-mini-pc-core-i5-ssd-1tb-siap-pakai-bergaransi-1737420748113872254",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8697,7 +8697,7 @@
   "imageHeight": 335,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-cougar-vantar-scissor-switches-8-effect-backlight-1737428990649337214",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -9108,9 +9108,9 @@
   "sold": 24,
   "soldLabel": "24",
   "stock": "ready",
-  "description": "Ketentuan Produk :\n- Ready Stok\n- 100% Original\n- Garansi RAM 1 TAHUN\n- Packaging AMAN Siap KIRIM seluruh Indonesia",
+  "description": "Ketentuan produk:\n- Ready stok\n- 100% original\n- Garansi RAM 1 tahun\n- Pengemasan aman, siap kirim ke seluruh Indonesia",
   "descriptionHash": "c397e297b85a35472bacd04b42273cecda2a6548",
-  "descriptionBy": "aturan",
+  "descriptionBy": "model",
   "image": "/images/marketplace/104531237123.webp",
   "imageSourceHash": "b6bf9b714cce2517d631092d674fe28267640da1",
   "imageWidth": 600,
@@ -9179,9 +9179,9 @@
   "sold": 100,
   "soldLabel": "100+",
   "stock": "ready",
-  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Kantor (Aktivitas Harian, Office, Akunting)\n2. Multimedia (Browsing, Watching, dan lain-lain)\n3. Desain (Editing Foto dan Video)\n4. Emulator dan VirtualBox\n\nSpesifikasi :\n- Core i7-10700(Cache 16 MB, up 4,80G)\n- CPU FAN Cooler Deepcool CK11509\n- Motherboard Colorful CH510M-K M.2\n- VGA Intel UHD Graphics 630 (board)\n- RAM Memory 8GB PC21300 2666Mhz\n- SSD NVMe 256GB m.2 SATA PCIe 3.0\n- CASING Aeromax 511 + PSU 500 WATT\n- Keyboard & Mouse Fantech Go KM101\n- Wireless & Bluetooth 4.0 Adapter (Free)\n[Opsi Upgrade / Tambah]\n\nFree :\n- Windows Professional 10/11 Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser dll\n- By Request Aplikasi Desain (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- FAN Cooler Casing dan Mousepad\n- Termasuk Wireless Adapter\n\n[Opsi Upgrade]\nKey dan Mouse Wireless/Gaming Logitech Ketik Keyword Etalase Kami : \"Upgrade Keyboard Mouse Bundle Rakitan\"\n\n- Monitor Kantor 16 sd 20 Inch\n- Speaker Multimedia\n- DVD External\n- Webcam\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah JADETABEK disarankan pakai Gojek/Grab\n- Diluar JADETABEK bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble WARP dan Bungkus Karton TEBAL)",
+  "description": "PC rakitan baru dan original resmi Indonesia, sudah termasuk perakitan dan instalasi. Semua boks kelengkapan komponen yang ada ikut dikirim. Garansi servis 3 tahun dan sparepart 1-3 tahun.\n\nCocok untuk kebutuhan:\n- Kantor (aktivitas harian, Office, akunting)\n- Multimedia (browsing, menonton, dan lainnya)\n- Desain (editing foto dan video)\n- Emulator dan VirtualBox\n\nSpesifikasi:\n- Core i7-10700 (Cache 16 MB, up 4,80G)\n- CPU Fan Cooler Deepcool CK11509\n- Motherboard Colorful CH510M-K M.2\n- VGA Intel UHD Graphics 630 (board)\n- RAM 8GB PC21300 2666Mhz\n- SSD NVMe 256GB M.2 SATA PCIe 3.0\n- Casing Aeromax 511 + PSU 500 Watt\n- Keyboard & Mouse Fantech Go KM101\n- Wireless & Bluetooth 4.0 Adapter\n\nGratis:\n- Windows Professional 10/11 aktivasi permanen\n- Software kantor (Microsoft Office, Adobe Reader, browser, dan lainnya)\n- Aplikasi desain sesuai permintaan (Photoshop, Corel Draw, Emulator Nox/Bluestack)\n- Fan cooler casing dan mousepad\n\nOpsi tambah atau upgrade:\n- Keyboard dan mouse wireless/gaming Logitech\n- Monitor kantor 16-20 inci\n- Speaker multimedia\n- DVD eksternal\n- Webcam\n\nKetentuan proses dan pengiriman:\n- Pengerjaan 2-4 jam; transaksi sebelum jam 15.00 dikirim di hari yang sama (jika permintaan aplikasi tidak memungkinkan, akan diinformasikan dan dikirim esok hari)\n- Area JADETABEK disarankan memakai Gojek/Grab\n- Luar JADETABEK dikirim via ekspedisi yang tersedia di toko, sudah termasuk bubble wrap dan karton tebal",
   "descriptionHash": "9fdc60d80168c90999fbcbd0df0fdbfa1ed3192e",
-  "descriptionBy": "aturan",
+  "descriptionBy": "model",
   "image": "/images/marketplace/104575225904.webp",
   "imageSourceHash": "8ecb45677d0a91911ea16f26f92268bf948293e0",
   "imageWidth": 600,
@@ -9307,7 +9307,7 @@
   "imageHeight": 480,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/msi-pro-mp225v-22-inch-fhd-va-100hz-1ms-home-office-gaming-monitor-1730806172212102526",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -9525,7 +9525,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-asus-rog-claymore-ii-mechanical-gaming-keyboard-with-rog-red-switch",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -9821,9 +9821,9 @@
   "sold": 13,
   "soldLabel": "13",
   "stock": "ready",
-  "description": "Ketentuan Produk :\n- Ready Stock\n- 100% Baru & Original distributor\n- Garansi 1 Tahun Resmi distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nUSB HUB merek M-TECH, dilengkapi dengan 4 Port USB, saklar ON/OFF pada setiap port, dan Lampu LED Indikator sehingga pengguna bisa mengetahui apakah port berfungsi dengan baik atau tidak. Lampu LED Indicator berwarna biru terang sangat mencolok walaupun digunakan pada ruang minim cahaya.\n\nUSB Hub M-Tech akan membantu kegiatan komputasi anda agar dapat menjalankan perangkat pendukung seperti mouse, flash disk, modem, dll secara bersama-sama. Sangat membantu jika laptop anda hanya memiliki 2 USB Port.\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "description": "USB Hub M-Tech membantu Anda menjalankan perangkat pendukung seperti mouse, flash disk, modem, dan lainnya secara bersamaan. Perangkat ini sangat membantu terutama jika laptop Anda hanya memiliki 2 port USB.\n\nFitur Produk:\n- 4 port USB\n- Saklar ON/OFF pada setiap port\n- Lampu LED indikator berwarna biru terang untuk mengetahui port berfungsi dengan baik dan mudah terlihat di ruang minim cahaya\n\nKetentuan Produk:\n- Ready stock\n- 100% baru dan original distributor\n- Garansi resmi distributor 1 tahun\n- Packaging aman dan siap kirim ke seluruh Indonesia",
   "descriptionHash": "c588e055d5806a244bdbb9a016c1ad4d41bf0216",
-  "descriptionBy": "aturan",
+  "descriptionBy": "model",
   "image": "/images/marketplace/1148075176.webp",
   "imageSourceHash": "d644001588738b6d8aaf17a3d9d351c9ab1cd278",
   "imageWidth": 600,
@@ -9975,6 +9975,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Ready Stock\n- 100% Baru & Original TP-link\n- Garansi 1 Tahun Resmi TP-link\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpecifications\nHARDWARE FEATURES\nStandards and Protocols Bluetooth 4.0\nInterface USB 2.0\nDimensions ( W x D x H ) 0.58 × 0.27 × 0.74 in (14.8 × 6.8 × 18.9 mm)\n\nOTHERS\nCertification FCC, CE, RoHS\n\nPackage Contents\nBluetooth 4.0 Nano USB Adapter UB400\nQuick Installation Guide\n\nSystem Requirements\nWindows 10/8.1/8/7/XP\n\nFitur\nBluetooth 4.0 – Applies the latest Bluetooth 4.0 with low energy (BLE) technology and it is backward compatible with Bluetooth V3.0/2.1/2.0/1.1\n\nDriver Free – Plug and Play for Win 8, Win 8.1, and Win 10\n\nNano-Sized – Ultra-small for convenient portability with reliable high performance\n\nSupported Operating System – Supports Windows 10/8.1/8/7/XP\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "a8aa8965d6fd27ab3723df9e82b55c1aa231e2d8",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/1158712882.webp",
   "imageSourceHash": "60ca7afd502b0c8f38c80d0b8f6df17cef40e55f",
   "imageWidth": 600,
@@ -9983,9 +9985,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "a8aa8965d6fd27ab3723df9e82b55c1aa231e2d8",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "1158728703",
@@ -10281,6 +10281,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original AOC\n- Garansi 3 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi :\nPanel: 23.8\" (IPS)\nPixel Pitch (mm): 0.2058 (H) × 0.2058 (V)\nEffective Viewing Area (mm): 526.848 (H) × 296.352 (V)\nBrightness: 250 cd/m² (typical)\nContrast Ratio: 1000 : 1 (Typical) 50 Million : 1 (DCR)\nResponse Time: 4ms (GtG)\nViewing Angle: 178° (H) / 178° (V) (CR > 10)\nColor Gamut: NTSC 103% (CIE1976) / sRGB 120% (CIE1931)\nColor Accuracy : \u001fE < 2\nOptimum Resolution: 2560 × 1440 @ 75Hz – DisplayPort, HDMI, USB-C\nDisplay Colors: 16.7 Million\nSignal Input HDMI: HDMI 1.4 × 2, DisplayPort 1.2 × 1, USB-C (DP Alt) × 1\nHDCP Version HDMI:1.4 / DisplayPort :1.4\nUSB Hub: USB3.2 Gen1 × 4\nPower Supply: 100 - 240V ~ 1.5A, 50 / 60Hz\nPower Consumption (typical) : 28W\nSpeakers: no\nLine in & Earphone: Earphone × 1\nWall-Mount: 100mm × 100mm\nAdjustable Stand Height: 150mm, Pivot: -90°~ 90°, Swivel: -175°~ 175°, Tilt: -5 ~ 35°\nProduct without Stand (mm): 326.4 (H) × 540.2 (W) × 50.7 (D)\nProduct with Stand (mm): 384.6 ~ 513 (H) × 540.2 (W) × 200.1 (D)\nProduct without Stand (kg): 3.44\nProduct with Stand (kg): 5.14\nCabinet Color: Black\nRegulatory Approvals: CE, CB, FCC, TUV Low Blue Certification\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "12ef361516486267f3f61802d16a83725ffcb89a",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/11788090768.webp",
   "imageSourceHash": "8e9c390ba65b924b7c29a630ff74b1a014571ca0",
   "imageWidth": 600,
@@ -10289,9 +10291,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "12ef361516486267f3f61802d16a83725ffcb89a",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "11829638006",
@@ -10396,7 +10396,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ups-3power-up-with-baterai-avr-stabilizer-700-12-00va-1200va-c7afc",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -10551,7 +10551,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/aceraltos-city650-650va-365w-line-interactive-ups-series-avr",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11022,7 +11022,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 1 Tahun resmi\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDeskripsi :\nSpesifikasi\nInterface: USB\nAI Copilot Key: Yes (aktif untuk Windows 11 atau lebih baru)\nKeycap Type: Concave\nFunction Keys: 12 (8 Audio, 4 Internet)\nSpill-Resistant: Yes\n\nKeyboard Features:\nWired keyboard & mouse combo\nMedia keys\nPlug & play\nEasy to use with comfort\n\nMouse Buttons: 3 (Left, Right, Middle + Scroll)\nMouse Sensor: Optical\nMouse Resolution: 1200 DPI\n\nCable Length:\nKeyboard: 1.5 m\nMouse: 1.5 m\n\nWeight:\nKeyboard: ±443 g\nMouse: ±85 g\n\nDimensions:\nKeyboard: 440.51 × 139.67 × 20.07 mm\nMouse: 60 × 105 × 37 mm\n\nSystem Requirements:\nWindows 8 / 10 / 11 atau lebih baru\nmacOS X 10.8 atau lebih baru\nPort USB tersedia\n\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\nKSS Komputer",
   "image": "/images/marketplace/12429506863.webp",
   "imageSourceHash": "af6f7011fea168ad6eafb59662b75f131bad0af3",
   "imageWidth": 600,
@@ -11031,7 +11031,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "bd5ab5396bdc015e91cad838b250f3d22bca8291",
+  "descriptionBy": "aturan"
  },
  {
   "id": "1243006497",
@@ -11073,7 +11075,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pci-gaming-card-elgato-hd60-s-game-capture-streaming-onlinee",
   "status": "hidden",
-  "missingRuns": 9,
+  "missingRuns": 10,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-01T03:21:01.244Z"
  },
@@ -11159,7 +11161,7 @@
   "imageHeight": 599,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-dan-mouse-lecoo-cm103-cm-103-silent-by-lenovo",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11439,6 +11441,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan stock terlebih dahulu\n- 100% Baru & Original\n- Garansi 2 Tahun Resmi\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi:\nMonitor Model: RE75\n\nDisplay\nScreen Size (inch): 19.5\nPanel Type: TN\nAspect Ratio: 16:9\nNative Resolution: 1600 x 900\nResponse Time: 5ms\nRefresh Rate: 75Hz\nDisplay Color: 16.7M\nColor Gamut: 74% NTSC\nBrightness: 250cd/㎡\nContrast Ratio: 1000:1\nVESA Mount: 100mm x 100mm\n\nI/O Ports\nHDMI: 1x\nVGA: 1x\nPower: 1x DC5.5.2.1 Port\n\nPower Consumption: 35W\n\nInclude\nPower Cable, HDMI Cable, VGA Cable, Manual\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "7d516827f77d813770299a44d7f42745a274f193",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/12738948482.webp",
   "imageSourceHash": "3be6283877e23c9fd64922510666859efbcf5220",
   "imageWidth": 600,
@@ -11447,9 +11451,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z",
-  "descriptionHash": "7d516827f77d813770299a44d7f42745a274f193",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-22T03:37:58.420Z"
  },
  {
   "id": "12738997867",
@@ -11664,7 +11666,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/rexus-gladius-gx1-pro-stick-gaming-gamepad-controler-usb-pc-joystick",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -11756,7 +11758,7 @@
   "imageHeight": 447,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-led-aoc-24g15n-24-1080p-fhd-180hz-hdmi-dp-tilt-vesa-100x100mm",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11937,7 +11939,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ezviz-ty1-pro-2m-4mp-2k-smart-home-wifi-pan-tilt-ip-camera-cctv-2mp-ee530",
   "status": "hidden",
-  "missingRuns": 10,
+  "missingRuns": 11,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -11996,7 +11998,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/mesin-crypto-rig-mining-gtx-1660-super-gtx1660-super-6gb-paket-6-vga-1-vga-gtx-1660s-8d3ee",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12236,7 +12238,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/webcam-m-tech-hd-wb-350-with-microphone-1080p-full-hd",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12672,7 +12674,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-benq-gw2490-1080p-fhd-100hz-eye-care-monitor",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12815,7 +12817,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk/warna\n- 100% Baru & Original Logitech\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSPESIFIKASI TEKNIKAL\nTipe Koneksi: Koneksi wireless 2,4GHz\n\nJangkauan wireless: 10 meter2\n\nConnect / Power: Ya, tombol on/off\n\nRincian Baterai: 1 x AA\n\nDaya Tahan Baterai (tidak dapat diisi ulang): hingga 24 bulan1\n\nDPI (Min./Maks.): 1000±\n\nTeknologi sensor: Ya, 2D, mekanik\n\nResolusi sensor: 1000 dpi\n\nScroll Wheel: Ya\n\nJumlah tombol: 3\n\nTombol Standar dan Spesial: Klik tengah\n\nbersertifikasi Works With Chromebook 3\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
   "image": "/images/marketplace/1317505857.webp",
   "imageSourceHash": "3e09b61f6653faeb3e2c3dc18e166e8c4888a47d",
   "imageWidth": 600,
@@ -12824,7 +12826,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "0f726d0f69255f7e2ff152756b42c4e064f736aa",
+  "descriptionBy": "aturan"
  },
  {
   "id": "1317525463",
@@ -12925,6 +12929,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- READY STOK\n- 100% Baru & Original Cyborg\n- Garansi 1 Tahun Resmi Cyborg\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nCyborg Gaming Speaker CSP-207 NUCLEAR merupakan speaker yang didesain untuk kebutuhan anda dalam bermain game bahkan multimedia sekalipun. Dengan fitur 360 Degrees Reality Audio yang dibenamkan dalam CSP-207 akan membuat suara yang dihasilkan semakin nyata.\n\nSpesifikasi :\n– Ukuran Driver : 66 mm\n– Kekuatan Maks. : 3.5 Watt\n– Kekuatan Efektif : 3W x 2\n– Respon Frekuensi : 20Hz – 20KHz\n– Impedansi : 4 Ohm\n– Sumber Daya : USB Cable Power – 5V\n– Distorsi : 80Hz-20KHz– Rasio Kebisingan : 58dB\n– Ukuran : 9.2 x 8.5 x 9.2 cm\n\nFitur – fitur :\n– Powerful Bass Surround Sound : Dengan mengusung sistem suara 2.0 Surround Sound, membuat suara semakin jelas dan jernih untuk didengar.\n– 360 Degrees Reality Audio : Keunikan yang menjadi kelebihan CSP-207 yakni mempunyai Driver Speaker yang dapat menghasilkan suara 360 derajat yang membuat suara yang dihasilkan semakin nyata.\n– Material Berkualitas Tinggi : Terbuat dari bahan plastik ABS berkualitas tinggi yang dibentuk menurut desain sederhana, dan pada bagian bawah perlengkapan Bass Booster yang dilengkapi dengan material berkualitas.",
+  "descriptionHash": "f1d9cab52e22e2e30e99d9dbad9205eb63abd24c",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/13389289424.webp",
   "imageSourceHash": "89f916bf9346a837c0a4b44a5b1f86c35b4da270",
   "imageWidth": 600,
@@ -12933,9 +12939,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "f1d9cab52e22e2e30e99d9dbad9205eb63abd24c",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "1340564746",
@@ -13197,7 +13201,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-samsung-flat-24-inch-ips-75hz-frameless",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -13233,8 +13237,8 @@
   "etalaseIds": [],
   "priceIdr": 230000,
   "rating": 0,
-  "sold": 3,
-  "soldLabel": "3",
+  "sold": 8,
+  "soldLabel": "8",
   "stock": "ready",
   "description": "",
   "image": "",
@@ -13242,7 +13246,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-24T11:23:58.267Z"
+  "syncedAt": "2026-12-26T03:23:29.350Z"
  },
  {
   "id": "13908743290",
@@ -14020,7 +14024,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-multimedia-mechanical-aula-f2088-red-switch-hitam-32083",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -14084,7 +14088,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun tergantung Part)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Desain Berat (Rendering, 3D Editing, 4K Video, or Live Streaming)\n2. Game Berat (Rata Kanan dan Multi Emulator)\n3. Kantor (Aktivitas Harian, Multitasking)\n4. Multimedia (Browsing, Zoom, dan lain-lain)\n\nSpesifikasi\n- Core Intel i9 14900K (36M Cache, up to 6.00 GHz)\n- FAN Liquid DA KAZE 360MM ARGB White Display\n- Motherboard Intel MSI PRO B760M-A WIFI DDR5\n- VGA Nvidia RTX 5060 TI 16GB Triple FAN GDDR7\n- Memory Kingston 32GB(16X2) 5600Mhz DDR5\n- SSD TEAM T-FORGE Z44A5 1TB NVME PCIE 4.0\n- CASING NZXT H5 FLOW WHITE + 3 FAN ARGB\n- PSU AIGO PMT 750 Watt 80+ Gold PCIE 5.1 White\n- Rapoo Mecha Keyboard V500 & Mouse V16RGB\n\n[Opsional]\nStorage :\n\nKapasitas Memory :\n\nFree :\n- Windows 10/11 Pro Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser, dll\n- By Request Aplikasi Desain Adobe, Corel, 3D, Filmora, dll\n- By Request Recommend Game dan List Game\n- Secure Frame Bracket, VGA Holder RGB\n- FAN Casing Rgb dan Mousepad Gaming\n- Built In Intel Wi-Fi 6E dan Bluetooth 5.3\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah JADETABEK disarankan pakai Gojek/Grab\n- Diluar JADETABEK bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp & Bungkus Karton Tebal)",
   "image": "/images/marketplace/15277499824.webp",
   "imageSourceHash": "6b1328f7320ca8bd3290ee4c8f6c280feddfddb8",
   "imageWidth": 600,
@@ -14093,7 +14097,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "6dd5ae44cd6f7ce2a2af442e72843e30b3481ea8",
+  "descriptionBy": "aturan"
  },
  {
   "id": "15277546458",
@@ -14839,8 +14845,8 @@
   ],
   "priceIdr": 65000,
   "rating": 5,
-  "sold": 9,
-  "soldLabel": "9",
+  "sold": 10,
+  "soldLabel": "10",
   "stock": "ready",
   "description": "",
   "image": "/images/marketplace/1570455420.webp",
@@ -14851,7 +14857,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-26T03:23:29.350Z"
  },
  {
   "id": "15723672429",
@@ -14973,7 +14979,7 @@
   "imageHeight": 551,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/steelseries-apex-pro-mechanical-gaming-keyboard-adjustable-actuation",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -15291,7 +15297,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/samsung-odyssey-g4-s25bg400-25-inch-gaming-monitor-fhd-ips-240hz-1ms",
   "status": "hidden",
-  "missingRuns": 2,
+  "missingRuns": 3,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -15638,7 +15644,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-my-password-wd-4tb-hardisk-external",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -15700,7 +15706,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- Garansi 1 Tahun\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nntel Xeon E5-2682 v4 Processor 3.00GHz LGA 20113 CPU 16C32T",
   "image": "/images/marketplace/1673576187.webp",
   "imageSourceHash": "f84f9ee3bdabd8f7c0631976b8b698a6c075651d",
   "imageWidth": 600,
@@ -15709,7 +15715,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-22T03:37:58.420Z",
+  "descriptionHash": "89afb5fd84e6fa6c13b58856f98647607aeac337",
+  "descriptionBy": "aturan"
  },
  {
   "id": "1673592528",
@@ -15732,7 +15740,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/upgrade-ram-ram-ecc-16gb-ddr4-1730806172155676030",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -15817,7 +15825,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru amp; Original AOC\n-Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi Utama AOC 27B36X\nScreen size (inch) 27\nPanel resolution 1920x1080\nPanel type IPS\nSync technology (VRR) Adaptive Sync\nRefresh rate 144 Hz\nHDR (High Dynamic Range) HDR 10\nResponse time MPRT 0.5 ms\nBlue Light Technology Low Blue Light\n\nConnectivity information\nHDMI HDMI 1.4 x 1\nDigital HDCP (HDMI version) HDCP 1.4\nDisplayPort DisplayPort 1.4 x 1\nAudio Output Headphone out (3.5mm)\nDP HDCP version HDCP 1.4\n\nTambah Packing Kayu (Recommended): Sangat disarankan untuk pengiriman jarak jauh/luar pulau silahkan cek out\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\n\nKSS Komputer",
   "image": "/images/marketplace/1703155724.webp",
   "imageSourceHash": "1aa2986926f9e8fe26c924d8c4350bd031f48a93",
   "imageWidth": 447,
@@ -15826,7 +15834,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "6f9234a2b1e79639b09dc656b3bb39038c6be4d6",
+  "descriptionBy": "aturan"
  },
  {
   "id": "1709798722",
@@ -16503,7 +16513,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-geforce-gtx-1660-super-6gb-gddr6-192bit-non-lhr-mining",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -16543,7 +16553,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/fantech-gaming-gear-set-5-in-1-keyboard-mouse-headset-mousepad",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -17136,6 +17146,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original NORTH BAYOU\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\nNORTH BAYOU P4\n\nFlat panel full‐motion mount\nFits most 32‐55 Inch ‐ All brand flat panel display.\nVESA: 100*100,200*100, 200*200, 400*200, 400*400mm.\nLoad capacity : 60lbs(27.3kg)\nSwivel: 90°\nRotation: +4°/‐4°\nMax Arm length: 50mm ‐ 400mm\nMaterial : SPCC, seamless steel tube and plastic.\nSurface treatment: Powder painting coating finished.\nColor: Black\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "3aee6e02bc6834480835e7f7d1d17afb11be95e7",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/2563763290.webp",
   "imageSourceHash": "490da1a383cd23939fe0f1e0b656716d085cc7bf",
   "imageWidth": 600,
@@ -17144,9 +17156,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "3aee6e02bc6834480835e7f7d1d17afb11be95e7",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "2563825168",
@@ -17482,7 +17492,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Ready Stock\n- 100% Baru & Original MSI\n- Garansi 2 Tahun Resmi MSI\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nMAG 255F E20 24.5\" FHD 200Hz Flat Gaming Monitor\n\nEquipped with a 24.5\" FHD (1920 x 1080) Rapid IPS Panel with a 200 Hz refresh rate & 0.5ms (GtG, Min.) response time, the MAG 255F E20 provides a competitive edge & outstanding image quality. The MAG 255F E20 features Adaptive Sync technology, which matches the display & GPU refresh rates for ultra-smooth gameplay.\n\n24.5\" Flat Gaming display\n1920 x 1080 (FHD) resolution\n0.5ms (GTG) Response Time and 200Hz Refresh Rate\n16:9 Aspect ratio\nRapid IPS Panel\nAdaptive-Sync Technology\nHDR Ready\nAI Vision – Enhances brightness, color saturation, and reveals dark-area details\nLess Blue Light – Reduce blue-violet light emissions\n\nManufacturer Number MAG 255F E20\nProduct Condition New\nScreen Size 24.5\"\nPanel Type Rapid IPS\nAdaptive Sync Technology Adaptive Sync\nHigh Dynamic Range (HDR) HDR Ready\nGlare Screen Non-Glare\nLED Backlight Yes\nWide Screen Yes\nResolution 1920 x 1080 (FHD)\nRefresh Rate 200Hz\nViewing Angle 178° (H) / 178°(V)\nPixel Pitch 0.283mm\nDisplay Colors 16.7 Million\nBrightness 300cd / m2\nContract Ratio 1000:1\nResponse Time 0.5ms (GTG)\nAspect Ratio 16:9\nCurvature Radius N/A\nCurved Surface Screen Flat\nVGA Port N/A\nHDMI Port 1 (v2.0b)\nDVI Port N/A\nDisplayPort 1 (v1.2a)\nUSB Type C Video-in N/A\nUSB Ports N/A\nTilt Adjustment Tilt -5° ~ 20°\nSwivel Adjustment N/A\nHeight Adjustment N/A\nPivot Adjustment N/A\nRegulatory Compliance RoHS, CB, EMC, CE/FCC\nPower Consumption Power On: 36W\nPower Saving/Off: Kensington Lock Yes\nAccessories Power Cord\nHDMI Cable\nVESA Wall Mountable Yes (100mm x 100mm)\nColor Metallic Black\nDimensions w/ Stand 21.94\" x 16.47\" x 8.66\"\nWeight 7.1lbs / 11.3 lbs",
   "image": "/images/marketplace/2760116505.webp",
   "imageSourceHash": "1de5807ca0940a0c2ec2343b3484f76f206dc28b",
   "imageWidth": 600,
@@ -17491,7 +17501,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "b222c00d71dee633f6841d59bfafa985e665b5c2",
+  "descriptionBy": "aturan"
  },
  {
   "id": "2770486599",
@@ -18011,7 +18023,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original EPSON\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi Printer Epson L121\nPrint Method: On-demand inkjet (Piezoelectric)\nMaximum Print Resolution: 720 x 720 dpi (with Variable-Sized Droplet Technology)\nMinimum Ink Droplet Volume: 3pl\nAutomatic Duplex Printing: No\nBlack Nozzle Configuration: 180\nColour Nozzle Configuration: 59 per colour (Cyan, Magenta, Yellow)\nPrint Direction: Bi-directional printing, Uni-directional printing\nPrint Speed:\nISO 24734, A4 Simplex (Black / Colour):\nUp to 9.0 ipm / 4.5ipm\nNumber of Paper Trays: 1\nStandard Paper Input Capacity: Up to 50 sheets, A4 Plain paper (75g/m2)\nMaximum Paper Size: 215.9x1117.6mm (8.5 x 44\")\nPaper Feed Method: Friction feed\nPrint Margin: 3mm top, left, right, bottom\nConnectivity: USB 2.0\nSupported OS:\nWindows XP / Vista / 7 / 8 / 8.1 / 10\nMac OS X 10.5.8 or later\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
   "image": "/images/marketplace/3291562239.webp",
   "imageSourceHash": "e9f814a75e02b22ceaa6f51e06c35de00bad834f",
   "imageWidth": 550,
@@ -18020,7 +18032,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "58726ab3e263546f2aa3806135b4aed54acffa22",
+  "descriptionBy": "aturan"
  },
  {
   "id": "3323660747",
@@ -18453,7 +18467,7 @@
   "imageHeight": 413,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kursi-cougar-gaming-chair-fusion-fusion-black-high-comfort-swiveling-hitam",
   "status": "hidden",
-  "missingRuns": 8,
+  "missingRuns": 9,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-02T03:21:01.356Z"
  },
@@ -19107,7 +19121,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original netline\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\n- Item type: Display Port to HDMI conversion cable\n- Product core: built-in conversion chip\n- Product Shielding: Imported compound injection molding\n- Applicable to: notebook / computer with DP interface and monitor,projector and other equipment connection\n- Color: Black\n- Product effect: high-definition visual effects, quality realistic\n- Product Material: ROHS environmental certification\n- length: 1.8m\n- Interface: Standard DisplayPort male to standard HDMI male head\n- Product quality inspection: products are subject to high standards 5 quality inspection, the maximum reduction of defective rate\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
   "image": "/images/marketplace/4111586288.webp",
   "imageSourceHash": "fe6223d107463a9d82c5493c6e4cb576385c0476",
   "imageWidth": 600,
@@ -19116,7 +19130,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "a3f0fbfaeafee97a5b14f0539908a7b0c58b020d",
+  "descriptionBy": "aturan"
  },
  {
   "id": "4112825512",
@@ -19482,7 +19498,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/combo-aula-gaming-keyboard-s2056-square-dan-mouse-aula-s20-led-rgb",
   "status": "hidden",
-  "missingRuns": 7,
+  "missingRuns": 8,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -20645,7 +20661,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/acer-a515-45-r0j0-r3-5300u-8gb-ssd-512gb-w11-15-6-fhd-ips-silver",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -20934,7 +20950,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-acer-a314-35-p5n3-ips-4600-4gb-256gb-14-w11-fhd-silver",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21385,7 +21401,7 @@
   "imageHeight": 554,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-marvo-scorpion-kg909-en-gaming-keyboard-mechanical",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21438,8 +21454,8 @@
   ],
   "priceIdr": 870000,
   "rating": 5,
-  "sold": 16,
-  "soldLabel": "16",
+  "sold": 18,
+  "soldLabel": "18",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- 100% Baru & Original DST\n- Garansi 1 Tahun Resmi DST\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDST LED Monitor 21.5 Inch Full HD – Visual Tajam, Performa Mulus untuk Segala Kebutuhan!\nNikmati pengalaman visual yang memukau dengan Monitor LED DST 21.5\" Full HD. Dirancang khusus untuk memenuhi kebutuhan kerja, belajar, hiburan, hingga casual gaming, monitor ini menghadirkan perpaduan sempurna antara performa andal, konektivitas fleksibel, dan efisiensi energi. Dengan desain bingkai yang modern dan ramping, monitor ini sangat ideal untuk mempercantik meja kerja Anda.\n\nFitur Utama:\nVisual Tajam & Jernih: Resolusi Full HD (1920x1080) dengan kedalaman warna 16.7M menghasilkan gambar yang detail, hidup, dan warna yang akurat untuk menonton film maupun bekerja.\nPerforma Mulus & Responsif: Didukung Refresh Rate 60Hz / 75Hz serta Response Time cepat 5ms, meminimalisir ghosting dan memberikan transisi gambar yang lebih halus.\nSudut Pandang Luas: Panel dengan Viewing Angle hingga 178° (Horizontal & Vertikal), memastikan tampilan tetap konsisten, jelas, dan tidak mengalami distorsi warna dari berbagai sudut.\nKonektivitas Fleksibel: Dilengkapi port HDMI dan VGA standar, memudahkan Anda untuk menghubungkannya ke PC, laptop, proyektor, maupun konsol game.\nHemat Energi: Konsumsi daya super irit (kurang dari 35 Watt), menjaga tagihan listrik tetap aman meskipun digunakan dalam jangka waktu lama.\n\nSpesifikasi Teknis Lengkap:\nUkuran Layar: 21.5 Inch\nTeknologi Layar: Full HD LED Monitor\nResolusi: 1920 × 1080\nPixel Pitch: 0.24825(H) × 0.24825(V) mm\nRefresh Rate: 60Hz / 75Hz\nResponse Time: 5ms\nContrast Ratio: 1000:1\nKecerahan (Brightness): 250cd/m²\nDisplay Color: 16.7 Juta Warna\nSudut Pandang (Viewing Angle): H:178° / V:178°\nPilihan Bahasa Menu: Inggris, Prancis, Jerman, Rusia, Portugis, Italia, Spanyol\nKonektor Input: 1x HDMI, 1x VGA, 1x DC\nKonsumsi Daya: < 35W\nBerat Produk: Bersih (N.W) 3 Kg / Kotor dengan Dus (G.W) 3.8 Kg\nDimensi Karton/Dus: 520 × 360 × 85mm\n\nIsi Dalam Kemasan (Package Includes):\n1x LED Monitor DST 21.5 Inch\n1x Kabel HDMI\n1x Kabel Daya (Power Cable / Adapter)\n1x Buku Panduan Pengguna (User Manual)",
   "descriptionHash": "9b0ee9c0e6a321641ada71887afa635e88204aec",
@@ -21452,7 +21468,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-25T03:22:48.366Z"
+  "syncedAt": "2026-12-26T03:23:29.350Z"
  },
  {
   "id": "543714691",
@@ -21467,6 +21483,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "D-LINK Wireless N 300 Nano USB Adapter [DWA-131]\n\nKetentuan Produk :\n\n- 100% Baru & Original\n- Garansi 1 Tahun\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Stok Barang READY\n\nQuick Setup Wizard memudahkan Anda untuk mengatur Adapter USB agar dapat terhubung ke semua jaringan yang ada. Fitur WiFi Protected Setup (WPS) memungkinkan perangkat untuk bisa terhubung ke berbagai jaringan atau perangkat Wireless yang mudah, tanpa harus memasukan kode enkripsi yang kompleks. WPS juga menawarkan fitur keamanan canggih yang sederhana dan mudah untuk dikonfigurasi. Adaptor USB portabel D-Link DWA-131 adalah pilihan ideal untuk menyiapkan koneksi nirkabel secara aman.\n\nSPESIFIKASI :\n\n2.4GHz ~ 2.4835GHz\nDimensions\n3.44 x 1.8 x 0.77\nRadio Signal Type\nSingle Band (2.4Ghz)\nAntenna\n2 dBi Antenna\nGaransi\n12 Bulan dari Distributor Resmi di Indonesia\nOthers\nInterfaces : USB 2.0 connector\nLEDs : Status LED\nSecurity : Wi-Fi Protected Access (WPA & WPA2)\nWireless speed : IEEE 802.11b: 1, 2, 5.5, and 11 Mbit/s ; IEEE 802.11g: 6, 9, 12, 18, 24, 36, 54 Mbit/s ; IEEE 802.11n: 6.5 ~ 300 Mbit/s (MCS0 ~ MCS15)\nRequirements : Operating Systems Windows 8, 7\nHumidity : Operating 0% to 90% non-condensing, Storage 5% to 95% non-condensing\nTemperature : Operating 0° to 40°C, Storage -20° to 75°C\nCertifications : CE, FCC, Wi-Fi Certified, C-Tick, IC, Windows 8.1 Certified\nData Rates\nUp to 300Mbps\nStandards Protocol\nIEEE 802.11n\nIEEE 802.11g\nIEEE 802.11b\n\nCatatan Bantuan :\n\nMore Info & FAQ silahkan cek di Note Toko Kami\nTerima kasih untuk kerjasamanya.\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :\n\nService : WA/Tel",
+  "descriptionHash": "99d96e6fd8b28609bff3138b5d546ed926381100",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/543714691.webp",
   "imageSourceHash": "8e6d143b082f514258b20d960246ce3dc7139e42",
   "imageWidth": 600,
@@ -21475,9 +21493,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "99d96e6fd8b28609bff3138b5d546ed926381100",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "5437373315",
@@ -21843,7 +21859,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-lenovo-ip3-core-i3-1115g4-8gb-256gbnvme-uhd-14-win11-office-blue",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21864,7 +21880,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/linksys-lgs124-ap-24-port-busines-dekstop-gigabit-switch-hub",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21903,7 +21919,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 3 Bulan Resmi NYK\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDVI to VGA Aktif Support utk VGA Card External dengan Port DVI\n\nFeatures:\nConvert 24+1 pin DVI-D Male to 15 pin VGA Female Connect to VGA monitor or projector from DVI-D Source of PC or laptop\nColor: Black\nMaximum resolution: 1920x1200\n\nIntroduction:\n1、DVI-D to VGA Converter connects DVI compatible systems with a DVI-D output to VGA equipped monitors and displays. It can support displays of up to 1080p or 1920 x 1200 PC graphics and is ideal for your office, home entertainment display, conference rooms, and more.\n2、 PC resolution supported: 800x600, 1024x768, 1280x768, 1280x800, 1280x960, 1280x1024, 1440x900, 1600x1200, 1680x1050 @60Hz, 1920x1080 @60Hz, 1920x1200 @60Hz\n3、 HDTV resolution supported: 480i, 576i, 480p, 576p, 1080i and 1080p @60Hz\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
   "image": "/images/marketplace/566034873.webp",
   "imageSourceHash": "bf3f0fd98fd0af6d3cc3b553b30d22930713d8a3",
   "imageWidth": 600,
@@ -21912,7 +21928,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "1f745f9599f8c87e6ae591afa4a5b06bf2a0a66a",
+  "descriptionBy": "aturan"
  },
  {
   "id": "5673199116",
@@ -22328,7 +22346,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/lenovo-ideapad-slim-3i-14igl05-intel-celeron-n4020-4gb-256gb-w11-ohs21-7bid-abyss-blue",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -22438,6 +22456,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Connector Belden Cat5e/Cat5 Rj45 1 Pack isi 50\n\nMore Info & FAQ silahkan cek di Note Toko Kami\nTerima kasih untuk kerjasamanya.\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :\n\nService : WA/Tel",
+  "descriptionHash": "c5310a5c6b521f453b72611fa74cbc14873a5a99",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/589048702.webp",
   "imageSourceHash": "89eb5923bea30df8fe77ad6c66febe26df27b0b2",
   "imageWidth": 350,
@@ -22446,9 +22466,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "c5310a5c6b521f453b72611fa74cbc14873a5a99",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "5892053026",
@@ -23156,6 +23174,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 1 Tahun Resmi\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDeskripsi :\nSpeaker M-Tech 2.0 A7 adalah speaker multimedia bergaya gaming dengan lampu RGB yang ringkas.\n\nTingkatkan pengalaman audio Anda dengan MTECH A7 Wired 2.0 RGB Speaker, speaker multimedia bergaya gaming yang menghadirkan suara jernih, bass bertenaga, dan efek lampu RGB yang menarik. Desain modern dengan pencahayaan RGB membuat setup PC, laptop, maupun meja kerja terlihat lebih keren dan futuristik.\n\nKeunggulan Produk\n- Suara jernih dan bass mantap untuk musik, film, dan gaming\n- Efek RGB Lighting yang membuat tampilan lebih menarik\n- Kontrol volume praktis pada kabel (In-line Volume Control)\n- Menggunakan daya USB 5V, mudah digunakan tanpa adaptor tambahan\n- Kompatibel dengan PC, Laptop, Tablet, Smartphone, dan perangkat lain yang memiliki port audio 3.5mm\n- Desain ringkas, cocok untuk meja kerja maupun setup gaming\n\nSpesifikasi Produk\n- Tipe: Wired 2.0 RGB Speaker\n- Koneksi Audio: Jack 3.5mm\n- Sumber Daya: USB Power (DC 5V)\n- Output Daya: 3W x 2\n- Frekuensi Respon: 100Hz – 20kHz\n- Impedansi: 4 Ohm\n- Signal to Noise Ratio (S/N): ≥ 70dB\n- Panjang Kabel: 120 cm\n- Dimensi Speaker: 69 x 79 x 105 mm\n\nIsi Paket\n1 Pasang Speaker MTECH A7\nKabel USB Power & Audio 3.5mm\n\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\nKSS Komputer",
+  "descriptionHash": "0abafa9fbce2333e7bea2156aeb37410eb8e78d2",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/6756190949.webp",
   "imageSourceHash": "ef01a068a76a751c2cc89b421c8bfe17d7e05449",
   "imageWidth": 600,
@@ -23164,9 +23184,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z",
-  "descriptionHash": "0abafa9fbce2333e7bea2156aeb37410eb8e78d2",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-19T05:58:47.033Z"
  },
  {
   "id": "6775922690",
@@ -23228,7 +23246,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-lenovo-e20-30-19-5-inch-20-inch-led-hd-1730806173547791742",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -23826,7 +23844,7 @@
   "sold": 11,
   "soldLabel": "11",
   "stock": "ready",
-  "description": "",
+  "description": "Ketentuan Pengiriman : - Pengiriman Luar Kota Kalimantan, Papua, Sumatera, Pulau Jawa, Sulawesi, Maluku, Riau, Mentawai, Halmahera, Sunda, Timor, Madura, Bali amp; Biak Estimasi Waktu Pengiriman : Regular (2-5 Hari) : JNE / SiCepat / Ninja / Lion Parcel YES/BEST/Next Day (1-2 Hari) : JNE / SiCepat / AntarAja CARGO DARAT amp; LAUT (3-10 Hari) : REX 10 / SiCepat",
   "image": "/images/marketplace/6876054651.webp",
   "imageSourceHash": "d006e70060b6f225ba335f2ddfdded0387239680",
   "imageWidth": 340,
@@ -23835,7 +23853,9 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-11-27T12:36:57.421Z",
+  "descriptionHash": "7ae942481ee1162d861ddd273e84539ccdacbfdd",
+  "descriptionBy": "aturan"
  },
  {
   "id": "6889046544",
@@ -24029,7 +24049,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/razer-raiju-tournament-edition-wireless-and-wired-gaming-for-ps4",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -24769,7 +24789,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-igame-rtx-3060-ti-8gb-256bit-ddr6-bergaransi-harga-miring-1730806169154651518",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -25784,6 +25804,8 @@
   "soldLabel": "12",
   "stock": "ready",
   "description": "Kabel VGA 3 M\n\nKetentuan Produk :\n- 100% Baru & Original\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Stok Barang READY\n\nKabel VGA 1,5 meter ini adalah kabel berkualitas tinggi (High Quality) dengan lapisan bagian luar yang bertekstur. dan bagian kepala nya berwarna biru, juga kabelnya yang berwarna hitam.Kabel VGA ini dapat digunakan untuk menghubungkan komputer dengan monitor, proyektor, infocus atau layar LCD. Sangat ideal untuk warnet, tempat kursus komputer, workshop atau untuk keperluan network dengan konektifitas VGA, Dengan hasil gambar yang lebih jernih dan tida berbayang di monitor anda\n\nMore Info & FAQ silahkan cek di Note Toko Kami\nTerima kasih\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :\n\nService : WA/Tel",
+  "descriptionHash": "551d555c34c21ce703c35c661da27d2b991d4d7f",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/994941232.webp",
   "imageSourceHash": "487248fed58e6ad9740d6f4df5e35fb228983da1",
   "imageWidth": 600,
@@ -25792,9 +25814,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "551d555c34c21ce703c35c661da27d2b991d4d7f",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "9958309544",
