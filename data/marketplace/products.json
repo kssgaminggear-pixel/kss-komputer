@@ -843,7 +843,9 @@
   "id": "100276964777",
   "slug": "lenovo-d19-10-18-5-monitor-led-964777",
   "name": "LENOVO D19-10 18.5\" MONITOR LED",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1130000,
   "rating": 5,
   "sold": 3,
@@ -858,7 +860,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "100279870732",
@@ -874,7 +876,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/fantech-workstation-ws414-electric-desk-adjustable-office-1731285575247627646",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -1427,7 +1429,9 @@
   "id": "100758032337",
   "slug": "monitor-enlight-20enl-b-20-led-monitor-75hz-032337",
   "name": "Monitor Enlight 20ENL-B 20\" LED Monitor 75Hz",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 790000,
   "rating": 4.3,
   "sold": 12,
@@ -1444,13 +1448,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "100758190042",
   "slug": "monitor-lcd-touchscreen-enlight-17ent-b-17inch-hdmi-vga-190042",
   "name": "Monitor LCD Touchscreen Enlight 17ENT-B 17Inch HDMI VGA",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 2480000,
   "rating": 0,
   "sold": 0,
@@ -1462,7 +1468,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "100761645448",
@@ -1814,7 +1820,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pc-mini-itx-ryzen-7-7700-rtx-5050-8gb-ram-16gb-ddr5-ssd-nvme-gaming-1732154147563734398",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -2986,7 +2992,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pc-komputer-gaming-khusus-tokopedia-paket-gold-1733202286557234558",
   "status": "active",
-  "missingRuns": 0,
+  "missingRuns": 1,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-27T13:43:26.996Z"
  },
@@ -3040,7 +3046,9 @@
   "id": "102591691935",
   "slug": "pc-all-in-one-aio-19-inch-core-i5-ssd-256gb-ram-8gb-tkdn-garansi-1-tah-691935",
   "name": "PC All in One / AIO 19 Inch Core i5 SSD 256GB RAM 8GB TKDN Garansi 1 Tahun",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 3600000,
   "rating": 0,
   "sold": 5,
@@ -3052,7 +3060,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-25T03:22:48.366Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102593063190",
@@ -3152,7 +3160,9 @@
   "id": "102596320631",
   "slug": "pc-aio-core-i7-ssd-512gb-ram-16gb-22-24-inch-all-in-one-tkdn-bergarans-320631",
   "name": "PC AIO Core i7 SSD 512GB RAM 16GB 22 / 24 Inch All In One TKDN Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 4950000,
   "rating": 5,
   "sold": 5,
@@ -3167,13 +3177,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102597370407",
   "slug": "pc-aio-core-i3-10100-ssd-512gb-ram-16gb-22-inch-24-inch-all-in-one-tkd-370407",
   "name": "PC AIO Core i3-10100 SSD 512GB RAM 16GB 22 Inch / 24 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 7750000,
   "rating": 5,
   "sold": 14,
@@ -3190,7 +3202,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102598704727",
@@ -3221,7 +3233,9 @@
   "id": "102599791928",
   "slug": "pc-aio-core-i3-12100-ssd-512gb-ram-16gb-22-inch-24-inch-all-in-one-tkd-791928",
   "name": "PC AIO Core i3 12100 SSD 512GB RAM 16GB 22 Inch / 24 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 8250000,
   "rating": 5,
   "sold": 5,
@@ -3236,13 +3250,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102600031634",
   "slug": "pc-aio-core-i7-12650h-ssd-512gb-ram-16gb-22-inch-24-inch-all-in-one-tk-031634",
   "name": "PC AIO Core i7 12650H SSD 512GB RAM 16GB 22 Inch / 24 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 9850000,
   "rating": 5,
   "sold": 2,
@@ -3257,13 +3273,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102600395761",
   "slug": "pc-aio-core-i5-10400-ssd-512gb-ram-16gb-19-inch-all-in-one-tkdn-ready-395761",
   "name": "PC AIO Core i5 10400 SSD 512GB RAM 16GB 19 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 8450000,
   "rating": 0,
   "sold": 5,
@@ -3275,7 +3293,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102601623504",
@@ -3767,7 +3785,9 @@
   "id": "102829622020",
   "slug": "komputer-pc-server-intel-xeon-e5-ram-32gb-ssd-512gb-gtx-750-ti-4gb-622020",
   "name": "KOMPUTER / PC SERVER Intel XEON E5 + RAM 32GB + SSD 512GB + GTX 750 TI 4GB",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 6175000,
   "rating": 4.9,
   "sold": 250,
@@ -3784,13 +3804,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829631594",
   "slug": "komputer-pc-server-xeon-e5-v4-16-core-ecc-64gb-ssd-1tb-case-rackmount-631594",
   "name": "Komputer / PC SERVER Xeon E5 V4 16 Core + ECC 64GB + SSD 1TB + Case Rackmount",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 9005000,
   "rating": 4.9,
   "sold": 100,
@@ -3807,13 +3829,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829632891",
   "slug": "pc-server-intel-xeon-e5-2682-v4-ram-32gb-nvme-512gb-gtx-750-ti-4gb-wor-632891",
   "name": "PC SERVER Intel XEON E5-2682 V4 + RAM 32GB + NVME 512GB + GTX 750 TI 4GB Workstation Siap Pakai",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 7049000,
   "rating": 4.9,
   "sold": 80,
@@ -3830,13 +3854,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829637130",
   "slug": "komputer-server-intel-xeon-e5-ram-64gb-nvme-512gb-gtx-750-ti-4gb-tower-637130",
   "name": "Komputer SERVER Intel XEON E5 + RAM 64GB + NVME 512GB + GTX 750 TI 4GB + Tower Server Case",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 7975000,
   "rating": 4.9,
   "sold": 50,
@@ -3853,13 +3879,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829638855",
   "slug": "komputer-server-pc-xeon-e5-2673v4-20-core-nvme-1tb-case-tower-638855",
   "name": "Komputer SERVER / PC XEON E5-2673V4 20 Core + NVME 1TB + CASE TOWER",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 12860000,
   "rating": 5,
   "sold": 40,
@@ -3876,13 +3904,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829640452",
   "slug": "server-dual-xeon-e5-2673v4-20-core-ram-64gb-nvme-1tb-rx-3050-case-towe-640452",
   "name": "Server Dual Xeon E5 2673v4 20 Core + RAM 64GB + NVMe 1TB + RX 3050 + Case TOWER ATX",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 15000000,
   "rating": 4.9,
   "sold": 40,
@@ -3899,13 +3929,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829642945",
   "slug": "pc-server-komputer-xeon-e5-2699-v4-nvme-1tb-ecc-64gb-rtx-3050-6gb-case-642945",
   "name": "PC SERVER / Komputer XEON E5 2699 V4 + NVME 1TB + ECC 64GB + RTX 3050 6GB Case Rack mount",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 16105000,
   "rating": 5,
   "sold": 21,
@@ -3922,13 +3954,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-25T03:22:48.366Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829643796",
   "slug": "pc-server-dual-processor-xeon-e5-v4-ecc-128gb-nvme-512gb-rackmount-ser-643796",
   "name": "PC SERVER DUAL Processor XEON E5 V4, ECC 128GB, NVME 512GB, Rackmount Server Case",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 11780000,
   "rating": 5,
   "sold": 30,
@@ -3945,7 +3979,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829645441",
@@ -3974,7 +4008,9 @@
   "id": "102829652539",
   "slug": "server-dual-cpu-xeon-e5-ram-512gb-ssd-nvme-1tb-rtx-3050-6gb-rack-mount-652539",
   "name": "SERVER DUAL CPU XEON E5, RAM 512GB, SSD NVME 1TB, RTX 3050 6GB Rack Mount Tower",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 18725000,
   "rating": 5,
   "sold": 70,
@@ -3991,7 +4027,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102829656074",
@@ -4020,7 +4056,9 @@
   "id": "102857158402",
   "slug": "pc-aio-core-i5-7400-ssd-512gb-ram-16gb-19-inch-all-in-one-tkdn-bergara-158402",
   "name": "PC AIO Core i5-7400 SSD 512GB RAM 16GB 19 Inch All In One TKDN Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 5200000,
   "rating": 4.8,
   "sold": 13,
@@ -4037,13 +4075,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102857252817",
   "slug": "pc-aio-core-i5-7400-ssd-512gb-ram-16gb-22-24-inch-all-in-one-tkdn-read-252817",
   "name": "PC AIO Core i5-7400 SSD 512GB RAM 16GB 22 / 24 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 5550000,
   "rating": 4.3,
   "sold": 30,
@@ -4060,7 +4100,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "102866413064",
@@ -4108,7 +4148,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/baru-komputer-pc-rakitan-i7-10700-intel-gen-10th-ssd-nvme-siap-pakai-1734104398074381694",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -4321,7 +4361,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/brateck-bracket-tv-mounting-lpa68-223-23-43-full-motion-tv-wall-mounts-1734379312267691390",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -4434,7 +4474,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/brateck-ldt69-c012-black-fabulous-desk-mounted-heavy-duty-gas-spring-monitor-arm-supports-monitors-up-to-17-49-1734381656777196926",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -4809,7 +4849,9 @@
   "id": "103303505858",
   "slug": "nzxt-kraken-elite-360-aio-liquid-cooler-with-lcd-display-505858",
   "name": "NZXT Kraken Elite 360 AIO Liquid Cooler with LCD Display",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 3600000,
   "rating": 0,
   "sold": 0,
@@ -4821,7 +4863,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103304661792",
@@ -5091,7 +5133,9 @@
   "id": "103416568150",
   "slug": "pc-aio-core-i7-ssd-512gb-ram-16gb-19-inch-all-in-one-tkdn-ready-bergar-568150",
   "name": "PC AIO Core i7 SSD 512GB RAM 16GB 19 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 5150000,
   "rating": 5,
   "sold": 3,
@@ -5106,13 +5150,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103426930182",
   "slug": "pc-aio-t3-core-i5-12400-ssd-1tbgb-ram-32gb-27-inch-all-in-one-tkdn-rea-930182",
   "name": "PC AIO T3 Core i5 12400 SSD 1TBGB RAM 32GB 27 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 8750000,
   "rating": 5,
   "sold": 9,
@@ -5127,13 +5173,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103427077594",
   "slug": "pc-aio-t3-core-i5-10400-ssd-1tb-ram-32gb-27-inch-all-in-one-tkdn-ready-077594",
   "name": "PC AIO T3 Core i5 10400 SSD 1TB RAM 32GB 27 Inch All In One TKDN Ready Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630318"
+  ],
   "priceIdr": 8350000,
   "rating": 4.7,
   "sold": 30,
@@ -5150,7 +5198,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103427296695",
@@ -5368,7 +5416,9 @@
   "id": "103530051679",
   "slug": "monitor-portable-enlight-en16p-dual-14-ips-fhd-1080p-layar-tambahan-la-051679",
   "name": "Monitor Portable Enlight EN16P”Dual 14 IPS FHD 1080P – Layar Tambahan Laptop & PC untuk Office, Multitasking",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1375000,
   "rating": 0,
   "sold": 0,
@@ -5380,13 +5430,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103530279461",
   "slug": "monitor-portable-enlight-en14d2-dual-19-en19p2-ips-fhd-1080p-layar-tam-279461",
   "name": "Monitor Portable Enlight EN14D2 | Dual 19” EN19P2 IPS FHD 1080P – Layar Tambahan Laptop & PC untuk Office, Multitasking & Work From Anywhere, Multiple Screen Setup, Produktivitas Lebih Luas dan Efisien - 14” EN14D2, Tanpa Proteksi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 3725000,
   "rating": 0,
   "sold": 0,
@@ -5398,7 +5450,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103530348339",
@@ -5436,7 +5488,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/netline-hdmi-kvm-ip-extender-via-utp-up-to-200-meter-1736268240203056510",
   "status": "active",
-  "missingRuns": 0,
+  "missingRuns": 1,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-27T12:36:57.421Z"
  },
@@ -5456,7 +5508,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/netline-extender-hdmi-over-fo-fiber-optic-20km-hk-20-1736268513230816638",
   "status": "hidden",
-  "missingRuns": 11,
+  "missingRuns": 12,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -5519,7 +5571,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdmi-spliter-4-port-gaintech-1736269440278824318",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -6509,7 +6561,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/crayon-logitech-crayon-for-ipads-with-usb-c-1736367027278087550",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -6947,7 +6999,9 @@
   "id": "103564584907",
   "slug": "komputer-server-pc-xeon-e5-v4-18-core-ecc-32gb-nvme-512gb-case-rackmou-584907",
   "name": "Komputer SERVER PC Xeon E5 V4 18 Core + ECC 32GB + NVME 512GB + Case Rackmount",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "38630606"
+  ],
   "priceIdr": 6950000,
   "rating": 5,
   "sold": 1,
@@ -6962,7 +7016,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T13:43:26.996Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103565086934",
@@ -7314,7 +7368,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-external-seagate-expansion-500gb-1731250237733766526",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7415,8 +7469,8 @@
   "etalaseIds": [],
   "priceIdr": 1425000,
   "rating": 0,
-  "sold": 1,
-  "soldLabel": "1",
+  "sold": 2,
+  "soldLabel": "2",
   "stock": "ready",
   "description": "",
   "image": "",
@@ -7424,7 +7478,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103573353257",
@@ -7656,7 +7710,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/simbadda-cst-2000n-plus-2-1-multimedia-speaker-1736502527631197566",
   "status": "hidden",
-  "missingRuns": 8,
+  "missingRuns": 9,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -7720,7 +7774,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wireless-mouse-altec-lansing-albm7222-1736536946566595966",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -7916,7 +7970,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/wd-my-passport-external-hdd-portable-2tb-eksternal-hard-disk-1736706920704935294",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -8085,7 +8139,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-mechanical-keyboard-gaming-puri-k100-red-blue-with-numeric-1736875523257107838",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8105,7 +8159,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-aorus-k7-gigabyte-mechanical-gaming-keyboard-1736876191053415806",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8199,7 +8253,7 @@
   "imageHeight": 515,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/cougar-headset-immersa-pro-rgb-7-1-virtual-surround-1736936304796337534",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8558,7 +8612,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kabel-converter-hdmi-to-vga-1737184936282981758",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8566,7 +8620,9 @@
   "id": "103809107910",
   "slug": "monitor-mejec-19inch-hdmi-vga-input-flat-bezel-tipis-bergaransi-107910",
   "name": "Monitor Mejec 19INCH HDMI VGA Input Flat Bezel Tipis Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 470000,
   "rating": 4.9,
   "sold": 100,
@@ -8583,7 +8639,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "1038307296",
@@ -8614,7 +8670,9 @@
   "id": "103866887384",
   "slug": "monitor-portable-dst-15-6-inch-bergaransi-887384",
   "name": "Monitor Portable DST 15.6 Inch Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1185000,
   "rating": 5,
   "sold": 17,
@@ -8631,7 +8689,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "103898375723",
@@ -8654,7 +8712,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/komputer-slim-thin-mini-pc-core-i5-ssd-1tb-siap-pakai-bergaransi-1737420748113872254",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -8697,7 +8755,7 @@
   "imageHeight": 335,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-cougar-vantar-scissor-switches-8-effect-backlight-1737428990649337214",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -9307,7 +9365,7 @@
   "imageHeight": 480,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/msi-pro-mp225v-22-inch-fhd-va-100hz-1ms-home-office-gaming-monitor-1730806172212102526",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -9525,7 +9583,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-asus-rog-claymore-ii-mechanical-gaming-keyboard-with-rog-red-switch",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -10396,7 +10454,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ups-3power-up-with-baterai-avr-stabilizer-700-12-00va-1200va-c7afc",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -10551,7 +10609,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/aceraltos-city650-650va-365w-line-interactive-ups-series-avr",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11023,6 +11081,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 1 Tahun resmi\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDeskripsi :\nSpesifikasi\nInterface: USB\nAI Copilot Key: Yes (aktif untuk Windows 11 atau lebih baru)\nKeycap Type: Concave\nFunction Keys: 12 (8 Audio, 4 Internet)\nSpill-Resistant: Yes\n\nKeyboard Features:\nWired keyboard & mouse combo\nMedia keys\nPlug & play\nEasy to use with comfort\n\nMouse Buttons: 3 (Left, Right, Middle + Scroll)\nMouse Sensor: Optical\nMouse Resolution: 1200 DPI\n\nCable Length:\nKeyboard: 1.5 m\nMouse: 1.5 m\n\nWeight:\nKeyboard: ±443 g\nMouse: ±85 g\n\nDimensions:\nKeyboard: 440.51 × 139.67 × 20.07 mm\nMouse: 60 × 105 × 37 mm\n\nSystem Requirements:\nWindows 8 / 10 / 11 atau lebih baru\nmacOS X 10.8 atau lebih baru\nPort USB tersedia\n\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\nKSS Komputer",
+  "descriptionHash": "bd5ab5396bdc015e91cad838b250f3d22bca8291",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/12429506863.webp",
   "imageSourceHash": "af6f7011fea168ad6eafb59662b75f131bad0af3",
   "imageWidth": 600,
@@ -11031,9 +11091,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "bd5ab5396bdc015e91cad838b250f3d22bca8291",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "1243006497",
@@ -11075,7 +11133,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/pci-gaming-card-elgato-hd60-s-game-capture-streaming-onlinee",
   "status": "hidden",
-  "missingRuns": 10,
+  "missingRuns": 11,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-01T03:21:01.244Z"
  },
@@ -11161,7 +11219,7 @@
   "imageHeight": 599,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-dan-mouse-lecoo-cm103-cm-103-silent-by-lenovo",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11434,7 +11492,9 @@
   "id": "12738948482",
   "slug": "monitor-led-digital-alliance-20-inch-75hz-948482",
   "name": "Monitor LED Digital Alliance 20 inch 75Hz",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 725000,
   "rating": 4.8,
   "sold": 12,
@@ -11451,7 +11511,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "12738997867",
@@ -11666,7 +11726,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/rexus-gladius-gx1-pro-stick-gaming-gamepad-controler-usb-pc-joystick",
   "status": "hidden",
-  "missingRuns": 4,
+  "missingRuns": 5,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-24T11:23:58.267Z"
  },
@@ -11758,7 +11818,7 @@
   "imageHeight": 447,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-led-aoc-24g15n-24-1080p-fhd-180hz-hdmi-dp-tilt-vesa-100x100mm",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -11939,7 +11999,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/ezviz-ty1-pro-2m-4mp-2k-smart-home-wifi-pan-tilt-ip-camera-cctv-2mp-ee530",
   "status": "hidden",
-  "missingRuns": 11,
+  "missingRuns": 12,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-11-30T03:20:58.507Z"
  },
@@ -11998,7 +12058,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/mesin-crypto-rig-mining-gtx-1660-super-gtx1660-super-6gb-paket-6-vga-1-vga-gtx-1660s-8d3ee",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12238,7 +12298,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/webcam-m-tech-hd-wb-350-with-microphone-1080p-full-hd",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12306,7 +12366,9 @@
   "id": "13005393241",
   "slug": "monitor-portable-dst-18-5-inch-touchscreen-bergaransi-393241",
   "name": "Monitor Portable DST 18.5 Inch Touchscreen Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 2710000,
   "rating": 5,
   "sold": 9,
@@ -12321,7 +12383,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "13015738954",
@@ -12391,7 +12453,9 @@
   "id": "13035678012",
   "slug": "monitor-touchscreen-19-inch-kasir-mesin-karaoke-win-7-win-8-win-10-678012",
   "name": "Monitor Touchscreen 19 Inch [Kasir, Mesin Karaoke,Win 7,Win 8.WIn 10]",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 3000000,
   "rating": 5,
   "sold": 1,
@@ -12406,7 +12470,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "13052896624",
@@ -12674,7 +12738,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-benq-gw2490-1080p-fhd-100hz-eye-care-monitor",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -12818,6 +12882,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk/warna\n- 100% Baru & Original Logitech\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSPESIFIKASI TEKNIKAL\nTipe Koneksi: Koneksi wireless 2,4GHz\n\nJangkauan wireless: 10 meter2\n\nConnect / Power: Ya, tombol on/off\n\nRincian Baterai: 1 x AA\n\nDaya Tahan Baterai (tidak dapat diisi ulang): hingga 24 bulan1\n\nDPI (Min./Maks.): 1000±\n\nTeknologi sensor: Ya, 2D, mekanik\n\nResolusi sensor: 1000 dpi\n\nScroll Wheel: Ya\n\nJumlah tombol: 3\n\nTombol Standar dan Spesial: Klik tengah\n\nbersertifikasi Works With Chromebook 3\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "0f726d0f69255f7e2ff152756b42c4e064f736aa",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/1317505857.webp",
   "imageSourceHash": "3e09b61f6653faeb3e2c3dc18e166e8c4888a47d",
   "imageWidth": 600,
@@ -12826,9 +12892,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "0f726d0f69255f7e2ff152756b42c4e064f736aa",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "1317525463",
@@ -13201,7 +13265,7 @@
   "imageHeight": 450,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-samsung-flat-24-inch-ips-75hz-frameless",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -13296,7 +13360,7 @@
  {
   "id": "1392210714",
   "slug": "gaming-keyboard-mouse-set-usb-dst-1122-colorful-backlight-optical-mous-210714",
-  "name": "Gaming Keyboard & Mouse Set USB DST 1122 – Colorful Backlight & Optical Mouse",
+  "name": "DST 1122 Keyboard & Mouse Set USB Gaming – Colorful Backlight & Optical Mouse",
   "etalaseIds": [
    "20955740"
   ],
@@ -13314,7 +13378,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-19T05:58:47.033Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "1392613372",
@@ -13743,7 +13807,9 @@
   "id": "1498639502",
   "slug": "monitor-lenovo-19-inch-hdmi-backlight-hd-led-639502",
   "name": "Monitor Lenovo 19 Inch HDMI [ Backlight HD LED]",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1175000,
   "rating": 4.9,
   "sold": 19,
@@ -13760,7 +13826,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "15171687881",
@@ -14024,7 +14090,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-multimedia-mechanical-aula-f2088-red-switch-hitam-32083",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -14089,6 +14155,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Buat Agan-agan yang ingin menambahkan atau bila punya spesifikasi sendiri bisa request\n\nKetentuan Produk :\n- READY STOCK\n- 100% Baru dan Original Product RESMI Indonesia\n- Garansi Service 3 tahun (Sparepart 1-3 Tahun tergantung Part)\n- Packaging AMAN siap KIRIM seluruh Indonesia\n- Box Kelengkapan semua Part yg ada Box nya ikut dikirim\n- Sudah termasuk Perakitan dan Instalasi\n\nCocok untuk Kebutuhan :\n1. Desain Berat (Rendering, 3D Editing, 4K Video, or Live Streaming)\n2. Game Berat (Rata Kanan dan Multi Emulator)\n3. Kantor (Aktivitas Harian, Multitasking)\n4. Multimedia (Browsing, Zoom, dan lain-lain)\n\nSpesifikasi\n- Core Intel i9 14900K (36M Cache, up to 6.00 GHz)\n- FAN Liquid DA KAZE 360MM ARGB White Display\n- Motherboard Intel MSI PRO B760M-A WIFI DDR5\n- VGA Nvidia RTX 5060 TI 16GB Triple FAN GDDR7\n- Memory Kingston 32GB(16X2) 5600Mhz DDR5\n- SSD TEAM T-FORGE Z44A5 1TB NVME PCIE 4.0\n- CASING NZXT H5 FLOW WHITE + 3 FAN ARGB\n- PSU AIGO PMT 750 Watt 80+ Gold PCIE 5.1 White\n- Rapoo Mecha Keyboard V500 & Mouse V16RGB\n\n[Opsional]\nStorage :\n\nKapasitas Memory :\n\nFree :\n- Windows 10/11 Pro Permanent Aktivasi\n- Software Kantor Microsoft Office, Adobe Reader, Browser, dll\n- By Request Aplikasi Desain Adobe, Corel, 3D, Filmora, dll\n- By Request Recommend Game dan List Game\n- Secure Frame Bracket, VGA Holder RGB\n- FAN Casing Rgb dan Mousepad Gaming\n- Built In Intel Wi-Fi 6E dan Bluetooth 5.3\n\nKetentuan Proses :\n- Waktu Pengerjaan 2-4 Jam Proses\n- Tergantung Request Aplikasi, jika tidak memungkinkan akan kami informasikan, dikirim Esok hari\n- Transaksi Sebelum jam 15.00 dikirim dihari yang sama\n\nKetentuan Pengiriman :\n- Daerah JADETABEK disarankan pakai Gojek/Grab\n- Diluar JADETABEK bisa menggunakan expedisi yang sudah tersedia di toko kami (Sudah Termasuk Bubble Warp & Bungkus Karton Tebal)",
+  "descriptionHash": "6dd5ae44cd6f7ce2a2af442e72843e30b3481ea8",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/15277499824.webp",
   "imageSourceHash": "6b1328f7320ca8bd3290ee4c8f6c280feddfddb8",
   "imageWidth": 600,
@@ -14097,9 +14165,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "6dd5ae44cd6f7ce2a2af442e72843e30b3481ea8",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "15277546458",
@@ -14979,7 +15045,7 @@
   "imageHeight": 551,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/steelseries-apex-pro-mechanical-gaming-keyboard-adjustable-actuation",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -15297,7 +15363,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/samsung-odyssey-g4-s25bg400-25-inch-gaming-monitor-fhd-ips-240hz-1ms",
   "status": "hidden",
-  "missingRuns": 3,
+  "missingRuns": 4,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-25T03:22:48.366Z"
  },
@@ -15644,7 +15710,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/hdd-my-password-wd-4tb-hardisk-external",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -15652,7 +15718,9 @@
   "id": "1614633564",
   "slug": "led-monitor-view-sonic-va1903h-19-inch-hdmi-vga-include-633564",
   "name": "LED Monitor View Sonic VA1903h 19 inch [HDMI & VGA include]",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1050000,
   "rating": 5,
   "sold": 13,
@@ -15669,7 +15737,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "1655807615",
@@ -15707,6 +15775,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- Garansi 1 Tahun\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nntel Xeon E5-2682 v4 Processor 3.00GHz LGA 20113 CPU 16C32T",
+  "descriptionHash": "89afb5fd84e6fa6c13b58856f98647607aeac337",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/1673576187.webp",
   "imageSourceHash": "f84f9ee3bdabd8f7c0631976b8b698a6c075651d",
   "imageWidth": 600,
@@ -15715,9 +15785,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z",
-  "descriptionHash": "89afb5fd84e6fa6c13b58856f98647607aeac337",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-12-22T03:37:58.420Z"
  },
  {
   "id": "1673592528",
@@ -15740,7 +15808,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/upgrade-ram-ram-ecc-16gb-ddr4-1730806172155676030",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -15826,6 +15894,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru amp; Original AOC\n-Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi Utama AOC 27B36X\nScreen size (inch) 27\nPanel resolution 1920x1080\nPanel type IPS\nSync technology (VRR) Adaptive Sync\nRefresh rate 144 Hz\nHDR (High Dynamic Range) HDR 10\nResponse time MPRT 0.5 ms\nBlue Light Technology Low Blue Light\n\nConnectivity information\nHDMI HDMI 1.4 x 1\nDigital HDCP (HDMI version) HDCP 1.4\nDisplayPort DisplayPort 1.4 x 1\nAudio Output Headphone out (3.5mm)\nDP HDCP version HDCP 1.4\n\nTambah Packing Kayu (Recommended): Sangat disarankan untuk pengiriman jarak jauh/luar pulau silahkan cek out\nGaransi = ketenangan. Harga = hemat. Kualitas = cukup buat kerja harian.\n\nKSS Komputer",
+  "descriptionHash": "6f9234a2b1e79639b09dc656b3bb39038c6be4d6",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/1703155724.webp",
   "imageSourceHash": "1aa2986926f9e8fe26c924d8c4350bd031f48a93",
   "imageWidth": 447,
@@ -15834,9 +15904,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "6f9234a2b1e79639b09dc656b3bb39038c6be4d6",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "1709798722",
@@ -16513,7 +16581,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-geforce-gtx-1660-super-6gb-gddr6-192bit-non-lhr-mining",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -16553,7 +16621,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/fantech-gaming-gear-set-5-in-1-keyboard-mouse-headset-mousepad",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -17368,7 +17436,9 @@
   "id": "2629545863",
   "slug": "monitor-mejec-19-inch-white-bazel-led-hd-hdmi-545863",
   "name": "Monitor MEJEC 19 inch White Bazel LED HD HDMI",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 600000,
   "rating": 5,
   "sold": 22,
@@ -17385,13 +17455,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "2629554086",
   "slug": "monitor-tag-vision-tagvision-20-inch-support-pc-cctv-tv-hdmi-vga-554086",
   "name": "Monitor TAG vision / Tagvision 20 inch support PC CCTV TV HDMI + VGA.",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 870000,
   "rating": 5,
   "sold": 18,
@@ -17408,7 +17480,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-24T11:23:58.267Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "2635553268",
@@ -17493,6 +17565,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Ready Stock\n- 100% Baru & Original MSI\n- Garansi 2 Tahun Resmi MSI\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nMAG 255F E20 24.5\" FHD 200Hz Flat Gaming Monitor\n\nEquipped with a 24.5\" FHD (1920 x 1080) Rapid IPS Panel with a 200 Hz refresh rate & 0.5ms (GtG, Min.) response time, the MAG 255F E20 provides a competitive edge & outstanding image quality. The MAG 255F E20 features Adaptive Sync technology, which matches the display & GPU refresh rates for ultra-smooth gameplay.\n\n24.5\" Flat Gaming display\n1920 x 1080 (FHD) resolution\n0.5ms (GTG) Response Time and 200Hz Refresh Rate\n16:9 Aspect ratio\nRapid IPS Panel\nAdaptive-Sync Technology\nHDR Ready\nAI Vision – Enhances brightness, color saturation, and reveals dark-area details\nLess Blue Light – Reduce blue-violet light emissions\n\nManufacturer Number MAG 255F E20\nProduct Condition New\nScreen Size 24.5\"\nPanel Type Rapid IPS\nAdaptive Sync Technology Adaptive Sync\nHigh Dynamic Range (HDR) HDR Ready\nGlare Screen Non-Glare\nLED Backlight Yes\nWide Screen Yes\nResolution 1920 x 1080 (FHD)\nRefresh Rate 200Hz\nViewing Angle 178° (H) / 178°(V)\nPixel Pitch 0.283mm\nDisplay Colors 16.7 Million\nBrightness 300cd / m2\nContract Ratio 1000:1\nResponse Time 0.5ms (GTG)\nAspect Ratio 16:9\nCurvature Radius N/A\nCurved Surface Screen Flat\nVGA Port N/A\nHDMI Port 1 (v2.0b)\nDVI Port N/A\nDisplayPort 1 (v1.2a)\nUSB Type C Video-in N/A\nUSB Ports N/A\nTilt Adjustment Tilt -5° ~ 20°\nSwivel Adjustment N/A\nHeight Adjustment N/A\nPivot Adjustment N/A\nRegulatory Compliance RoHS, CB, EMC, CE/FCC\nPower Consumption Power On: 36W\nPower Saving/Off: Kensington Lock Yes\nAccessories Power Cord\nHDMI Cable\nVESA Wall Mountable Yes (100mm x 100mm)\nColor Metallic Black\nDimensions w/ Stand 21.94\" x 16.47\" x 8.66\"\nWeight 7.1lbs / 11.3 lbs",
+  "descriptionHash": "b222c00d71dee633f6841d59bfafa985e665b5c2",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/2760116505.webp",
   "imageSourceHash": "1de5807ca0940a0c2ec2343b3484f76f206dc28b",
   "imageWidth": 600,
@@ -17501,9 +17575,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "b222c00d71dee633f6841d59bfafa985e665b5c2",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "2770486599",
@@ -17971,7 +18043,9 @@
   "id": "3189676828",
   "slug": "monitor-led-mejec-19inch-hdmi-vga-input-flat-bezel-tipis-676828",
   "name": "MONITOR LED MEJEC 19INCH HDMI VGA Input Flat Bezel Tipis",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 570000,
   "rating": 5,
   "sold": 500,
@@ -17988,7 +18062,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "3189705543",
@@ -18024,6 +18098,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original EPSON\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nSpesifikasi Printer Epson L121\nPrint Method: On-demand inkjet (Piezoelectric)\nMaximum Print Resolution: 720 x 720 dpi (with Variable-Sized Droplet Technology)\nMinimum Ink Droplet Volume: 3pl\nAutomatic Duplex Printing: No\nBlack Nozzle Configuration: 180\nColour Nozzle Configuration: 59 per colour (Cyan, Magenta, Yellow)\nPrint Direction: Bi-directional printing, Uni-directional printing\nPrint Speed:\nISO 24734, A4 Simplex (Black / Colour):\nUp to 9.0 ipm / 4.5ipm\nNumber of Paper Trays: 1\nStandard Paper Input Capacity: Up to 50 sheets, A4 Plain paper (75g/m2)\nMaximum Paper Size: 215.9x1117.6mm (8.5 x 44\")\nPaper Feed Method: Friction feed\nPrint Margin: 3mm top, left, right, bottom\nConnectivity: USB 2.0\nSupported OS:\nWindows XP / Vista / 7 / 8 / 8.1 / 10\nMac OS X 10.5.8 or later\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "58726ab3e263546f2aa3806135b4aed54acffa22",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/3291562239.webp",
   "imageSourceHash": "e9f814a75e02b22ceaa6f51e06c35de00bad834f",
   "imageWidth": 550,
@@ -18032,9 +18108,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "58726ab3e263546f2aa3806135b4aed54acffa22",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "3323660747",
@@ -18361,7 +18435,9 @@
   "id": "3750364717",
   "slug": "monitor-led-hdmi-qwerty-18-5-inch-standart-office-gaming-bergaransi-364717",
   "name": "Monitor LED HDMI Qwerty 18.5 Inch Standart Office, Gaming, Bergaransi",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 600000,
   "rating": 4.9,
   "sold": 80,
@@ -18378,7 +18454,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "377165930",
@@ -18467,7 +18543,7 @@
   "imageHeight": 413,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/kursi-cougar-gaming-chair-fusion-fusion-black-high-comfort-swiveling-hitam",
   "status": "hidden",
-  "missingRuns": 9,
+  "missingRuns": 10,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-02T03:21:01.356Z"
  },
@@ -19122,6 +19198,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original netline\n- Garansi 1 Tahun Resmi Distributor\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\n- Item type: Display Port to HDMI conversion cable\n- Product core: built-in conversion chip\n- Product Shielding: Imported compound injection molding\n- Applicable to: notebook / computer with DP interface and monitor,projector and other equipment connection\n- Color: Black\n- Product effect: high-definition visual effects, quality realistic\n- Product Material: ROHS environmental certification\n- length: 1.8m\n- Interface: Standard DisplayPort male to standard HDMI male head\n- Product quality inspection: products are subject to high standards 5 quality inspection, the maximum reduction of defective rate\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "a3f0fbfaeafee97a5b14f0539908a7b0c58b020d",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/4111586288.webp",
   "imageSourceHash": "fe6223d107463a9d82c5493c6e4cb576385c0476",
   "imageWidth": 600,
@@ -19130,9 +19208,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "a3f0fbfaeafee97a5b14f0539908a7b0c58b020d",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "4112825512",
@@ -19280,11 +19356,11 @@
  {
   "id": "4313454453",
   "slug": "keyboard-gaming-aula-f-3010-f-3010-led-rgb-metal-scratch-resistant-454453",
-  "name": "Keyboard Gaming AULA F-3010 / F 3010 LED RGB Metal Scratch Resistant",
+  "name": "DST 1123 Wireless Keyboard and Mouse Set",
   "etalaseIds": [
    "20955740"
   ],
-  "priceIdr": 175000,
+  "priceIdr": 135000,
   "rating": 5,
   "sold": 14,
   "soldLabel": "14",
@@ -19293,14 +19369,14 @@
   "descriptionHash": "d28926a88b6929a7e0c683a55f066e686cc010fd",
   "descriptionBy": "aturan",
   "image": "/images/marketplace/4313454453.webp",
-  "imageSourceHash": "46e6dc81a8ffda21e803bbcb6c2ad42bcbc2c8ec",
+  "imageSourceHash": "12876c151d1df9df2e17781e5eb18475e4ef1730",
   "imageWidth": 600,
-  "imageHeight": 600,
+  "imageHeight": 480,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-gaming-aula-f-3010-f-3010-led-rgb-metal-scratch-resistant",
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "4315930515",
@@ -19498,7 +19574,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/combo-aula-gaming-keyboard-s2056-square-dan-mouse-aula-s20-led-rgb",
   "status": "hidden",
-  "missingRuns": 8,
+  "missingRuns": 9,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-03T03:21:09.920Z"
  },
@@ -19688,7 +19764,9 @@
   "id": "4683840732",
   "slug": "monitor-power-up-20-inch-led-hd-vga-hdmi-support-840732",
   "name": "Monitor Power Up 20 Inch LED HD [VGA, HDMI] Support",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 900000,
   "rating": 0,
   "sold": 2,
@@ -19700,7 +19778,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "4705725444",
@@ -20661,7 +20739,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/acer-a515-45-r0j0-r3-5300u-8gb-ssd-512gb-w11-15-6-fhd-ips-silver",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -20950,7 +21028,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-acer-a314-35-p5n3-ips-4600-4gb-256gb-14-w11-fhd-silver",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21338,7 +21416,9 @@
   "id": "542984184",
   "slug": "monitor-led-lg-17mb15t-touchscreen-17-inch-984184",
   "name": "Monitor LED LG 17MB15T Touchscreen 17 Inch",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 4000000,
   "rating": 5,
   "sold": 19,
@@ -21355,7 +21435,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "542997883",
@@ -21401,7 +21481,7 @@
   "imageHeight": 554,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/keyboard-marvo-scorpion-kg909-en-gaming-keyboard-mechanical",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21859,7 +21939,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/laptop-lenovo-ip3-core-i3-1115g4-8gb-256gbnvme-uhd-14-win11-office-blue",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21880,7 +21960,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/linksys-lgs124-ap-24-port-busines-dekstop-gigabit-switch-hub",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -21920,6 +22000,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Produk :\n- Tanyakan dahulu ketersediaan produk\n- 100% Baru & Original\n- Garansi 3 Bulan Resmi NYK\n- Packaging AMAN Siap KIRIM seluruh Indonesia\n\nDVI to VGA Aktif Support utk VGA Card External dengan Port DVI\n\nFeatures:\nConvert 24+1 pin DVI-D Male to 15 pin VGA Female Connect to VGA monitor or projector from DVI-D Source of PC or laptop\nColor: Black\nMaximum resolution: 1920x1200\n\nIntroduction:\n1、DVI-D to VGA Converter connects DVI compatible systems with a DVI-D output to VGA equipped monitors and displays. It can support displays of up to 1080p or 1920 x 1200 PC graphics and is ideal for your office, home entertainment display, conference rooms, and more.\n2、 PC resolution supported: 800x600, 1024x768, 1280x768, 1280x800, 1280x960, 1280x1024, 1440x900, 1600x1200, 1680x1050 @60Hz, 1920x1080 @60Hz, 1920x1200 @60Hz\n3、 HDTV resolution supported: 480i, 576i, 480p, 576p, 1080i and 1080p @60Hz\n\nKSS Komputer\nMangga Dua Orion Dusit Lt 1 No 8\nKonsultasi & Sales :\nTelp :\nWA :",
+  "descriptionHash": "1f745f9599f8c87e6ae591afa4a5b06bf2a0a66a",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/566034873.webp",
   "imageSourceHash": "bf3f0fd98fd0af6d3cc3b553b30d22930713d8a3",
   "imageWidth": 600,
@@ -21928,9 +22010,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "1f745f9599f8c87e6ae591afa4a5b06bf2a0a66a",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "5673199116",
@@ -22346,7 +22426,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/lenovo-ideapad-slim-3i-14igl05-intel-celeron-n4020-4gb-256gb-w11-ohs21-7bid-abyss-blue",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -22732,7 +22812,9 @@
   "id": "606557743",
   "slug": "monitor-led-bulldozer-sonic-sc-16hv-15-6-vga-hdmi-monitor-bulldozer-16-557743",
   "name": "MONITOR INFORCE 15.6 inch VGA / VGA + HDMI",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 580000,
   "rating": 4.8,
   "sold": 100,
@@ -22749,7 +22831,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-23T03:24:20.374Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "606585896",
@@ -23246,7 +23328,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/monitor-lenovo-e20-30-19-5-inch-20-inch-led-hd-1730806173547791742",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -23845,6 +23927,8 @@
   "soldLabel": "11",
   "stock": "ready",
   "description": "Ketentuan Pengiriman : - Pengiriman Luar Kota Kalimantan, Papua, Sumatera, Pulau Jawa, Sulawesi, Maluku, Riau, Mentawai, Halmahera, Sunda, Timor, Madura, Bali amp; Biak Estimasi Waktu Pengiriman : Regular (2-5 Hari) : JNE / SiCepat / Ninja / Lion Parcel YES/BEST/Next Day (1-2 Hari) : JNE / SiCepat / AntarAja CARGO DARAT amp; LAUT (3-10 Hari) : REX 10 / SiCepat",
+  "descriptionHash": "7ae942481ee1162d861ddd273e84539ccdacbfdd",
+  "descriptionBy": "aturan",
   "image": "/images/marketplace/6876054651.webp",
   "imageSourceHash": "d006e70060b6f225ba335f2ddfdded0387239680",
   "imageWidth": 340,
@@ -23853,9 +23937,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-11-27T12:36:57.421Z",
-  "descriptionHash": "7ae942481ee1162d861ddd273e84539ccdacbfdd",
-  "descriptionBy": "aturan"
+  "syncedAt": "2026-11-27T12:36:57.421Z"
  },
  {
   "id": "6889046544",
@@ -24049,7 +24131,7 @@
   "image": "",
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/razer-raiju-tournament-edition-wireless-and-wired-gaming-for-ps4",
   "status": "hidden",
-  "missingRuns": 5,
+  "missingRuns": 6,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-23T03:24:20.374Z"
  },
@@ -24300,7 +24382,7 @@
   "slug": "ups-apc-easy-bvx1200li-ms-1200va-650w-universal-socket-626994",
   "name": "UPS APC Easy BVX1200LI-MS 650W",
   "etalaseIds": [],
-  "priceIdr": 1750000,
+  "priceIdr": 1800000,
   "rating": 5,
   "sold": 40,
   "soldLabel": "40+",
@@ -24316,13 +24398,15 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "7092973801",
   "slug": "monitor-led-dell-se2225hm-22-fhd-1080p-100hz-973801",
   "name": "Monitor LED DELL SE2225HM 22\" FHD 1080p 100Hz",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 1400000,
   "rating": 5,
   "sold": 2,
@@ -24337,7 +24421,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "7197589082",
@@ -24789,7 +24873,7 @@
   "imageHeight": 600,
   "tokopediaUrl": "https://www.tokopedia.com/ksskomputer/vga-igame-rtx-3060-ti-8gb-256bit-ddr6-bergaransi-harga-miring-1730806169154651518",
   "status": "hidden",
-  "missingRuns": 6,
+  "missingRuns": 7,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
   "syncedAt": "2026-12-22T03:37:58.420Z"
  },
@@ -25213,7 +25297,9 @@
   "id": "8506729204",
   "slug": "monitor-hose-ward-19-inch-led-hd-support-hdmi-vga-port-729204",
   "name": "Monitor HOSE WARD 19 Inch LED HD Support HDMI VGA Port",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 795000,
   "rating": 5,
   "sold": 5,
@@ -25228,7 +25314,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "8864957289",
@@ -25388,7 +25474,9 @@
   "id": "9352226139",
   "slug": "monitor-qwerty-19-inch-hdmi-vga-ips-full-hd-75hz-226139",
   "name": "Monitor Qwerty 19 Inch HDMI + VGA IPS Full HD 75Hz",
-  "etalaseIds": [],
+  "etalaseIds": [
+   "20962888"
+  ],
   "priceIdr": 600000,
   "rating": 5,
   "sold": 50,
@@ -25405,7 +25493,7 @@
   "status": "active",
   "missingRuns": 0,
   "firstSeenAt": "2026-11-27T12:36:57.421Z",
-  "syncedAt": "2026-12-22T03:37:58.420Z"
+  "syncedAt": "2026-12-27T03:36:32.348Z"
  },
  {
   "id": "9373262677",
