@@ -53,7 +53,7 @@ Log: `%USERPROFILE%\.kss-sync\logs`, disimpan 30 hari. Hapus jadwal: `schtasks /
 
 ## Pemeriksaan spesifikasi paket
 
-Harga, foto, dan status paket ikut Tokopedia otomatis; teks spesifikasi tidak (tetap di `src/lib/store-packages.ts`). Tiap run membandingkan CPU, RAM, SSD, dan VGA paket dengan bagian "Spesifikasi" di deskripsi listing (`scripts/sync/lib/spec-check.mjs`). Perbedaan masuk laporan PR dan notifikasi, tidak memblokir terbit dan tidak menimpa. Jenis DDR hanya dibandingkan bila kedua sisi menyebutnya. Bila beda: ubah spesifikasi di `store-packages.ts` atau perbaiki listingnya di Tokopedia.
+Harga, foto, dan status paket ikut Tokopedia otomatis; teks spesifikasi tidak (tetap di `src/lib/store-packages.ts`). Tiap run membandingkan CPU, RAM, SSD, dan VGA paket dengan bagian "Spesifikasi" di deskripsi listing (`scripts/sync/lib/spec-check.mjs`). Perbedaan masuk laporan PR dan notifikasi, tidak memblokir terbit dan tidak menimpa. Jenis DDR hanya dibandingkan bila kedua sisi menyebutnya. Deskripsi listing paket didahulukan saat mengambil halaman produk (maks 5 dari 10 per run, ulang tiap 7 hari); bila belum terambil, laporan menulis "belum diambil". Bila beda: ubah spesifikasi di `store-packages.ts` atau perbaiki listingnya di Tokopedia.
 
 ## Menangani `needs-review`
 

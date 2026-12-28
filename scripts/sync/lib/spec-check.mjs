@@ -89,6 +89,7 @@ export function compareSpecs(packages, descriptionOf) {
   for (const pkg of packages) {
     const description = descriptionOf(pkg.listingId);
     const lines = specLines(description);
+    if (!description) { unreadable.push(`${pkg.slug}: deskripsi listing belum diambil`); continue; }
     if (!lines.length) { unreadable.push(`${pkg.slug}: deskripsi listing tidak memuat bagian Spesifikasi`); continue; }
     checked += 1;
     for (const category of CATEGORIES) {
