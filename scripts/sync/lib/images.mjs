@@ -46,8 +46,9 @@ export async function syncImages(products, rows, { publicDir, stagingDir, always
       product.imageSourceHash = hash;
       downloaded += 1;
     } catch (error) {
-      if (error instanceof Blocked) throw error;
       failed += 1;
+      // Ditolak CDN: hentikan unduhan, tetapi harga yang sudah terkumpul tetap diterbitkan.
+      if (error instanceof Blocked) return { downloaded, failed, blocked: true };
     }
     await sleep(300);
   }
