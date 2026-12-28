@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { samePage } from '../../scripts/sync/lib/detail-targets.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MAX_TARGETS = 100;
@@ -16,6 +17,7 @@ const targets = JSON.parse(fs.readFileSync(targetsFile, 'utf8')).slice(0, MAX_TA
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class Blocked extends Error {}
+class Changed extends Error {}
 
 async function main() {
   const context = await chromium.launchPersistentContext(path.join(HERE, '.profile'), {
@@ -24,25 +26,35 @@ async function main() {
   const page = await context.newPage();
   const results = {};
   let missed = 0;
+  // Berturut-turut kosong biasanya tanda struktur halaman berubah (bukan blokir): kode keluar 5.
+  const checkEmpty = () => {
+    if (missed >= 5 && Object.keys(results).length === 0) throw new Changed('deskripsi tidak terbaca di 5 halaman pertama');
+  };
   try {
     for (const [index, target] of targets.entries()) {
       if (!target.url.startsWith('https://www.tokopedia.com/ksskomputer/')) continue;
       if (index > 0) await sleep(3000 + Math.floor(Math.random() * 3000));
       const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
-      const status = response?.status();
+      // Navigasi gagal: jangan membaca halaman sebelumnya (deskripsinya bisa tersimpan untuk id yang salah).
+      if (!response) { missed += 1; checkEmpty(); continue; }
+      const status = response.status();
       const head = (await page.evaluate(() => `${document.title} ${document.body?.innerText?.slice(0, 600) || ''}`)).toLowerCase();
       if (status === 403 || status === 429 || /captcha|verifikasi bahwa anda|are you a robot|akses ditolak|access denied|too many requests|unusual traffic/.test(head)) {
         throw new Blocked(`terblokir di ${target.url} (status ${status})`);
       }
+      if (!samePage(page.url(), target.url)) { missed += 1; checkEmpty(); continue; }
       const box = page.locator('[data-testid="lblPDPDescriptionProduk"]');
       for (let i = 0; i < 20 && !(await box.count()); i++) {
         await page.evaluate(() => window.scrollBy(0, 600));
         await sleep(400);
       }
-      if (await box.count()) results[target.id] = await box.first().innerText();
-      else missed += 1;
-      // Berturut-turut kosong biasanya tanda halaman berubah atau diblokir.
-      if (missed >= 5 && Object.keys(results).length === 0) throw new Blocked('deskripsi tidak terbaca di 5 halaman pertama');
+      if (await box.count()) {
+        results[target.id] = await box.first().innerText();
+        fs.writeFileSync(outFile, JSON.stringify(results, null, 1)); // simpan per produk; hasil tidak hilang bila run berhenti
+      } else {
+        missed += 1;
+        checkEmpty();
+      }
     }
     fs.writeFileSync(outFile, JSON.stringify(results, null, 1));
     console.log(`Deskripsi: ${Object.keys(results).length} terbaca, ${missed} tidak ditemukan.`);
@@ -52,6 +64,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Blocked ? `BERHENTI: ${error.message}` : error);
-  process.exit(error instanceof Blocked ? 2 : 1);
+  console.error(error instanceof Blocked || error instanceof Changed ? `BERHENTI: ${error.message}` : error);
+  process.exit(error instanceof Blocked ? 2 : error instanceof Changed ? 5 : 1);
 });

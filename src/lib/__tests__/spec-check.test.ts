@@ -75,6 +75,7 @@ describe('pemeriksaan spesifikasi paket', () => {
 
   it('deskripsi kosong atau tanpa bagian Spesifikasi dicatat belum terbaca, bukan beda', () => {
     expect(compareSpecs(PACKAGES, () => undefined)).toMatchObject({ mismatches: [], checked: 0 });
-    expect(compareSpecs(PACKAGES, () => undefined).unreadable).toHaveLength(1);
+    expect(compareSpecs(PACKAGES, () => undefined).unreadable[0]).toContain('belum diambil');
+    expect(compareSpecs(PACKAGES, () => 'Tanpa judul spesifikasi').unreadable[0]).toContain('tidak memuat bagian Spesifikasi');
   });
 });

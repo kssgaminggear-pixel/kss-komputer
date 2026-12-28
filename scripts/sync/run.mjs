@@ -12,8 +12,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { diffCatalog, isShown, renderReport, sha1 } from './lib/diff.mjs';
+import { diffCatalog, renderReport, sha1 } from './lib/diff.mjs';
 import { compareSpecs, parseStorePackages } from './lib/spec-check.mjs';
+import { detailOutcome, pickDetailTargets } from './lib/detail-targets.mjs';
 import { cleanDescription } from './lib/describe.mjs';
 import { BATAS_AGY_PER_RUN, createPolisher, ringkasAi } from './lib/ai-penyedia.mjs';
 import { syncImages } from './lib/images.mjs';
@@ -87,11 +88,10 @@ function npm(...args) {
   }
 }
 
-// Listing yang dipakai paket toko (src/lib/store-packages.ts) + paket yang baru disiapkan.
-const EXTRA_PACKAGE_LISTINGS = ['102553562141', '100839587531']; // Gold, Platinum
+// Listing yang dipakai paket toko (src/lib/store-packages.ts).
 function packageListingIds() {
   const source = fs.readFileSync(path.join(ROOT, 'src/lib/store-packages.ts'), 'utf8');
-  return [...new Set([...source.matchAll(/listingId:\s*'(\d+)'/g)].map((m) => m[1]).concat(EXTRA_PACKAGE_LISTINGS))];
+  return [...new Set([...source.matchAll(/listingId:\s*'(\d+)'/g)].map((m) => m[1]))];
 }
 
 /** Bandingkan spesifikasi tetap paket (store-packages.ts) dengan deskripsi listing hasil sinkron. */
@@ -105,8 +105,9 @@ function checkPackageSpecs(products) {
 let runState = null;
 const saveState = () => runState && writeJson(STATE_FILE, runState);
 
-function scraper(script, args, timeoutMin = 60) {
+function scraper(script, args, timeoutMin = 60, { soft = false } = {}) {
   const result = spawnSync(process.execPath, [script, ...args], { cwd: SCRAPER, stdio: 'inherit', timeout: timeoutMin * 60_000 });
+  if (result.status === 2 && soft) return 2; // pemanggil menyetel stop dan melanjutkan tanpa menghubungi Tokopedia lagi
   if (result.status === 2) {
     if (runState) runState.stop = 'blocked';
     throw new Aborted('Tokopedia memblokir permintaan (403/429/captcha); run dihentikan untuk hari ini');
@@ -142,28 +143,28 @@ async function syncDescriptions(products) {
   const raws = readJson(rawFile, {});
 
   if (COLLECT && DETAILS > 0) {
-    const packageIds = new Set(packageListingIds());
-    const targets = products
-      .filter((p) => isShown(p) || (packageIds.has(p.id) && p.status === 'active'))
-      .sort((a, b) =>
-        Number(Boolean(a.description)) - Number(Boolean(b.description)) ||
-        (checked[a.id] || '').localeCompare(checked[b.id] || '') ||
-        b.sold - a.sold
-      )
-      .slice(0, DETAILS);
+    const targets = pickDetailTargets(products, checked, packageListingIds(), DETAILS);
     writeJson(path.join(OUT, 'targets.json'), targets.map((p) => ({ id: p.id, url: p.tokopediaUrl })));
     const resultFile = path.join(OUT, 'details.json');
     fs.rmSync(resultFile, { force: true });
     if (runState) runState.loads += targets.length;
     saveState();
-    const detailsStatus = scraper('collect-details.mjs', [path.join(OUT, 'targets.json'), resultFile], 15);
-    if (detailsStatus !== 0) log(`pengambilan deskripsi gagal (exit ${detailsStatus}); sinkron harga tetap dilanjutkan`);
+    // Blokir di tahap deskripsi tidak menjatuhkan sinkron harga: snapshot sudah lengkap.
+    const detailsStatus = scraper('collect-details.mjs', [path.join(OUT, 'targets.json'), resultFile], 15, { soft: true });
+    const outcome = detailOutcome(detailsStatus);
+    if (outcome.warn) log(outcome.warn);
+    if (outcome.stop && runState) runState.stop = outcome.stop;
+    stats.skipImages = outcome.skipImages;
+    stats.warning = outcome.warn;
     const now = new Date().toISOString();
-    for (const [id, raw] of Object.entries(readJson(resultFile, {}))) {
+    const found = readJson(resultFile, {});
+    for (const [id, raw] of Object.entries(found)) {
       raws[id] = raw;
       checked[id] = now;
       stats.checked += 1;
     }
+    // Halaman yang dibuka tetapi tanpa deskripsi dicatat sudah diperiksa, agar tidak menempati depan antrean terus.
+    if (detailsStatus === 0) for (const target of targets) checked[target.id] = now;
     writeJson(stateFile, checked);
     writeJson(rawFile, raws);
   }
@@ -317,7 +318,7 @@ async function main() {
   const descriptions = await syncDescriptions(result.products);
   const stagingDir = path.join(OUT, 'images');
   fs.rmSync(stagingDir, { recursive: true, force: true });
-  const images = DRY ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir, alwaysIds: packageListingIds() });
+  const images = DRY || descriptions.skipImages ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir, alwaysIds: packageListingIds() });
 
   const specs = checkPackageSpecs(result.products);
   const report = renderReport(result, [
@@ -325,6 +326,8 @@ async function main() {
     `Gambar: ${images.downloaded} diunduh, ${images.failed} gagal.`,
     `Spesifikasi paket: ${specs.checked} dibandingkan dengan listing, ${specs.mismatches.length} berbeda, ${specs.unreadable.length} belum bisa dibaca.`,
     ...specs.mismatches.map((m) => `- Beda spesifikasi: ${m}`),
+    ...specs.unreadable.map((m) => `- Belum bisa dibaca: ${m}`),
+    ...(descriptions.warning ? [`Peringatan deskripsi: ${descriptions.warning}`] : []),
   ]);
   const reportFile = path.join(OUT, 'report.md');
   fs.mkdirSync(OUT, { recursive: true });

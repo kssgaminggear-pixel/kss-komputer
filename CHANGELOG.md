@@ -34,6 +34,8 @@ ATURAN UNTUK SEMUA AGENT (baca sebelum menulis entri)
 - 'Alternatif dekat' di HP tampil 2 kolom: bingkai foto persegi dan teks kartu lebar mengecil di bawah layar sm, sehingga kartu lebih rapat.
 
 ### Fixed
+- Sinkron Toko: listing paket (Silver, Gold, Platinum) didahulukan saat mengambil deskripsi (maks 5 dari 10 halaman per run), sehingga pemeriksaan spesifikasi paket tidak menunggu antrean ratusan produk; halaman tanpa deskripsi dicatat sudah diperiksa; laporan menyebut paket yang belum bisa dibaca beserta alasannya.
+- Pengambil deskripsi tidak lagi menyimpan deskripsi halaman sebelumnya untuk produk yang salah bila navigasi gagal, menyimpan hasil per produk, dan memakai kode keluar 5 bila struktur halaman berubah. Blokir saat mengambil deskripsi tidak lagi membatalkan sinkron harga: run tetap terbit dan permintaan lain hari itu dihentikan.
 - Sinkron Tokopedia lebih tahan: menunggu daftar produk muncul (tidak lagi menggulir cepat ke footer), memuat ulang halaman kosong hingga 2 kali, jeda antar-muat 4-8 detik, jeda dingin setelah 3 gagal beruntun lalu berhenti (exit 3) bila tetap gagal, dan putaran ulang etalase gagal di akhir run.
 - Scraper mengulang 'Semua produk' sekali dari awal (jeda 60 detik) bila belum lengkap, sebelum run dibatalkan.
 - Sinkron kini mengunduh foto listing yang dipakai paket toko walau belum tampil (rating 0), agar paket baru seperti Gold dan Platinum punya foto dari katalog.
