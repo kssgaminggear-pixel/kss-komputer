@@ -38,20 +38,27 @@ async function main() {
       // Navigasi gagal: jangan membaca halaman sebelumnya (deskripsinya bisa tersimpan untuk id yang salah).
       if (!response) { missed += 1; checkEmpty(); continue; }
       const status = response.status();
-      const head = (await page.evaluate(() => `${document.title} ${document.body?.innerText?.slice(0, 600) || ''}`)).toLowerCase();
-      if (status === 403 || status === 429 || /captcha|verifikasi bahwa anda|are you a robot|akses ditolak|access denied|too many requests|unusual traffic/.test(head)) {
-        throw new Blocked(`terblokir di ${target.url} (status ${status})`);
-      }
-      if (!samePage(page.url(), target.url)) { missed += 1; checkEmpty(); continue; }
-      const box = page.locator('[data-testid="lblPDPDescriptionProduk"]');
-      for (let i = 0; i < 20 && !(await box.count()); i++) {
-        await page.evaluate(() => window.scrollBy(0, 600));
-        await sleep(400);
-      }
-      if (await box.count()) {
-        results[target.id] = await box.first().innerText();
-        fs.writeFileSync(outFile, JSON.stringify(results, null, 1)); // simpan per produk; hasil tidak hilang bila run berhenti
-      } else {
+      try {
+        const head = (await page.evaluate(() => `${document.title} ${document.body?.innerText?.slice(0, 600) || ''}`)).toLowerCase();
+        if (status === 403 || status === 429 || /captcha|verifikasi bahwa anda|are you a robot|akses ditolak|access denied|too many requests|unusual traffic/.test(head)) {
+          throw new Blocked(`terblokir di ${target.url} (status ${status})`);
+        }
+        if (!samePage(page.url(), target.url)) { missed += 1; checkEmpty(); continue; }
+        const box = page.locator('[data-testid="lblPDPDescriptionProduk"]');
+        for (let i = 0; i < 20 && !(await box.count()); i++) {
+          await page.evaluate(() => window.scrollBy(0, 600));
+          await sleep(400);
+        }
+        if (await box.count()) {
+          results[target.id] = await box.first().innerText();
+          fs.writeFileSync(outFile, JSON.stringify(results, null, 1)); // simpan per produk; hasil tidak hilang bila run berhenti
+        } else {
+          missed += 1;
+          checkEmpty();
+        }
+      } catch (error) {
+        // Satu halaman yang galat (mis. berpindah saat dibaca) hanya melewatkan produk itu.
+        if (error instanceof Blocked || error instanceof Changed || page.isClosed()) throw error;
         missed += 1;
         checkEmpty();
       }

@@ -97,8 +97,10 @@ function packageListingIds() {
 /** Bandingkan spesifikasi tetap paket (store-packages.ts) dengan deskripsi listing hasil sinkron. */
 function checkPackageSpecs(products) {
   const packages = parseStorePackages(fs.readFileSync(path.join(ROOT, 'src/lib/store-packages.ts'), 'utf8'));
+  const raws = readJson(path.join(HOME, 'raw-descriptions.json'), {});
   const byId = new Map(products.map((p) => [p.id, p]));
-  return compareSpecs(packages, (id) => byId.get(id)?.description);
+  // Teks listing yang hanya dibersihkan aturan; teks yang sudah ditulis ulang model bisa kehilangan judul Spesifikasi.
+  return compareSpecs(packages, (id) => (raws[id] ? cleanDescription(raws[id]) : byId.get(id)?.description));
 }
 
 /** Status penjaga harian; hanya run yang mengumpulkan dari Tokopedia yang memakainya. */
@@ -295,6 +297,7 @@ async function main() {
     runMode = plan.action;
     if (!has('--details')) DETAILS = BUDGET[runMode].details;
     runState.attempts += 1;
+    runState.done = false; // run paksa yang gagal harus dicoba lagi di slot berikutnya
     saveState();
 
     fs.rmSync(SNAPSHOT, { force: true }); // jangan pernah memakai snapshot basi
@@ -320,6 +323,7 @@ async function main() {
   fs.rmSync(stagingDir, { recursive: true, force: true });
   const images = DRY || descriptions.skipImages ? { downloaded: 0, failed: 0 } : await syncImages(result.products, snapshot.products, { publicDir: PUBLIC, stagingDir, alwaysIds: packageListingIds() });
 
+  if (images.blocked && runState) runState.stop = 'blocked'; // harga tetap terbit; tidak ada permintaan lagi hari ini
   const specs = checkPackageSpecs(result.products);
   const report = renderReport(result, [
     `Deskripsi: ${descriptions.checked} diperiksa, ${descriptions.changed} diperbarui. AI deskripsi: ${descriptions.llm}.`,

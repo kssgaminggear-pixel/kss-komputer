@@ -5,7 +5,8 @@
 import { createHash } from 'node:crypto';
 import { parseSold } from '../../marketplace/parse-sold.mjs';
 
-const STORE_PREFIX = 'https://www.tokopedia.com/ksskomputer/';
+// Sama dengan validator data (scripts/validate-marketplace.mjs): URL lain ditolak di sini, bukan membatalkan run di akhir.
+const STORE_URL = /^https:\/\/www\.tokopedia\.com\/ksskomputer\/[a-z0-9-]+$/;
 
 export const LIMITS = {
   missingShare: 0.2, // produk hilang dalam satu run
@@ -92,7 +93,7 @@ export function diffCatalog(oldProducts, oldEtalase, snapshot, oldMeta = {}) {
   const rows = new Map();
   let rejected = 0;
   for (const row of snapshot.products) {
-    if (!row.id || !row.name || !(row.price > 0) || !row.url?.startsWith(STORE_PREFIX)) rejected += 1;
+    if (!row.id || !row.name || !(row.price > 0) || !STORE_URL.test(row.url || '')) rejected += 1;
     else rows.set(row.id, row);
   }
   if (rejected / snapshot.products.length > LIMITS.rejectedShare) {

@@ -31,6 +31,13 @@ const run = (products: Row[], from = first, day = 2) => diffCatalog(from.product
 const find = (result: typeof first, id: number) => result.products.find((p) => p.id === String(1_000_000 + id))!;
 
 describe('diff sinkron katalog', () => {
+  it('URL toko yang tidak lazim ditolak sebagai baris, bukan membuat validator membatalkan run', () => {
+    const odd = { ...row(99), url: 'https://www.tokopedia.com/ksskomputer/Produk_Aneh?x=1' };
+    const result = run([...rows, odd]);
+    expect(result.aborted).toBeUndefined();
+    expect(result.products.some((p) => p.id === odd.id)).toBe(false);
+  });
+
   it('tanpa perubahan tidak menandai apa pun dan syncedAt tidak maju', () => {
     const next = run(rows);
     expect(next.flags).toEqual([]);
